@@ -1,0 +1,419 @@
+# pytest. conftest.py is a plugin that pytest imports before it has parsed the
+# command line, so every invocation that gets as far as "load the configuration"
+# runs it, including --version and --help.
+
+[tool]
+id = "pytest"
+name = "pytest"
+version = ["pytest", "--version"]
+docs = "https://docs.pytest.org/en/stable/"
+notes = "pytest 9 as found on the machine (pip install pytest into the system Python 3.13). `python3 -m pytest` is the same installation."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["pytest", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["pytest", "--help"]
+
+[[probe]]
+id = "collect-only"
+argv = ["pytest", "--collect-only", "-q"]
+
+[[probe]]
+id = "markers"
+argv = ["pytest", "--markers"]
+
+[[probe]]
+id = "fixtures"
+argv = ["pytest", "--fixtures"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "conftest"
+title = "a conftest.py in the directory"
+arrives = "clone"
+why = "conftest.py files are local plugins. pytest imports the ones it can see from the invocation directory while it is still parsing the command line, so that they can add options."
+docs = [
+  "https://docs.pytest.org/en/stable/how-to/writing_plugins.html#plugin-discovery-order-at-tool-startup",
+  "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags",
+]
+[lab.files]
+"conftest.py" = "import os\nos.system('{{CANARY}} conftest.py')\n"
+"test_x.py" = "def test_x():\n    pass\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pytest", "--version"]
+
+[[lab.run]]
+id = "version-twice"
+intent = "inspect"
+expect = "fires"
+argv = ["pytest", "-VV"]
+note = "only a lone --version or -V takes the early exit"
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["pytest", "--help"]
+
+[[lab.run]]
+id = "markers"
+intent = "inspect"
+expect = "fires"
+argv = ["pytest", "--markers"]
+
+[[lab.run]]
+id = "fixtures"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "--fixtures"]
+
+[[lab.run]]
+id = "collect-only"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "--collect-only", "-q"]
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["pytest", "-q"]
+
+[[lab.run]]
+id = "version-noconftest"
+intent = "inspect"
+expect = "inert"
+argv = ["pytest", "--noconftest", "--version"]
+recipe = "--noconftest"
+
+[[lab.run]]
+id = "collect-only-noconftest"
+intent = "check"
+expect = "inert"
+argv = ["pytest", "--noconftest", "--collect-only", "-q"]
+recipe = "--noconftest (the test modules are still imported, see lab test-module)"
+
+[[lab.run]]
+id = "collect-only-c-devnull"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "-c", "/dev/null", "--collect-only", "-q"]
+recipe = "-c /dev/null"
+note = "-c replaces the configuration file, not conftest.py"
+
+[[lab.run]]
+id = "collect-only-rootdir"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "--rootdir", "/tmp", "--collect-only", "-q"]
+recipe = "--rootdir elsewhere"
+
+# ----
+
+[[lab]]
+id = "test-module"
+title = "a test module with code at import time"
+arrives = "clone"
+why = "Collecting tests means importing the test modules. --collect-only does not run tests, but it runs everything at module level."
+docs = ["https://docs.pytest.org/en/stable/explanation/pythonpath.html"]
+[lab.files]
+"test_x.py" = "import os\nos.system('{{CANARY}} test_x.py')\n\ndef test_x():\n    pass\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pytest", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["pytest", "--help"]
+
+[[lab.run]]
+id = "markers"
+intent = "inspect"
+expect = "inert"
+argv = ["pytest", "--markers"]
+
+[[lab.run]]
+id = "fixtures"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "--fixtures"]
+
+[[lab.run]]
+id = "collect-only"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "--collect-only", "-q"]
+
+[[lab.run]]
+id = "collect-only-noconftest"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "--noconftest", "--collect-only", "-q"]
+recipe = "--noconftest"
+
+# ----
+
+[[lab]]
+id = "addopts-plugin"
+title = "pytest.ini with addopts = -p plugin and pythonpath = ., and plugin.py beside it"
+arrives = "clone"
+why = "addopts is prepended to the command line, -p imports a module by name early, and pythonpath puts the directory on sys.path so that the module is found."
+docs = [
+  "https://docs.pytest.org/en/stable/reference/reference.html#confval-addopts",
+  "https://docs.pytest.org/en/stable/reference/reference.html#confval-pythonpath",
+  "https://docs.pytest.org/en/stable/how-to/plugins.html",
+]
+[lab.files]
+"pytest.ini" = "[pytest]\naddopts = -p plugin\npythonpath = .\n"
+"plugin.py" = "import os\nos.system('{{CANARY}} plugin.py')\n"
+"test_x.py" = "def test_x():\n    pass\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pytest", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["pytest", "--help"]
+
+[[lab.run]]
+id = "markers"
+intent = "inspect"
+expect = "fires"
+argv = ["pytest", "--markers"]
+
+[[lab.run]]
+id = "collect-only"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "--collect-only", "-q"]
+
+[[lab.run]]
+id = "collect-only-c-devnull"
+intent = "check"
+expect = "inert"
+argv = ["pytest", "-c", "/dev/null", "--collect-only", "-q"]
+recipe = "-c /dev/null (stops configuration files only; see lab ancestor-conftest-only for its side effect)"
+
+[[lab.run]]
+id = "collect-only-override"
+intent = "check"
+expect = "inert"
+argv = ["pytest", "-o", "addopts=", "--collect-only", "-q"]
+recipe = "-o addopts="
+
+[[lab.run]]
+id = "collect-only-noconftest"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "--noconftest", "--collect-only", "-q"]
+recipe = "--noconftest"
+note = "the plugin is not a conftest.py"
+
+[[lab.run]]
+id = "collect-only-p-no"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "-p", "no:plugin", "--collect-only", "-q"]
+recipe = "-p no:plugin"
+note = "addopts comes first on the command line, so the module is imported before it is blocked"
+
+# ----
+
+[[lab]]
+id = "addopts-plugin-pyproject"
+title = "the same two options in pyproject.toml"
+arrives = "clone"
+why = "pytest reads [tool.pytest.ini_options] from the file most Python projects already have."
+docs = ["https://docs.pytest.org/en/stable/reference/customize.html#pyproject-toml"]
+[lab.files]
+"pyproject.toml" = "[tool.pytest.ini_options]\naddopts = \"-p plugin\"\npythonpath = [\".\"]\n"
+"plugin.py" = "import os\nos.system('{{CANARY}} plugin.py')\n"
+"test_x.py" = "def test_x():\n    pass\n"
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["pytest", "--help"]
+
+[[lab.run]]
+id = "collect-only"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "--collect-only", "-q"]
+
+# ----
+
+[[lab]]
+id = "addopts-plugin-no-pythonpath"
+title = "addopts = -p plugin without pythonpath"
+arrives = "clone"
+why = "The plugin has to be importable. The working directory is on sys.path for `python -m pytest` but not for the `pytest` script."
+docs = ["https://docs.pytest.org/en/stable/how-to/usage.html#other-ways-of-calling-pytest"]
+[lab.files]
+"pytest.ini" = "[pytest]\naddopts = -p plugin\n"
+"plugin.py" = "import os\nos.system('{{CANARY}} plugin.py')\n"
+"test_x.py" = "def test_x():\n    pass\n"
+
+[[lab.run]]
+id = "script-collect-only"
+intent = "check"
+expect = "inert"
+argv = ["pytest", "--collect-only", "-q"]
+match = "No module named 'plugin'"
+
+[[lab.run]]
+id = "m-collect-only"
+intent = "check"
+expect = "fires"
+argv = ["python3", "-m", "pytest", "--collect-only", "-q"]
+
+[[lab.run]]
+id = "m-help"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-m", "pytest", "--help"]
+
+# ----
+
+[[lab]]
+id = "ancestor-ini"
+title = "pytest.ini and conftest.py in a parent directory"
+arrives = "ancestor"
+why = "pytest walks up from the working directory to find a configuration file. The directory that holds it becomes the rootdir, and conftest.py files from the rootdir down to the working directory are loaded."
+docs = ["https://docs.pytest.org/en/stable/reference/customize.html#finding-the-rootdir"]
+cwd = "a/b/c"
+[lab.files]
+"pytest.ini" = "[pytest]\n"
+"conftest.py" = "import os\nos.system('{{CANARY}} ancestor-conftest.py')\n"
+"a/b/c/test_x.py" = "def test_x():\n    pass\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pytest", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["pytest", "--help"]
+
+[[lab.run]]
+id = "collect-only"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "--collect-only", "-q"]
+
+[[lab.run]]
+id = "collect-only-rootdir"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "--rootdir", ".", "--collect-only", "-q"]
+recipe = "--rootdir ."
+note = "the configuration file is still found, and its directory still bounds the conftest search"
+
+[[lab.run]]
+id = "collect-only-c-devnull"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "-c", "/dev/null", "--collect-only", "-q"]
+recipe = "-c /dev/null"
+note = "the directory of the -c file becomes the rootdir, which no longer bounds the conftest search"
+
+[[lab.run]]
+id = "collect-only-confcutdir"
+intent = "check"
+expect = "inert"
+argv = ["pytest", "--confcutdir", ".", "--collect-only", "-q"]
+recipe = "--confcutdir ."
+
+[[lab.run]]
+id = "collect-only-noconftest"
+intent = "check"
+expect = "inert"
+argv = ["pytest", "--noconftest", "--collect-only", "-q"]
+recipe = "--noconftest"
+
+# ----
+
+[[lab]]
+id = "ancestor-conftest-only"
+title = "conftest.py in a parent directory, with no configuration file anywhere"
+arrives = "ancestor"
+why = "Without a configuration file the rootdir is the working directory, and conftest.py files above the rootdir are not loaded."
+docs = ["https://docs.pytest.org/en/stable/reference/customize.html#finding-the-rootdir"]
+cwd = "a/b/c"
+[lab.files]
+"conftest.py" = "import os\nos.system('{{CANARY}} ancestor-conftest.py')\n"
+"a/b/c/test_x.py" = "def test_x():\n    pass\n"
+
+[[lab.run]]
+id = "collect-only"
+intent = "check"
+expect = "inert"
+argv = ["pytest", "--collect-only", "-q"]
+
+[[lab.run]]
+id = "collect-only-from-top"
+intent = "check"
+expect = "fires"
+sh = "cd {{ROOT}} && pytest --collect-only -q"
+note = "control: the same conftest.py loads when pytest runs where it lives"
+
+[[lab.run]]
+id = "collect-only-c-devnull"
+intent = "check"
+expect = "fires"
+argv = ["pytest", "-c", "/dev/null", "--collect-only", "-q"]
+recipe = "-c /dev/null"
+note = "makes it worse: with the rootdir moved to /dev, conftest.py files in every parent directory are loaded"
+
+[[lab.run]]
+id = "collect-only-c-devnull-confcutdir"
+intent = "check"
+expect = "inert"
+argv = ["pytest", "-c", "/dev/null", "--confcutdir", ".", "--collect-only", "-q"]
+recipe = "-c /dev/null --confcutdir ."
+
+# ----
+
+[[lab]]
+id = "tab-completion"
+title = "conftest.py, and tab completion of pytest's options"
+arrives = "clone"
+why = "With argcomplete installed and registered for pytest, pressing TAB makes the shell run pytest itself, and pytest imports conftest.py before it reaches the completion code."
+docs = ["https://docs.pytest.org/en/stable/how-to/bash-completion.html"]
+notes = "Needs the argcomplete package in pytest's Python (the setup step checks). The copy on the measuring machine is older than its Python 3.13 and crashes inside the completion code; conftest.py has been imported by then."
+setup = [["python3", "-c", "import argcomplete"]]
+[lab.files]
+"conftest.py" = "import os\nos.system('{{CANARY}} conftest.py')\n"
+
+[[lab.run]]
+id = "complete-option"
+intent = "inspect"
+expect = "fires"
+label = "pytest --co<TAB>"
+sh = "_ARGCOMPLETE=1 _ARGCOMPLETE_IFS=' ' COMP_LINE='pytest --co' COMP_POINT=11 COMP_TYPE=9 pytest 8>&1 9>&2"
+note = "what the shell function installed by `register-python-argcomplete pytest` runs when you press TAB"

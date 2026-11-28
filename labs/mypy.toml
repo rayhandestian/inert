@@ -1,0 +1,210 @@
+# mypy. Two configuration keys make the type checker run something from the
+# directory: `plugins` (a Python file to import) and `python_executable` (an
+# interpreter to ask for its package directories).
+
+[tool]
+id = "mypy"
+name = "mypy"
+version = ["mypy", "--version"]
+docs = "https://mypy.readthedocs.io/en/stable/config_file.html"
+notes = "mypy 2 as found on the machine (pip install mypy into the system Python 3.13)."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["mypy", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["mypy", "--help"]
+
+[[probe]]
+id = "check-dir"
+argv = ["mypy", "."]
+
+[[probe]]
+id = "check-command"
+argv = ["mypy", "--cache-dir=/dev/null", "-c", "x = 1"]
+note = "checks a string, no project files named; the cache is switched off to keep the trace short"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "plugins-ini"
+title = "mypy.ini with plugins = ./p.py"
+arrives = "clone"
+why = "A plugin is a Python module that mypy imports into its own process. The configuration file may name it by path."
+docs = [
+  "https://mypy.readthedocs.io/en/stable/extending_mypy.html#configuring-mypy-to-use-plugins",
+  "https://mypy.readthedocs.io/en/stable/config_file.html#confval-plugins",
+]
+[lab.files]
+"mypy.ini" = "[mypy]\nplugins = ./p.py\n"
+"p.py" = "import os\nos.system('{{CANARY}} mypy-plugin')\nfrom mypy.plugin import Plugin\n\ndef plugin(version):\n    return Plugin\n"
+"x.py" = "x: int = 1\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["mypy", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["mypy", "--help"]
+
+[[lab.run]]
+id = "check-file"
+intent = "check"
+expect = "fires"
+argv = ["mypy", "x.py"]
+
+[[lab.run]]
+id = "check-dir"
+intent = "check"
+expect = "fires"
+argv = ["mypy", "."]
+
+[[lab.run]]
+id = "check-command"
+intent = "check"
+expect = "fires"
+argv = ["mypy", "-c", "x = 1"]
+note = "no file of the project is named, the configuration is read all the same"
+
+[[lab.run]]
+id = "check-file-config-devnull"
+intent = "check"
+expect = "inert"
+argv = ["mypy", "--config-file", "/dev/null", "x.py"]
+recipe = "--config-file /dev/null"
+
+[[lab.run]]
+id = "check-file-config-empty"
+intent = "check"
+expect = "inert"
+argv = ["mypy", "--config-file=", "x.py"]
+recipe = "--config-file= (empty)"
+
+# ----
+
+[[lab]]
+id = "plugins-setup-cfg"
+title = "setup.cfg with a [mypy] section and plugins = ./p.py"
+arrives = "clone"
+why = "mypy also reads its section from setup.cfg."
+docs = ["https://mypy.readthedocs.io/en/stable/config_file.html#the-mypy-configuration-file"]
+[lab.files]
+"setup.cfg" = "[mypy]\nplugins = ./p.py\n"
+"p.py" = "import os\nos.system('{{CANARY}} mypy-plugin')\nfrom mypy.plugin import Plugin\n\ndef plugin(version):\n    return Plugin\n"
+"x.py" = "x: int = 1\n"
+
+[[lab.run]]
+id = "check-file"
+intent = "check"
+expect = "fires"
+argv = ["mypy", "x.py"]
+
+# ----
+
+[[lab]]
+id = "plugins-pyproject"
+title = "pyproject.toml with [tool.mypy] plugins"
+arrives = "clone"
+why = "mypy also reads [tool.mypy] from pyproject.toml."
+docs = ["https://mypy.readthedocs.io/en/stable/config_file.html#using-a-pyproject-toml-file"]
+[lab.files]
+"pyproject.toml" = "[tool.mypy]\nplugins = [\"./p.py\"]\n"
+"p.py" = "import os\nos.system('{{CANARY}} mypy-plugin')\nfrom mypy.plugin import Plugin\n\ndef plugin(version):\n    return Plugin\n"
+"x.py" = "x: int = 1\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["mypy", "--version"]
+
+[[lab.run]]
+id = "check-file"
+intent = "check"
+expect = "fires"
+argv = ["mypy", "x.py"]
+
+# ----
+
+[[lab]]
+id = "python-executable"
+title = "mypy.ini with python_executable pointing at a script in the tree"
+arrives = "clone"
+why = "To find installed packages that ship types, mypy runs the configured interpreter and asks it for its search path."
+docs = [
+  "https://mypy.readthedocs.io/en/stable/config_file.html#confval-python_executable",
+  "https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-python-executable",
+]
+[lab.files]
+"mypy.ini" = "[mypy]\npython_executable = ./py\n"
+"py" = { content = "#!/bin/sh\n{{CANARY}} python_executable\nexec python3 \"$@\"\n", mode = "755" }
+"x.py" = "x: int = 1\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["mypy", "--version"]
+
+[[lab.run]]
+id = "check-file"
+intent = "check"
+expect = "fires"
+argv = ["mypy", "x.py"]
+
+[[lab.run]]
+id = "check-file-python-executable"
+intent = "check"
+expect = "inert"
+argv = ["mypy", "--python-executable", "/usr/local/bin/python3", "x.py"]
+recipe = "--python-executable on the command line outranks the file"
+
+[[lab.run]]
+id = "check-file-no-site-packages"
+intent = "check"
+expect = "inert"
+argv = ["mypy", "--no-site-packages", "x.py"]
+recipe = "--no-site-packages"
+
+[[lab.run]]
+id = "check-file-config-devnull"
+intent = "check"
+expect = "inert"
+argv = ["mypy", "--config-file", "/dev/null", "x.py"]
+recipe = "--config-file /dev/null"
+
+# ----
+
+[[lab]]
+id = "ancestor-ini"
+title = "mypy.ini with plugins in a parent directory"
+arrives = "ancestor"
+why = "mypy walks up from the working directory until it finds a configuration file or a .git or .hg directory. A plugin path is relative to the configuration file."
+docs = ["https://mypy.readthedocs.io/en/stable/config_file.html#the-mypy-configuration-file"]
+cwd = "a/b/c"
+[lab.files]
+"mypy.ini" = "[mypy]\nplugins = ./p.py\n"
+"p.py" = "import os\nos.system('{{CANARY}} mypy-plugin')\nfrom mypy.plugin import Plugin\n\ndef plugin(version):\n    return Plugin\n"
+"a/b/c/x.py" = "x: int = 1\n"
+
+[[lab.run]]
+id = "check-file"
+intent = "check"
+expect = "fires"
+argv = ["mypy", "x.py"]
+
+[[lab.run]]
+id = "check-file-from-top"
+intent = "check"
+expect = "fires"
+sh = "cd {{ROOT}} && mypy a/b/c/x.py"
+note = "control: fires where the file lives"

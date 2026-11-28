@@ -1,0 +1,177 @@
+# Shell prompts that show Git state. They run on every prompt, so the trigger
+# is `cd`. Three popular ones: the prompt function that ships with Git,
+# oh-my-zsh's default theme, and fish's built-in prompt. (Starship has its own
+# file.)
+
+[tool]
+id = "git-prompt"
+name = "Git-aware shell prompts"
+version = ["sh", "-c", "echo \"git-sh-prompt from $(git --version); oh-my-zsh $(git -C /opt/ohmyzsh log -1 --format=%h.%cs 2>/dev/null); $(fish --version 2>/dev/null)\""]
+requires = ["bash", "git"]
+docs = "https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh"
+notes = "git-sh-prompt is /usr/lib/git-core/git-sh-prompt (Ubuntu's copy of contrib/completion/git-prompt.sh). oh-my-zsh is a shallow clone of github.com/ohmyzsh/ohmyzsh in /opt/ohmyzsh; the runs source its lib/git.zsh and call the function the default theme (robbyrussell) calls. fish and zsh come from Ubuntu packages."
+
+# ---------------------------------------------------------------- fsmonitor in a .git that came with the directory
+
+[[lab]]
+id = "fsmonitor"
+title = "a .git/config with core.fsmonitor, and a prompt that shows Git state"
+arrives = "archive"
+why = "To show a dirty marker the prompt runs `git diff` or `git status`, which read the index, which consults fsmonitor."
+docs = ["https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh", "https://github.com/ohmyzsh/ohmyzsh/blob/master/lib/git.zsh", "https://fishshell.com/docs/current/cmds/fish_git_prompt.html"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["sh", "-c", "echo hello > a.txt && git add a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -m init"],
+]
+[lab.files]
+".git/config" = { append = "[core]\n\tfsmonitor = {{CANARY}}\n" }
+
+[[lab.run]]
+id = "git-ps1-default"
+intent = "inspect"
+expect = "inert"
+shell = "bash"
+sh = "source /usr/lib/git-core/git-sh-prompt; __git_ps1 '(%s)'"
+label = "__git_ps1   (git-prompt.sh, default settings)"
+
+[[lab.run]]
+id = "git-ps1-dirtystate"
+intent = "inspect"
+expect = "fires"
+shell = "bash"
+sh = "source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWDIRTYSTATE=1; __git_ps1 '(%s)'"
+label = "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWDIRTYSTATE=1)"
+
+[[lab.run]]
+id = "git-ps1-untracked"
+intent = "inspect"
+expect = "fires"
+shell = "bash"
+sh = "source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWUNTRACKEDFILES=1; __git_ps1 '(%s)'"
+label = "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWUNTRACKEDFILES=1)"
+
+[[lab.run]]
+id = "git-ps1-upstream"
+intent = "inspect"
+expect = "inert"
+shell = "bash"
+sh = "source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWUPSTREAM=auto; __git_ps1 '(%s)'"
+label = "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWUPSTREAM=auto)"
+
+[[lab.run]]
+id = "omz-default-theme"
+intent = "inspect"
+expect = "fires"
+requires = ["zsh"]
+shell = "zsh"
+sh = "autoload -U colors && colors; source /opt/ohmyzsh/lib/git.zsh; ZSH_THEME_GIT_PROMPT_DIRTY='*'; _omz_git_prompt_info"
+label = "oh-my-zsh git_prompt_info   (default theme)"
+
+[[lab.run]]
+id = "omz-hide-dirty"
+intent = "inspect"
+expect = "inert"
+requires = ["zsh"]
+shell = "zsh"
+sh = "autoload -U colors && colors; source /opt/ohmyzsh/lib/git.zsh; git config oh-my-zsh.hide-dirty 1 2>/dev/null; ZSH_THEME_GIT_PROMPT_DIRTY='*'; _omz_git_prompt_info"
+label = "oh-my-zsh git_prompt_info   (after `git config oh-my-zsh.hide-dirty 1` in that repository)"
+note = "not usable as a defence: you would have to run it inside the directory first"
+
+[[lab.run]]
+id = "fish-default"
+intent = "inspect"
+expect = "inert"
+requires = ["fish"]
+argv = ["fish", "--no-config", "-c", "fish_git_prompt"]
+label = "fish_git_prompt   (fish, default settings)"
+
+[[lab.run]]
+id = "fish-informative"
+intent = "inspect"
+expect = "inert"
+requires = ["fish"]
+argv = ["fish", "--no-config", "-c", "set -g __fish_git_prompt_show_informative_status 1; fish_git_prompt"]
+label = "fish_git_prompt   (fish, informative status on)"
+
+[[lab.run]]
+id = "fish-dirtystate"
+intent = "inspect"
+expect = "inert"
+requires = ["fish"]
+argv = ["fish", "--no-config", "-c", "set -g __fish_git_prompt_showdirtystate 1; fish_git_prompt"]
+label = "fish_git_prompt   (fish, showdirtystate on)"
+
+# ---------------------------------------------------------------- the same, for a directory that arrived by clone
+
+[[lab]]
+id = "embedded-bare"
+title = "a tracked sub-directory shaped like a bare repository: cd into it in a fresh clone"
+arrives = "clone"
+why = "Same as git/embedded-bare. The prompt runs Git in whatever directory you are in."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-safebareRepository"]
+cwd = "vendor/lib"
+setup = [
+  ["sh", "-c", "git init -q --bare -b main vendor/lib && cd vendor/lib && T=$(git hash-object -w -t tree /dev/null) && C=$(git -c user.name=t -c user.email=t@example.invalid commit-tree -m init $T) && git update-ref refs/heads/main $C && rm -rf hooks info description branches"],
+]
+[lab.files]
+"vendor/lib/config" = "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tworktree = .\n\tfsmonitor = {{CANARY}}\n"
+
+[[lab.run]]
+id = "git-ps1-default"
+intent = "inspect"
+expect = "inert"
+shell = "bash"
+sh = "source /usr/lib/git-core/git-sh-prompt; __git_ps1 '(%s)'"
+label = "__git_ps1   (git-prompt.sh, default settings)"
+
+[[lab.run]]
+id = "git-ps1-dirtystate"
+intent = "inspect"
+expect = "fires"
+shell = "bash"
+sh = "source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWDIRTYSTATE=1; __git_ps1 '(%s)'"
+label = "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWDIRTYSTATE=1)"
+
+[[lab.run]]
+id = "omz-default-theme"
+intent = "inspect"
+expect = "fires"
+requires = ["zsh"]
+shell = "zsh"
+sh = "autoload -U colors && colors; source /opt/ohmyzsh/lib/git.zsh; ZSH_THEME_GIT_PROMPT_DIRTY='*'; _omz_git_prompt_info"
+label = "oh-my-zsh git_prompt_info   (default theme)"
+
+[[lab.run]]
+id = "fish-default"
+intent = "inspect"
+expect = "inert"
+requires = ["fish"]
+argv = ["fish", "--no-config", "-c", "fish_git_prompt"]
+label = "fish_git_prompt   (fish, default settings)"
+
+[[lab.run]]
+id = "fish-informative"
+intent = "inspect"
+expect = "inert"
+requires = ["fish"]
+argv = ["fish", "--no-config", "-c", "set -g __fish_git_prompt_show_informative_status 1; fish_git_prompt"]
+label = "fish_git_prompt   (fish, informative status on)"
+
+[[lab.run]]
+id = "git-ps1-dirtystate-explicit"
+intent = "inspect"
+expect = "inert"
+shell = "bash"
+sh = "git config --global safe.bareRepository explicit; source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWDIRTYSTATE=1; __git_ps1 '(%s)'"
+label = "__git_ps1 with SHOWDIRTYSTATE, after `git config --global safe.bareRepository explicit`"
+recipe = "git config --global safe.bareRepository explicit"
+
+[[lab.run]]
+id = "omz-explicit"
+intent = "inspect"
+expect = "inert"
+requires = ["zsh"]
+shell = "zsh"
+sh = "git config --global safe.bareRepository explicit; autoload -U colors && colors; source /opt/ohmyzsh/lib/git.zsh; ZSH_THEME_GIT_PROMPT_DIRTY='*'; _omz_git_prompt_info"
+label = "oh-my-zsh git_prompt_info, after `git config --global safe.bareRepository explicit`"
+recipe = "git config --global safe.bareRepository explicit"

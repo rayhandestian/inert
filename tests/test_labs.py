@@ -496,3 +496,29 @@ def test_background_processes_left_by_a_run_are_killed(tmp_path):
     assert "started" in r["runs"][0]["output"]
     left = subprocess.run(["pgrep", "-f", "sleep 31337.25"], stdout=subprocess.PIPE).stdout.strip()
     assert left == b""
+
+
+def test_pty_chunk_ending_in_a_control_character_is_typed_without_enter(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "raw"
+        title = "a program reading keys one at a time"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "keys"
+        intent = "inspect"
+        argv = ["python3", "-I", "-c", "import os, tty; tty.setraw(0); os.write(1, repr(os.read(0, 16)).encode())"]
+        pty = true
+        stdin = "ab\\t\\nnever-sent-because-the-program-exits\\n"
+        timeout = 20
+    """)
+    assert "b'ab\\t'" in r["runs"][0]["output"]
+
+
+def test_devnull_check_accepts_a_character_device_and_rejects_a_plain_file(tmp_path):
+    from inert.labs import _is_char_device
+    plain = tmp_path / "null"
+    plain.write_text("")
+    assert _is_char_device("/dev/null") is True
+    assert _is_char_device(str(plain)) is False
+    assert _is_char_device(str(tmp_path / "missing")) is False

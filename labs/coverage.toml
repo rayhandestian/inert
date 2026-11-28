@@ -1,0 +1,188 @@
+# coverage.py. `[run] plugins` names modules that coverage imports, and for
+# every command except `run` it puts the working directory on sys.path first.
+
+[tool]
+id = "coverage"
+name = "coverage.py"
+version = ["coverage", "--version"]
+docs = "https://coverage.readthedocs.io/en/latest/config.html"
+notes = "Installed with `uv tool install coverage` (own virtualenv)."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["coverage", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["coverage", "help"]
+
+[[probe]]
+id = "report"
+argv = ["coverage", "report"]
+
+[[probe]]
+id = "debug-sys"
+argv = ["coverage", "debug", "sys"]
+
+[[probe]]
+id = "debug-config"
+argv = ["coverage", "debug", "config"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "plugins"
+title = ".coveragerc with [run] plugins naming a module in the tree"
+arrives = "clone"
+why = "Plugins are imported by module name when coverage initialises, which reporting commands also do."
+docs = [
+  "https://coverage.readthedocs.io/en/latest/config.html#run-plugins",
+  "https://coverage.readthedocs.io/en/latest/plugins.html",
+]
+[lab.files]
+".coveragerc" = "[run]\nplugins = p\n"
+"p.py" = "import os\nos.system('{{CANARY}} coverage-plugin')\n\ndef coverage_init(reg, options):\n    pass\n"
+"x.py" = "X = 1\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["coverage", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["coverage", "help"]
+
+[[lab.run]]
+id = "report"
+intent = "inspect"
+expect = "fires"
+argv = ["coverage", "report"]
+
+[[lab.run]]
+id = "debug-sys"
+intent = "inspect"
+expect = "fires"
+argv = ["coverage", "debug", "sys"]
+
+[[lab.run]]
+id = "debug-config"
+intent = "inspect"
+expect = "inert"
+argv = ["coverage", "debug", "config"]
+
+[[lab.run]]
+id = "debug-data"
+intent = "inspect"
+expect = "inert"
+argv = ["coverage", "debug", "data"]
+
+[[lab.run]]
+id = "json"
+intent = "inspect"
+expect = "fires"
+argv = ["coverage", "json", "-o", "{{HOME}}/coverage.json"]
+
+[[lab.run]]
+id = "erase"
+intent = "edit"
+expect = "fires"
+argv = ["coverage", "erase"]
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "inert"
+argv = ["coverage", "run", "x.py"]
+note = "`run` does not put the working directory on sys.path before plugins load, so this fails instead"
+match = "No module named 'p'"
+
+[[lab.run]]
+id = "report-rcfile-devnull"
+intent = "inspect"
+expect = "inert"
+argv = ["coverage", "report", "--rcfile=/dev/null"]
+recipe = "--rcfile=/dev/null"
+
+[[lab.run]]
+id = "report-env-rcfile"
+intent = "inspect"
+expect = "inert"
+argv = ["coverage", "report"]
+env = { COVERAGE_RCFILE = "/dev/null" }
+recipe = "COVERAGE_RCFILE=/dev/null"
+
+# ----
+
+[[lab]]
+id = "plugins-pyproject"
+title = "pyproject.toml with [tool.coverage.run] plugins"
+arrives = "clone"
+why = "coverage also reads setup.cfg, tox.ini and pyproject.toml."
+docs = ["https://coverage.readthedocs.io/en/latest/config.html#configuration-reference"]
+[lab.files]
+"pyproject.toml" = "[tool.coverage.run]\nplugins = [\"p\"]\n"
+"p.py" = "import os\nos.system('{{CANARY}} coverage-plugin')\n\ndef coverage_init(reg, options):\n    pass\n"
+"x.py" = "X = 1\n"
+
+[[lab.run]]
+id = "report"
+intent = "inspect"
+expect = "fires"
+argv = ["coverage", "report"]
+
+[[lab.run]]
+id = "debug-sys"
+intent = "inspect"
+expect = "fires"
+argv = ["coverage", "debug", "sys"]
+
+# ----
+
+[[lab]]
+id = "plugins-setup-cfg"
+title = "setup.cfg with [coverage:run] plugins"
+arrives = "clone"
+why = "coverage also reads setup.cfg, tox.ini and pyproject.toml."
+docs = ["https://coverage.readthedocs.io/en/latest/config.html#configuration-reference"]
+[lab.files]
+"setup.cfg" = "[coverage:run]\nplugins = p\n"
+"p.py" = "import os\nos.system('{{CANARY}} coverage-plugin')\n\ndef coverage_init(reg, options):\n    pass\n"
+"x.py" = "X = 1\n"
+
+[[lab.run]]
+id = "report"
+intent = "inspect"
+expect = "fires"
+argv = ["coverage", "report"]
+
+# ----
+
+[[lab]]
+id = "ancestor-rc"
+title = ".coveragerc with plugins in a parent directory"
+arrives = "ancestor"
+why = "coverage reads its configuration from the working directory only."
+docs = ["https://coverage.readthedocs.io/en/latest/config.html#configuration-reference"]
+cwd = "a/b/c"
+[lab.files]
+".coveragerc" = "[run]\nplugins = p\n"
+"p.py" = "import os\nos.system('{{CANARY}} coverage-plugin')\n\ndef coverage_init(reg, options):\n    pass\n"
+
+[[lab.run]]
+id = "report"
+intent = "inspect"
+expect = "inert"
+argv = ["coverage", "report"]
+
+[[lab.run]]
+id = "report-from-top"
+intent = "inspect"
+expect = "fires"
+sh = "cd {{ROOT}} && coverage report"
+note = "control: fires where the file lives"

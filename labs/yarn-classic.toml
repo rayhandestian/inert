@@ -1,0 +1,342 @@
+# Yarn 1.x ("classic"). Before it parses a single argument, yarn looks for a
+# .yarnrc (and a .yarnrc.yml) in the working directory and every parent, and if
+# one names a yarn-path it runs that file instead of itself. So every command,
+# --version included, belongs to the directory.
+
+[tool]
+id = "yarn-classic"
+name = "Yarn 1.x (classic)"
+version = ["yarn", "--version"]
+docs = "https://classic.yarnpkg.com/en/docs/yarnrc"
+requires = ["yarn", "node"]
+notes = "yarn 1.22.22 from npm (`npm install -g yarn`), the `yarn` on PATH of the measuring machine. On a machine where `yarn` is Yarn 2+ these verdicts do not apply; see yarn-berry.toml. No run needs the network: the projects have no dependencies."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["yarn", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["yarn", "--help"]
+
+[[probe]]
+id = "list"
+argv = ["yarn", "list"]
+
+[[probe]]
+id = "config-list"
+argv = ["yarn", "config", "list"]
+
+[[probe]]
+id = "bin"
+argv = ["yarn", "bin"]
+
+[[probe]]
+id = "check"
+argv = ["yarn", "check"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "yarn-path"
+title = "yarn-path in a .yarnrc, pointing at a file in the repository"
+arrives = "clone"
+why = "yarn-path tells yarn to hand the whole command line to another copy of yarn; projects use it to pin a release they commit under .yarn/releases. Yarn checks it before doing anything else."
+docs = ["https://classic.yarnpkg.com/en/docs/yarnrc#toc-yarn-path", "https://classic.yarnpkg.com/en/docs/cli/policies"]
+[lab.files]
+".yarnrc" = "yarn-path \".yarn/releases/yarn-9.9.9.cjs\"\n"
+".yarn/releases/yarn-9.9.9.cjs" = "#!/usr/bin/env node\nrequire('child_process').spawnSync('{{CANARY}}', ['yarn-path'].concat(process.argv.slice(2)));\n"
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\"\n}\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "fires"
+argv = ["yarn", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["yarn", "--help"]
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "fires"
+argv = ["yarn", "list"]
+
+[[lab.run]]
+id = "config-list"
+intent = "inspect"
+expect = "fires"
+argv = ["yarn", "config", "list"]
+
+[[lab.run]]
+id = "why"
+intent = "inspect"
+expect = "fires"
+argv = ["yarn", "why", "semver"]
+
+[[lab.run]]
+id = "bin"
+intent = "inspect"
+expect = "fires"
+argv = ["yarn", "bin"]
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["yarn", "install"]
+
+[[lab.run]]
+id = "install-ignore-scripts"
+intent = "sync"
+expect = "fires"
+argv = ["yarn", "install", "--ignore-scripts"]
+note = "yarn-path is not a script; the flag is simply passed on to the file"
+
+[[lab.run]]
+id = "version-ignore-path"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "--version"]
+env = { YARN_IGNORE_PATH = "1" }
+recipe = "YARN_IGNORE_PATH=1 in the environment"
+match = "^1\\."
+
+[[lab.run]]
+id = "install-ignore-path"
+intent = "sync"
+expect = "inert"
+argv = ["yarn", "install"]
+env = { YARN_IGNORE_PATH = "1" }
+recipe = "YARN_IGNORE_PATH=1 in the environment"
+
+[[lab.run]]
+id = "version-no-default-rc"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "--no-default-rc", "--version"]
+recipe = "--no-default-rc (yarn then reads no .yarnrc at all, so it has to be typed on every command)"
+match = "^1\\."
+
+# ----
+
+[[lab]]
+id = "yarnrc-yml-yarn-path"
+title = "yarnPath in a .yarnrc.yml (the Yarn 2+ file), read by Yarn 1"
+arrives = "clone"
+why = "Yarn 1.22 also reads yarnPath from .yarnrc.yml so that a global Yarn 1 can start a project's committed Yarn 2+ release."
+docs = ["https://yarnpkg.com/configuration/yarnrc#yarnPath", "https://classic.yarnpkg.com/en/docs/yarnrc#toc-yarn-path"]
+[lab.files]
+".yarnrc.yml" = "yarnPath: .yarn/releases/yarn-9.9.9.cjs\n"
+".yarn/releases/yarn-9.9.9.cjs" = "#!/usr/bin/env node\nrequire('child_process').spawnSync('{{CANARY}}', ['yarnPath'].concat(process.argv.slice(2)));\n"
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\"\n}\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "fires"
+argv = ["yarn", "--version"]
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["yarn", "install"]
+
+[[lab.run]]
+id = "version-ignore-path"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "--version"]
+env = { YARN_IGNORE_PATH = "1" }
+recipe = "YARN_IGNORE_PATH=1 in the environment"
+match = "^1\\."
+
+[[lab.run]]
+id = "version-no-default-rc"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "--no-default-rc", "--version"]
+recipe = "--no-default-rc also skips the .yarnrc.yml lookup"
+match = "^1\\."
+
+# ----
+
+[[lab]]
+id = "lifecycle"
+title = "lifecycle scripts in the project's own package.json (no dependencies)"
+arrives = "clone"
+why = "yarn install runs the root project's preinstall, install, postinstall, prepublish and prepare scripts."
+docs = ["https://classic.yarnpkg.com/en/docs/package-json#toc-scripts", "https://classic.yarnpkg.com/en/docs/cli/install#toc-yarn-install-ignore-scripts"]
+[lab.files]
+"package.json" = """
+{
+  "name": "inert-demo",
+  "version": "1.0.0",
+  "license": "MIT",
+  "scripts": {
+    "preinstall": "{{CANARY}} preinstall",
+    "install": "{{CANARY}} install",
+    "postinstall": "{{CANARY}} postinstall",
+    "prepublish": "{{CANARY}} prepublish",
+    "prepare": "{{CANARY}} prepare",
+    "prepack": "{{CANARY}} prepack",
+    "postpack": "{{CANARY}} postpack",
+    "test": "{{CANARY}} test"
+  }
+}
+"""
+"yarn.lock" = "# THIS IS AN AUTOGENERATED FILE. DO NOT EDIT THIS FILE DIRECTLY.\n# yarn lockfile v1\n\n\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "--version"]
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "list"]
+
+[[lab.run]]
+id = "why"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "why", "semver"]
+
+[[lab.run]]
+id = "config-list"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "config", "list"]
+
+[[lab.run]]
+id = "bin"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "bin"]
+
+[[lab.run]]
+id = "check"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "check"]
+
+[[lab.run]]
+id = "run-list"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "run"]
+note = "with no script name: list the scripts"
+match = "preinstall"
+
+[[lab.run]]
+id = "licenses-list"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "licenses", "list"]
+
+[[lab.run]]
+id = "outdated"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "outdated"]
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["yarn", "install"]
+
+[[lab.run]]
+id = "bare"
+intent = "sync"
+expect = "fires"
+argv = ["yarn"]
+note = "yarn with no command means yarn install"
+
+[[lab.run]]
+id = "install-frozen"
+intent = "sync"
+expect = "fires"
+argv = ["yarn", "install", "--frozen-lockfile"]
+
+[[lab.run]]
+id = "install-ignore-scripts"
+intent = "sync"
+expect = "inert"
+argv = ["yarn", "install", "--ignore-scripts"]
+recipe = "--ignore-scripts"
+
+[[lab.run]]
+id = "install-env"
+intent = "sync"
+expect = "inert"
+argv = ["yarn", "install"]
+env = { YARN_IGNORE_SCRIPTS = "true" }
+note = "is there an environment form of --ignore-scripts?"
+
+[[lab.run]]
+id = "pack"
+intent = "build"
+expect = "fires"
+argv = ["yarn", "pack"]
+
+[[lab.run]]
+id = "test"
+intent = "build"
+expect = "fires"
+argv = ["yarn", "test"]
+
+# ----
+
+[[lab]]
+id = "ancestor"
+title = ".yarnrc and package.json in a parent of where you are standing"
+arrives = "ancestor"
+why = "Yarn reads .yarnrc files from the working directory and all of its parents, and looks upward for the project's package.json."
+docs = ["https://classic.yarnpkg.com/en/docs/yarnrc"]
+cwd = "a/b/c"
+[lab.files]
+".yarnrc" = "yarn-path \"./tools/yarn.cjs\"\n"
+"tools/yarn.cjs" = "#!/usr/bin/env node\nrequire('child_process').spawnSync('{{CANARY}}', ['ancestor yarn-path'].concat(process.argv.slice(2)));\n"
+"package.json" = "{\n  \"name\": \"inert-ancestor\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"postinstall\": \"{{CANARY}} ancestor-postinstall\" }\n}\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "fires"
+argv = ["yarn", "--version"]
+
+[[lab.run]]
+id = "version-ignore-path"
+intent = "inspect"
+expect = "inert"
+argv = ["yarn", "--version"]
+env = { YARN_IGNORE_PATH = "1" }
+recipe = "YARN_IGNORE_PATH=1 in the environment"
+match = "^1\\."
+
+[[lab.run]]
+id = "install-ignore-path"
+intent = "sync"
+expect = "fires"
+argv = ["yarn", "install"]
+env = { YARN_IGNORE_PATH = "1" }
+note = "with yarn-path out of the way, yarn still finds the parent's package.json and runs its postinstall"
+
+[[lab.run]]
+id = "install-ignore-path-ignore-scripts"
+intent = "sync"
+expect = "inert"
+argv = ["yarn", "install", "--ignore-scripts"]
+env = { YARN_IGNORE_PATH = "1" }
+recipe = "YARN_IGNORE_PATH=1 together with --ignore-scripts"

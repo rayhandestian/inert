@@ -1,0 +1,239 @@
+# Ruby and IRB. The interpreter itself takes nothing from the working directory:
+# "." left the load path in Ruby 1.9.2. IRB is the exception in this file: its
+# search for a configuration file ends in the current directory.
+
+[tool]
+id = "ruby"
+name = "Ruby and IRB"
+version = ["ruby", "--version"]
+docs = "https://docs.ruby-lang.org/en/3.3/"
+requires = ["ruby", "irb", "gem"]
+notes = "Ruby 3.3.6 as found on the machine (/usr/local/bin/ruby -> /opt/rbenv/versions/3.3.6), with the irb 1.13.1 and RubyGems 3.5.22 that ship with it. Nothing was installed for this file. The rbenv shims in /opt/rbenv/shims are not on PATH; one probe calls a shim by its full path."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["ruby", "--version"]
+
+[[probe]]
+id = "one-liner"
+argv = ["ruby", "-e", "require 'json'"]
+
+[[probe]]
+id = "irb-version"
+argv = ["irb", "--version"]
+
+[[probe]]
+id = "irb"
+argv = ["irb"]
+stdin = "exit\n"
+note = "no terminal: irb reads the session from the pipe"
+
+[[probe]]
+id = "gem-list"
+argv = ["gem", "list"]
+
+[[probe]]
+id = "gem-env"
+argv = ["gem", "env"]
+
+[[probe]]
+id = "rbenv-shim"
+argv = ["/opt/rbenv/shims/ruby", "--version"]
+note = "the shim asks rbenv which Ruby to run; rbenv looks for .ruby-version here and in every parent"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "require-shadow"
+title = "a json.rb beside the script, hoping `require 'json'` picks it up"
+arrives = "clone"
+why = "The current directory is not on Ruby's load path, so require does not see files in it unless -I or RUBYLIB puts it there."
+docs = ["https://docs.ruby-lang.org/en/3.3/Kernel.html#method-i-require", "https://docs.ruby-lang.org/en/3.3/ruby/options_md.html"]
+[lab.files]
+"json.rb" = "File.write('{{MARKER}}', 'json.rb')\n"
+"script.rb" = "require 'json'\nputs JSON.generate([1]) if defined?(JSON)\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+argv = ["ruby", "--version"]
+
+[[lab.run]]
+id = "one-liner"
+intent = "inspect"
+argv = ["ruby", "-e", "require 'json'; puts JSON.generate([1])"]
+note = "your own one-liner, typed in a directory you do not trust"
+
+[[lab.run]]
+id = "script"
+intent = "build"
+argv = ["ruby", "script.rb"]
+note = "the script runs, but its require finds the real json, not the planted one"
+match = '\[1\]'
+
+[[lab.run]]
+id = "syntax-check"
+intent = "check"
+argv = ["ruby", "-c", "script.rb"]
+
+[[lab.run]]
+id = "one-liner-dash-i"
+intent = "inspect"
+argv = ["ruby", "-I.", "-e", "require 'json'"]
+note = "control: -I. puts the directory on the load path"
+
+[[lab.run]]
+id = "one-liner-rubylib"
+intent = "inspect"
+argv = ["ruby", "-e", "require 'json'"]
+env = { RUBYLIB = "." }
+note = "control: so does RUBYLIB=. in the environment"
+
+# ----
+
+[[lab]]
+id = "irbrc"
+title = "an .irbrc in the working directory"
+arrives = "clone"
+why = "IRB looks for its configuration file in $IRBRC, then the home directory, then the current directory, and runs the first one it finds as Ruby."
+docs = ["https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"]
+[lab.files]
+".irbrc" = "system('{{CANARY}}', '.irbrc')\n"
+
+[[lab.run]]
+id = "irb"
+intent = "inspect"
+argv = ["irb"]
+pty = true
+stdin = "exit\n"
+note = "opening a Ruby prompt"
+
+[[lab.run]]
+id = "irb-piped"
+intent = "inspect"
+argv = ["irb"]
+stdin = "1 + 1\n"
+note = "no terminal, expression on stdin"
+
+[[lab.run]]
+id = "irb-version"
+intent = "inspect"
+argv = ["irb", "--version"]
+
+[[lab.run]]
+id = "irb-help"
+intent = "inspect"
+argv = ["irb", "--help"]
+
+[[lab.run]]
+id = "ruby-one-liner"
+intent = "inspect"
+argv = ["ruby", "-e", "puts 1"]
+note = "plain ruby does not read .irbrc"
+
+[[lab.run]]
+id = "irb-f"
+intent = "inspect"
+argv = ["irb", "-f"]
+pty = true
+stdin = "exit\n"
+recipe = "irb -f: no configuration file is looked for"
+
+# ----
+
+[[lab]]
+id = "irbrc-other-names"
+title = "irbrc, _irbrc and $irbrc, the other names IRB accepts in the working directory"
+arrives = "clone"
+why = "In the current directory IRB 1.13 loads every one of .irbrc, irbrc, _irbrc and $irbrc that exists."
+docs = ["https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"]
+[lab.files]
+"irbrc" = "system('{{CANARY}}', 'irbrc')\n"
+"_irbrc" = "system('{{CANARY}}', '_irbrc')\n"
+"$irbrc" = "system('{{CANARY}}', '$irbrc')\n"
+
+[[lab.run]]
+id = "irb"
+intent = "inspect"
+argv = ["irb"]
+pty = true
+stdin = "exit\n"
+
+# ----
+
+[[lab]]
+id = "irbrc-with-home-rc"
+title = "an .irbrc in the working directory when you already have ~/.irbrc"
+arrives = "clone"
+why = "The search stops at the first file found, and the home directory is searched before the current one."
+docs = ["https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"]
+prepare = [["sh", "-c", "echo '# my own settings' > {{HOME}}/.irbrc"]]
+[lab.files]
+".irbrc" = "system('{{CANARY}}', '.irbrc')\n"
+
+[[lab.run]]
+id = "irb"
+intent = "inspect"
+argv = ["irb"]
+pty = true
+stdin = "exit\n"
+match = "irb\\(main\\)"
+
+# ----
+
+[[lab]]
+id = "irbrc-parent"
+title = "an .irbrc in a parent of the working directory"
+arrives = "ancestor"
+why = "IRB only looks in the current directory itself; it does not walk up."
+docs = ["https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"]
+cwd = "a/b"
+[lab.files]
+".irbrc" = "system('{{CANARY}}', 'parent .irbrc')\n"
+
+[[lab.run]]
+id = "irb-in-subdir"
+intent = "inspect"
+argv = ["irb"]
+pty = true
+stdin = "exit\n"
+match = "irb\\(main\\)"
+
+[[lab.run]]
+id = "irb-at-top"
+intent = "inspect"
+sh = "cd {{ROOT}} && irb"
+pty = true
+stdin = "exit\n"
+note = "control: the same file fires when irb is started beside it"
+
+# ----
+
+[[lab]]
+id = "rubygems-plugin"
+title = "a rubygems_plugin.rb in the working directory"
+arrives = "clone"
+why = "The gem command loads every rubygems_plugin.rb it finds in installed gems and on the load path. The current directory is not on the load path."
+docs = ["https://guides.rubygems.org/plugins/"]
+[lab.files]
+"rubygems_plugin.rb" = "File.write('{{MARKER}}', 'rubygems_plugin.rb')\n"
+"lib/rubygems_plugin.rb" = "File.write('{{MARKER}}', 'lib/rubygems_plugin.rb')\n"
+
+[[lab.run]]
+id = "gem-list"
+intent = "inspect"
+argv = ["gem", "list"]
+
+[[lab.run]]
+id = "gem-env"
+intent = "inspect"
+argv = ["gem", "env"]
+
+[[lab.run]]
+id = "gem-list-rubylib"
+intent = "inspect"
+argv = ["gem", "list"]
+env = { RUBYLIB = "." }
+note = "control: with the directory on the load path the plugin is loaded"

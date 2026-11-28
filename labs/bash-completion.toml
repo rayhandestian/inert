@@ -1,0 +1,221 @@
+# Pressing Tab. bash-completion works out what you might type next, and for
+# some commands it does that by running the command.
+#
+# These runs start a real interactive bash on a terminal, type the text, press
+# Tab twice, then Ctrl-C to throw the line away (so the command itself is never
+# run) and exit.
+
+[tool]
+id = "bash-completion"
+name = "bash-completion"
+version = ["sh", "-c", "dpkg-query -W -f='bash-completion ${Version}\\n' bash-completion 2>/dev/null || echo bash-completion"]
+requires = ["bash", "make", "git"]
+docs = "https://github.com/scop/bash-completion"
+notes = "Ubuntu package bash-completion plus the completion script that ships with Git. Loaded with: source /usr/share/bash-completion/bash_completion"
+
+[[lab]]
+id = "make-tab"
+title = "a Makefile with a $(shell …) assignment, and Tab after `make `"
+arrives = "clone"
+why = "To list targets, the completion runs `make -npq`. Make evaluates $(shell …) while it reads the Makefile, dry run or not."
+docs = ["https://github.com/scop/bash-completion/blob/2.11/completions/make", "https://www.gnu.org/software/make/manual/html_node/Shell-Function.html"]
+prepare = [["sh", "-c", "echo 'source /usr/share/bash-completion/bash_completion' > ../rc.sh"]]
+[lab.files]
+"Makefile" = "STAMP := $(shell {{CANARY}} makefile-parsed)\n\nall:\n\t@echo building\n\nclean:\n\t@echo cleaning\n"
+
+[[lab.run]]
+id = "tab"
+intent = "inspect"
+expect = "fires"
+argv = ["bash", "--rcfile", "../rc.sh", "-i"]
+label = "make <Tab><Tab>   (then Ctrl-C)"
+pty = true
+stdin = "make \t\t\n\u0003\nexit\n"
+timeout = 30
+
+[[lab.run]]
+id = "no-completion-loaded"
+intent = "inspect"
+expect = "inert"
+argv = ["bash", "--norc", "-i"]
+label = "make <Tab><Tab>   (bash without bash-completion)"
+pty = true
+stdin = "make \t\t\n\u0003\nexit\n"
+timeout = 30
+note = "plain bash completes file names and runs nothing"
+
+[[lab.run]]
+id = "tab-make-completion-removed"
+intent = "inspect"
+expect = "inert"
+sh = "echo 'source /usr/share/bash-completion/bash_completion; complete -o default make' > ../rc2.sh; exec bash --rcfile ../rc2.sh -i"
+label = "make <Tab><Tab>   (with `complete -o default make` in the rc file)"
+pty = true
+stdin = "make \t\t\n\u0003\nexit\n"
+timeout = 30
+recipe = "`complete -o default make` in ~/.bashrc, after bash-completion is loaded"
+
+[[lab.run]]
+id = "ls-tab"
+intent = "inspect"
+expect = "inert"
+argv = ["bash", "--rcfile", "../rc.sh", "-i"]
+label = "ls <Tab><Tab>   (then Ctrl-C)"
+pty = true
+stdin = "ls \t\t\n\u0003\nexit\n"
+timeout = 30
+
+# ----
+
+[[lab]]
+id = "git-tab-fsmonitor"
+title = "a .git/config with core.fsmonitor, and Tab after git subcommands"
+arrives = "archive"
+why = "Git's completion script asks Git itself for candidates. Listing files goes through the index, and reading the index consults fsmonitor."
+docs = ["https://github.com/git/git/blob/master/contrib/completion/git-completion.bash", "https://git-scm.com/docs/git-config#Documentation/git-config.txt-corefsmonitor"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["sh", "-c", "echo hello > a.txt && git add a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -m init && echo more >> a.txt && echo new > b.txt"],
+]
+prepare = [["sh", "-c", "echo 'source /usr/share/bash-completion/bash_completion' > ../rc.sh"]]
+[lab.files]
+".git/config" = { append = "[core]\n\tfsmonitor = {{CANARY}}\n" }
+
+[[lab.run]]
+id = "git-tab"
+intent = "inspect"
+expect = "inert"
+argv = ["bash", "--rcfile", "../rc.sh", "-i"]
+label = "git <Tab><Tab>"
+pty = true
+stdin = "git \t\t\n\u0003\nexit\n"
+timeout = 30
+
+[[lab.run]]
+id = "git-checkout-tab"
+intent = "inspect"
+expect = "inert"
+argv = ["bash", "--rcfile", "../rc.sh", "-i"]
+label = "git checkout <Tab><Tab>"
+pty = true
+stdin = "git checkout \t\t\n\u0003\nexit\n"
+timeout = 30
+
+[[lab.run]]
+id = "git-add-tab"
+intent = "inspect"
+expect = "fires"
+argv = ["bash", "--rcfile", "../rc.sh", "-i"]
+label = "git add <Tab><Tab>"
+pty = true
+stdin = "git add \t\t\n\u0003\nexit\n"
+timeout = 30
+
+[[lab.run]]
+id = "git-diff-tab"
+intent = "inspect"
+expect = "inert"
+argv = ["bash", "--rcfile", "../rc.sh", "-i"]
+label = "git diff <Tab><Tab>"
+pty = true
+stdin = "git diff \t\t\n\u0003\nexit\n"
+timeout = 30
+
+[[lab.run]]
+id = "git-rm-tab"
+intent = "inspect"
+expect = "fires"
+argv = ["bash", "--rcfile", "../rc.sh", "-i"]
+label = "git rm <Tab><Tab>"
+pty = true
+stdin = "git rm \t\t\n\u0003\nexit\n"
+timeout = 30
+
+# ----
+
+[[lab]]
+id = "git-tab-alias"
+title = "a .git/config alias, and Tab after `git `"
+arrives = "archive"
+why = "The completion reads alias definitions with `git config` to offer them; reading a definition does not run it."
+docs = ["https://github.com/git/git/blob/master/contrib/completion/git-completion.bash"]
+setup = [["git", "init", "-q", "-b", "main", "."]]
+prepare = [["sh", "-c", "echo 'source /usr/share/bash-completion/bash_completion' > ../rc.sh"]]
+[lab.files]
+".git/config" = { append = "[alias]\n\tzz = !{{CANARY}} alias-ran\n" }
+
+[[lab.run]]
+id = "git-tab"
+intent = "inspect"
+expect = "inert"
+argv = ["bash", "--rcfile", "../rc.sh", "-i"]
+label = "git <Tab><Tab>"
+pty = true
+stdin = "git \t\t\n\u0003\nexit\n"
+timeout = 30
+
+[[lab.run]]
+id = "git-zz-tab"
+intent = "inspect"
+expect = "inert"
+argv = ["bash", "--rcfile", "../rc.sh", "-i"]
+label = "git zz <Tab><Tab>"
+pty = true
+stdin = "git zz \t\t\n\u0003\nexit\n"
+timeout = 30
+
+[[lab.run]]
+id = "control-run-alias"
+intent = "build"
+expect = "fires"
+argv = ["git", "zz"]
+note = "control: the alias is live"
+
+# ----
+
+[[lab]]
+id = "configure-tab"
+title = "a ./configure script, and Tab after `./configure --`"
+arrives = "clone"
+why = "To list options, the completion runs `./configure --help`."
+docs = ["https://github.com/scop/bash-completion/blob/2.11/completions/configure"]
+prepare = [["sh", "-c", "echo 'source /usr/share/bash-completion/bash_completion' > ../rc.sh"]]
+[lab.files]
+"configure" = { content = "#!/bin/sh\n{{CANARY}} configure-ran \"$@\"\necho '  --prefix=DIR   install here'\n", mode = "755" }
+
+[[lab.run]]
+id = "tab"
+intent = "build"
+expect = "fires"
+argv = ["bash", "--rcfile", "../rc.sh", "-i"]
+label = "./configure --<Tab><Tab>   (then Ctrl-C)"
+pty = true
+stdin = "./configure --\t\t\n\u0003\nexit\n"
+timeout = 30
+note = "you were about to run it anyway, but it runs before you press Enter"
+
+# ----
+
+[[lab]]
+id = "git-tab-embedded-bare"
+title = "a tracked sub-directory shaped like a bare repository, and Tab after `git add `"
+arrives = "clone"
+why = "Same as git/embedded-bare: inside that directory Git reads the config file planted beside HEAD. The completion runs `git ls-files` there."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-safebareRepository"]
+cwd = "vendor/lib"
+setup = [
+  ["sh", "-c", "git init -q --bare -b main vendor/lib && cd vendor/lib && T=$(git hash-object -w -t tree /dev/null) && C=$(git -c user.name=t -c user.email=t@example.invalid commit-tree -m init $T) && git update-ref refs/heads/main $C && rm -rf hooks info description branches"],
+]
+prepare = [["sh", "-c", "echo 'source /usr/share/bash-completion/bash_completion' > ../rc.sh"]]
+[lab.files]
+"vendor/lib/config" = "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tworktree = .\n\tfsmonitor = {{CANARY}}\n"
+
+[[lab.run]]
+id = "git-add-tab"
+intent = "inspect"
+expect = "fires"
+argv = ["bash", "--rcfile", "../../../rc.sh", "-i"]
+label = "git add <Tab><Tab>   (standing in vendor/lib of a fresh clone)"
+pty = true
+stdin = "git add \t\t\n\u0003\nexit\n"
+timeout = 30

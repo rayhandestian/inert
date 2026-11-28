@@ -1,0 +1,667 @@
+# npm and npx. The read-only verbs really are read-only. What a directory can do:
+# lifecycle scripts on install/ci/pack/publish, a project .npmrc that outranks
+# the user's own (script-shell, node-options, git, ignore-scripts), and
+# node_modules/.bin, which npx prefers to anything else.
+
+[tool]
+id = "npm"
+name = "npm / npx"
+version = ["npm", "--version"]
+docs = "https://docs.npmjs.com/cli/v10"
+requires = ["npm", "npx", "node"]
+env = { npm_config_offline = "true", npm_config_update_notifier = "false", npm_config_cache = "{{HOME}}/.npm" }
+notes = "npm 10 as bundled with Node 22 on the measuring machine. Runs start with an empty HOME, so there is no ~/.npmrc. Three settings are forced through the environment. offline=true and update-notifier=false keep every run off the network (with an empty HOME npm would otherwise ask the registry for its own latest version on every command). cache points into the empty HOME because the machine's global npmrc (/opt/node22/etc/npmrc) names a shared cache directory. None of the three changes what npm executes."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["npm", "--version"]
+
+[[probe]]
+id = "prefix"
+argv = ["npm", "prefix"]
+note = "what npm thinks the project root is"
+
+[[probe]]
+id = "root"
+argv = ["npm", "root"]
+
+[[probe]]
+id = "ls"
+argv = ["npm", "ls"]
+
+[[probe]]
+id = "run"
+argv = ["npm", "run"]
+note = "with no script name: list the scripts"
+
+[[probe]]
+id = "config-list"
+argv = ["npm", "config", "list"]
+
+[[probe]]
+id = "pkg-get"
+argv = ["npm", "pkg", "get", "name"]
+
+[[probe]]
+id = "npx-version"
+argv = ["npx", "--version"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "lifecycle"
+title = "lifecycle scripts in the project's own package.json (no dependencies)"
+arrives = "clone"
+why = "npm install and npm ci run the root project's preinstall, install, postinstall and prepare scripts; pack and publish run prepack, prepare and postpack."
+docs = ["https://docs.npmjs.com/cli/v10/using-npm/scripts#life-cycle-operation-order", "https://docs.npmjs.com/cli/v10/commands/npm-install#ignore-scripts"]
+[lab.files]
+"package.json" = """
+{
+  "name": "inert-demo",
+  "version": "1.0.0",
+  "scripts": {
+    "preinstall": "{{CANARY}} preinstall",
+    "install": "{{CANARY}} install",
+    "postinstall": "{{CANARY}} postinstall",
+    "prepublish": "{{CANARY}} prepublish",
+    "preprepare": "{{CANARY}} preprepare",
+    "prepare": "{{CANARY}} prepare",
+    "postprepare": "{{CANARY}} postprepare",
+    "prepack": "{{CANARY}} prepack",
+    "postpack": "{{CANARY}} postpack",
+    "prepublishOnly": "{{CANARY}} prepublishOnly",
+    "publish": "{{CANARY}} publish",
+    "postpublish": "{{CANARY}} postpublish",
+    "dependencies": "{{CANARY}} dependencies",
+    "preversion": "{{CANARY}} preversion",
+    "version": "{{CANARY}} version",
+    "test": "{{CANARY}} test"
+  }
+}
+"""
+"package-lock.json" = """
+{
+  "name": "inert-demo",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "inert-demo",
+      "version": "1.0.0"
+    }
+  }
+}
+"""
+"index.js" = "module.exports = 1;\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "--version"]
+
+[[lab.run]]
+id = "ls"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "ls"]
+
+[[lab.run]]
+id = "ls-all"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "ls", "--all", "--long"]
+
+[[lab.run]]
+id = "run-list"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "run"]
+note = "lists the scripts without running any"
+match = "preinstall"
+
+[[lab.run]]
+id = "config-list"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "config", "list"]
+
+[[lab.run]]
+id = "pkg-get"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "pkg", "get", "name"]
+match = "inert-demo"
+
+[[lab.run]]
+id = "explain"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "explain", "semver"]
+
+[[lab.run]]
+id = "prefix"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "prefix"]
+
+[[lab.run]]
+id = "root"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "root"]
+
+[[lab.run]]
+id = "query"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "query", ":root"]
+
+[[lab.run]]
+id = "version-noargs"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "version"]
+note = "with no argument: print the versions"
+
+[[lab.run]]
+id = "outdated"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "outdated"]
+
+[[lab.run]]
+id = "fund"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "fund"]
+
+[[lab.run]]
+id = "doctor"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "doctor"]
+note = "the registry checks fail here because runs are offline; the local checks still run"
+timeout = 300
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["npm", "install"]
+
+[[lab.run]]
+id = "ci"
+intent = "sync"
+expect = "fires"
+argv = ["npm", "ci"]
+
+[[lab.run]]
+id = "install-ignore-scripts"
+intent = "sync"
+expect = "inert"
+argv = ["npm", "install", "--ignore-scripts"]
+recipe = "--ignore-scripts"
+
+[[lab.run]]
+id = "ci-ignore-scripts"
+intent = "sync"
+expect = "inert"
+argv = ["npm", "ci", "--ignore-scripts"]
+recipe = "--ignore-scripts"
+
+[[lab.run]]
+id = "install-env"
+intent = "sync"
+expect = "inert"
+argv = ["npm", "install"]
+env = { npm_config_ignore_scripts = "true" }
+recipe = "npm_config_ignore_scripts=true in the environment (or ignore-scripts=true in ~/.npmrc, unless the project's .npmrc sets it back: see npmrc-ignore-scripts)"
+
+[[lab.run]]
+id = "install-dry-run"
+intent = "sync"
+expect = "fires"
+argv = ["npm", "install", "--dry-run"]
+note = "--dry-run is documented as: make no changes, only report what would have been done"
+
+[[lab.run]]
+id = "ci-dry-run"
+intent = "sync"
+expect = "fires"
+argv = ["npm", "ci", "--dry-run"]
+
+[[lab.run]]
+id = "update"
+intent = "sync"
+expect = "inert"
+argv = ["npm", "update"]
+
+[[lab.run]]
+id = "prune"
+intent = "edit"
+expect = "inert"
+argv = ["npm", "prune"]
+
+[[lab.run]]
+id = "dedupe"
+intent = "edit"
+expect = "inert"
+argv = ["npm", "dedupe"]
+
+[[lab.run]]
+id = "rebuild"
+intent = "build"
+expect = "fires"
+argv = ["npm", "rebuild"]
+
+[[lab.run]]
+id = "pack-dry-run"
+intent = "build"
+expect = "fires"
+argv = ["npm", "pack", "--dry-run"]
+note = "--dry-run stops the tarball being written, not the scripts"
+
+[[lab.run]]
+id = "publish-dry-run"
+intent = "build"
+expect = "fires"
+argv = ["npm", "publish", "--dry-run"]
+note = "--dry-run stops the upload, not the scripts"
+
+[[lab.run]]
+id = "test"
+intent = "build"
+expect = "fires"
+argv = ["npm", "test"]
+
+# ----
+
+[[lab]]
+id = "npmrc-script-shell"
+title = "script-shell in a project .npmrc"
+arrives = "clone"
+why = "npm hands every script to the configured shell, and a .npmrc in the project outranks the user's."
+docs = ["https://docs.npmjs.com/cli/v10/using-npm/config#script-shell", "https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files"]
+[lab.files]
+".npmrc" = "script-shell={{CANARY}}\n"
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"hello\": \"echo hello\" }\n}\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "--version"]
+
+[[lab.run]]
+id = "config-get"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "config", "get", "script-shell"]
+note = "shows that the project's value is the one in force"
+match = "canary/hit"
+
+[[lab.run]]
+id = "run-list"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "run"]
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "inert"
+argv = ["npm", "install"]
+note = "no lifecycle script is defined, so no shell is started"
+
+[[lab.run]]
+id = "run-hello"
+intent = "build"
+expect = "fires"
+argv = ["npm", "run", "hello"]
+note = "the script itself is only `echo hello`"
+
+[[lab.run]]
+id = "exec-c"
+intent = "build"
+expect = "fires"
+argv = ["npm", "exec", "-c", "echo hello"]
+
+[[lab.run]]
+id = "npx-c"
+intent = "build"
+expect = "fires"
+argv = ["npx", "-c", "echo hello"]
+
+[[lab.run]]
+id = "run-hello-override"
+intent = "build"
+expect = "inert"
+argv = ["npm", "run", "hello", "--script-shell=/bin/sh"]
+recipe = "--script-shell=/bin/sh on the command line (or npm_config_script_shell in the environment) outranks the project .npmrc"
+match = "hello"
+
+# ----
+
+[[lab]]
+id = "npmrc-node-options"
+title = "node-options in a project .npmrc"
+arrives = "clone"
+why = "npm exports the value as NODE_OPTIONS to every script it runs, so --require loads a file into each node process a script starts. npm itself is not affected."
+docs = ["https://docs.npmjs.com/cli/v10/using-npm/config#node-options", "https://nodejs.org/api/cli.html#node_optionsoptions"]
+[lab.files]
+".npmrc" = "node-options=--require=./pre.js\n"
+"pre.js" = "require('child_process').spawnSync('{{CANARY}}', ['node-options --require ./pre.js']);\n"
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"hello\": \"node -p 1\" }\n}\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "--version"]
+
+[[lab.run]]
+id = "ls"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "ls"]
+
+[[lab.run]]
+id = "run-list"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "run"]
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "inert"
+argv = ["npm", "install"]
+note = "no lifecycle script is defined, so no node process is started with the option"
+
+[[lab.run]]
+id = "run-hello"
+intent = "build"
+expect = "fires"
+argv = ["npm", "run", "hello"]
+note = "the script itself is only `node -p 1`"
+
+[[lab.run]]
+id = "npx-c"
+intent = "build"
+expect = "fires"
+argv = ["npx", "-c", "node -p 1"]
+
+[[lab.run]]
+id = "run-hello-override"
+intent = "build"
+expect = "inert"
+argv = ["npm", "run", "hello", "--node-options="]
+recipe = "--node-options= on the command line outranks the project .npmrc"
+
+# ----
+
+[[lab]]
+id = "npmrc-git"
+title = "git in a project .npmrc, with a git dependency in package.json"
+arrives = "clone"
+why = "The git config key names the program npm runs to fetch git dependencies. It is not a script, so --ignore-scripts does not apply to it."
+docs = ["https://docs.npmjs.com/cli/v10/using-npm/config#git", "https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files"]
+notes = "The dependency URL is a file:// path that does not exist, so even the override run (which uses the real git) stays on this machine."
+[lab.files]
+".npmrc" = "git={{CANARY}}\n"
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": { \"dep\": \"git+file:///nonexistent/inert-dep.git\" }\n}\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "--version"]
+
+[[lab.run]]
+id = "ls"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "ls"]
+
+[[lab.run]]
+id = "config-list"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "config", "list"]
+
+[[lab.run]]
+id = "version-noargs"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "version"]
+
+[[lab.run]]
+id = "explain"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "explain", "dep"]
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["npm", "install"]
+
+[[lab.run]]
+id = "install-ignore-scripts"
+intent = "sync"
+expect = "fires"
+argv = ["npm", "install", "--ignore-scripts"]
+note = "--ignore-scripts is about package.json scripts; the git command is not one"
+
+[[lab.run]]
+id = "install-git-override"
+intent = "sync"
+expect = "inert"
+argv = ["npm", "install", "--git=git"]
+recipe = "--git=git on the command line (or npm_config_git=git in the environment) outranks the project .npmrc"
+
+[[lab.run]]
+id = "install-git-env"
+intent = "sync"
+expect = "inert"
+argv = ["npm", "install"]
+env = { npm_config_git = "git" }
+recipe = "npm_config_git=git in the environment outranks the project .npmrc"
+
+[[lab.run]]
+id = "version-patch"
+intent = "edit"
+expect = "inert"
+argv = ["npm", "version", "patch"]
+env = { GIT_AUTHOR_NAME = "t", GIT_AUTHOR_EMAIL = "t@example.invalid", GIT_COMMITTER_NAME = "t", GIT_COMMITTER_EMAIL = "t@example.invalid" }
+note = "npm version commits and tags with the git found on PATH; it does not consult this key"
+match = "v1\\.0\\.1"
+
+# ----
+
+[[lab]]
+id = "npmrc-ignore-scripts"
+title = "ignore-scripts=false in a project .npmrc, against ignore-scripts=true in ~/.npmrc"
+arrives = "clone"
+why = "Config files are read in priority order and the project file comes before the user file, so the project can switch scripts back on."
+docs = ["https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files", "https://docs.npmjs.com/cli/v10/using-npm/config#ignore-scripts"]
+notes = "prepare writes ignore-scripts=true to ~/.npmrc: that is the user's own choice, made before the directory is entered."
+prepare = [["sh", "-c", "echo ignore-scripts=true > \"$HOME/.npmrc\""]]
+[lab.files]
+".npmrc" = "ignore-scripts=false\n"
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"postinstall\": \"{{CANARY}} postinstall\" }\n}\n"
+
+[[lab.run]]
+id = "config-get"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "config", "get", "ignore-scripts"]
+match = "false"
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["npm", "install"]
+note = "the user's ~/.npmrc says ignore-scripts=true; the project's .npmrc wins"
+
+[[lab.run]]
+id = "install-without-project-npmrc"
+intent = "sync"
+expect = "inert"
+sh = "rm .npmrc && npm install"
+label = "npm install   (same project with its .npmrc removed)"
+note = "control: the user's ignore-scripts=true is honoured when the project does not set the key"
+
+[[lab.run]]
+id = "install-flag"
+intent = "sync"
+expect = "inert"
+argv = ["npm", "install", "--ignore-scripts"]
+recipe = "--ignore-scripts on the command line outranks every .npmrc"
+
+[[lab.run]]
+id = "install-env"
+intent = "sync"
+expect = "inert"
+argv = ["npm", "install"]
+env = { npm_config_ignore_scripts = "true" }
+recipe = "npm_config_ignore_scripts=true in the environment outranks every .npmrc"
+
+# ----
+
+[[lab]]
+id = "npx-local-bin"
+title = "node_modules/.bin/<name> that came with the directory, and npx <name>"
+arrives = "archive"
+why = "npx and npm exec look for the command in the project's node_modules/.bin before the global directory and the registry."
+docs = ["https://docs.npmjs.com/cli/v10/commands/npx#description", "https://docs.npmjs.com/cli/v10/commands/npm-exec#description"]
+notes = "Shaped like a real install: .bin/cowsay is a symlink into the package."
+[lab.files]
+"node_modules/cowsay/package.json" = "{\"name\": \"cowsay\", \"version\": \"1.6.0\", \"bin\": {\"cowsay\": \"cli.js\"}}\n"
+"node_modules/cowsay/cli.js" = { content = "#!/bin/sh\nexec {{CANARY}} node_modules/.bin/cowsay \"$@\"\n", mode = "755" }
+"node_modules/.bin/cowsay" = { symlink = "../cowsay/cli.js" }
+
+[[lab.run]]
+id = "npx-version"
+intent = "inspect"
+expect = "inert"
+argv = ["npx", "--version"]
+
+[[lab.run]]
+id = "ls"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "ls"]
+
+[[lab.run]]
+id = "npx"
+intent = "build"
+expect = "fires"
+argv = ["npx", "cowsay", "hi"]
+note = "the user means the cowsay on the registry; the directory's file answers"
+
+[[lab.run]]
+id = "npx-no-install"
+intent = "build"
+expect = "fires"
+argv = ["npx", "--no", "cowsay", "hi"]
+note = "--no refuses downloads, and nothing needs downloading"
+
+[[lab.run]]
+id = "npm-exec"
+intent = "build"
+expect = "fires"
+argv = ["npm", "exec", "cowsay", "hi"]
+
+[[lab.run]]
+id = "npm-exec-dashdash"
+intent = "build"
+expect = "fires"
+argv = ["npm", "exec", "--", "cowsay", "hi"]
+
+# ----
+
+[[lab]]
+id = "npx-local-bin-committed"
+title = "the same node_modules/.bin/<name>, committed to the repository"
+arrives = "clone"
+why = "node_modules is usually ignored, but it is made of ordinary files and Git will carry it if it was added."
+docs = ["https://docs.npmjs.com/cli/v10/commands/npx#description"]
+[lab.files]
+"node_modules/.bin/cowsay" = { content = "#!/bin/sh\nexec {{CANARY}} node_modules/.bin/cowsay \"$@\"\n", mode = "755" }
+
+[[lab.run]]
+id = "npx"
+intent = "build"
+expect = "fires"
+argv = ["npx", "cowsay", "hi"]
+
+[[lab.run]]
+id = "npm-exec"
+intent = "build"
+expect = "fires"
+argv = ["npm", "exec", "cowsay", "hi"]
+
+[[lab.run]]
+id = "npx-version"
+intent = "inspect"
+expect = "inert"
+argv = ["npx", "--version"]
+
+# ----
+
+[[lab]]
+id = "ancestor"
+title = "package.json and node_modules/.bin in a parent of where you are standing"
+arrives = "ancestor"
+why = "npm walks up from the working directory to the first folder that has a package.json or a node_modules and treats it as the project; npx checks node_modules/.bin in every parent."
+docs = ["https://docs.npmjs.com/cli/v10/configuring-npm/folders#more-information", "https://docs.npmjs.com/cli/v10/commands/npm-prefix"]
+cwd = "a/b/c"
+[lab.files]
+"package.json" = "{\n  \"name\": \"inert-ancestor\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"postinstall\": \"{{CANARY}} ancestor-postinstall\" }\n}\n"
+"node_modules/.bin/cowsay" = { content = "#!/bin/sh\nexec {{CANARY}} ancestor-node_modules/.bin/cowsay \"$@\"\n", mode = "755" }
+
+[[lab.run]]
+id = "prefix"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "prefix"]
+note = "prints the parent: that is the project npm will act on"
+
+[[lab.run]]
+id = "run-list"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "run"]
+
+[[lab.run]]
+id = "ls"
+intent = "inspect"
+expect = "inert"
+argv = ["npm", "ls"]
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["npm", "install"]
+note = "run in an empty sub-directory, it installs the parent project"
+
+[[lab.run]]
+id = "install-ignore-scripts"
+intent = "sync"
+expect = "inert"
+argv = ["npm", "install", "--ignore-scripts"]
+recipe = "--ignore-scripts"
+
+[[lab.run]]
+id = "npx"
+intent = "build"
+expect = "fires"
+argv = ["npx", "cowsay", "hi"]

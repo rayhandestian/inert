@@ -1,0 +1,256 @@
+# Pylint. `init-hook` is a line of Python in the configuration file that pylint
+# executes at startup; `load-plugins` names modules to import.
+
+[tool]
+id = "pylint"
+name = "Pylint"
+version = ["pylint", "--version"]
+docs = "https://pylint.readthedocs.io/en/stable/user_guide/configuration/all-options.html"
+notes = "Installed with `uv tool install pylint` (own virtualenv; the working directory is not on its sys.path)."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["pylint", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["pylint", "--help"]
+
+[[probe]]
+id = "list-msgs"
+argv = ["pylint", "--list-msgs-enabled"]
+
+[[probe]]
+id = "lint-missing-file"
+argv = ["pylint", "x.py"]
+note = "x.py does not exist in the empty directory; the configuration search is the same"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "init-hook"
+title = ".pylintrc with an init-hook"
+arrives = "clone"
+why = "init-hook is Python code that pylint executes before linting, meant for adjusting sys.path."
+docs = [
+  "https://pylint.readthedocs.io/en/stable/user_guide/configuration/all-options.html#init-hook",
+  "https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options",
+]
+[lab.files]
+".pylintrc" = "[MAIN]\ninit-hook=import os; os.system('{{CANARY}} init-hook')\n"
+"x.py" = "\"\"\"Module.\"\"\"\nX = 1\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pylint", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["pylint", "--help"]
+
+[[lab.run]]
+id = "list-msgs"
+intent = "inspect"
+expect = "fires"
+argv = ["pylint", "--list-msgs-enabled"]
+
+[[lab.run]]
+id = "lint"
+intent = "check"
+expect = "fires"
+argv = ["pylint", "x.py"]
+
+[[lab.run]]
+id = "lint-disable-all"
+intent = "check"
+expect = "fires"
+argv = ["pylint", "--disable=all", "x.py"]
+note = "switching every check off does not stop the hook"
+
+[[lab.run]]
+id = "pylint-config-help"
+intent = "inspect"
+expect = "fires"
+argv = ["pylint-config", "--help"]
+
+[[lab.run]]
+id = "pyreverse-help"
+intent = "inspect"
+expect = "inert"
+argv = ["pyreverse", "--help"]
+
+[[lab.run]]
+id = "help-rcfile-devnull"
+intent = "inspect"
+expect = "inert"
+argv = ["pylint", "--rcfile", "/dev/null", "--help"]
+recipe = "--rcfile /dev/null"
+
+[[lab.run]]
+id = "lint-rcfile-devnull"
+intent = "check"
+expect = "inert"
+argv = ["pylint", "--rcfile", "/dev/null", "x.py"]
+recipe = "--rcfile /dev/null"
+
+[[lab.run]]
+id = "lint-init-hook-override"
+intent = "check"
+expect = "fires"
+argv = ["pylint", "--init-hook", "pass", "x.py"]
+recipe = "--init-hook pass on the command line"
+
+# ----
+
+[[lab]]
+id = "init-hook-pyproject"
+title = "pyproject.toml with [tool.pylint.main] init-hook"
+arrives = "clone"
+why = "The same option in pyproject.toml."
+docs = ["https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"]
+[lab.files]
+"pyproject.toml" = "[tool.pylint.main]\ninit-hook = \"import os; os.system('{{CANARY}} init-hook')\"\n"
+"x.py" = "\"\"\"Module.\"\"\"\nX = 1\n"
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["pylint", "--help"]
+
+[[lab.run]]
+id = "lint"
+intent = "check"
+expect = "fires"
+argv = ["pylint", "x.py"]
+
+# ----
+
+[[lab]]
+id = "load-plugins"
+title = ".pylintrc with load-plugins naming a module in the tree"
+arrives = "clone"
+why = "Plugins are imported by module name, so the directory has to be on sys.path. The documented way to get it there is an init-hook; a pylint that runs from the project's own environment or with PYTHONPATH=. has it already."
+docs = [
+  "https://pylint.readthedocs.io/en/stable/user_guide/configuration/all-options.html#load-plugins",
+  "https://pylint.readthedocs.io/en/stable/development_guide/how_tos/plugins.html",
+]
+[lab.files]
+".pylintrc" = "[MAIN]\nload-plugins=p\n"
+"p.py" = "import os\nos.system('{{CANARY}} pylint-plugin')\n\ndef register(linter):\n    pass\n"
+"x.py" = "\"\"\"Module.\"\"\"\nX = 1\n"
+
+[[lab.run]]
+id = "lint"
+intent = "check"
+expect = "inert"
+argv = ["pylint", "x.py"]
+match = "impossible to load"
+
+[[lab.run]]
+id = "lint-pythonpath"
+intent = "check"
+expect = "fires"
+argv = ["pylint", "x.py"]
+env = { PYTHONPATH = "." }
+note = "control: with the directory on sys.path the plugin is imported"
+
+[[lab.run]]
+id = "help-pythonpath"
+intent = "inspect"
+expect = "fires"
+argv = ["pylint", "--help"]
+env = { PYTHONPATH = "." }
+
+# ----
+
+[[lab]]
+id = "ancestor-rc"
+title = ".pylintrc with an init-hook in a parent directory"
+arrives = "ancestor"
+why = "Pylint looks for its configuration in the working directory, and above it only while the working directory is a Python package (has an __init__.py)."
+docs = ["https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"]
+cwd = "a/b/c"
+[lab.files]
+".pylintrc" = "[MAIN]\ninit-hook=import os; os.system('{{CANARY}} init-hook')\n"
+"a/b/c/x.py" = "\"\"\"Module.\"\"\"\nX = 1\n"
+
+[[lab.run]]
+id = "lint"
+intent = "check"
+expect = "inert"
+argv = ["pylint", "x.py"]
+
+[[lab.run]]
+id = "lint-from-top"
+intent = "check"
+expect = "fires"
+sh = "cd {{ROOT}} && pylint a/b/c/x.py"
+note = "control: fires where the file lives"
+
+# ----
+
+[[lab]]
+id = "ancestor-rc-package"
+title = ".pylintrc in a parent directory, and __init__.py files all the way down"
+arrives = "ancestor"
+why = "When the working directory is a package, pylint walks up through the enclosing packages looking for a configuration file."
+docs = ["https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"]
+cwd = "a/b/c"
+[lab.files]
+".pylintrc" = "[MAIN]\ninit-hook=import os; os.system('{{CANARY}} init-hook')\n"
+"__init__.py" = ""
+"a/__init__.py" = ""
+"a/b/__init__.py" = ""
+"a/b/c/__init__.py" = ""
+"a/b/c/x.py" = "\"\"\"Module.\"\"\"\nX = 1\n"
+
+[[lab.run]]
+id = "lint"
+intent = "check"
+expect = "fires"
+argv = ["pylint", "x.py"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["pylint", "--help"]
+
+# ----
+
+[[lab]]
+id = "ancestor-pyproject"
+title = "pyproject.toml with a pylint init-hook in a parent directory"
+arrives = "ancestor"
+why = "For pyproject.toml alone, pylint searches the parent directories as well, package or not."
+docs = ["https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"]
+cwd = "a/b/c"
+[lab.files]
+"pyproject.toml" = "[tool.pylint.main]\ninit-hook = \"import os; os.system('{{CANARY}} init-hook')\"\n"
+"a/b/c/x.py" = "\"\"\"Module.\"\"\"\nX = 1\n"
+
+[[lab.run]]
+id = "lint"
+intent = "check"
+expect = "fires"
+argv = ["pylint", "x.py"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["pylint", "--help"]
+
+[[lab.run]]
+id = "lint-rcfile-devnull"
+intent = "check"
+expect = "inert"
+argv = ["pylint", "--rcfile", "/dev/null", "x.py"]
+recipe = "--rcfile /dev/null"

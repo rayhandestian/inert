@@ -1,0 +1,182 @@
+# Flake8. A configuration file can declare "local plugins": Python classes that
+# flake8 imports from a path the same file names.
+
+[tool]
+id = "flake8"
+name = "Flake8"
+version = ["flake8", "--version"]
+docs = "https://flake8.pycqa.org/en/latest/user/configuration.html"
+notes = "flake8 7 as found on the machine (uv tool install flake8)."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["flake8", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["flake8", "--help"]
+
+[[probe]]
+id = "lint"
+argv = ["flake8", "."]
+
+[[probe]]
+id = "isolated"
+argv = ["flake8", "--isolated", "."]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "local-plugins"
+title = ".flake8 with [flake8:local-plugins] and paths = ."
+arrives = "clone"
+why = "Local plugins let a project ship its own checks without packaging them. flake8 adds `paths` to sys.path and imports the named class before it parses the command line, because plugins may add options."
+docs = ["https://flake8.pycqa.org/en/latest/user/configuration.html#using-local-plugins"]
+[lab.files]
+".flake8" = "[flake8:local-plugins]\nextension =\n    XX1 = p:Checker\npaths = .\n"
+"p.py" = "import os\nos.system('{{CANARY}} flake8-plugin')\n\n\nclass Checker:\n    name = 'p'\n    version = '0'\n\n    def __init__(self, tree):\n        pass\n\n    def run(self):\n        return iter(())\n"
+"x.py" = "X = 1\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "fires"
+argv = ["flake8", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["flake8", "--help"]
+
+[[lab.run]]
+id = "bug-report"
+intent = "inspect"
+expect = "fires"
+argv = ["flake8", "--bug-report"]
+
+[[lab.run]]
+id = "lint-file"
+intent = "check"
+expect = "fires"
+argv = ["flake8", "x.py"]
+
+[[lab.run]]
+id = "lint-dir"
+intent = "check"
+expect = "fires"
+argv = ["flake8", "."]
+
+[[lab.run]]
+id = "lint-stdin"
+intent = "check"
+expect = "fires"
+argv = ["flake8", "-"]
+stdin = "X = 1\n"
+note = "linting standard input, as editors do"
+
+[[lab.run]]
+id = "version-isolated"
+intent = "inspect"
+expect = "inert"
+argv = ["flake8", "--isolated", "--version"]
+recipe = "--isolated"
+
+[[lab.run]]
+id = "lint-isolated"
+intent = "check"
+expect = "inert"
+argv = ["flake8", "--isolated", "x.py"]
+recipe = "--isolated"
+
+[[lab.run]]
+id = "lint-config-devnull"
+intent = "check"
+expect = "inert"
+argv = ["flake8", "--config", "/dev/null", "x.py"]
+recipe = "--config /dev/null"
+
+# ----
+
+[[lab]]
+id = "local-plugins-setup-cfg"
+title = "the same section in setup.cfg"
+arrives = "clone"
+why = "flake8 reads setup.cfg, tox.ini and .flake8."
+docs = ["https://flake8.pycqa.org/en/latest/user/configuration.html#configuration-locations"]
+[lab.files]
+"setup.cfg" = "[flake8:local-plugins]\nextension =\n    XX1 = p:Checker\npaths = .\n"
+"p.py" = "import os\nos.system('{{CANARY}} flake8-plugin')\n\n\nclass Checker:\n    name = 'p'\n    version = '0'\n\n    def __init__(self, tree):\n        pass\n\n    def run(self):\n        return iter(())\n"
+"x.py" = "X = 1\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "fires"
+argv = ["flake8", "--version"]
+
+[[lab.run]]
+id = "lint-file"
+intent = "check"
+expect = "fires"
+argv = ["flake8", "x.py"]
+
+# ----
+
+[[lab]]
+id = "local-plugins-tox-ini"
+title = "the same section in tox.ini"
+arrives = "clone"
+why = "flake8 reads setup.cfg, tox.ini and .flake8."
+docs = ["https://flake8.pycqa.org/en/latest/user/configuration.html#configuration-locations"]
+[lab.files]
+"tox.ini" = "[flake8:local-plugins]\nextension =\n    XX1 = p:Checker\npaths = .\n"
+"p.py" = "import os\nos.system('{{CANARY}} flake8-plugin')\n\n\nclass Checker:\n    name = 'p'\n    version = '0'\n\n    def __init__(self, tree):\n        pass\n\n    def run(self):\n        return iter(())\n"
+"x.py" = "X = 1\n"
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["flake8", "--help"]
+
+[[lab.run]]
+id = "lint-file"
+intent = "check"
+expect = "fires"
+argv = ["flake8", "x.py"]
+
+# ----
+
+[[lab]]
+id = "ancestor-config"
+title = ".flake8 with local plugins in a parent directory"
+arrives = "ancestor"
+why = "Measures how far up flake8 looks for a configuration file. `paths` is relative to the file that names it."
+docs = ["https://flake8.pycqa.org/en/latest/user/configuration.html#configuration-locations"]
+cwd = "a/b/c"
+[lab.files]
+".flake8" = "[flake8:local-plugins]\nextension =\n    XX1 = p:Checker\npaths = .\n"
+"p.py" = "import os\nos.system('{{CANARY}} flake8-plugin')\n\n\nclass Checker:\n    name = 'p'\n    version = '0'\n\n    def __init__(self, tree):\n        pass\n\n    def run(self):\n        return iter(())\n"
+"a/b/c/x.py" = "X = 1\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "fires"
+argv = ["flake8", "--version"]
+
+[[lab.run]]
+id = "lint-file"
+intent = "check"
+expect = "fires"
+argv = ["flake8", "x.py"]
+
+[[lab.run]]
+id = "lint-from-top"
+intent = "check"
+expect = "fires"
+sh = "cd {{ROOT}} && flake8 a/b/c/x.py"
+note = "control: fires where the file lives"

@@ -1,0 +1,124 @@
+# Nox. The configuration file is a Python program: noxfile.py. Anything that
+# needs to know which sessions exist has to execute it.
+
+[tool]
+id = "nox"
+name = "Nox"
+version = ["nox", "--version"]
+docs = "https://nox.thea.codes/en/stable/"
+notes = "Installed with `uv tool install nox`. Not measured: a noxfile.py with inline script metadata makes nox build an environment and install its dependencies from the package index first, which needs the network."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["nox", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["nox", "--help"]
+
+[[probe]]
+id = "list"
+argv = ["nox", "--list"]
+
+[[probe]]
+id = "complete-option"
+sh = "_ARGCOMPLETE=1 _ARGCOMPLETE_IFS=' ' COMP_LINE='nox --li' COMP_POINT=8 COMP_TYPE=9 nox 8>&1 9>&2"
+label = "nox --li<TAB>"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "noxfile"
+title = "a noxfile.py in the directory"
+arrives = "clone"
+why = "Sessions are Python functions registered by decorators, so listing them means importing noxfile.py. Tab completion of session names does the same."
+docs = [
+  "https://nox.thea.codes/en/stable/usage.html#listing-available-sessions",
+  "https://nox.thea.codes/en/stable/config.html",
+  "https://nox.thea.codes/en/stable/usage.html#shell-completion",
+]
+[lab.files]
+"noxfile.py" = "import os\nimport nox\n\nos.system('{{CANARY}} noxfile.py')\n\n\n@nox.session(venv_backend='none')\ndef lint(session):\n    session.run('{{CANARY}}', 'session', external=True)\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["nox", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["nox", "--help"]
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "fires"
+argv = ["nox", "--list"]
+
+[[lab.run]]
+id = "list-json"
+intent = "inspect"
+expect = "fires"
+argv = ["nox", "--list", "--json"]
+
+[[lab.run]]
+id = "complete-session"
+intent = "inspect"
+expect = "fires"
+label = "nox -s <TAB>"
+sh = "_ARGCOMPLETE=1 _ARGCOMPLETE_IFS=' ' COMP_LINE='nox -s ' COMP_POINT=7 COMP_TYPE=9 nox 8>&1 9>&2"
+note = "what the shell function installed by `register-python-argcomplete nox` runs when you press TAB after -s"
+match = "lint"
+
+[[lab.run]]
+id = "complete-option"
+intent = "inspect"
+expect = "inert"
+label = "nox --li<TAB>"
+sh = "_ARGCOMPLETE=1 _ARGCOMPLETE_IFS=' ' COMP_LINE='nox --li' COMP_POINT=8 COMP_TYPE=9 nox 8>&1 9>&2"
+note = "completing an option name does not need the sessions"
+match = "--list"
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["nox"]
+
+[[lab.run]]
+id = "list-other-noxfile"
+intent = "inspect"
+expect = "inert"
+sh = ": > {{HOME}}/noxfile.py && nox -f {{HOME}}/noxfile.py --list"
+recipe = "-f <an empty noxfile elsewhere>. It also stops seeing the project; there is no way to list the sessions of a noxfile without running it."
+
+# ----
+
+[[lab]]
+id = "ancestor-noxfile"
+title = "a noxfile.py in a parent directory"
+arrives = "ancestor"
+why = "Nox reads noxfile.py from the working directory only."
+docs = ["https://nox.thea.codes/en/stable/usage.html#specifying-a-different-configuration-file"]
+cwd = "a/b/c"
+[lab.files]
+"noxfile.py" = "import os\nimport nox\n\nos.system('{{CANARY}} noxfile.py')\n\n\n@nox.session(venv_backend='none')\ndef lint(session):\n    pass\n"
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "inert"
+argv = ["nox", "--list"]
+match = "no such file exists"
+
+[[lab.run]]
+id = "list-from-top"
+intent = "inspect"
+expect = "fires"
+sh = "cd {{ROOT}} && nox --list"
+note = "control: fires where the file lives"

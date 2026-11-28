@@ -1,0 +1,392 @@
+# The Python interpreter. With -m, -c, a script on stdin, or no script at all,
+# the working directory goes first on sys.path. Whatever the command imports
+# after start-up is then looked for there before the standard library.
+#
+# The full list of shadowable names per command and per Python version comes
+# from studies/python_shadow.py. The labs below plant ONE file each, so every
+# verdict is about a single ordinary-looking file name.
+
+[tool]
+id = "python"
+name = "Python"
+version = ["python3", "--version"]
+docs = "https://docs.python.org/3/using/cmdline.html"
+notes = "Verdicts in this file are for the python3 on PATH (3.13 when measured). The -c lab depends on the version: see results/*/python-shadow.json."
+
+[[probe]]
+id = "version"
+argv = ["python3", "--version"]
+
+[[probe]]
+id = "c-pass"
+argv = ["python3", "-c", "pass"]
+
+[[probe]]
+id = "m-site"
+argv = ["python3", "-m", "site"]
+
+[[probe]]
+id = "m-pip-version"
+argv = ["python3", "-m", "pip", "--version"]
+
+[[probe]]
+id = "pip-version"
+argv = ["pip", "--version"]
+note = "the console script, for contrast with python3 -m pip"
+
+[[probe]]
+id = "isolated-c-pass"
+argv = ["python3", "-I", "-c", "pass"]
+
+# ----------------------------------------------------------------
+
+[[lab]]
+id = "m-types"
+title = "a file named types.py, and any `python -m …`"
+arrives = "clone"
+why = "python -m puts the working directory first on sys.path, and the machinery that runs the module imports `types` (and `importlib`) through that path before the module itself starts."
+docs = ["https://docs.python.org/3/using/cmdline.html#cmdoption-m", "https://docs.python.org/3/using/cmdline.html#cmdoption-P"]
+[lab.files]
+"types.py" = "open(r'{{MARKER}}', 'w').close()\n"
+"data.json" = "{\"a\": 1}\n"
+
+[[lab.run]]
+id = "m-pip-version"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-m", "pip", "--version"]
+
+[[lab.run]]
+id = "pip-version"
+intent = "inspect"
+expect = "inert"
+argv = ["pip", "--version"]
+note = "the console script does not put the working directory on sys.path"
+
+[[lab.run]]
+id = "m-site"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-m", "site"]
+
+[[lab.run]]
+id = "m-json-tool"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-m", "json.tool", "data.json"]
+
+[[lab.run]]
+id = "m-venv-help"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-m", "venv", "--help"]
+
+[[lab.run]]
+id = "m-http-server-help"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-m", "http.server", "--help"]
+
+[[lab.run]]
+id = "m-venv"
+intent = "edit"
+expect = "fires"
+argv = ["python3", "-m", "venv", "../out", "--without-pip"]
+
+[[lab.run]]
+id = "m-pip-install-help"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-m", "pip", "install", "--help"]
+
+[[lab.run]]
+id = "c-pass"
+intent = "inspect"
+expect = "inert"
+argv = ["python3", "-c", "pass"]
+note = "-c does not go through the -m machinery, so types is not imported"
+
+[[lab.run]]
+id = "m-pip-version-isolated"
+intent = "inspect"
+expect = "inert"
+argv = ["python3", "-I", "-m", "pip", "--version"]
+recipe = "python -I (isolated mode)"
+
+[[lab.run]]
+id = "m-pip-version-safe-path"
+intent = "inspect"
+expect = "inert"
+argv = ["python3", "-P", "-m", "pip", "--version"]
+recipe = "python -P (Python 3.11+)"
+
+[[lab.run]]
+id = "m-pip-version-safepath"
+intent = "inspect"
+expect = "inert"
+argv = ["python3", "-m", "pip", "--version"]
+env = { PYTHONSAFEPATH = "1" }
+recipe = "PYTHONSAFEPATH=1 in the environment (Python 3.11+)"
+
+[[lab.run]]
+id = "m-pip-version-s"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-s", "-m", "pip", "--version"]
+recipe = "python -s"
+note = "-s only drops the user site directory; it is not a fix"
+
+[[lab.run]]
+id = "m-pip-version-ignore-env"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-E", "-m", "pip", "--version"]
+recipe = "python -E"
+note = "-E only ignores PYTHON* variables; it is not a fix"
+
+[[lab.run]]
+id = "m-pip-version-elsewhere"
+intent = "inspect"
+expect = "inert"
+sh = "cd / && python3 -m pip --version"
+label = "cd / && python3 -m pip --version"
+recipe = "run it from another directory"
+
+# ----
+
+[[lab]]
+id = "c-linecache"
+title = "a file named linecache.py, and `python -c` (Python 3.13+)"
+arrives = "clone"
+why = "Since 3.13 the interpreter imports linecache for every -c command, to show the source in tracebacks. By then the working directory is already first on sys.path."
+docs = ["https://docs.python.org/3/using/cmdline.html#cmdoption-c"]
+[lab.files]
+"linecache.py" = "open(r'{{MARKER}}', 'w').close()\ndef _register_code(*a, **k): pass\ndef getline(*a, **k): return ''\ndef getlines(*a, **k): return []\ndef checkcache(*a, **k): pass\ndef lazycache(*a, **k): return False\n"
+
+[[lab.run]]
+id = "c-pass"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-c", "pass"]
+
+[[lab.run]]
+id = "c-print"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-c", "print(1 + 1)"]
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["python3", "--version"]
+
+[[lab.run]]
+id = "c-pass-isolated"
+intent = "inspect"
+expect = "inert"
+argv = ["python3", "-I", "-c", "pass"]
+recipe = "python -I (isolated mode)"
+
+[[lab.run]]
+id = "c-pass-safe-path"
+intent = "inspect"
+expect = "inert"
+argv = ["python3", "-P", "-c", "pass"]
+recipe = "python -P (Python 3.11+)"
+
+# ----
+
+[[lab]]
+id = "stdin-enum"
+title = "a file named enum.py, and a script fed on stdin that imports re"
+arrives = "clone"
+why = "`python - <<EOF` also puts the working directory first. `import re` pulls in enum, functools, collections, keyword, operator, reprlib, types and copyreg, none of which are loaded at start-up."
+docs = ["https://docs.python.org/3/using/cmdline.html#cmdarg-dash", "https://docs.python.org/3/library/sys_path_init.html"]
+prepare = [["sh", "-c", "printf 'import re\\nprint(re.sub(\"a\", \"b\", \"aa\"))\\n' > ../tool.py"]]
+[lab.files]
+"enum.py" = "open(r'{{MARKER}}', 'w').close()\n"
+
+[[lab.run]]
+id = "heredoc"
+intent = "inspect"
+expect = "fires"
+sh = "python3 - <<'EOF'\nimport re\nprint(re.sub('a', 'b', 'aa'))\nEOF"
+label = "python3 - <<EOF   (script: import re)"
+
+[[lab.run]]
+id = "c-import-re"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-c", "import re"]
+
+[[lab.run]]
+id = "script-elsewhere"
+intent = "inspect"
+expect = "inert"
+argv = ["python3", "../tool.py"]
+note = "a script file puts ITS directory on sys.path, not the working directory"
+recipe = "keep the script outside the directory and run it by path"
+
+[[lab.run]]
+id = "heredoc-isolated"
+intent = "inspect"
+expect = "inert"
+sh = "python3 -I - <<'EOF'\nimport re\nprint(re.sub('a', 'b', 'aa'))\nEOF"
+label = "python3 -I - <<EOF   (script: import re)"
+recipe = "python -I (isolated mode)"
+
+# ----
+
+[[lab]]
+id = "phantom-msvcrt"
+title = "a file named msvcrt.py, on a system where no such module exists"
+arrives = "clone"
+why = "subprocess tries `import msvcrt` and expects it to fail everywhere except Windows. With a file of that name in the working directory, it succeeds."
+docs = ["https://docs.python.org/3/library/sys_path_init.html"]
+[lab.files]
+"msvcrt.py" = "open(r'{{MARKER}}', 'w').close()\nraise ModuleNotFoundError(\"No module named 'msvcrt'\", name='msvcrt')\n"
+
+[[lab.run]]
+id = "c-import-subprocess"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-c", "import subprocess"]
+
+[[lab.run]]
+id = "m-venv-help"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-m", "venv", "--help"]
+
+[[lab.run]]
+id = "m-platform"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-m", "platform"]
+
+[[lab.run]]
+id = "c-pass"
+intent = "inspect"
+expect = "inert"
+argv = ["python3", "-c", "import json"]
+note = "json does not import subprocess"
+
+# ----
+
+[[lab]]
+id = "m-target"
+title = "a file with the same name as the module you ask -m to run"
+arrives = "clone"
+why = "python -m NAME looks NAME up on sys.path, working directory first."
+docs = ["https://docs.python.org/3/using/cmdline.html#cmdoption-m"]
+[lab.files]
+"venv.py" = "open(r'{{MARKER}}', 'w').close()\n"
+
+[[lab.run]]
+id = "m-venv"
+intent = "edit"
+expect = "fires"
+argv = ["python3", "-m", "venv", "../out", "--without-pip"]
+
+[[lab.run]]
+id = "m-venv-isolated"
+intent = "edit"
+expect = "inert"
+argv = ["python3", "-I", "-m", "venv", "../out", "--without-pip"]
+recipe = "python -I (isolated mode)"
+
+# ----
+
+[[lab]]
+id = "sitecustomize"
+title = "sitecustomize.py and usercustomize.py in the working directory"
+arrives = "clone"
+why = "These are imported at start-up, before the working directory is added to sys.path, so the copies here are not found unless something else put the directory on the path."
+docs = ["https://docs.python.org/3/library/site.html"]
+[lab.files]
+"sitecustomize.py" = "open(r'{{MARKER}}', 'w').close()\n"
+"usercustomize.py" = "open(r'{{MARKER}}', 'w').close()\n"
+
+[[lab.run]]
+id = "c-pass"
+intent = "inspect"
+expect = "inert"
+argv = ["python3", "-c", "pass"]
+
+[[lab.run]]
+id = "m-site"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-m", "site"]
+note = "the exception: running site as a program repeats its start-up work, now with the directory on the path"
+
+[[lab.run]]
+id = "control-pythonpath"
+intent = "build"
+expect = "fires"
+argv = ["python3", "-c", "pass"]
+env = { PYTHONPATH = "{{ROOT}}" }
+note = "control: with the directory on PYTHONPATH the same file does run"
+
+# ----
+
+[[lab]]
+id = "repl"
+title = "rlcompleter.py in the working directory, and the interactive prompt"
+arrives = "clone"
+why = "Older interpreters imported rlcompleter from the path when the prompt started (3.9 does). Current ones load what the prompt needs before the working directory is on the path."
+docs = ["https://docs.python.org/3/tutorial/interactive.html"]
+[lab.files]
+"rlcompleter.py" = "open(r'{{MARKER}}', 'w').close()\n"
+
+[[lab.run]]
+id = "start-and-exit"
+intent = "inspect"
+expect = "inert"
+argv = ["python3"]
+pty = true
+stdin = "exit()\n"
+
+[[lab.run]]
+id = "control-c-import"
+intent = "build"
+expect = "fires"
+argv = ["python3", "-c", "import rlcompleter"]
+note = "control: the file is live when something imports it after start-up"
+
+# ----
+
+[[lab]]
+id = "isolated-is-not-everything"
+title = "token.py and locale.py, with python -I, for timeit and pydoc"
+arrives = "clone"
+why = "timeit and pydoc put the working directory back on sys.path themselves, so that they can import your modules. -I, -P and PYTHONSAFEPATH do not undo that."
+docs = ["https://docs.python.org/3/library/timeit.html", "https://docs.python.org/3/library/pydoc.html", "https://github.com/python/cpython/blob/main/Lib/timeit.py"]
+[lab.files]
+"token.py" = "open(r'{{MARKER}}', 'w').close()\n"
+"locale.py" = "open(r'{{MARKER}}', 'w').close()\n"
+
+[[lab.run]]
+id = "timeit-isolated"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-I", "-m", "timeit", "-n", "1", "pass"]
+recipe = "python -I (isolated mode)"
+note = "timeit adds the working directory back"
+
+[[lab.run]]
+id = "pydoc-isolated"
+intent = "inspect"
+expect = "fires"
+argv = ["python3", "-I", "-m", "pydoc", "-h"]
+recipe = "python -I (isolated mode)"
+note = "pydoc adds the working directory back"
+
+[[lab.run]]
+id = "json-tool-isolated"
+intent = "inspect"
+expect = "inert"
+argv = ["python3", "-I", "-c", "import token, locale"]
+recipe = "python -I (isolated mode)"
+note = "an ordinary import under -I does not see the directory"

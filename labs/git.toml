@@ -720,13 +720,13 @@ argv = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commi
 id = "embedded-bare"
 title = "a tracked sub-directory shaped like a bare repository"
 arrives = "clone"
-why = "Git recognises any directory holding HEAD, objects/ and refs/ as a repository and reads the config file beside them. Those are ordinary files, so they survive a clone."
+why = "Git recognises any directory holding HEAD, objects/ and refs/ as a repository and reads the config file beside them. Those are ordinary files, so they survive a clone. (Setup builds a real one-commit repository there; the lab then replaces its config.)"
 docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-safebareRepository"]
 cwd = "vendor/lib"
+setup = [
+  ["sh", "-c", "git init -q --bare -b main vendor/lib && cd vendor/lib && T=$(git hash-object -w -t tree /dev/null) && C=$(git -c user.name=t -c user.email=t@example.invalid commit-tree -m init $T) && git update-ref refs/heads/main $C && rm -rf hooks info description branches"],
+]
 [lab.files]
-"vendor/lib/HEAD" = "ref: refs/heads/main\n"
-"vendor/lib/objects/keep" = ""
-"vendor/lib/refs/keep" = ""
 "vendor/lib/config" = "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tworktree = .\n\tfsmonitor = {{CANARY}}\n"
 
 [[lab.run]]

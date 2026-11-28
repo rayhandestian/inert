@@ -1,0 +1,2955 @@
+{
+ "python": "3.12.13",
+ "executable": "/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12",
+ "candidate_names": 304,
+ "commands": [
+  {
+   "command": "python -c pass",
+   "guards": {
+    "(none)": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-s": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-E": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "command": "python -c 'import json'",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "json",
+      "re",
+      "enum",
+      "types",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-s": {
+     "shadowable": [
+      "json",
+      "re",
+      "enum",
+      "types",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-E": {
+     "shadowable": [
+      "json",
+      "re",
+      "enum",
+      "types",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "command": "python -c 'import re, json, subprocess, pathlib'",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "re",
+      "enum",
+      "types",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "json",
+      "subprocess",
+      "locale",
+      "signal",
+      "threading",
+      "_weakrefset",
+      "warnings",
+      "contextlib",
+      "msvcrt",
+      "selectors",
+      "pathlib",
+      "fnmatch",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress"
+     ],
+     "phantom": [
+      "msvcrt",
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-s": {
+     "shadowable": [
+      "re",
+      "enum",
+      "types",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "json",
+      "subprocess",
+      "locale",
+      "signal",
+      "threading",
+      "_weakrefset",
+      "warnings",
+      "contextlib",
+      "msvcrt",
+      "selectors",
+      "pathlib",
+      "fnmatch",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress"
+     ],
+     "phantom": [
+      "msvcrt",
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-E": {
+     "shadowable": [
+      "re",
+      "enum",
+      "types",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "json",
+      "subprocess",
+      "locale",
+      "signal",
+      "threading",
+      "_weakrefset",
+      "warnings",
+      "contextlib",
+      "msvcrt",
+      "selectors",
+      "pathlib",
+      "fnmatch",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress"
+     ],
+     "phantom": [
+      "msvcrt",
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "command": "python - <<EOF (script on stdin: import json, re)",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "json",
+      "re",
+      "enum",
+      "types",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-s": {
+     "shadowable": [
+      "json",
+      "re",
+      "enum",
+      "types",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-E": {
+     "shadowable": [
+      "json",
+      "re",
+      "enum",
+      "types",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "command": "python  (interactive, then exit)",
+   "guards": {
+    "(none)": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Python 3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n>>> exit()\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Python 3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n>>> exit()\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Python 3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n>>> exit()\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Python 3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n>>> exit()\n"
+    },
+    "-s": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Python 3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n>>> exit()\n"
+    },
+    "-E": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Python 3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n>>> exit()\n"
+    }
+   }
+  },
+  {
+   "command": "python -m pip --version",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "__future__"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "pip 26.1.2 from /root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/site-packages/pip (python 3.12)\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "pip 26.1.2 from /root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/site-packages/pip (python 3.12)\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "pip 26.1.2 from /root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/site-packages/pip (python 3.12)\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "pip 26.1.2 from /root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/site-packages/pip (python 3.12)\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "__future__"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "pip 26.1.2 from /root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/site-packages/pip (python 3.12)\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "__future__"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "pip 26.1.2 from /root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/site-packages/pip (python 3.12)\n"
+    }
+   }
+  },
+  {
+   "command": "python -m pip list",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "__future__"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Package Version\n------- -------\npip     26.1.2\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Package Version\n------- -------\npip     26.1.2\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Package Version\n------- -------\npip     26.1.2\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Package Version\n------- -------\npip     26.1.2\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "__future__"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Package Version\n------- -------\npip     26.1.2\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "__future__"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Package Version\n------- -------\npip     26.1.2\n"
+    }
+   }
+  },
+  {
+   "command": "python -m venv --help",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "logging",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "traceback",
+      "linecache",
+      "tokenize",
+      "token",
+      "textwrap",
+      "contextlib",
+      "weakref",
+      "_weakrefset",
+      "string",
+      "threading",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma",
+      "subprocess",
+      "locale",
+      "signal",
+      "msvcrt",
+      "selectors",
+      "sysconfig",
+      "shlex",
+      "argparse",
+      "gettext"
+     ],
+     "phantom": [
+      "msvcrt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ive prompt prefix for this\n                        environment.\n  --upgrade-deps        Upgrade core dependencies (pip) to the latest version\n                        in PyPI\n\nOnce an environment has been created, you may wish to activate it, e.g. by\nsourcing an activate script in its bin directory.\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ive prompt prefix for this\n                        environment.\n  --upgrade-deps        Upgrade core dependencies (pip) to the latest version\n                        in PyPI\n\nOnce an environment has been created, you may wish to activate it, e.g. by\nsourcing an activate script in its bin directory.\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ive prompt prefix for this\n                        environment.\n  --upgrade-deps        Upgrade core dependencies (pip) to the latest version\n                        in PyPI\n\nOnce an environment has been created, you may wish to activate it, e.g. by\nsourcing an activate script in its bin directory.\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ive prompt prefix for this\n                        environment.\n  --upgrade-deps        Upgrade core dependencies (pip) to the latest version\n                        in PyPI\n\nOnce an environment has been created, you may wish to activate it, e.g. by\nsourcing an activate script in its bin directory.\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "logging",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "traceback",
+      "linecache",
+      "tokenize",
+      "token",
+      "textwrap",
+      "contextlib",
+      "weakref",
+      "_weakrefset",
+      "string",
+      "threading",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma",
+      "subprocess",
+      "locale",
+      "signal",
+      "msvcrt",
+      "selectors",
+      "sysconfig",
+      "shlex",
+      "argparse",
+      "gettext"
+     ],
+     "phantom": [
+      "msvcrt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ive prompt prefix for this\n                        environment.\n  --upgrade-deps        Upgrade core dependencies (pip) to the latest version\n                        in PyPI\n\nOnce an environment has been created, you may wish to activate it, e.g. by\nsourcing an activate script in its bin directory.\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "logging",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "traceback",
+      "linecache",
+      "tokenize",
+      "token",
+      "textwrap",
+      "contextlib",
+      "weakref",
+      "_weakrefset",
+      "string",
+      "threading",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma",
+      "subprocess",
+      "locale",
+      "signal",
+      "msvcrt",
+      "selectors",
+      "sysconfig",
+      "shlex",
+      "argparse",
+      "gettext"
+     ],
+     "phantom": [
+      "msvcrt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ive prompt prefix for this\n                        environment.\n  --upgrade-deps        Upgrade core dependencies (pip) to the latest version\n                        in PyPI\n\nOnce an environment has been created, you may wish to activate it, e.g. by\nsourcing an activate script in its bin directory.\n"
+    }
+   }
+  },
+  {
+   "command": "python -m venv ../out --without-pip",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "logging",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "traceback",
+      "linecache",
+      "tokenize",
+      "token",
+      "textwrap",
+      "contextlib",
+      "weakref",
+      "_weakrefset",
+      "string",
+      "threading",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma",
+      "subprocess",
+      "locale",
+      "signal",
+      "msvcrt",
+      "selectors",
+      "sysconfig",
+      "shlex",
+      "argparse",
+      "gettext"
+     ],
+     "phantom": [
+      "msvcrt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "logging",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "traceback",
+      "linecache",
+      "tokenize",
+      "token",
+      "textwrap",
+      "contextlib",
+      "weakref",
+      "_weakrefset",
+      "string",
+      "threading",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma",
+      "subprocess",
+      "locale",
+      "signal",
+      "msvcrt",
+      "selectors",
+      "sysconfig",
+      "shlex",
+      "argparse",
+      "gettext"
+     ],
+     "phantom": [
+      "msvcrt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "logging",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "traceback",
+      "linecache",
+      "tokenize",
+      "token",
+      "textwrap",
+      "contextlib",
+      "weakref",
+      "_weakrefset",
+      "string",
+      "threading",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma",
+      "subprocess",
+      "locale",
+      "signal",
+      "msvcrt",
+      "selectors",
+      "sysconfig",
+      "shlex",
+      "argparse",
+      "gettext"
+     ],
+     "phantom": [
+      "msvcrt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ""
+    }
+   }
+  },
+  {
+   "command": "python -m json.tool data.json",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "argparse",
+      "gettext",
+      "pathlib",
+      "fnmatch",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress",
+      "locale",
+      "shutil",
+      "bz2",
+      "_compression",
+      "lzma"
+     ],
+     "phantom": [
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "{\n    \"a\": 1\n}\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "{\n    \"a\": 1\n}\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "{\n    \"a\": 1\n}\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "{\n    \"a\": 1\n}\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "argparse",
+      "gettext",
+      "pathlib",
+      "fnmatch",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress",
+      "locale",
+      "shutil",
+      "bz2",
+      "_compression",
+      "lzma"
+     ],
+     "phantom": [
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "{\n    \"a\": 1\n}\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "argparse",
+      "gettext",
+      "pathlib",
+      "fnmatch",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress",
+      "locale",
+      "shutil",
+      "bz2",
+      "_compression",
+      "lzma"
+     ],
+     "phantom": [
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "{\n    \"a\": 1\n}\n"
+    }
+   }
+  },
+  {
+   "command": "python -m http.server --help",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copy",
+      "weakref",
+      "_weakrefset",
+      "copyreg",
+      "datetime",
+      "email",
+      "re",
+      "random",
+      "bisect",
+      "socket",
+      "selectors",
+      "urllib",
+      "ipaddress",
+      "calendar",
+      "locale",
+      "base64",
+      "struct",
+      "string",
+      "quopri",
+      "html",
+      "ssl",
+      "mimetypes",
+      "_winapi",
+      "winreg",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma",
+      "socketserver",
+      "threading",
+      "argparse",
+      "gettext",
+      "contextlib",
+      "textwrap"
+     ],
+     "phantom": [
+      "_winapi",
+      "winreg"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "nd ADDRESS\n                        bind to this address (default: all interfaces)\n  -d DIRECTORY, --directory DIRECTORY\n                        serve this directory (default: current directory)\n  -p VERSION, --protocol VERSION\n                        conform to this HTTP version (default: HTTP/1.0)\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "nd ADDRESS\n                        bind to this address (default: all interfaces)\n  -d DIRECTORY, --directory DIRECTORY\n                        serve this directory (default: current directory)\n  -p VERSION, --protocol VERSION\n                        conform to this HTTP version (default: HTTP/1.0)\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "nd ADDRESS\n                        bind to this address (default: all interfaces)\n  -d DIRECTORY, --directory DIRECTORY\n                        serve this directory (default: current directory)\n  -p VERSION, --protocol VERSION\n                        conform to this HTTP version (default: HTTP/1.0)\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "nd ADDRESS\n                        bind to this address (default: all interfaces)\n  -d DIRECTORY, --directory DIRECTORY\n                        serve this directory (default: current directory)\n  -p VERSION, --protocol VERSION\n                        conform to this HTTP version (default: HTTP/1.0)\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copy",
+      "weakref",
+      "_weakrefset",
+      "copyreg",
+      "datetime",
+      "email",
+      "re",
+      "random",
+      "bisect",
+      "socket",
+      "selectors",
+      "urllib",
+      "ipaddress",
+      "calendar",
+      "locale",
+      "base64",
+      "struct",
+      "string",
+      "quopri",
+      "html",
+      "ssl",
+      "mimetypes",
+      "_winapi",
+      "winreg",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma",
+      "socketserver",
+      "threading",
+      "argparse",
+      "gettext",
+      "contextlib",
+      "textwrap"
+     ],
+     "phantom": [
+      "_winapi",
+      "winreg"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "nd ADDRESS\n                        bind to this address (default: all interfaces)\n  -d DIRECTORY, --directory DIRECTORY\n                        serve this directory (default: current directory)\n  -p VERSION, --protocol VERSION\n                        conform to this HTTP version (default: HTTP/1.0)\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copy",
+      "weakref",
+      "_weakrefset",
+      "copyreg",
+      "datetime",
+      "email",
+      "re",
+      "random",
+      "bisect",
+      "socket",
+      "selectors",
+      "urllib",
+      "ipaddress",
+      "calendar",
+      "locale",
+      "base64",
+      "struct",
+      "string",
+      "quopri",
+      "html",
+      "ssl",
+      "mimetypes",
+      "_winapi",
+      "winreg",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma",
+      "socketserver",
+      "threading",
+      "argparse",
+      "gettext",
+      "contextlib",
+      "textwrap"
+     ],
+     "phantom": [
+      "_winapi",
+      "winreg"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "nd ADDRESS\n                        bind to this address (default: all interfaces)\n  -d DIRECTORY, --directory DIRECTORY\n                        serve this directory (default: current directory)\n  -p VERSION, --protocol VERSION\n                        conform to this HTTP version (default: HTTP/1.0)\n"
+    }
+   }
+  },
+  {
+   "command": "python -m pytest --version",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types"
+     ],
+     "phantom": [],
+     "exit": 1,
+     "timed_out": false,
+     "tail": "/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12: No module named pytest\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 1,
+     "timed_out": false,
+     "tail": "/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12: No module named pytest\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 1,
+     "timed_out": false,
+     "tail": "/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12: No module named pytest\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 1,
+     "timed_out": false,
+     "tail": "/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12: No module named pytest\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types"
+     ],
+     "phantom": [],
+     "exit": 1,
+     "timed_out": false,
+     "tail": "/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12: No module named pytest\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types"
+     ],
+     "phantom": [],
+     "exit": 1,
+     "timed_out": false,
+     "tail": "/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12: No module named pytest\n"
+    }
+   }
+  },
+  {
+   "command": "python -m unittest --help",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "traceback",
+      "collections",
+      "keyword",
+      "operator",
+      "reprlib",
+      "linecache",
+      "functools",
+      "tokenize",
+      "re",
+      "enum",
+      "copyreg",
+      "token",
+      "textwrap",
+      "contextlib",
+      "difflib",
+      "heapq",
+      "pprint",
+      "dataclasses",
+      "copy",
+      "weakref",
+      "_weakrefset",
+      "inspect",
+      "ast",
+      "dis",
+      "opcode",
+      "fnmatch",
+      "argparse",
+      "gettext",
+      "signal",
+      "locale",
+      "shutil",
+      "bz2",
+      "_compression",
+      "lzma"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "          Pattern to match tests ('test*.py' default)\n  -t TOP, --top-level-directory TOP\n                        Top level directory of project (defaults to start\n                        directory)\n\nFor test discovery all test modules must be importable from the top level\ndirectory of the project.\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "          Pattern to match tests ('test*.py' default)\n  -t TOP, --top-level-directory TOP\n                        Top level directory of project (defaults to start\n                        directory)\n\nFor test discovery all test modules must be importable from the top level\ndirectory of the project.\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "          Pattern to match tests ('test*.py' default)\n  -t TOP, --top-level-directory TOP\n                        Top level directory of project (defaults to start\n                        directory)\n\nFor test discovery all test modules must be importable from the top level\ndirectory of the project.\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "          Pattern to match tests ('test*.py' default)\n  -t TOP, --top-level-directory TOP\n                        Top level directory of project (defaults to start\n                        directory)\n\nFor test discovery all test modules must be importable from the top level\ndirectory of the project.\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "traceback",
+      "collections",
+      "keyword",
+      "operator",
+      "reprlib",
+      "linecache",
+      "functools",
+      "tokenize",
+      "re",
+      "enum",
+      "copyreg",
+      "token",
+      "textwrap",
+      "contextlib",
+      "difflib",
+      "heapq",
+      "pprint",
+      "dataclasses",
+      "copy",
+      "weakref",
+      "_weakrefset",
+      "inspect",
+      "ast",
+      "dis",
+      "opcode",
+      "fnmatch",
+      "argparse",
+      "gettext",
+      "signal",
+      "locale",
+      "shutil",
+      "bz2",
+      "_compression",
+      "lzma"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "          Pattern to match tests ('test*.py' default)\n  -t TOP, --top-level-directory TOP\n                        Top level directory of project (defaults to start\n                        directory)\n\nFor test discovery all test modules must be importable from the top level\ndirectory of the project.\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "traceback",
+      "collections",
+      "keyword",
+      "operator",
+      "reprlib",
+      "linecache",
+      "functools",
+      "tokenize",
+      "re",
+      "enum",
+      "copyreg",
+      "token",
+      "textwrap",
+      "contextlib",
+      "difflib",
+      "heapq",
+      "pprint",
+      "dataclasses",
+      "copy",
+      "weakref",
+      "_weakrefset",
+      "inspect",
+      "ast",
+      "dis",
+      "opcode",
+      "fnmatch",
+      "argparse",
+      "gettext",
+      "signal",
+      "locale",
+      "shutil",
+      "bz2",
+      "_compression",
+      "lzma"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "          Pattern to match tests ('test*.py' default)\n  -t TOP, --top-level-directory TOP\n                        Top level directory of project (defaults to start\n                        directory)\n\nFor test discovery all test modules must be importable from the top level\ndirectory of the project.\n"
+    }
+   }
+  },
+  {
+   "command": "python -m timeit -n 1 pass",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "getopt",
+      "gettext",
+      "operator",
+      "re",
+      "enum",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "1 loop, best of 5: 71 nsec per loop\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "1 loop, best of 5: 85 nsec per loop\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "1 loop, best of 5: 68 nsec per loop\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [
+      "linecache",
+      "tokenize",
+      "token"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": ":0: UserWarning: The test results are likely unreliable. The worst time (235 nsec) was more than four times slower than the best time (52 nsec).\n1 loop, best of 5: 52 nsec per loop\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "getopt",
+      "gettext",
+      "operator",
+      "re",
+      "enum",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "1 loop, best of 5: 86 nsec per loop\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "getopt",
+      "gettext",
+      "operator",
+      "re",
+      "enum",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "1 loop, best of 5: 61 nsec per loop\n"
+    }
+   }
+  },
+  {
+   "command": "python -m pydoc -h",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "ast",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "contextlib",
+      "__future__",
+      "inspect",
+      "dis",
+      "opcode",
+      "linecache",
+      "tokenize",
+      "token",
+      "weakref",
+      "_weakrefset",
+      "pkgutil",
+      "typing",
+      "platform",
+      "_wmi",
+      "sysconfig",
+      "threading",
+      "urllib",
+      "ipaddress",
+      "traceback",
+      "textwrap",
+      "getopt",
+      "gettext",
+      "locale"
+     ],
+     "phantom": [
+      "_wmi"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ption can be used in\n    combination with -n and/or -p.\n\npydoc -w <name> ...\n    Write out the HTML documentation for a module to a file in the current\n    directory.  If <name> contains a '/', it is treated as a filename; if\n    it names a directory, documentation is written for all the contents.\n\n"
+    },
+    "-I": {
+     "shadowable": [
+      "locale"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ption can be used in\n    combination with -n and/or -p.\n\npydoc -w <name> ...\n    Write out the HTML documentation for a module to a file in the current\n    directory.  If <name> contains a '/', it is treated as a filename; if\n    it names a directory, documentation is written for all the contents.\n\n"
+    },
+    "-P": {
+     "shadowable": [
+      "locale"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ption can be used in\n    combination with -n and/or -p.\n\npydoc -w <name> ...\n    Write out the HTML documentation for a module to a file in the current\n    directory.  If <name> contains a '/', it is treated as a filename; if\n    it names a directory, documentation is written for all the contents.\n\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [
+      "locale"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ption can be used in\n    combination with -n and/or -p.\n\npydoc -w <name> ...\n    Write out the HTML documentation for a module to a file in the current\n    directory.  If <name> contains a '/', it is treated as a filename; if\n    it names a directory, documentation is written for all the contents.\n\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "ast",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "contextlib",
+      "__future__",
+      "inspect",
+      "dis",
+      "opcode",
+      "linecache",
+      "tokenize",
+      "token",
+      "weakref",
+      "_weakrefset",
+      "pkgutil",
+      "typing",
+      "platform",
+      "_wmi",
+      "sysconfig",
+      "threading",
+      "urllib",
+      "ipaddress",
+      "traceback",
+      "textwrap",
+      "getopt",
+      "gettext",
+      "locale"
+     ],
+     "phantom": [
+      "_wmi"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ption can be used in\n    combination with -n and/or -p.\n\npydoc -w <name> ...\n    Write out the HTML documentation for a module to a file in the current\n    directory.  If <name> contains a '/', it is treated as a filename; if\n    it names a directory, documentation is written for all the contents.\n\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "ast",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "contextlib",
+      "__future__",
+      "inspect",
+      "dis",
+      "opcode",
+      "linecache",
+      "tokenize",
+      "token",
+      "weakref",
+      "_weakrefset",
+      "pkgutil",
+      "typing",
+      "platform",
+      "_wmi",
+      "sysconfig",
+      "threading",
+      "urllib",
+      "ipaddress",
+      "traceback",
+      "textwrap",
+      "getopt",
+      "gettext",
+      "locale"
+     ],
+     "phantom": [
+      "_wmi"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ption can be used in\n    combination with -n and/or -p.\n\npydoc -w <name> ...\n    Write out the HTML documentation for a module to a file in the current\n    directory.  If <name> contains a '/', it is treated as a filename; if\n    it names a directory, documentation is written for all the contents.\n\n"
+    }
+   }
+  },
+  {
+   "command": "python -m site",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ite-packages',\n    '/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/site-packages',\n]\nUSER_BASE: '<stage>/home/.local' (doesn't exist)\nUSER_SITE: '<stage>/home/.local/lib/python3.12/site-packages' (doesn't exist)\nENABLE_USER_SITE: True\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "te-packages',\n    '/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/site-packages',\n]\nUSER_BASE: '<stage>/home/.local' (doesn't exist)\nUSER_SITE: '<stage>/home/.local/lib/python3.12/site-packages' (doesn't exist)\nENABLE_USER_SITE: False\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ite-packages',\n    '/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/site-packages',\n]\nUSER_BASE: '<stage>/home/.local' (doesn't exist)\nUSER_SITE: '<stage>/home/.local/lib/python3.12/site-packages' (doesn't exist)\nENABLE_USER_SITE: True\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ite-packages',\n    '/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/site-packages',\n]\nUSER_BASE: '<stage>/home/.local' (doesn't exist)\nUSER_SITE: '<stage>/home/.local/lib/python3.12/site-packages' (doesn't exist)\nENABLE_USER_SITE: True\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "te-packages',\n    '/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/site-packages',\n]\nUSER_BASE: '<stage>/home/.local' (doesn't exist)\nUSER_SITE: '<stage>/home/.local/lib/python3.12/site-packages' (doesn't exist)\nENABLE_USER_SITE: False\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "ite-packages',\n    '/root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/site-packages',\n]\nUSER_BASE: '<stage>/home/.local' (doesn't exist)\nUSER_SITE: '<stage>/home/.local/lib/python3.12/site-packages' (doesn't exist)\nENABLE_USER_SITE: True\n"
+    }
+   }
+  },
+  {
+   "command": "python -m sysconfig",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "threading",
+      "functools",
+      "collections",
+      "keyword",
+      "operator",
+      "reprlib",
+      "_weakrefset"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "3-linux-x86_64-gnu/bin\"\n\tpy_version = \"3.12.13\"\n\tpy_version_nodot = \"312\"\n\tpy_version_nodot_plat = \"\"\n\tpy_version_short = \"3.12\"\n\tsrcdir = \"/root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/config-3.12-x86_64-linux-gnu\"\n\tuserbase = \"<stage>/home/.local\"\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "3-linux-x86_64-gnu/bin\"\n\tpy_version = \"3.12.13\"\n\tpy_version_nodot = \"312\"\n\tpy_version_nodot_plat = \"\"\n\tpy_version_short = \"3.12\"\n\tsrcdir = \"/root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/config-3.12-x86_64-linux-gnu\"\n\tuserbase = \"<stage>/home/.local\"\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "3-linux-x86_64-gnu/bin\"\n\tpy_version = \"3.12.13\"\n\tpy_version_nodot = \"312\"\n\tpy_version_nodot_plat = \"\"\n\tpy_version_short = \"3.12\"\n\tsrcdir = \"/root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/config-3.12-x86_64-linux-gnu\"\n\tuserbase = \"<stage>/home/.local\"\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "3-linux-x86_64-gnu/bin\"\n\tpy_version = \"3.12.13\"\n\tpy_version_nodot = \"312\"\n\tpy_version_nodot_plat = \"\"\n\tpy_version_short = \"3.12\"\n\tsrcdir = \"/root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/config-3.12-x86_64-linux-gnu\"\n\tuserbase = \"<stage>/home/.local\"\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "threading",
+      "functools",
+      "collections",
+      "keyword",
+      "operator",
+      "reprlib",
+      "_weakrefset"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "3-linux-x86_64-gnu/bin\"\n\tpy_version = \"3.12.13\"\n\tpy_version_nodot = \"312\"\n\tpy_version_nodot_plat = \"\"\n\tpy_version_short = \"3.12\"\n\tsrcdir = \"/root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/config-3.12-x86_64-linux-gnu\"\n\tuserbase = \"<stage>/home/.local\"\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "threading",
+      "functools",
+      "collections",
+      "keyword",
+      "operator",
+      "reprlib",
+      "_weakrefset"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "3-linux-x86_64-gnu/bin\"\n\tpy_version = \"3.12.13\"\n\tpy_version_nodot = \"312\"\n\tpy_version_nodot_plat = \"\"\n\tpy_version_short = \"3.12\"\n\tsrcdir = \"/root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/config-3.12-x86_64-linux-gnu\"\n\tuserbase = \"<stage>/home/.local\"\n"
+    }
+   }
+  },
+  {
+   "command": "python -m platform",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "collections",
+      "keyword",
+      "operator",
+      "reprlib",
+      "re",
+      "enum",
+      "functools",
+      "copyreg",
+      "_wmi",
+      "subprocess",
+      "locale",
+      "signal",
+      "threading",
+      "_weakrefset",
+      "contextlib",
+      "msvcrt",
+      "selectors"
+     ],
+     "phantom": [
+      "_wmi",
+      "msvcrt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "collections",
+      "keyword",
+      "operator",
+      "reprlib",
+      "re",
+      "enum",
+      "functools",
+      "copyreg",
+      "_wmi",
+      "subprocess",
+      "locale",
+      "signal",
+      "threading",
+      "_weakrefset",
+      "contextlib",
+      "msvcrt",
+      "selectors"
+     ],
+     "phantom": [
+      "_wmi",
+      "msvcrt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "collections",
+      "keyword",
+      "operator",
+      "reprlib",
+      "re",
+      "enum",
+      "functools",
+      "copyreg",
+      "_wmi",
+      "subprocess",
+      "locale",
+      "signal",
+      "threading",
+      "_weakrefset",
+      "contextlib",
+      "msvcrt",
+      "selectors"
+     ],
+     "phantom": [
+      "_wmi",
+      "msvcrt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39\n"
+    }
+   }
+  },
+  {
+   "command": "python -m calendar",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "datetime",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "locale",
+      "re",
+      "copyreg",
+      "argparse",
+      "gettext",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": " 9 10 11       2  3  4  5  6  7  8       7  8  9 10 11 12 13\n12 13 14 15 16 17 18       9 10 11 12 13 14 15      14 15 16 17 18 19 20\n19 20 21 22 23 24 25      16 17 18 19 20 21 22      21 22 23 24 25 26 27\n26 27 28 29 30 31         23 24 25 26 27 28 29      28 29 30 31\n                          30\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": " 9 10 11       2  3  4  5  6  7  8       7  8  9 10 11 12 13\n12 13 14 15 16 17 18       9 10 11 12 13 14 15      14 15 16 17 18 19 20\n19 20 21 22 23 24 25      16 17 18 19 20 21 22      21 22 23 24 25 26 27\n26 27 28 29 30 31         23 24 25 26 27 28 29      28 29 30 31\n                          30\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": " 9 10 11       2  3  4  5  6  7  8       7  8  9 10 11 12 13\n12 13 14 15 16 17 18       9 10 11 12 13 14 15      14 15 16 17 18 19 20\n19 20 21 22 23 24 25      16 17 18 19 20 21 22      21 22 23 24 25 26 27\n26 27 28 29 30 31         23 24 25 26 27 28 29      28 29 30 31\n                          30\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": " 9 10 11       2  3  4  5  6  7  8       7  8  9 10 11 12 13\n12 13 14 15 16 17 18       9 10 11 12 13 14 15      14 15 16 17 18 19 20\n19 20 21 22 23 24 25      16 17 18 19 20 21 22      21 22 23 24 25 26 27\n26 27 28 29 30 31         23 24 25 26 27 28 29      28 29 30 31\n                          30\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "datetime",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "locale",
+      "re",
+      "copyreg",
+      "argparse",
+      "gettext",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": " 9 10 11       2  3  4  5  6  7  8       7  8  9 10 11 12 13\n12 13 14 15 16 17 18       9 10 11 12 13 14 15      14 15 16 17 18 19 20\n19 20 21 22 23 24 25      16 17 18 19 20 21 22      21 22 23 24 25 26 27\n26 27 28 29 30 31         23 24 25 26 27 28 29      28 29 30 31\n                          30\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "datetime",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "locale",
+      "re",
+      "copyreg",
+      "argparse",
+      "gettext",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": " 9 10 11       2  3  4  5  6  7  8       7  8  9 10 11 12 13\n12 13 14 15 16 17 18       9 10 11 12 13 14 15      14 15 16 17 18 19 20\n19 20 21 22 23 24 25      16 17 18 19 20 21 22      21 22 23 24 25 26 27\n26 27 28 29 30 31         23 24 25 26 27 28 29      28 29 30 31\n                          30\n"
+    }
+   }
+  },
+  {
+   "command": "python -m base64 -h",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "struct",
+      "getopt",
+      "gettext"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "usage: /root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/base64.py [-h|-d|-e|-u] [file|-]\n        -h: print this help message and exit\n        -d, -u: decode\n        -e: encode (default)\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "usage: /root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/base64.py [-h|-d|-e|-u] [file|-]\n        -h: print this help message and exit\n        -d, -u: decode\n        -e: encode (default)\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "usage: /root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/base64.py [-h|-d|-e|-u] [file|-]\n        -h: print this help message and exit\n        -d, -u: decode\n        -e: encode (default)\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "usage: /root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/base64.py [-h|-d|-e|-u] [file|-]\n        -h: print this help message and exit\n        -d, -u: decode\n        -e: encode (default)\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "struct",
+      "getopt",
+      "gettext"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "usage: /root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/base64.py [-h|-d|-e|-u] [file|-]\n        -h: print this help message and exit\n        -d, -u: decode\n        -e: encode (default)\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "struct",
+      "getopt",
+      "gettext"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "usage: /root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/base64.py [-h|-d|-e|-u] [file|-]\n        -h: print this help message and exit\n        -d, -u: decode\n        -e: encode (default)\n"
+    }
+   }
+  },
+  {
+   "command": "python -m zipfile -l a.zip",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "shutil",
+      "fnmatch",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "bz2",
+      "_compression",
+      "lzma",
+      "struct",
+      "threading",
+      "_weakrefset",
+      "contextlib",
+      "pathlib",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress",
+      "argparse",
+      "gettext",
+      "locale"
+     ],
+     "phantom": [
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "File Name                                             Modified             Size\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "File Name                                             Modified             Size\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "File Name                                             Modified             Size\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "File Name                                             Modified             Size\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "shutil",
+      "fnmatch",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "bz2",
+      "_compression",
+      "lzma",
+      "struct",
+      "threading",
+      "_weakrefset",
+      "contextlib",
+      "pathlib",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress",
+      "argparse",
+      "gettext",
+      "locale"
+     ],
+     "phantom": [
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "File Name                                             Modified             Size\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "shutil",
+      "fnmatch",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "bz2",
+      "_compression",
+      "lzma",
+      "struct",
+      "threading",
+      "_weakrefset",
+      "contextlib",
+      "pathlib",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress",
+      "argparse",
+      "gettext",
+      "locale"
+     ],
+     "phantom": [
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "File Name                                             Modified             Size\n"
+    }
+   }
+  },
+  {
+   "command": "python -m tarfile -l a.tar",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "shutil",
+      "fnmatch",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "bz2",
+      "_compression",
+      "lzma",
+      "struct",
+      "copy",
+      "weakref",
+      "_weakrefset",
+      "argparse",
+      "gettext",
+      "locale",
+      "gzip"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "./ \n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "./ \n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "./ \n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "./ \n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "shutil",
+      "fnmatch",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "bz2",
+      "_compression",
+      "lzma",
+      "struct",
+      "copy",
+      "weakref",
+      "_weakrefset",
+      "argparse",
+      "gettext",
+      "locale",
+      "gzip"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "./ \n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "shutil",
+      "fnmatch",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "bz2",
+      "_compression",
+      "lzma",
+      "struct",
+      "copy",
+      "weakref",
+      "_weakrefset",
+      "argparse",
+      "gettext",
+      "locale",
+      "gzip"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "./ \n"
+    }
+   }
+  },
+  {
+   "command": "python -m compileall -h",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "py_compile",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "traceback",
+      "linecache",
+      "tokenize",
+      "re",
+      "copyreg",
+      "token",
+      "textwrap",
+      "contextlib",
+      "struct",
+      "filecmp",
+      "pathlib",
+      "fnmatch",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress",
+      "argparse",
+      "gettext",
+      "locale",
+      "shutil",
+      "bz2",
+      "_compression",
+      "lzma"
+     ],
+     "phantom": [
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "zation levels to run compilation with. Default\n                        is -1 which uses the optimization level of the Python\n                        interpreter itself (see -O).\n  -e DIR                Ignore symlinks pointing outsite of the DIR\n  --hardlink-dupes      Hardlink duplicated pyc files\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "zation levels to run compilation with. Default\n                        is -1 which uses the optimization level of the Python\n                        interpreter itself (see -O).\n  -e DIR                Ignore symlinks pointing outsite of the DIR\n  --hardlink-dupes      Hardlink duplicated pyc files\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "zation levels to run compilation with. Default\n                        is -1 which uses the optimization level of the Python\n                        interpreter itself (see -O).\n  -e DIR                Ignore symlinks pointing outsite of the DIR\n  --hardlink-dupes      Hardlink duplicated pyc files\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "zation levels to run compilation with. Default\n                        is -1 which uses the optimization level of the Python\n                        interpreter itself (see -O).\n  -e DIR                Ignore symlinks pointing outsite of the DIR\n  --hardlink-dupes      Hardlink duplicated pyc files\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "py_compile",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "traceback",
+      "linecache",
+      "tokenize",
+      "re",
+      "copyreg",
+      "token",
+      "textwrap",
+      "contextlib",
+      "struct",
+      "filecmp",
+      "pathlib",
+      "fnmatch",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress",
+      "argparse",
+      "gettext",
+      "locale",
+      "shutil",
+      "bz2",
+      "_compression",
+      "lzma"
+     ],
+     "phantom": [
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "zation levels to run compilation with. Default\n                        is -1 which uses the optimization level of the Python\n                        interpreter itself (see -O).\n  -e DIR                Ignore symlinks pointing outsite of the DIR\n  --hardlink-dupes      Hardlink duplicated pyc files\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "py_compile",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "traceback",
+      "linecache",
+      "tokenize",
+      "re",
+      "copyreg",
+      "token",
+      "textwrap",
+      "contextlib",
+      "struct",
+      "filecmp",
+      "pathlib",
+      "fnmatch",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress",
+      "argparse",
+      "gettext",
+      "locale",
+      "shutil",
+      "bz2",
+      "_compression",
+      "lzma"
+     ],
+     "phantom": [
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "zation levels to run compilation with. Default\n                        is -1 which uses the optimization level of the Python\n                        interpreter itself (see -O).\n  -e DIR                Ignore symlinks pointing outsite of the DIR\n  --hardlink-dupes      Hardlink duplicated pyc files\n"
+    }
+   }
+  },
+  {
+   "command": "python -m pdb -h",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "cmd",
+      "string",
+      "bdb",
+      "fnmatch",
+      "contextlib",
+      "inspect",
+      "ast",
+      "dis",
+      "opcode",
+      "linecache",
+      "tokenize",
+      "token",
+      "weakref",
+      "_weakrefset",
+      "code",
+      "traceback",
+      "textwrap",
+      "codeop",
+      "__future__",
+      "glob",
+      "pprint",
+      "dataclasses",
+      "copy",
+      "signal",
+      "typing",
+      "getopt",
+      "gettext"
+     ],
+     "phantom": [],
+     "exit": 2,
+     "timed_out": false,
+     "tail": "les in your home directory\nand in the current directory, if they exist.  Commands supplied with\n-c are executed after commands from .pdbrc files.\n\nTo let the script run until an exception occurs, use \"-c continue\".\nTo let the script run up to a given line X in the debugged file, use\n\"-c 'until X'\".\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 2,
+     "timed_out": false,
+     "tail": "les in your home directory\nand in the current directory, if they exist.  Commands supplied with\n-c are executed after commands from .pdbrc files.\n\nTo let the script run until an exception occurs, use \"-c continue\".\nTo let the script run up to a given line X in the debugged file, use\n\"-c 'until X'\".\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 2,
+     "timed_out": false,
+     "tail": "les in your home directory\nand in the current directory, if they exist.  Commands supplied with\n-c are executed after commands from .pdbrc files.\n\nTo let the script run until an exception occurs, use \"-c continue\".\nTo let the script run up to a given line X in the debugged file, use\n\"-c 'until X'\".\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 2,
+     "timed_out": false,
+     "tail": "les in your home directory\nand in the current directory, if they exist.  Commands supplied with\n-c are executed after commands from .pdbrc files.\n\nTo let the script run until an exception occurs, use \"-c continue\".\nTo let the script run up to a given line X in the debugged file, use\n\"-c 'until X'\".\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "cmd",
+      "string",
+      "bdb",
+      "fnmatch",
+      "contextlib",
+      "inspect",
+      "ast",
+      "dis",
+      "opcode",
+      "linecache",
+      "tokenize",
+      "token",
+      "weakref",
+      "_weakrefset",
+      "code",
+      "traceback",
+      "textwrap",
+      "codeop",
+      "__future__",
+      "glob",
+      "pprint",
+      "dataclasses",
+      "copy",
+      "signal",
+      "typing",
+      "getopt",
+      "gettext"
+     ],
+     "phantom": [],
+     "exit": 2,
+     "timed_out": false,
+     "tail": "les in your home directory\nand in the current directory, if they exist.  Commands supplied with\n-c are executed after commands from .pdbrc files.\n\nTo let the script run until an exception occurs, use \"-c continue\".\nTo let the script run up to a given line X in the debugged file, use\n\"-c 'until X'\".\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "re",
+      "enum",
+      "operator",
+      "functools",
+      "collections",
+      "keyword",
+      "reprlib",
+      "copyreg",
+      "cmd",
+      "string",
+      "bdb",
+      "fnmatch",
+      "contextlib",
+      "inspect",
+      "ast",
+      "dis",
+      "opcode",
+      "linecache",
+      "tokenize",
+      "token",
+      "weakref",
+      "_weakrefset",
+      "code",
+      "traceback",
+      "textwrap",
+      "codeop",
+      "__future__",
+      "glob",
+      "pprint",
+      "dataclasses",
+      "copy",
+      "signal",
+      "typing",
+      "getopt",
+      "gettext"
+     ],
+     "phantom": [],
+     "exit": 2,
+     "timed_out": false,
+     "tail": "les in your home directory\nand in the current directory, if they exist.  Commands supplied with\n-c are executed after commands from .pdbrc files.\n\nTo let the script run until an exception occurs, use \"-c continue\".\nTo let the script run up to a given line X in the debugged file, use\n\"-c 'until X'\".\n"
+    }
+   }
+  },
+  {
+   "command": "python -m ensurepip --version",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "collections",
+      "keyword",
+      "operator",
+      "reprlib",
+      "subprocess",
+      "locale",
+      "re",
+      "enum",
+      "functools",
+      "copyreg",
+      "signal",
+      "threading",
+      "_weakrefset",
+      "contextlib",
+      "msvcrt",
+      "selectors",
+      "sysconfig",
+      "tempfile",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma",
+      "random",
+      "bisect",
+      "weakref",
+      "pathlib",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress",
+      "inspect",
+      "ast",
+      "dis",
+      "opcode",
+      "linecache",
+      "tokenize",
+      "token",
+      "typing",
+      "argparse",
+      "gettext",
+      "textwrap"
+     ],
+     "phantom": [
+      "msvcrt",
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "pip 25.0.1\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "pip 25.0.1\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "pip 25.0.1\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "pip 25.0.1\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "collections",
+      "keyword",
+      "operator",
+      "reprlib",
+      "subprocess",
+      "locale",
+      "re",
+      "enum",
+      "functools",
+      "copyreg",
+      "signal",
+      "threading",
+      "_weakrefset",
+      "contextlib",
+      "msvcrt",
+      "selectors",
+      "sysconfig",
+      "tempfile",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma",
+      "random",
+      "bisect",
+      "weakref",
+      "pathlib",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress",
+      "inspect",
+      "ast",
+      "dis",
+      "opcode",
+      "linecache",
+      "tokenize",
+      "token",
+      "typing",
+      "argparse",
+      "gettext",
+      "textwrap"
+     ],
+     "phantom": [
+      "msvcrt",
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "pip 25.0.1\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types",
+      "collections",
+      "keyword",
+      "operator",
+      "reprlib",
+      "subprocess",
+      "locale",
+      "re",
+      "enum",
+      "functools",
+      "copyreg",
+      "signal",
+      "threading",
+      "_weakrefset",
+      "contextlib",
+      "msvcrt",
+      "selectors",
+      "sysconfig",
+      "tempfile",
+      "shutil",
+      "fnmatch",
+      "bz2",
+      "_compression",
+      "lzma",
+      "random",
+      "bisect",
+      "weakref",
+      "pathlib",
+      "_winapi",
+      "nt",
+      "urllib",
+      "ipaddress",
+      "inspect",
+      "ast",
+      "dis",
+      "opcode",
+      "linecache",
+      "tokenize",
+      "token",
+      "typing",
+      "argparse",
+      "gettext",
+      "textwrap"
+     ],
+     "phantom": [
+      "msvcrt",
+      "_winapi",
+      "nt"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "pip 25.0.1\n"
+    }
+   }
+  },
+  {
+   "command": "python -m this",
+   "guards": {
+    "(none)": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "vious at first unless you're Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it's a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let's do more of those!\n"
+    },
+    "-I": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "vious at first unless you're Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it's a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let's do more of those!\n"
+    },
+    "-P": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "vious at first unless you're Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it's a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let's do more of those!\n"
+    },
+    "PYTHONSAFEPATH=1": {
+     "shadowable": [],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "vious at first unless you're Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it's a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let's do more of those!\n"
+    },
+    "-s": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "vious at first unless you're Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it's a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let's do more of those!\n"
+    },
+    "-E": {
+     "shadowable": [
+      "importlib",
+      "warnings",
+      "types"
+     ],
+     "phantom": [],
+     "exit": 0,
+     "timed_out": false,
+     "tail": "vious at first unless you're Dutch.\nNow is better than never.\nAlthough never is often better than *right* now.\nIf the implementation is hard to explain, it's a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea -- let's do more of those!\n"
+    }
+   }
+  }
+ ]
+}

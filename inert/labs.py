@@ -14,6 +14,7 @@ import os
 import re
 import shutil
 import signal
+import stat
 import subprocess
 import threading
 import time
@@ -227,32 +228,39 @@ def _run_plain(cmd, cwd, env, stdin, timeout, linger=0.0):
 
 
 def _run_pty(cmd, cwd, env, stdin, timeout):
-    """Run with a pseudo-terminal on stdin/stdout/stderr, typing ``stdin`` into it."""
+    """Run on a pseudo-terminal and type ``stdin`` into it.
+
+    ``stdin`` is typed one line at a time. Each line is sent only once the
+    program has been quiet for a moment, as a person would wait for a prompt.
+    A line gets Enter appended unless it ends in a control character: "make \t\t"
+    presses Tab twice and waits, "\x03" is a bare Ctrl-C.
+    """
     import pty
     import select
     master, slave = pty.openpty()
     try:
         proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdin=slave, stdout=slave, stderr=slave,
                                 start_new_session=True, close_fds=True)
-    except FileNotFoundError as e:
+    except (FileNotFoundError, PermissionError) as e:
         os.close(master)
         os.close(slave)
         return 127, str(e), False
     os.close(slave)
+    chunks = [c for c in (stdin or "").split("\n")]
+    if chunks and chunks[-1] == "":
+        chunks.pop()
     out = b""
-    pending = (stdin or "").encode()
-    deadline = time.time() + timeout
-    sent_at = time.time() + 0.4          # let the program print its prompt first
+    start = last_output = time.time()
+    deadline = start + timeout
     timed_out = False
+    QUIET, FIRST, PATIENCE = 0.4, 0.5, 6.0
+    waiting_since = start
     while True:
-        if time.time() > deadline:
+        now = time.time()
+        if now > deadline:
             timed_out = True
-            try:
-                os.killpg(proc.pid, 9)
-            except OSError:
-                pass
             break
-        r, _, _ = select.select([master], [], [], 0.1)
+        r, _, _ = select.select([master], [], [], 0.05)
         if r:
             try:
                 chunk = os.read(master, 65536)
@@ -261,23 +269,46 @@ def _run_pty(cmd, cwd, env, stdin, timeout):
             if not chunk:
                 break
             out += chunk
-        elif proc.poll() is not None:
+            last_output = time.time()
+            continue
+        if proc.poll() is not None:
             break
-        if pending and time.time() >= sent_at:
-            line, _, pending = pending.partition(b"\n")
+        now = time.time()
+        quiet = now - last_output >= QUIET and now - start >= FIRST
+        if chunks and (quiet or now - waiting_since >= PATIENCE):
+            text = chunks.pop(0)
+            if not text or ord(text[-1]) >= 32:
+                text += "\n"
             try:
-                os.write(master, line + b"\n")
+                os.write(master, text.encode())
             except OSError:
-                pending = b""
-            sent_at = time.time() + 0.3
-    try:
-        proc.wait(timeout=2)
-    except subprocess.TimeoutExpired:
-        proc.kill()
-        proc.wait()
+                chunks = []
+            last_output = waiting_since = time.time()
     _reap(proc.pid)
+    try:
+        proc.wait(timeout=3)
+    except subprocess.TimeoutExpired:
+        pass
     os.close(master)
-    return proc.returncode, out.decode("utf-8", "replace").replace("\r\n", "\n"), timed_out
+    return (None if timed_out else proc.returncode), out.decode("utf-8", "replace").replace("\r\n", "\n"), timed_out
+
+
+def _is_char_device(path: str) -> bool:
+    try:
+        return stat.S_ISCHR(os.stat(path).st_mode)
+    except OSError:
+        return False
+
+
+def _restore_devnull() -> None:
+    """A command run as root can replace /dev/null with a file. Put it back."""
+    try:
+        if os.path.lexists("/dev/null"):
+            os.remove("/dev/null")
+        os.mknod("/dev/null", 0o666 | stat.S_IFCHR, os.makedev(1, 3))
+        os.chmod("/dev/null", 0o666)
+    except OSError:
+        pass
 
 
 def _plant(stage: Stage, build: str, cwd: str, files: dict, fixture: str | None = None) -> None:
@@ -439,6 +470,12 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
                                                   run.get("linger", LINGER))
             secs = round(time.time() - t0, 2)
             time.sleep(0.05)   # a detached child may still be writing the log
+            if not _is_char_device("/dev/null"):
+                _restore_devnull()
+                rr.update(status="error", error="the command replaced or removed /dev/null (restored). "
+                                                "Do not point a tool that rewrites its config at /dev/null.")
+                result["runs"].append(rr)
+                continue
             verdict = "fires" if stage.fired() else "inert"
             expect = run.get("expect")
             rr.update(verdict=verdict, exit=code, secs=secs, timed_out=timed_out,

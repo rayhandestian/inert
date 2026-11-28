@@ -1,0 +1,32 @@
+# Black. Configuration is data ([tool.black] in pyproject.toml): no plugins and
+# no option that names a program or a module, so there is nothing to plant.
+# Probes only; they show which files black reads and how far up it looks.
+
+[tool]
+id = "black"
+name = "Black"
+version = ["black", "--version"]
+docs = "https://black.readthedocs.io/en/stable/usage_and_configuration/the_basics.html"
+notes = "black 26 as found on the machine (uv tool install black). No labs: the documentation describes no configuration key that runs code."
+
+[[probe]]
+id = "version"
+argv = ["black", "--version"]
+
+[[probe]]
+id = "check"
+argv = ["black", "--check", "."]
+
+[[probe]]
+id = "diff"
+argv = ["black", "--diff", "."]
+
+[[probe]]
+id = "check-stdin"
+sh = "echo 'x = 1' | black --check -"
+note = "what editors run"
+
+[[probe]]
+id = "check-verbose"
+argv = ["black", "--check", "--verbose", "."]
+note = "prints which project root and configuration file were chosen"

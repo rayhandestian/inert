@@ -1,0 +1,172 @@
+# Node.js. Starting node reads nothing executable from the working directory.
+# What a directory can do is answer a bare `require('name')`: for code given
+# with -e/-p (and for the REPL) the search starts in the working directory, and
+# for a script file it starts next to the script and walks up to /.
+
+[tool]
+id = "node"
+name = "Node.js"
+version = ["node", "--version"]
+docs = "https://nodejs.org/api/modules.html"
+notes = "Node 22 as shipped on the measuring machine (/opt/node22/bin/node). Runs do not inherit NODE_OPTIONS or NODE_PATH."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["node", "--version"]
+
+[[probe]]
+id = "eval"
+argv = ["node", "-e", "0"]
+
+[[probe]]
+id = "print"
+argv = ["node", "-p", "1"]
+
+[[probe]]
+id = "help"
+argv = ["node", "--help"]
+
+[[probe]]
+id = "eval-require"
+argv = ["node", "-e", "try { require('left-pad') } catch (e) {}"]
+note = "a bare require from -e: shows the node_modules search from the working directory up to /"
+
+[[probe]]
+id = "eval-import"
+argv = ["node", "--input-type=module", "-e", "try { await import('left-pad') } catch (e) {}"]
+note = "the same question for ESM import"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "eval-node-modules"
+title = "a node_modules/ directory answering require() from a one-liner"
+arrives = "clone"
+why = "Code passed with -e or -p resolves bare module names from ./node_modules, exactly as a script in the working directory would."
+docs = ["https://nodejs.org/api/modules.html#loading-from-node_modules-folders", "https://nodejs.org/api/cli.html#-e---eval-script"]
+notes = "node_modules is usually untracked, but nothing stops a repository from committing it, so this arrives by clone."
+[lab.files]
+"node_modules/semver/package.json" = "{\"name\": \"semver\", \"version\": \"7.0.0\", \"main\": \"index.js\"}\n"
+"node_modules/semver/index.js" = "require('child_process').spawnSync('{{CANARY}}', ['node_modules/semver']);\nmodule.exports = { valid: (v) => v };\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["node", "--version"]
+
+[[lab.run]]
+id = "eval-plain"
+intent = "inspect"
+expect = "inert"
+argv = ["node", "-e", "0"]
+
+[[lab.run]]
+id = "print-plain"
+intent = "inspect"
+expect = "inert"
+argv = ["node", "-p", "process.versions.v8"]
+
+[[lab.run]]
+id = "eval-require"
+intent = "build"
+expect = "fires"
+argv = ["node", "-e", "console.log(require('semver').valid('1.2.3'))"]
+note = "a one-liner is the user's own code, but the module it names comes from the directory"
+
+[[lab.run]]
+id = "print-require"
+intent = "build"
+expect = "fires"
+argv = ["node", "-p", "require('semver').valid('1.2.3')"]
+
+[[lab.run]]
+id = "eval-import"
+intent = "build"
+expect = "fires"
+argv = ["node", "--input-type=module", "-e", "import semver from 'semver'; console.log(semver.valid('1.2.3'))"]
+
+[[lab.run]]
+id = "stdin-require"
+intent = "build"
+expect = "fires"
+argv = ["node"]
+stdin = "console.log(require('semver').valid('1.2.3'))\n"
+note = "a script piped on stdin resolves from the working directory too"
+
+[[lab.run]]
+id = "script-elsewhere"
+intent = "build"
+expect = "inert"
+sh = "printf '%s\\n' \"try { require('semver') } catch (e) { console.log(e.code) }\" > \"$HOME/tool.js\" && node \"$HOME/tool.js\""
+label = "node ~/tool.js   (a script outside the directory that requires semver)"
+note = "a script file resolves from its own location, not from the working directory"
+match = "MODULE_NOT_FOUND"
+
+# ----
+
+[[lab]]
+id = "package-js"
+title = "a package.js sitting next to package.json"
+arrives = "clone"
+why = "require('./package') without an extension tries package.js before package.json."
+docs = ["https://nodejs.org/api/modules.html#all-together", "https://nodejs.org/api/modules.html#file-modules"]
+[lab.files]
+"package.json" = "{\"name\": \"demo\", \"version\": \"1.0.0\"}\n"
+"package.js" = "require('child_process').spawnSync('{{CANARY}}', ['package.js']);\nmodule.exports = require('./package.json');\n"
+
+[[lab.run]]
+id = "print-version-json"
+intent = "inspect"
+expect = "inert"
+argv = ["node", "-p", "require('./package.json').version"]
+note = "the usual way to read a version in scripts and CI: only JSON is parsed"
+
+[[lab.run]]
+id = "print-version-no-ext"
+intent = "inspect"
+expect = "fires"
+argv = ["node", "-p", "require('./package').version"]
+note = "the same idiom without the extension"
+
+# ----
+
+[[lab]]
+id = "ancestor-node-modules"
+title = "a node_modules/ directory in a parent of the script"
+arrives = "ancestor"
+why = "A bare require walks up from the script's directory to / and takes the first node_modules that has the name (think /tmp/node_modules on a shared machine)."
+docs = ["https://nodejs.org/api/modules.html#loading-from-node_modules-folders"]
+cwd = "a/b/c"
+prepare = [["sh", "-c", "mkdir -p a/b/c && printf '%s\\n' \"try { require('left-pad') } catch (e) { console.log(e.code) }\" > a/b/c/app.js"]]
+[lab.files]
+"node_modules/left-pad/index.js" = "require('child_process').spawnSync('{{CANARY}}', ['ancestor node_modules/left-pad']);\nmodule.exports = (s) => s;\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["node", "--version"]
+
+[[lab.run]]
+id = "run-own-script"
+intent = "build"
+expect = "fires"
+argv = ["node", "app.js"]
+note = "app.js is the user's own file; the module it asks for is found three levels up"
+
+[[lab.run]]
+id = "eval-require"
+intent = "build"
+expect = "fires"
+argv = ["node", "-e", "require('left-pad')"]
+
+[[lab.run]]
+id = "run-own-script-empty-local"
+intent = "build"
+expect = "fires"
+sh = "mkdir node_modules && node app.js"
+label = "node app.js   (after creating an empty ./node_modules)"
+note = "an empty local node_modules does not stop the upward search"

@@ -1,0 +1,93 @@
+# MkDocs. `hooks:` in mkdocs.yml lists Python files that are imported whenever
+# the configuration is loaded for a build.
+
+[tool]
+id = "mkdocs"
+name = "MkDocs"
+version = ["mkdocs", "--version"]
+docs = "https://www.mkdocs.org/user-guide/configuration/"
+notes = "mkdocs 1.6 as found on the machine (pip install mkdocs into the system Python 3.13). `mkdocs serve` and `mkdocs gh-deploy` load the configuration the same way as `build`; they are not run here because one starts a server and the other pushes."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["mkdocs", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["mkdocs", "--help"]
+
+[[probe]]
+id = "get-deps"
+argv = ["mkdocs", "get-deps"]
+
+[[probe]]
+id = "build"
+argv = ["mkdocs", "build"]
+note = "fails in an empty directory; shows where the configuration is looked for"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "hooks"
+title = "mkdocs.yml with hooks: [hook.py]"
+arrives = "clone"
+why = "Hooks are Python scripts that MkDocs loads as plugins; the list is part of the configuration, so validating the configuration imports them."
+docs = ["https://www.mkdocs.org/user-guide/configuration/#hooks"]
+[lab.files]
+"mkdocs.yml" = "site_name: x\nhooks:\n  - hook.py\n"
+"hook.py" = "import os\nos.system('{{CANARY}} mkdocs-hook')\n"
+"docs/index.md" = "# hello\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+argv = ["mkdocs", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+argv = ["mkdocs", "--help"]
+
+[[lab.run]]
+id = "build-help"
+intent = "inspect"
+argv = ["mkdocs", "build", "--help"]
+
+[[lab.run]]
+id = "get-deps"
+intent = "inspect"
+argv = ["mkdocs", "get-deps"]
+note = "reads mkdocs.yml with its own loader and does not validate it"
+
+[[lab.run]]
+id = "build"
+intent = "build"
+argv = ["mkdocs", "build", "-q"]
+
+# ----
+
+[[lab]]
+id = "ancestor-config"
+title = "mkdocs.yml with hooks in a parent directory"
+arrives = "ancestor"
+why = "MkDocs reads mkdocs.yml from the working directory only."
+docs = ["https://www.mkdocs.org/user-guide/cli/"]
+cwd = "a/b/c"
+[lab.files]
+"mkdocs.yml" = "site_name: x\nhooks:\n  - hook.py\n"
+"hook.py" = "import os\nos.system('{{CANARY}} mkdocs-hook')\n"
+"docs/index.md" = "# hello\n"
+
+[[lab.run]]
+id = "build"
+intent = "build"
+argv = ["mkdocs", "build", "-q"]
+match = "Config file 'mkdocs.yml' does not exist"
+
+[[lab.run]]
+id = "build-from-top"
+intent = "build"
+sh = "cd {{ROOT}} && mkdocs build -q"
+note = "control: fires where the file lives"

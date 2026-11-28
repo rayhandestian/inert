@@ -1,0 +1,31 @@
+# Ruff. Configuration is data: there are no plugins and no option that names a
+# program or a module, so there is nothing to plant. Probes only; they show
+# which files ruff reads and how far up it looks.
+
+[tool]
+id = "ruff"
+name = "Ruff"
+version = ["ruff", "--version"]
+docs = "https://docs.astral.sh/ruff/configuration/"
+notes = "ruff 0.16 as found on the machine (uv tool install ruff). No labs: the documentation describes no configuration key that runs code."
+
+[[probe]]
+id = "version"
+argv = ["ruff", "--version"]
+
+[[probe]]
+id = "check"
+argv = ["ruff", "check", "--no-cache", "."]
+
+[[probe]]
+id = "format-check"
+argv = ["ruff", "format", "--check", "--no-cache", "."]
+
+[[probe]]
+id = "show-settings"
+argv = ["ruff", "check", "--show-settings", "--no-cache", "."]
+
+[[probe]]
+id = "check-stdin"
+sh = "echo 'x = 1' | ruff check --no-cache -"
+note = "what editors run"
