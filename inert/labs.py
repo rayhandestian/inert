@@ -494,9 +494,9 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
                         problem = "prepare step %r failed (exit %s): %s" % (step, code, out[-400:])
                         break
                 if not problem and stage.fired():
-                    problem = "canary fired during prepare: " + stage.evidence().replace(stage.root, "<stage>")
+                    problem = "canary fired during prepare: " + stage.scrub(stage.evidence())
             if problem:
-                rr.update(status="error", error=problem.replace(stage.root, "<stage>"))
+                rr.update(status="error", error=stage.scrub(problem))
                 result["runs"].append(rr)
                 continue
 
@@ -525,8 +525,8 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
             expect = run.get("expect")
             rr.update(verdict=verdict, exit=code, secs=secs, timed_out=timed_out,
                       status="new" if expect is None else ("ok" if expect == verdict else "CHANGED"),
-                      evidence=stage.evidence().replace(stage.root, "<stage>"),
-                      output=out[-OUTPUT_TAIL:].replace(stage.root, "<stage>"))
+                      evidence=stage.scrub(stage.evidence()),
+                      output=stage.scrub(out)[-OUTPUT_TAIL:])
             if "match" in run:
                 rr["matched"] = re.search(run["match"], out) is not None
                 if not rr["matched"] and rr["status"] == "ok":
@@ -570,7 +570,7 @@ def run_probe(doc: dict, probe: dict, layout: str = "outside", real_home: bool =
                 if name not in execs:
                     execs.append(name)
         res.update(status="ok", exit=r["exit"], timed_out=r["timed_out"], programs=execs[1:],  # [0] is strace's target
-                   output=(r["stdout"] + r["stderr"])[-400:].replace(stage.root, "<stage>"), **s)
+                   output=stage.scrub(r["stdout"] + r["stderr"])[-400:], **s)
     finally:
         stage.cleanup()
     return res

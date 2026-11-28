@@ -580,3 +580,21 @@ def test_displayed_commands_use_readable_quotes_and_named_placeholders(tmp_path)
     assert shown[0] == '''echo "require('./x').y"'''
     assert shown[1] == "ls '$HOME/a b' <dir>"
     assert shown[2] == """echo "it's" '$x'"""
+
+
+def test_network_settings_of_the_measuring_machine_are_not_recorded(tmp_path, monkeypatch):
+    monkeypatch.setenv("NO_PROXY", "localhost,internal-host.example.test,10.0.0.0/8")
+    monkeypatch.setenv("HTTPS_PROXY", "http://proxy.example.test:3128")
+    r = one(tmp_path, """
+        [[lab]]
+        id = "scrub"
+        title = "a tool that prints its network configuration"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "print"
+        intent = "inspect"
+        sh = "echo noproxy=$NO_PROXY; echo proxy=$HTTPS_PROXY; echo one=internal-host.example.test"
+    """)
+    out = r["runs"][0]["output"]
+    assert "internal-host.example.test" not in out and "proxy.example.test" not in out
+    assert "noproxy=" in out and "proxy=" in out

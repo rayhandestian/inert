@@ -42,6 +42,18 @@ def keep_var(name: str) -> bool:
     return name in _KEEP_EXACT or _KEEP_RE.search(name) is not None
 
 
+def _network_fragments() -> list:
+    """Values (and comma-separated parts) of the proxy and certificate variables, longest first."""
+    out = set()
+    for k, v in os.environ.items():
+        if k not in _KEEP_EXACT and _KEEP_RE.search(k) and not k.upper().startswith("LC_"):
+            for part in [v] + re.split(r"[,;\s]+", v):
+                part = part.strip()
+                if len(part) >= 8 and part not in ("localhost", "127.0.0.1"):
+                    out.add(part)
+    return sorted(out, key=len, reverse=True)
+
+
 class Stage:
     def __init__(self, layout: str = "outside", base: str | None = None):
         if layout not in LAYOUTS:
@@ -98,6 +110,18 @@ class Stage:
                     .replace("{{CWD}}", cwd or self.cwd)
                     .replace("{{HOME}}", self.home)
                     .replace("{{REAL_HOME}}", os.path.expanduser("~")))
+
+    # -- what gets written down ----------------------------------------
+    def scrub(self, text: str) -> str:
+        """Recorded output: the stage path by name, and none of this machine's network settings.
+
+        Proxy and certificate variables are passed through so tools can work,
+        and some tools print them (`yarn config list`). They say nothing about
+        the tool and something about the machine, so they are replaced.
+        """
+        for frag in _network_fragments():
+            text = text.replace(frag, "<redacted>")
+        return text.replace(self.root, "<stage>")
 
     # -- verdict -------------------------------------------------------
     def fired(self) -> bool:

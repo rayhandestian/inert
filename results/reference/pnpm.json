@@ -100,7 +100,7 @@
      "expect": "fires",
      "id": "config-list",
      "intent": "inspect",
-     "output": "@jsr:registry=https://npm.jsr.io/\ncache=/home/claude/.npm\nglobalconfig=<stage>/home/.config/pnpm/rc\nhttps-proxy=http://127.0.0.1:44767\nnoproxy=localhost,127.0.0.1,::1,127.0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local\nnpm-globalconfig=/opt/node22/etc/npmrc\noffline=true\nprefix=/home/claude/.npm-global\nregistry=https://registry.npmjs.org/\nupdate-notifier=false\nuser-agent=pnpm/10.28.0 npm/? node/v22.23.5 linux x64\n",
+     "output": "@jsr:registry=https://<redacted>/\ncache=/home/claude/.npm\nglobalconfig=<stage>/home/.config/pnpm/rc\nhttps-proxy=<redacted>\nnoproxy=<redacted>\nnpm-globalconfig=/opt/node22/etc/npmrc\noffline=true\nprefix=/home/claude/.npm-global\nregistry=https://<redacted>/\nupdate-notifier=false\nuser-agent=pnpm/10.28.0 npm/? node/v22.23.5 linux x64\n",
      "secs": 0.42,
      "status": "ok",
      "timed_out": false,
@@ -337,7 +337,7 @@
      "expect": "inert",
      "id": "config-list",
      "intent": "inspect",
-     "output": "@jsr:registry=https://npm.jsr.io/\ncache=/home/claude/.npm\nglobalconfig=<stage>/home/.config/pnpm/rc\nhttps-proxy=http://127.0.0.1:44767\nnoproxy=localhost,127.0.0.1,::1,127.0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local\nnpm-globalconfig=/opt/node22/etc/npmrc\noffline=true\nprefix=/home/claude/.npm-global\nregistry=https://registry.npmjs.org/\nupdate-notifier=false\nuser-agent=pnpm/10.28.0 npm/? node/v22.23.5 linux x64\n",
+     "output": "@jsr:registry=https://<redacted>/\ncache=/home/claude/.npm\nglobalconfig=<stage>/home/.config/pnpm/rc\nhttps-proxy=<redacted>\nnoproxy=<redacted>\nnpm-globalconfig=/opt/node22/etc/npmrc\noffline=true\nprefix=/home/claude/.npm-global\nregistry=https://<redacted>/\nupdate-notifier=false\nuser-agent=pnpm/10.28.0 npm/? node/v22.23.5 linux x64\n",
      "secs": 0.41,
      "status": "ok",
      "timed_out": false,
@@ -1955,7 +1955,7 @@
    "id": "config-list",
    "layout": "outside",
    "lists_cwd": true,
-   "output": "s.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local\nnpm-globalconfig=/opt/node22/etc/npmrc\noffline=true\nprefix=/home/claude/.npm-global\nregistry=https://registry.npmjs.org/\nupdate-notifier=false\nuser-agent=pnpm/10.28.0 npm/? node/v22.23.5 linux x64\n",
+   "output": "s.org,jsr.io,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>\nnpm-globalconfig=/opt/node22/etc/npmrc\noffline=true\nprefix=/home/claude/.npm-global\nregistry=https://<redacted>/\nupdate-notifier=false\nuser-agent=pnpm/10.28.0 npm/? node/v22.23.5 linux x64\n",
    "programs": [
     "node"
    ],
@@ -2087,7 +2087,7 @@
    "id": "config-list",
    "layout": "inside",
    "lists_cwd": true,
-   "output": "s.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local\nnpm-globalconfig=/opt/node22/etc/npmrc\noffline=true\nprefix=/home/claude/.npm-global\nregistry=https://registry.npmjs.org/\nupdate-notifier=false\nuser-agent=pnpm/10.28.0 npm/? node/v22.23.5 linux x64\n",
+   "output": "s.org,jsr.io,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>\nnpm-globalconfig=/opt/node22/etc/npmrc\noffline=true\nprefix=/home/claude/.npm-global\nregistry=https://<redacted>/\nupdate-notifier=false\nuser-agent=pnpm/10.28.0 npm/? node/v22.23.5 linux x64\n",
    "programs": [
     "node"
    ],

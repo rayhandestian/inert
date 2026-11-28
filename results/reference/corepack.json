@@ -72,7 +72,7 @@
    "id": "yarn-version",
    "layout": "outside",
    "lists_cwd": false,
-   "output": "Network access disabled by the environment; can't reach npm repository https://registry.npmjs.org\n",
+   "output": "Network access disabled by the environment; can't reach npm repository https://<redacted>\n",
    "programs": [
     "node"
    ],
@@ -125,7 +125,7 @@
    "id": "yarn-version",
    "layout": "inside",
    "lists_cwd": false,
-   "output": "Network access disabled by the environment; can't reach npm repository https://registry.npmjs.org\n",
+   "output": "Network access disabled by the environment; can't reach npm repository https://<redacted>\n",
    "programs": [
     "node"
    ],
@@ -188,7 +188,7 @@
    "id": "pnpm-version",
    "layout": "outside",
    "lists_cwd": false,
-   "output": "Network access disabled by the environment; can't reach npm repository https://registry.npmjs.org\n",
+   "output": "Network access disabled by the environment; can't reach npm repository https://<redacted>\n",
    "programs": [
     "node"
    ],
@@ -241,7 +241,7 @@
    "id": "pnpm-version",
    "layout": "inside",
    "lists_cwd": false,
-   "output": "Network access disabled by the environment; can't reach npm repository https://registry.npmjs.org\n",
+   "output": "Network access disabled by the environment; can't reach npm repository https://<redacted>\n",
    "programs": [
     "node"
    ],
@@ -304,7 +304,7 @@
    "id": "yarn-shim",
    "layout": "outside",
    "lists_cwd": false,
-   "output": "Network access disabled by the environment; can't reach npm repository https://registry.npmjs.org\n",
+   "output": "Network access disabled by the environment; can't reach npm repository https://<redacted>\n",
    "programs": [
     "readlink",
     "dirname",
@@ -359,7 +359,7 @@
    "id": "yarn-shim",
    "layout": "inside",
    "lists_cwd": false,
-   "output": "Network access disabled by the environment; can't reach npm repository https://registry.npmjs.org\n",
+   "output": "Network access disabled by the environment; can't reach npm repository https://<redacted>\n",
    "programs": [
     "readlink",
     "dirname",

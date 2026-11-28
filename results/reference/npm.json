@@ -77,7 +77,7 @@
      "expect": "inert",
      "id": "config-list",
      "intent": "inspect",
-     "output": "; \"global\" config from /opt/node22/etc/npmrc\n\n; cache = \"/home/claude/.npm\" ; overridden by env\nprefix = \"/home/claude/.npm-global\"\n\n; \"env\" config from environment\n\ncache = \"<stage>/home/.npm\"\nhttps-proxy = \"http://127.0.0.1:44767\"\nnoproxy = [\"localhost,127.0.0.1,::1,127.0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local\"]\noffline = true\nupdate-notifier = false\n\n; node bin location = /opt/node22/bin/node\n; node version = v22.23.5\n; npm local prefix = <stage>/w/p2/p1/cwd\n; npm version = 10.9.9\n; cwd = <stage>/w/p2/p1/cwd\n; HOME = <stage>/home\n; Run `npm config ls -l` to show all defaults.\n",
+     "output": "; \"global\" config from /opt/node22/etc/npmrc\n\n; cache = \"/home/claude/.npm\" ; overridden by env\nprefix = \"/home/claude/.npm-global\"\n\n; \"env\" config from environment\n\ncache = \"<stage>/home/.npm\"\nhttps-proxy = \"<redacted>\"\nnoproxy = [\"<redacted>\"]\noffline = true\nupdate-notifier = false\n\n; node bin location = /opt/node22/bin/node\n; node version = v22.23.5\n; npm local prefix = <stage>/w/p2/p1/cwd\n; npm version = 10.9.9\n; cwd = <stage>/w/p2/p1/cwd\n; HOME = <stage>/home\n; Run `npm config ls -l` to show all defaults.\n",
      "secs": 0.36,
      "status": "ok",
      "timed_out": false,
@@ -372,7 +372,7 @@
      "id": "publish-dry-run",
      "intent": "build",
      "note": "--dry-run stops the upload, not the scripts",
-     "output": "\n> inert-demo@1.0.0 prepublishOnly\n> <stage>/canary/hit prepublishOnly\n\n\n> inert-demo@1.0.0 prepack\n> <stage>/canary/hit prepack\n\n\n> inert-demo@1.0.0 prepare\n> <stage>/canary/hit prepare\n\n\n> inert-demo@1.0.0 postpack\n> <stage>/canary/hit postpack\n\nnpm notice\nnpm notice \ud83d\udce6  inert-demo@1.0.0\nnpm notice Tarball Contents\nnpm notice 20B index.js\nnpm notice 1.0kB package.json\nnpm notice Tarball Details\nnpm notice name: inert-demo\nnpm notice version: 1.0.0\nnpm notice filename: inert-demo-1.0.0.tgz\nnpm notice package size: 363 B\nnpm notice unpacked size: 1.1 kB\nnpm notice shasum: 5010e8eec8e1b5e2b5e8b2d1db299210bf096005\nnpm notice integrity: sha512-nedxdYLpVKvcK[...]9rzdYblBJwb4Q==\nnpm notice total files: 2\nnpm notice\nnpm warn This command requires you to be logged in to https://registry.npmjs.org/ (dry-run)\nnpm notice Publishing to https://registry.npmjs.org/ with tag latest and default access (dry-run)\n\n> inert-demo@1.0.0 publish\n> <stage>/canary/hit publish\n\n\n> inert-demo@1.0.0 postpublish\n> <stage>/canary/hit postpublish\n\n+ inert-demo@1.0.0\n",
+     "output": "\n> inert-demo@1.0.0 prepublishOnly\n> <stage>/canary/hit prepublishOnly\n\n\n> inert-demo@1.0.0 prepack\n> <stage>/canary/hit prepack\n\n\n> inert-demo@1.0.0 prepare\n> <stage>/canary/hit prepare\n\n\n> inert-demo@1.0.0 postpack\n> <stage>/canary/hit postpack\n\nnpm notice\nnpm notice \ud83d\udce6  inert-demo@1.0.0\nnpm notice Tarball Contents\nnpm notice 20B index.js\nnpm notice 1.0kB package.json\nnpm notice Tarball Details\nnpm notice name: inert-demo\nnpm notice version: 1.0.0\nnpm notice filename: inert-demo-1.0.0.tgz\nnpm notice package size: 363 B\nnpm notice unpacked size: 1.1 kB\nnpm notice shasum: 5010e8eec8e1b5e2b5e8b2d1db299210bf096005\nnpm notice integrity: sha512-nedxdYLpVKvcK[...]9rzdYblBJwb4Q==\nnpm notice total files: 2\nnpm notice\nnpm warn This command requires you to be logged in to https://<redacted>/ (dry-run)\nnpm notice Publishing to https://<redacted>/ with tag latest and default access (dry-run)\n\n> inert-demo@1.0.0 publish\n> <stage>/canary/hit publish\n\n\n> inert-demo@1.0.0 postpublish\n> <stage>/canary/hit postpublish\n\n+ inert-demo@1.0.0\n",
      "secs": 0.47,
      "status": "ok",
      "timed_out": false,
@@ -683,7 +683,7 @@
      "expect": "inert",
      "id": "config-list",
      "intent": "inspect",
-     "output": "; \"global\" config from /opt/node22/etc/npmrc\n\n; cache = \"/home/claude/.npm\" ; overridden by env\nprefix = \"/home/claude/.npm-global\"\n\n; \"project\" config from <stage>/w/p2/p1/cwd/.npmrc\n\ngit = \"<stage>/canary/hit\"\n\n; \"env\" config from environment\n\ncache = \"<stage>/home/.npm\"\nhttps-proxy = \"http://127.0.0.1:44767\"\nnoproxy = [\"localhost,127.0.0.1,::1,127.0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local\"]\noffline = true\nupdate-notifier = false\n\n; node bin location = /opt/node22/bin/node\n; node version = v22.23.5\n; npm local prefix = <stage>/w/p2/p1/cwd\n; npm version = 10.9.9\n; cwd = <stage>/w/p2/p1/cwd\n; HOME = <stage>/home\n; Run `npm config ls -l` to show all defaults.\n",
+     "output": "; \"global\" config from /opt/node22/etc/npmrc\n\n; cache = \"/home/claude/.npm\" ; overridden by env\nprefix = \"/home/claude/.npm-global\"\n\n; \"project\" config from <stage>/w/p2/p1/cwd/.npmrc\n\ngit = \"<stage>/canary/hit\"\n\n; \"env\" config from environment\n\ncache = \"<stage>/home/.npm\"\nhttps-proxy = \"<redacted>\"\nnoproxy = [\"<redacted>\"]\noffline = true\nupdate-notifier = false\n\n; node bin location = /opt/node22/bin/node\n; node version = v22.23.5\n; npm local prefix = <stage>/w/p2/p1/cwd\n; npm version = 10.9.9\n; cwd = <stage>/w/p2/p1/cwd\n; HOME = <stage>/home\n; Run `npm config ls -l` to show all defaults.\n",
      "secs": 0.32,
      "status": "ok",
      "timed_out": false,
@@ -2009,7 +2009,7 @@
    "id": "config-list",
    "layout": "outside",
    "lists_cwd": false,
-   "output": "0.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local\"]\noffline = true\nupdate-notifier = false\n\n; node bin location = /opt/node22/bin/node\n; node version = v22.23.5\n; npm local prefix = <stage>/w/p2/p1/cwd\n; npm version = 10.9.9\n; cwd = <stage>/w/p2/p1/cwd\n; HOME = <stage>/home\n; Run `npm config ls -l` to show all defaults.\n",
+   "output": "<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>\"]\noffline = true\nupdate-notifier = false\n\n; node bin location = /opt/node22/bin/node\n; node version = v22.23.5\n; npm local prefix = <stage>/w/p2/p1/cwd\n; npm version = 10.9.9\n; cwd = <stage>/w/p2/p1/cwd\n; HOME = <stage>/home\n; Run `npm config ls -l` to show all defaults.\n",
    "programs": [
     "node"
    ],
@@ -2069,7 +2069,7 @@
    "id": "config-list",
    "layout": "inside",
    "lists_cwd": false,
-   "output": "8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local\"]\noffline = true\nupdate-notifier = false\n\n; node bin location = /opt/node22/bin/node\n; node version = v22.23.5\n; npm local prefix = <stage>/home/src/p1/cwd\n; npm version = 10.9.9\n; cwd = <stage>/home/src/p1/cwd\n; HOME = <stage>/home\n; Run `npm config ls -l` to show all defaults.\n",
+   "output": "8,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>\"]\noffline = true\nupdate-notifier = false\n\n; node bin location = /opt/node22/bin/node\n; node version = v22.23.5\n; npm local prefix = <stage>/home/src/p1/cwd\n; npm version = 10.9.9\n; cwd = <stage>/home/src/p1/cwd\n; HOME = <stage>/home\n; Run `npm config ls -l` to show all defaults.\n",
    "programs": [
     "node"
    ],

@@ -303,7 +303,7 @@
      "expect": "inert",
      "id": "config-list",
      "intent": "inspect",
-     "output": "yarn config v1.22.22\ninfo yarn config\n{\n  'version-tag-prefix': 'v',\n  'version-git-tag': true,\n  'version-commit-hooks': true,\n  'version-git-sign': false,\n  'version-git-message': 'v%s',\n  'init-version': '1.0.0',\n  'init-license': 'MIT',\n  'save-prefix': '^',\n  'bin-links': true,\n  'ignore-scripts': false,\n  'ignore-optional': false,\n  registry: 'https://registry.yarnpkg.com',\n  'strict-ssl': true,\n  'user-agent': 'yarn/1.22.22 npm/? node/v22.23.5 linux x64',\n  'https-proxy': 'http://127.0.0.1:44767',\n  'cache-folder': '<stage>/home/.yarn-cache'\n}\ninfo npm config\n{\n  cache: '/home/claude/.npm',\n  prefix: '/home/claude/.npm-global',\n  'https-proxy': 'http://127.0.0.1:44767',\n  'cache-folder': '<stage>/home/.yarn-cache',\n  noproxy: 'localhost,127.0.0.1,::1,127.0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local'\n}\nDone in 0.01s.\n",
+     "output": "yarn config v1.22.22\ninfo yarn config\n{\n  'version-tag-prefix': 'v',\n  'version-git-tag': true,\n  'version-commit-hooks': true,\n  'version-git-sign': false,\n  'version-git-message': 'v%s',\n  'init-version': '1.0.0',\n  'init-license': 'MIT',\n  'save-prefix': '^',\n  'bin-links': true,\n  'ignore-scripts': false,\n  'ignore-optional': false,\n  registry: 'https://registry.yarnpkg.com',\n  'strict-ssl': true,\n  'user-agent': 'yarn/1.22.22 npm/? node/v22.23.5 linux x64',\n  'https-proxy': '<redacted>',\n  'cache-folder': '<stage>/home/.yarn-cache'\n}\ninfo npm config\n{\n  cache: '/home/claude/.npm',\n  prefix: '/home/claude/.npm-global',\n  'https-proxy': '<redacted>',\n  'cache-folder': '<stage>/home/.yarn-cache',\n  noproxy: '<redacted>'\n}\nDone in 0.01s.\n",
      "secs": 0.36,
      "status": "ok",
      "timed_out": false,
@@ -1378,7 +1378,7 @@
    "id": "config-list",
    "layout": "outside",
    "lists_cwd": false,
-   "output": ".0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local'\n}\nDone in 0.03s.\n",
+   "output": ".0.0.0/8,<redacted>,::,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,jsr.io,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>'\n}\nDone in 0.03s.\n",
    "programs": [
     "node"
    ],
@@ -1482,7 +1482,7 @@
    "id": "config-list",
    "layout": "inside",
    "lists_cwd": false,
-   "output": ".0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local'\n}\nDone in 0.03s.\n",
+   "output": ".0.0.0/8,<redacted>,::,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,jsr.io,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>'\n}\nDone in 0.03s.\n",
    "programs": [
     "node"
    ],
