@@ -42,12 +42,6 @@ id = "javac-version"
 argv = ["javac", "-version"]
 timeout = 300
 
-[[probe]]
-id = "javac-compile"
-sh = "printf 'public class Hello { }\\n' > Hello.java && javac Hello.java"
-timeout = 300
-note = "compiling one file: shows the lookups on the default class path, the current directory"
-
 # ---------------------------------------------------------------- labs
 
 [[lab]]
