@@ -24,7 +24,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "Poetry (version 2.4.3)\n",
-     "secs": 0.52,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -37,7 +37,7 @@
      "id": "project-version",
      "intent": "inspect",
      "output": "x 0\n",
-     "secs": 0.56,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -50,7 +50,7 @@
      "id": "check",
      "intent": "check",
      "output": "All set!\n",
-     "secs": 0.62,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -63,7 +63,7 @@
      "id": "config-list",
      "intent": "inspect",
      "output": "cache-dir = \"<stage>/home/.cache/pypoetry\"\ndata-dir = \"<stage>/home/.local/share/pypoetry\"\ninstaller.max-workers = null\ninstaller.no-binary = null\ninstaller.only-binary = null\ninstaller.parallel = true\ninstaller.re-resolve = false\nkeyring.enabled = true\npython.installation-dir = \"{data-dir}/python\"  # <stage>/home/.local/share/pypoetry/python\nrequests.max-retries = 0\nsolver.lazy-wheel = true\nsolver.min-release-age = 0\nsolver.min-release-age-exclude = null\nsolver.min-release-age-exclude-source = null\nsystem-git-client = false\nvirtualenvs.create = true\nvirtualenvs.in-project = null\nvirtualenvs.options.always-copy = false\nvirtualenvs.options.no-pip = false\nvirtualenvs.options.system-site-packages = false\nvirtualenvs.path = \"{cache-dir}/virtualenvs\"  # <stage>/home/.cache/pypoetry/virtualenvs\nvirtualenvs.prompt = \"{project_name}-py{python_version}\"\nvirtualenvs.use-poetry-python = false\n",
-     "secs": 0.56,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -76,7 +76,7 @@
      "id": "env-info",
      "intent": "inspect",
      "output": "\nCommand ['<stage>/w/p2/p1/cwd/.venv/bin/python', '-I', '-W', 'ignore', '-c', 'import sys\\n\\nif hasattr(sys, \"real_prefix\"):\\n    print(sys.real_prefix)\\nelif hasattr(sys, \"base_prefix\"):\\n    print(sys.base_prefix)\\nelse:\\n    print(sys.prefix)\\n'] errored with the following return code 1\n",
-     "secs": 0.56,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -90,7 +90,7 @@
      "intent": "inspect",
      "note": "what editors and shell prompts call",
      "output": "\nCommand ['<stage>/w/p2/p1/cwd/.venv/bin/python', '-I', '-W', 'ignore', '-c', 'import sys\\n\\nif hasattr(sys, \"real_prefix\"):\\n    print(sys.real_prefix)\\nelif hasattr(sys, \"base_prefix\"):\\n    print(sys.base_prefix)\\nelse:\\n    print(sys.prefix)\\n'] errored with the following return code 1\n",
-     "secs": 0.56,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -103,7 +103,7 @@
      "id": "env-list",
      "intent": "inspect",
      "output": "\nCommand ['<stage>/w/p2/p1/cwd/.venv/bin/python', '-I', '-W', 'ignore', '-c', 'import sys\\n\\nif hasattr(sys, \"real_prefix\"):\\n    print(sys.real_prefix)\\nelif hasattr(sys, \"base_prefix\"):\\n    print(sys.base_prefix)\\nelse:\\n    print(sys.prefix)\\n'] errored with the following return code 1\n",
-     "secs": 0.57,
+     "secs": 0.61,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -116,7 +116,7 @@
      "id": "show",
      "intent": "inspect",
      "output": "\nCommand ['<stage>/w/p2/p1/cwd/.venv/bin/python', '-I', '-W', 'ignore', '-c', 'import sys\\n\\nif hasattr(sys, \"real_prefix\"):\\n    print(sys.real_prefix)\\nelif hasattr(sys, \"base_prefix\"):\\n    print(sys.base_prefix)\\nelse:\\n    print(sys.prefix)\\n'] errored with the following return code 1\n",
-     "secs": 0.56,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -129,7 +129,7 @@
      "id": "show-tree",
      "intent": "inspect",
      "output": "\nCommand ['<stage>/w/p2/p1/cwd/.venv/bin/python', '-I', '-W', 'ignore', '-c', 'import sys\\n\\nif hasattr(sys, \"real_prefix\"):\\n    print(sys.real_prefix)\\nelif hasattr(sys, \"base_prefix\"):\\n    print(sys.base_prefix)\\nelse:\\n    print(sys.prefix)\\n'] errored with the following return code 1\n",
-     "secs": 0.57,
+     "secs": 0.61,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -142,7 +142,7 @@
      "id": "lock",
      "intent": "edit",
      "output": "\nCommand ['<stage>/w/p2/p1/cwd/.venv/bin/python', '-I', '-W', 'ignore', '-c', 'import sys\\n\\nif hasattr(sys, \"real_prefix\"):\\n    print(sys.real_prefix)\\nelif hasattr(sys, \"base_prefix\"):\\n    print(sys.base_prefix)\\nelse:\\n    print(sys.prefix)\\n'] errored with the following return code 1\n",
-     "secs": 0.56,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -155,7 +155,7 @@
      "id": "install",
      "intent": "sync",
      "output": "\nCommand ['<stage>/w/p2/p1/cwd/.venv/bin/python', '-I', '-W', 'ignore', '-c', 'import sys\\n\\nif hasattr(sys, \"real_prefix\"):\\n    print(sys.real_prefix)\\nelif hasattr(sys, \"base_prefix\"):\\n    print(sys.base_prefix)\\nelse:\\n    print(sys.prefix)\\n'] errored with the following return code 1\n",
-     "secs": 0.56,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -168,7 +168,7 @@
      "id": "run",
      "intent": "build",
      "output": "\nCommand ['<stage>/w/p2/p1/cwd/.venv/bin/python', '-I', '-W', 'ignore', '-c', 'import sys\\n\\nif hasattr(sys, \"real_prefix\"):\\n    print(sys.real_prefix)\\nelif hasattr(sys, \"base_prefix\"):\\n    print(sys.base_prefix)\\nelse:\\n    print(sys.prefix)\\n'] errored with the following return code 1\n",
-     "secs": 0.56,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -182,7 +182,7 @@
      "intent": "inspect",
      "output": "\nVirtualenv\nPython:         3.13.18\nImplementation: CPython\nPath:           NA\nExecutable:     NA\n\nBase\nPlatform:   linux\nOS:         posix\nPython:     3.13.18\nPath:       /usr/local\nExecutable: /usr/local/bin/python3.13\n",
      "recipe": "POETRY_VIRTUALENVS_IN_PROJECT=false: Poetry then ignores an existing .venv",
-     "secs": 0.67,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -194,9 +194,9 @@
      "expect": "inert",
      "id": "show-not-in-project",
      "intent": "inspect",
-     "output": "Creating virtualenv x-K1kOIGWP-py3.13 in <stage>/home/.cache/pypoetry/virtualenvs\n",
+     "output": "Creating virtualenv x-Jz-95uge-py3.13 in <stage>/home/.cache/pypoetry/virtualenvs\n",
      "recipe": "POETRY_VIRTUALENVS_IN_PROJECT=false: Poetry then ignores an existing .venv",
-     "secs": 1.17,
+     "secs": 1.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -208,9 +208,9 @@
      "expect": "inert",
      "id": "install-not-in-project",
      "intent": "sync",
-     "output": "Creating virtualenv x-QyPL1kuh-py3.13 in <stage>/home/.cache/pypoetry/virtualenvs\nInstalling dependencies from lock file\n",
+     "output": "Creating virtualenv x-Zosnh206-py3.13 in <stage>/home/.cache/pypoetry/virtualenvs\nInstalling dependencies from lock file\n",
      "recipe": "POETRY_VIRTUALENVS_IN_PROJECT=false: Poetry then ignores an existing .venv",
-     "secs": 1.12,
+     "secs": 1.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -243,7 +243,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "Poetry (version 2.4.3)\n",
-     "secs": 0.51,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -256,7 +256,7 @@
      "id": "env-info",
      "intent": "inspect",
      "output": "\nCommand ['<stage>/w/p2/p1/cwd/.venv/bin/python', '-I', '-W', 'ignore', '-c', 'import sys\\n\\nif hasattr(sys, \"real_prefix\"):\\n    print(sys.real_prefix)\\nelif hasattr(sys, \"base_prefix\"):\\n    print(sys.base_prefix)\\nelse:\\n    print(sys.prefix)\\n'] errored with the following return code 1\n",
-     "secs": 0.57,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -269,7 +269,7 @@
      "id": "show",
      "intent": "inspect",
      "output": "\nCommand ['<stage>/w/p2/p1/cwd/.venv/bin/python', '-I', '-W', 'ignore', '-c', 'import sys\\n\\nif hasattr(sys, \"real_prefix\"):\\n    print(sys.real_prefix)\\nelif hasattr(sys, \"base_prefix\"):\\n    print(sys.base_prefix)\\nelse:\\n    print(sys.prefix)\\n'] errored with the following return code 1\n",
-     "secs": 0.57,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -283,7 +283,7 @@
      "intent": "inspect",
      "output": "\nVirtualenv\nPython:         3.13.18\nImplementation: CPython\nPath:           NA\nExecutable:     NA\n\nBase\nPlatform:   linux\nOS:         posix\nPython:     3.13.18\nPath:       /usr/local\nExecutable: /usr/local/bin/python3.13\n",
      "recipe": "POETRY_VIRTUALENVS_IN_PROJECT=false: Poetry then ignores an existing .venv",
-     "secs": 0.67,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -343,7 +343,7 @@
      "id": "project-version",
      "intent": "inspect",
      "output": "x 0\n",
-     "secs": 0.67,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -368,8 +368,8 @@
      "expect": "inert",
      "id": "show",
      "intent": "inspect",
-     "output": "Creating virtualenv x-xG1kcIBP-py3.13 in <stage>/home/.cache/pypoetry/virtualenvs\n",
-     "secs": 1.02,
+     "output": "Creating virtualenv x-s134D4kB-py3.13 in <stage>/home/.cache/pypoetry/virtualenvs\n",
+     "secs": 1.17,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -381,8 +381,8 @@
      "expect": "inert",
      "id": "lock",
      "intent": "edit",
-     "output": "Creating virtualenv x-6kBRMzyI-py3.13 in <stage>/home/.cache/pypoetry/virtualenvs\nResolving dependencies...\n",
-     "secs": 1.27,
+     "output": "Creating virtualenv x-1PbxDOUX-py3.13 in <stage>/home/.cache/pypoetry/virtualenvs\nResolving dependencies...\n",
+     "secs": 1.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -394,8 +394,8 @@
      "expect": "inert",
      "id": "install",
      "intent": "sync",
-     "output": "Creating virtualenv x-ayxpx8s8-py3.13 in <stage>/home/.cache/pypoetry/virtualenvs\nInstalling dependencies from lock file\n\nInstalling the current project: x (0)\n",
-     "secs": 1.22,
+     "output": "Creating virtualenv x-J-cqZ1OU-py3.13 in <stage>/home/.cache/pypoetry/virtualenvs\nInstalling dependencies from lock file\n\nInstalling the current project: x (0)\n",
+     "secs": 1.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -407,7 +407,7 @@
      "expect": "fires",
      "id": "build",
      "intent": "build",
-     "output": "Creating virtualenv x-lcuEnPEL-py3.13 in <stage>/home/.cache/pypoetry/virtualenvs\nBuilding x (0)\nBuilding sdist\nBuilding wheel\n",
+     "output": "Creating virtualenv x-jdSK_5A6-py3.13 in <stage>/home/.cache/pypoetry/virtualenvs\nBuilding x (0)\nBuilding sdist\nBuilding wheel\n",
      "secs": 1.67,
      "status": "ok",
      "timed_out": false,
@@ -433,7 +433,14 @@
    "exec_in_tree": [],
    "exit": 0,
    "home": {
-    "tmpbubt_48a": {
+    "jxxefgdo": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "tmpzf5e2y3f": {
      "calls": [
       "mkdir",
       "lstat",
@@ -442,14 +449,14 @@
      ],
      "found": true
     },
-    "tmpbubt_48a/probe-link": {
+    "tmpzf5e2y3f/probe-link": {
      "calls": [
       "linkat",
       "unlinkat"
      ],
      "found": true
     },
-    "tmpbubt_48a/probe-source": {
+    "tmpzf5e2y3f/probe-source": {
      "calls": [
       "utimensat",
       "openat",
@@ -457,19 +464,14 @@
       "unlinkat"
      ],
      "found": true
-    },
-    "wji48mci": {
-     "calls": [
-      "openat",
-      "unlink"
-     ],
-     "found": true
     }
    },
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Poetry (version 2.4.3)\n",
    "programs": [],
    "reaches_root": [
@@ -505,7 +507,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Poetry (version 2.4.3)\n",
    "programs": [],
    "reaches_root": [
@@ -515,9 +519,6 @@
    "status": "ok",
    "timed_out": false,
    "up": {
-    "oti0g6vd": [
-     3
-    ],
     "pyproject.toml": [
      1,
      2,
@@ -526,13 +527,16 @@
      5,
      6
     ],
-    "tmpgv5angg4": [
+    "rkve97mb": [
      3
     ],
-    "tmpgv5angg4/probe-link": [
+    "tmp48vlgicm": [
      3
     ],
-    "tmpgv5angg4/probe-source": [
+    "tmp48vlgicm/probe-link": [
+     3
+    ],
+    "tmp48vlgicm/probe-source": [
      3
     ]
    }
@@ -550,14 +554,14 @@
    "exec_in_tree": [],
    "exit": 1,
    "home": {
-    "s8tpp_t8": {
+    "k9f6vp80": {
      "calls": [
       "openat",
       "unlink"
      ],
      "found": true
     },
-    "tmpgod64swh": {
+    "tmppup7u73t": {
      "calls": [
       "mkdir",
       "lstat",
@@ -566,14 +570,14 @@
      ],
      "found": true
     },
-    "tmpgod64swh/probe-link": {
+    "tmppup7u73t/probe-link": {
      "calls": [
       "linkat",
       "unlinkat"
      ],
      "found": true
     },
-    "tmpgod64swh/probe-source": {
+    "tmppup7u73t/probe-source": {
      "calls": [
       "utimensat",
       "openat",
@@ -586,7 +590,9 @@
    "home_level": null,
    "id": "check",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "\nPoetry could not find a pyproject.toml file in <stage>/w/p2/p1/cwd or its parents\n",
    "programs": [],
    "reaches_root": [
@@ -622,7 +628,9 @@
    "home_level": 3,
    "id": "check",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "\nPoetry could not find a pyproject.toml file in <stage>/home/src/p1/cwd or its parents\n",
    "programs": [],
    "reaches_root": [
@@ -632,9 +640,6 @@
    "status": "ok",
    "timed_out": false,
    "up": {
-    "85bsk6q5": [
-     3
-    ],
     "pyproject.toml": [
      1,
      2,
@@ -643,13 +648,16 @@
      5,
      6
     ],
-    "tmp3_w47abp": [
+    "q54asgci": [
      3
     ],
-    "tmp3_w47abp/probe-link": [
+    "tmprt25rnjo": [
      3
     ],
-    "tmp3_w47abp/probe-source": [
+    "tmprt25rnjo/probe-link": [
+     3
+    ],
+    "tmprt25rnjo/probe-source": [
      3
     ]
    }
@@ -667,14 +675,14 @@
    "exec_in_tree": [],
    "exit": 1,
    "home": {
-    "8vx4or3u": {
+    "fllc6obk": {
      "calls": [
       "openat",
       "unlink"
      ],
      "found": true
     },
-    "tmpa3r87a8_": {
+    "tmpze3gdsp4": {
      "calls": [
       "mkdir",
       "lstat",
@@ -683,14 +691,14 @@
      ],
      "found": true
     },
-    "tmpa3r87a8_/probe-link": {
+    "tmpze3gdsp4/probe-link": {
      "calls": [
       "linkat",
       "unlinkat"
      ],
      "found": true
     },
-    "tmpa3r87a8_/probe-source": {
+    "tmpze3gdsp4/probe-source": {
      "calls": [
       "utimensat",
       "openat",
@@ -703,7 +711,9 @@
    "home_level": null,
    "id": "env-info",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "\nPoetry could not find a pyproject.toml file in <stage>/w/p2/p1/cwd or its parents\n",
    "programs": [],
    "reaches_root": [
@@ -739,7 +749,9 @@
    "home_level": 3,
    "id": "env-info",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "\nPoetry could not find a pyproject.toml file in <stage>/home/src/p1/cwd or its parents\n",
    "programs": [],
    "reaches_root": [
@@ -749,7 +761,7 @@
    "status": "ok",
    "timed_out": false,
    "up": {
-    "dhih33zn": [
+    "l5j2da8v": [
      3
     ],
     "pyproject.toml": [
@@ -760,13 +772,13 @@
      5,
      6
     ],
-    "tmpsv4jx0so": [
+    "tmp9ukuegal": [
      3
     ],
-    "tmpsv4jx0so/probe-link": [
+    "tmp9ukuegal/probe-link": [
      3
     ],
-    "tmpsv4jx0so/probe-source": [
+    "tmp9ukuegal/probe-source": [
      3
     ]
    }
@@ -784,14 +796,14 @@
    "exec_in_tree": [],
    "exit": 1,
    "home": {
-    "03rc5b_z": {
+    "0twi7pvd": {
      "calls": [
       "openat",
       "unlink"
      ],
      "found": true
     },
-    "tmp69r9l0zr": {
+    "tmpfdlh6adt": {
      "calls": [
       "mkdir",
       "lstat",
@@ -800,14 +812,14 @@
      ],
      "found": true
     },
-    "tmp69r9l0zr/probe-link": {
+    "tmpfdlh6adt/probe-link": {
      "calls": [
       "linkat",
       "unlinkat"
      ],
      "found": true
     },
-    "tmp69r9l0zr/probe-source": {
+    "tmpfdlh6adt/probe-source": {
      "calls": [
       "utimensat",
       "openat",
@@ -820,7 +832,9 @@
    "home_level": null,
    "id": "show",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "\nPoetry could not find a pyproject.toml file in <stage>/w/p2/p1/cwd or its parents\n",
    "programs": [],
    "reaches_root": [
@@ -856,7 +870,9 @@
    "home_level": 3,
    "id": "show",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "\nPoetry could not find a pyproject.toml file in <stage>/home/src/p1/cwd or its parents\n",
    "programs": [],
    "reaches_root": [
@@ -866,6 +882,9 @@
    "status": "ok",
    "timed_out": false,
    "up": {
+    "jth6tlnx": [
+     3
+    ],
     "pyproject.toml": [
      1,
      2,
@@ -874,16 +893,13 @@
      5,
      6
     ],
-    "tmpg__9cwg8": [
+    "tmpoiaj731c": [
      3
     ],
-    "tmpg__9cwg8/probe-link": [
+    "tmpoiaj731c/probe-link": [
      3
     ],
-    "tmpg__9cwg8/probe-source": [
-     3
-    ],
-    "zu__xvc7": [
+    "tmpoiaj731c/probe-source": [
      3
     ]
    }
@@ -927,14 +943,14 @@
      ],
      "found": true
     },
-    "qiqrtmdk": {
+    "tl68_2op": {
      "calls": [
       "openat",
       "unlink"
      ],
      "found": true
     },
-    "tmp3r3i63np": {
+    "tmp1e248tfg": {
      "calls": [
       "mkdir",
       "lstat",
@@ -943,14 +959,14 @@
      ],
      "found": true
     },
-    "tmp3r3i63np/probe-link": {
+    "tmp1e248tfg/probe-link": {
      "calls": [
       "linkat",
       "unlinkat"
      ],
      "found": true
     },
-    "tmp3r3i63np/probe-source": {
+    "tmp1e248tfg/probe-source": {
      "calls": [
       "utimensat",
       "openat",
@@ -963,8 +979,10 @@
    "home_level": null,
    "id": "config-list",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
-   "output": "stem-git-client = false\nvirtualenvs.create = true\nvirtualenvs.in-project = null\nvirtualenvs.options.always-copy = false\nvirtualenvs.options.no-pip = false\nvirtualenvs.options.system-site-packages = false\nvirtualenvs.path = \"{cache-dir}/virtualenvs\"  # <stage>/home/.cache/pypoetry/virtualenvs\nvirtualenvs.prompt = \"{project_name}-py{python_version}\"\nvirtualenvs.use-poetry-python = false\n",
+   "lists_up": [],
+   "output": "ce = null\nsystem-git-client = false\nvirtualenvs.create = true\nvirtualenvs.in-project = null\nvirtualenvs.options.always-copy = false\nvirtualenvs.options.no-pip = false\nvirtualenvs.options.system-site-packages = false\nvirtualenvs.path = \"{cache-dir}/virtualenvs\"  # <stage>/home/.cache/pypoetry/virtualenvs\nvirtualenvs.prompt = \"{project_name}-py{python_version}\"\nvirtualenvs.use-poetry-python = false\n",
    "programs": [],
    "reaches_root": [
     "pyproject.toml"
@@ -999,8 +1017,10 @@
    "home_level": 3,
    "id": "config-list",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
-   "output": "stem-git-client = false\nvirtualenvs.create = true\nvirtualenvs.in-project = null\nvirtualenvs.options.always-copy = false\nvirtualenvs.options.no-pip = false\nvirtualenvs.options.system-site-packages = false\nvirtualenvs.path = \"{cache-dir}/virtualenvs\"  # <stage>/home/.cache/pypoetry/virtualenvs\nvirtualenvs.prompt = \"{project_name}-py{python_version}\"\nvirtualenvs.use-poetry-python = false\n",
+   "lists_up": [],
+   "output": "ce = null\nsystem-git-client = false\nvirtualenvs.create = true\nvirtualenvs.in-project = null\nvirtualenvs.options.always-copy = false\nvirtualenvs.options.no-pip = false\nvirtualenvs.options.system-site-packages = false\nvirtualenvs.path = \"{cache-dir}/virtualenvs\"  # <stage>/home/.cache/pypoetry/virtualenvs\nvirtualenvs.prompt = \"{project_name}-py{python_version}\"\nvirtualenvs.use-poetry-python = false\n",
    "programs": [],
    "reaches_root": [
     "pyproject.toml"
@@ -1021,7 +1041,7 @@
     ".config/pypoetry/config.toml": [
      3
     ],
-    "i68xsvz9": [
+    "8j8r11_b": [
      3
     ],
     "pyproject.toml": [
@@ -1032,13 +1052,13 @@
      5,
      6
     ],
-    "tmp1gxac56p": [
+    "tmph5qcsi_6": [
      3
     ],
-    "tmp1gxac56p/probe-link": [
+    "tmph5qcsi_6/probe-link": [
      3
     ],
-    "tmp1gxac56p/probe-source": [
+    "tmph5qcsi_6/probe-source": [
      3
     ]
    }

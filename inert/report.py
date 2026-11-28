@@ -9,6 +9,7 @@ from __future__ import annotations
 import glob
 import json
 import os
+import re
 
 ARRIVAL_ORDER = {"clone": 0, "archive": 1, "ancestor": 2}
 ARRIVAL_TEXT = {"clone": "a fresh `git clone`", "archive": "an unpacked archive or copied folder",
@@ -150,6 +151,25 @@ def watchlist(data: dict) -> list:
     return sorted(out, key=lambda w: (ARRIVAL_ORDER[w["arrives"]], w["tool"], w["path"]))
 
 
+def readme_sentences(h: dict) -> dict:
+    """The sentences in README.md that quote numbers, so a test can hold the README to the data."""
+    return {
+        "NUMBERS_INTRO": "%d tools, %d labs, %s measured runs." % (h["tools"], h["labs"], format(h["runs"], ",")),
+        "NUMBERS_BODY": (
+            "Of %(look)d measurements of a command meant for **looking** (version, help, status, list, a "
+            "prompt, a Tab press), the canary ran in %(look_fired)d. In %(look_clone)d of those the directory "
+            "had arrived by plain `git clone`. Of %(check)d measurements of a command for **checking** (lint, "
+            "type-check, test discovery), it ran in %(check_fired)d. %(tools_clone)d of the "
+            "%(tools_with_labs)d tools that have labs had at least one looking or checking command run the "
+            "canary from a clone; %(traced_only)d more tools were only traced." % dict(
+                h, traced_only=h["tools"] - h["tools_with_labs"])),
+        "ROOT_TOOLS": ("%d of the %d tools looked in every parent directory, without a gap, up to `/` for at "
+                       "least one of their files." % (h["root_tools"], h["tools"])),
+        "NUMBERS_MITIGATIONS": "%d were tested; %d held and %d did not." % (h["mitigations"], h["held"], h["failed"]),
+        "MITIGATIONS_ANCHOR": "mitigations-that-held-%d" % h["held"],
+    }
+
+
 def code(text: str) -> str:
     """Inline code that is safe inside a Markdown table cell."""
     text = " ".join(text.split()).replace("|", "\\|")
@@ -241,6 +261,11 @@ def _tool_page(tool: dict, rows: list) -> str:
     if tool.get("docs"):
         out += ["Documentation: <%s>" % tool["docs"], ""]
     out += ["Generated from `labs/%s.toml` by `python3 -m inert report`. Do not edit by hand." % tid, ""]
+
+    if tool.get("notes"):
+        out += ["## How it was set up", ""]
+        for para in re.split(r"\n\s*\n", tool["notes"].strip()):
+            out += [" ".join(para.split()), ""]
 
     names = _probe_summary(tool)
     probes = [p for p in tool.get("probes", []) if p.get("status") == "ok" and p["layout"] == "outside"]

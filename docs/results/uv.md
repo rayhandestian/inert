@@ -68,7 +68,7 @@ Documented: <https://docs.astral.sh/uv/pip/environments/#discovery-of-python-env
 | `uv python find` | inspect | **fires** |  |
 | `uv pip list` | inspect | **fires** |  |
 | `uv run python -c pass` | build | **fires** |  |
-| `uv tree` | inspect | inert | tool printed its refusal |
+| `uv tree` | inspect | inert | printed the recorded message; exit 2 |
 
 ### <a id="ancestor-venv"></a>a .venv in a parent directory
 
@@ -142,8 +142,8 @@ Documented: <https://docs.astral.sh/uv/concepts/projects/config/#build-systems> 
 | `uv run python -c pass` | build | **fires** | uv run syncs the project first |
 | `uv build` | build | **fires** |  |
 | `uv sync --no-install-project` | sync | inert | mitigation: --no-install-project |
-| `uv sync --no-build` | sync | inert | mitigation: --no-build: uv refuses instead of building; tool printed its refusal |
-| `uv pip install --no-build . (after uv venv)` | sync | inert | mitigation: --no-build; tool printed its refusal |
+| `uv sync --no-build` | sync | inert | mitigation: --no-build: uv refuses instead of building; printed the recorded message; exit 2 |
+| `uv pip install --no-build . (after uv venv)` | sync | inert | mitigation: --no-build; printed the recorded message; exit 2 |
 | `uv run --no-sync python -c pass` | build | inert | mitigation: --no-sync |
 | `uv run --no-project python -c pass` | build | inert | mitigation: --no-project |
 
@@ -164,7 +164,7 @@ Documented: <https://docs.astral.sh/uv/concepts/projects/config/#build-systems> 
 | `uv sync` | sync | **fires** |  |
 | `uv run python -c pass` | build | **fires** |  |
 | `uv sync --no-install-project` | sync | **fires** | mitigation: --no-install-project; the project is not installed, but it still has to be locked |
-| `uv tree --no-build` | inspect | inert | mitigation: --no-build |
+| `uv tree --no-build` | inspect | inert | mitigation: --no-build; exit 1 |
 | `uv run --no-project python -c pass` | build | inert | mitigation: --no-project |
 
 ### <a id="in-tree-backend-dynamic-locked"></a>the same dynamic project with its uv.lock checked in

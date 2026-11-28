@@ -180,6 +180,31 @@ def _quote(arg: str) -> str:
     return shlex.quote(arg)
 
 
+def _exact(spec: dict) -> str:
+    """The command line of a run or probe, as a person would type it."""
+    if "sh" in spec:
+        return display(spec["sh"])
+    return " ".join(_quote(display(a)) for a in spec["argv"])
+
+
+def shown(spec: dict) -> str:
+    """What a table calls this run or probe.
+
+    A label if the lab file gives one. Otherwise the command line, with the
+    variables this run sets for itself written in front of it, because they
+    are part of what was measured. (Variables set for a whole lab or tool are
+    described there, not repeated on every row.)
+    """
+    if spec.get("label"):
+        return spec["label"]
+    sets = ["%s=%s" % (k, _quote(display(v)) if v else "") for k, v in (spec.get("env") or {}).items()]
+    if not sets:
+        return _exact(spec)
+    if "sh" in spec:
+        return "%s   (with %s)" % (_exact(spec), " ".join(sets))
+    return " ".join(sets + [_exact(spec)])
+
+
 def _command(spec: dict, stage: Stage, cwd: str, fixture: str) -> list:
     if "argv" in spec:
         return [stage.expand(a, cwd, fixture) for a in spec["argv"]]
@@ -468,11 +493,10 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
     for run in lab["run"]:
         if only and run["id"] != only:
             continue
-        exact = display(run.get("sh")) if "sh" in run else " ".join(_quote(display(a)) for a in run["argv"])
         rr = {"id": run["id"], "intent": run["intent"], "expect": run.get("expect"),
-              "command": run.get("label", exact)}
+              "command": shown(run)}
         if "label" in run:
-            rr["exact"] = exact
+            rr["exact"] = _exact(run)
         for k in ("note", "pty"):
             if k in run:
                 rr[k] = run[k]
@@ -576,9 +600,7 @@ def run_probe(doc: dict, probe: dict, layout: str = "outside", real_home: bool =
     tool = doc["tool"]
     if layout not in LAYOUTS:
         raise LabError("layout must be one of %s" % ", ".join(LAYOUTS))
-    res = {"id": probe["id"], "layout": layout,
-           "command": probe.get("label") or (display(probe["sh"]) if "sh" in probe
-                                             else " ".join(_quote(display(a)) for a in probe["argv"]))}
+    res = {"id": probe["id"], "layout": layout, "command": shown(probe)}
     miss = _missing(tool, probe) or (None if shutil.which("strace") else "strace")
     if miss:
         res.update(status="skipped", skip_reason="%s not found on PATH" % miss)

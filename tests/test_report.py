@@ -159,3 +159,22 @@ def test_headline_counts_ordinary_runs_separately_from_controls_and_mitigations(
     assert (h["look"], h["look_fired"], h["look_clone"]) == (3, 2, 1)
     assert (h["mitigations"], h["held"], h["failed"]) == (2, 1, 1)
     assert h["tools"] == 1 and h["tools_with_labs"] == 1 and h["root_tools"] == 1
+
+
+def test_a_tool_page_says_how_the_tool_was_set_up_when_the_results_carry_notes(tmp_path):
+    d = make_results(tmp_path)
+    doc = json.loads((d / "git.json").read_text())
+    doc["notes"] = "Ubuntu package. Every run has GIT_CONFIG_NOSYSTEM=1 | and an empty HOME."
+    (d / "git.json").write_text(json.dumps(doc))
+    out = tmp_path / "out"
+    write_report(str(d), str(out))
+    page = (out / "git.md").read_text()
+    assert "## How it was set up" in page
+    assert "Ubuntu package. Every run has GIT_CONFIG_NOSYSTEM=1 | and an empty HOME." in page
+    assert page.index("## How it was set up") < page.index("## Labs")
+
+
+def test_a_tool_page_without_notes_has_no_empty_section(tmp_path):
+    out = tmp_path / "out"
+    write_report(str(make_results(tmp_path)), str(out))
+    assert "How it was set up" not in (out / "git.md").read_text()

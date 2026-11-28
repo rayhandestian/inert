@@ -14,7 +14,7 @@ Traced with `strace`: `pylint --version`, `pylint --help`, `pylint --list-msgs-e
 |---|---|---|
 | `.git` | 5 levels up | `pylint --help`, `pylint --list-msgs-enabled`, `pylint x.py` |
 | `.hg` | 5 levels up | `pylint --help`, `pylint --list-msgs-enabled`, `pylint x.py` |
-| `.pylintrc` | parents up to the home directory | `pylint --help`, `pylint --list-msgs-enabled`, `pylint x.py` |
+| `.pylintrc` | the home directory as well (not the directories between) | `pylint --help`, `pylint --list-msgs-enabled`, `pylint x.py` |
 | `.pylintrc.toml` | this directory only | `pylint --help`, `pylint --list-msgs-enabled`, `pylint x.py` |
 | `__init__.py` | this directory only | `pylint --help`, `pylint --list-msgs-enabled`, `pylint x.py` |
 | `pylintrc` | this directory only | `pylint --help`, `pylint --list-msgs-enabled`, `pylint x.py` |
@@ -79,7 +79,7 @@ Documented: <https://pylint.readthedocs.io/en/stable/user_guide/configuration/al
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `pylint x.py` | check | inert | tool printed its refusal |
+| `pylint x.py` | check | inert | printed the recorded message |
 | `pylint x.py` | check | **fires** | control: with the directory on sys.path the plugin is imported |
 | `pylint --help` | inspect | **fires** | control: the same with PYTHONPATH=. set by the person running it |
 

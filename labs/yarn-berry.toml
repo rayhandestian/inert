@@ -294,6 +294,7 @@ expect = "fires"
 argv = ["yarn-berry", "install"]
 env = { YARN_ENABLE_SCRIPTS = "0" }
 note = "enableScripts=false covers third-party packages only; the documentation says workspaces still run theirs"
+recipe = "YARN_ENABLE_SCRIPTS=0 in the environment (enableScripts: false)"
 
 [[lab.run]]
 id = "install-skip-build"

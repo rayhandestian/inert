@@ -70,3 +70,15 @@ def test_audit_does_not_list_build_commands_in_the_looking_section(tmp_path, cap
 def test_check_exits_zero_on_a_valid_file(tmp_path, capsys):
     assert main(["check", write(tmp_path)]) == 0
     assert "1 file(s) valid" in capsys.readouterr().out
+
+
+def test_run_records_the_tool_notes_with_the_results(tmp_path, capsys):
+    import json
+    p = tmp_path / "sh.toml"
+    p.write_text(textwrap.dedent(LAB).replace(
+        'name = "POSIX shell"', 'name = "POSIX shell"\nnotes = "Installed as /bin/sh. Runs keep HOME empty."'))
+    out = tmp_path / "res"
+    main(["run", str(p), "--out", str(out), "--no-probes"])
+    capsys.readouterr()
+    saved = json.loads((out / "sh.json").read_text())
+    assert saved["notes"] == "Installed as /bin/sh. Runs keep HOME empty."

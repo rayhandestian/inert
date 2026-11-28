@@ -25,12 +25,12 @@ Documented: <https://www.php.net/manual/en/configuration.file.php> · <https://w
 | command | intent | verdict |  |
 |---|---|---|---|
 | `php --version` | inspect | inert |  |
-| `php --ini` | inspect | inert | tool printed its refusal |
+| `php --ini` | inspect | inert | printed the recorded message |
 | `php -i` | inspect | inert |  |
 | `php -m` | inspect | inert |  |
 | `php -r 'echo 1;'` | inspect | inert |  |
 | `php -l hello.php` | check | inert |  |
-| `php hello.php` | build | inert | hello.php runs; the php.ini beside it is not read, so prepend.php does not; tool printed its refusal |
+| `php hello.php` | build | inert | hello.php runs; the php.ini beside it is not read, so prepend.php does not; printed the recorded message |
 | `php -c . hello.php` | build | **fires** | control: -c . asks for the php.ini in this directory |
 | `PHPRC=. php hello.php` | build | **fires** | control: only if your environment already has PHPRC=. |
 | `php -c . -l hello.php` | check | inert | even with the php.ini loaded, a syntax check does not run the prepend file |
@@ -47,5 +47,5 @@ Documented: <https://www.php.net/manual/en/configuration.file.per-user.php> · <
 |---|---|---|---|
 | `php -i` | inspect | inert |  |
 | `php -l hello.php` | check | inert |  |
-| `php hello.php` | build | inert | tool printed its refusal |
+| `php hello.php` | build | inert | printed the recorded message |
 | `php -c .user.ini hello.php` | build | **fires** | control: the same file, loaded on purpose as the configuration file |

@@ -11,8 +11,10 @@
    "home_level": null,
    "id": "ls",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
-   "output": "total 8\ndrwxr-xr-x 2 root root 4096 Nov 28 06:33 .\ndrwxr-xr-x 3 root root 4096 Nov 28 06:33 ..\n",
+   "lists_up": [],
+   "output": "total 8\ndrwxr-xr-x 2 root root 4096 Nov 28 07:18 .\ndrwxr-xr-x 3 root root 4096 Nov 28 07:18 ..\n",
    "programs": [],
    "reaches_root": [],
    "sandbox": true,
@@ -29,8 +31,10 @@
    "home_level": 3,
    "id": "ls",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
-   "output": "total 8\ndrwxr-xr-x 2 root root 4096 Nov 28 06:33 .\ndrwxr-xr-x 3 root root 4096 Nov 28 06:33 ..\n",
+   "lists_up": [],
+   "output": "total 8\ndrwxr-xr-x 2 root root 4096 Nov 28 07:18 .\ndrwxr-xr-x 3 root root 4096 Nov 28 07:18 ..\n",
    "programs": [],
    "reaches_root": [],
    "sandbox": true,
@@ -54,7 +58,9 @@
    "home_level": null,
    "id": "cat",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "",
    "programs": [
     "cat"
@@ -81,7 +87,9 @@
    "home_level": 3,
    "id": "cat",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "",
    "programs": [
     "cat"
@@ -101,7 +109,9 @@
    "home_level": null,
    "id": "find",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": ".\n",
    "programs": [],
    "reaches_root": [],
@@ -119,7 +129,9 @@
    "home_level": 3,
    "id": "find",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": ".\n",
    "programs": [],
    "reaches_root": [],
@@ -137,7 +149,9 @@
    "home_level": null,
    "id": "grep",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "",
    "programs": [
     "grep"
@@ -157,7 +171,9 @@
    "home_level": 3,
    "id": "grep",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "",
    "programs": [
     "grep"
@@ -184,7 +200,9 @@
    "home_level": null,
    "id": "head-wc-stat",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "",
    "programs": [
     "head",
@@ -213,7 +231,9 @@
    "home_level": 3,
    "id": "head-wc-stat",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "",
    "programs": [
     "head",
@@ -256,7 +276,9 @@
    "home_level": null,
    "id": "file",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "README: cannot open `README' (No such file or directory)\n",
    "programs": [
     "file"
@@ -284,7 +306,9 @@
    "home_level": 3,
    "id": "file",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "README: cannot open `README' (No such file or directory)\n",
    "programs": [
     "file"
@@ -318,7 +342,9 @@
    "home_level": null,
    "id": "tar-list",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "",
    "programs": [
     "tar"
@@ -345,7 +371,9 @@
    "home_level": 3,
    "id": "tar-list",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "",
    "programs": [
     "tar"

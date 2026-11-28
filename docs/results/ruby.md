@@ -14,7 +14,7 @@ Traced with `strace`: `ruby --version`, `ruby -e "require 'json'"`, `irb --versi
 |---|---|---|
 | `$irbrc` | this directory only | `irb` |
 | `(irb)` | this directory only | `irb` |
-| `.irbrc` | parents up to the home directory | `irb` |
+| `.irbrc` | the home directory as well (not the directories between) | `irb` |
 | `.ruby-version` | every parent, up to `/` | `/opt/rbenv/shims/ruby --version` |
 | `_irbrc` | this directory only | `irb` |
 | `enumerator.so` | this directory only | `ruby --version`, `ruby -e "require 'json'"`, `irb --version`, `irb` … |
@@ -36,7 +36,7 @@ Documented: <https://docs.ruby-lang.org/en/3.3/Kernel.html#method-i-require> · 
 |---|---|---|---|
 | `ruby --version` | inspect | inert |  |
 | `ruby -e "require 'json'; puts JSON.generate([1])"` | inspect | inert | your own one-liner, typed in a directory you do not trust |
-| `ruby script.rb` | build | inert | the script runs, but its require finds the real json, not the planted one; tool printed its refusal |
+| `ruby script.rb` | build | inert | the script runs, but its require finds the real json, not the planted one; printed the recorded message |
 | `ruby -c script.rb` | check | inert |  |
 | `ruby -I. -e "require 'json'"` | build | **fires** | control: -I. asks for the directory to be on the load path |
 | `RUBYLIB=. ruby -e "require 'json'"` | inspect | **fires** | control: only if your environment already has RUBYLIB=. |
@@ -80,7 +80,7 @@ Documented: <https://ruby.github.io/irb/Configurations_md.html#configuration-fil
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `irb` | inspect | **fires** | on a terminal; tool printed its refusal |
+| `irb` | inspect | **fires** | on a terminal |
 
 ### <a id="irbrc-parent"></a>an .irbrc in a parent of the working directory
 
@@ -92,7 +92,7 @@ Documented: <https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configu
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `irb` | inspect | inert | on a terminal; tool printed its refusal |
+| `irb` | inspect | inert | on a terminal; printed the recorded message |
 | `cd <dir> && irb` | inspect | **fires** | on a terminal; control: the same file fires when irb is started beside it |
 
 ### <a id="rubygems-plugin"></a>a rubygems_plugin.rb in the working directory

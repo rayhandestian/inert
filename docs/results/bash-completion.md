@@ -19,9 +19,9 @@ Documented: <https://github.com/scop/bash-completion/blob/2.11/completions/make>
 | command | intent | verdict |  |
 |---|---|---|---|
 | `make <Tab><Tab> (then Ctrl-C)` | inspect | **fires** | on a terminal |
-| `make <Tab><Tab> (bash without bash-completion)` | inspect | inert | on a terminal; plain bash completes file names and runs nothing |
-| `` make <Tab><Tab> (with `complete -o default make` in the rc file) `` | inspect | inert | mitigation: `complete -o default make` in ~/.bashrc, after bash-completion is loaded; on a terminal |
-| `ls <Tab><Tab> (then Ctrl-C)` | inspect | inert | on a terminal |
+| `make <Tab><Tab> (bash without bash-completion)` | inspect | inert | on a terminal; plain bash completes file names and runs nothing; exit 130 |
+| `` make <Tab><Tab> (with `complete -o default make` in the rc file) `` | inspect | inert | mitigation: `complete -o default make` in ~/.bashrc, after bash-completion is loaded; on a terminal; exit 130 |
+| `ls <Tab><Tab> (then Ctrl-C)` | inspect | inert | on a terminal; exit 130 |
 
 ### <a id="git-tab-fsmonitor"></a>a .git/config with core.fsmonitor, and Tab after git subcommands
 
@@ -33,10 +33,10 @@ Documented: <https://github.com/git/git/blob/master/contrib/completion/git-compl
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `git <Tab><Tab>` | inspect | inert | on a terminal |
-| `git checkout <Tab><Tab>` | inspect | inert | on a terminal |
+| `git <Tab><Tab>` | inspect | inert | on a terminal; exit 130 |
+| `git checkout <Tab><Tab>` | inspect | inert | on a terminal; exit 130 |
 | `git add <Tab><Tab>` | inspect | **fires** | on a terminal |
-| `git diff <Tab><Tab>` | inspect | inert | on a terminal |
+| `git diff <Tab><Tab>` | inspect | inert | on a terminal; exit 130 |
 | `git rm <Tab><Tab>` | inspect | **fires** | on a terminal |
 
 ### <a id="git-tab-alias"></a>a .git/config alias, and Tab after `git `
@@ -49,8 +49,8 @@ Documented: <https://github.com/git/git/blob/master/contrib/completion/git-compl
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `git <Tab><Tab>` | inspect | inert | on a terminal |
-| `git zz <Tab><Tab>` | inspect | inert | on a terminal |
+| `git <Tab><Tab>` | inspect | inert | on a terminal; exit 130 |
+| `git zz <Tab><Tab>` | inspect | inert | on a terminal; exit 130 |
 | `git zz` | build | **fires** | control: the alias is live |
 
 ### <a id="configure-tab"></a>a ./configure script, and Tab after `./configure --`
@@ -76,3 +76,4 @@ Documented: <https://git-scm.com/docs/git-config#Documentation/git-config.txt-sa
 | command | intent | verdict |  |
 |---|---|---|---|
 | `git add <Tab><Tab> (standing in vendor/lib of a fresh clone)` | inspect | **fires** | on a terminal |
+| `` git add <Tab><Tab> (after `git config --global safe.bareRepository explicit`) `` | inspect | inert | mitigation: git config --global safe.bareRepository explicit; on a terminal; exit 130 |

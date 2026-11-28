@@ -30,10 +30,10 @@ Documented: <https://nox.thea.codes/en/stable/usage.html#listing-available-sessi
 | `nox --help` | inspect | inert |  |
 | `nox --list` | inspect | **fires** |  |
 | `nox --list --json` | inspect | **fires** |  |
-| `nox -s <TAB>` | inspect | **fires** | what the shell function installed by `register-python-argcomplete nox` runs when you press TAB after -s; tool printed its refusal |
-| `nox --li<TAB>` | inspect | inert | completing an option name does not need the sessions; tool printed its refusal |
+| `nox -s <TAB>` | inspect | **fires** | what the shell function installed by `register-python-argcomplete nox` runs when you press TAB after -s |
+| `nox --li<TAB>` | inspect | inert | completing an option name does not need the sessions; printed the recorded message |
 | `nox` | build | **fires** |  |
-| `: > $HOME/noxfile.py && nox -f $HOME/noxfile.py --list` | inspect | inert | mitigation: -f <an empty noxfile elsewhere>. It also stops seeing the project; there is no way to list the sessions of a noxfile without running it. |
+| `: > $HOME/noxfile.py && nox -f $HOME/noxfile.py --list` | inspect | inert | mitigation: -f <an empty noxfile elsewhere>. It also stops seeing the project; there is no way to list the sessions of a noxfile without running it.; exit 3 |
 
 ### <a id="ancestor-noxfile"></a>a noxfile.py in a parent directory
 
@@ -45,5 +45,5 @@ Documented: <https://nox.thea.codes/en/stable/usage.html#specifying-a-different-
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `nox --list` | inspect | inert | tool printed its refusal |
+| `nox --list` | inspect | inert | printed the recorded message; exit 2 |
 | `cd <dir> && nox --list` | inspect | **fires** | control: fires where the file lives |

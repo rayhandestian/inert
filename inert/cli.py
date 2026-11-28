@@ -164,7 +164,8 @@ def cmd_run(a):
         tid = doc["tool"]["id"]
         t0 = time.time()
         res = {"tool": {k: doc["tool"][k] for k in ("id", "name") }, "version": tool_version(doc),
-               "docs": doc["tool"].get("docs"), "probes": [], "labs": []}
+               "docs": doc["tool"].get("docs"), "notes": doc["tool"].get("notes", "").strip(),
+               "probes": [], "labs": []}
         if not a.no_probes:
             for probe in doc["probe"]:
                 for layout in LAYOUTS:

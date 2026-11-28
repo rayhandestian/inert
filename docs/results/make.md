@@ -28,7 +28,7 @@ Lists the directory (so may react to names not shown above): `make -n`, `make -q
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
-Documented: <https://www.gnu.org/software/make/manual/html_node/Shell-Function.html> · <https://www.gnu.org/software/make/manual/html_node/Instead-of-Execution.html>
+Documented: <https://www.gnu.org/software/make/manual/html_node/Reading-Makefiles.html> · <https://www.gnu.org/software/make/manual/html_node/Shell-Function.html> · <https://www.gnu.org/software/make/manual/html_node/Instead-of-Execution.html>
 
 | command | intent | verdict |  |
 |---|---|---|---|
@@ -64,5 +64,5 @@ Documented: <https://www.gnu.org/software/make/manual/html_node/Makefile-Names.h
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `make -n` | inspect | inert | tool printed its refusal |
+| `make -n` | inspect | inert | printed the recorded message; exit 2 |
 | `cd .. && make -n` | build | **fires** | control: the same file fires where it is |

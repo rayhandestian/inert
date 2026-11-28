@@ -83,6 +83,9 @@ Documented: <https://git-scm.com/docs/githooks>
 | `git -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m x` | edit | **fires** |  |
 | `git switch -q -c other` | edit | **fires** |  |
 | `git -c core.hooksPath=/dev/null status` | inspect | inert | mitigation: Point core.hooksPath at nothing. Stops hooks only. |
+| `git --no-optional-locks diff` | inspect | **fires** | mitigation: --no-optional-locks; it stops status from rewriting the index, not diff |
+| `git -c core.hooksPath=/dev/null diff` | inspect | inert | mitigation: Point core.hooksPath at nothing. Stops hooks only. |
+| `git -c core.hooksPath=/dev/null describe --always --dirty` | inspect | inert | mitigation: Point core.hooksPath at nothing. Stops hooks only. |
 
 ### <a id="hookspath"></a>core.hooksPath pointing at ordinary files in the tree
 
@@ -183,10 +186,10 @@ Documented: <https://git-scm.com/docs/git-config#Documentation/git-config.txt-co
 | command | intent | verdict |  |
 |---|---|---|---|
 | `git remote -v` | inspect | inert |  |
-| `git remote show origin` | inspect | **fires** | looks read-only, but asks the remote |
+| `git remote show origin` | sync | **fires** | looks read-only, but asks the remote |
 | `git ls-remote` | sync | **fires** |  |
 | `git fetch` | sync | **fires** |  |
-| `git fetch` | sync | inert | mitigation: GIT_SSH_COMMAND in the environment outranks core.sshCommand |
+| `git fetch` | sync | inert | mitigation: GIT_SSH_COMMAND in the environment outranks core.sshCommand; exit 128 |
 
 ### <a id="ext-remote"></a>an ext:: remote URL, with protocol.ext.allow switched on in the same config
 
@@ -212,7 +215,7 @@ Documented: <https://git-scm.com/docs/git-config#Documentation/git-config.txt-pr
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `git fetch` | sync | inert | tool printed its refusal |
+| `git fetch` | sync | inert | printed the recorded message; exit 128 |
 
 ### <a id="uploadpack"></a>remote.origin.uploadpack with a local-path remote
 
@@ -225,7 +228,7 @@ Documented: <https://git-scm.com/docs/git-config#Documentation/git-config.txt-re
 | command | intent | verdict |  |
 |---|---|---|---|
 | `git fetch` | sync | **fires** |  |
-| `git remote show origin` | inspect | **fires** |  |
+| `git remote show origin` | sync | **fires** |  |
 
 ### <a id="credential-helper"></a>credential.helper in .git/config, with a remote that asks for a password
 
@@ -280,7 +283,7 @@ Documented: <https://git-scm.com/docs/git-config#Documentation/git-config.txt-sa
 | `git rev-parse --is-inside-work-tree` | inspect | inert |  |
 | `git diff` | inspect | **fires** |  |
 | `cd ../.. && git status` | inspect | inert | from the top of the clone, the outer repository is found first |
-| `git -c safe.bareRepository=explicit status` | inspect | inert | mitigation: safe.bareRepository=explicit (set it globally); tool printed its refusal |
+| `git -c safe.bareRepository=explicit status` | inspect | inert | mitigation: safe.bareRepository=explicit (set it globally); printed the recorded message; exit 128 |
 
 ### <a id="parent-repo"></a>a .git directory in a parent of where you are standing
 
@@ -293,7 +296,8 @@ Documented: <https://git-scm.com/docs/git#Documentation/git.txt-GITCEILINGDIRECT
 | command | intent | verdict |  |
 |---|---|---|---|
 | `git status` | inspect | **fires** |  |
-| `git status` | inspect | inert | mitigation: GIT_CEILING_DIRECTORIES stops the upward search |
+| `git status` | inspect | inert | mitigation: GIT_CEILING_DIRECTORIES stops the upward search; exit 128 |
+| `git status (the parent directory and its .git belong to another user)` | inspect | inert | Git refuses a repository owned by someone else (safe.directory). Needs root to set up.; printed the recorded message; exit 128 |
 
 ### <a id="clone-from-hostile"></a>cloning or fetching FROM a directory that carries every trick above
 

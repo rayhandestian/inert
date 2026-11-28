@@ -36,7 +36,7 @@ Documented: <https://nodejs.org/api/modules.html#loading-from-node_modules-folde
 | `node -p "require('semver').valid('1.2.3')"` | build | **fires** |  |
 | `node --input-type=module -e "import semver from 'semver'; console.log(semver.valid('1.2.3'))"` | build | **fires** |  |
 | `node` | build | **fires** | a script piped on stdin resolves from the working directory too |
-| `node ~/tool.js (a script outside the directory that requires semver)` | build | inert | a script file resolves from its own location, not from the working directory; tool printed its refusal |
+| `node ~/tool.js (a script outside the directory that requires semver)` | build | inert | a script file resolves from its own location, not from the working directory; printed the recorded message |
 
 ### <a id="package-js"></a>a package.js sitting next to package.json
 
@@ -48,7 +48,7 @@ Documented: <https://nodejs.org/api/modules.html#all-together> · <https://nodej
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `node -p "require('./package.json').version"` | inspect | inert | mitigation: spell out the extension: require('./package.json'); the usual way to read a version in scripts and CI: only JSON is parsed; tool printed its refusal |
+| `node -p "require('./package.json').version"` | inspect | inert | mitigation: spell out the extension: require('./package.json'); the usual way to read a version in scripts and CI: only JSON is parsed; printed the recorded message |
 | `node -p "require('./package').version"` | inspect | **fires** | the same idiom without the extension |
 
 ### <a id="ancestor-node-modules"></a>a node_modules/ directory in a parent of the script

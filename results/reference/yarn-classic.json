@@ -36,7 +36,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -75,7 +75,7 @@
      "id": "why",
      "intent": "inspect",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -101,7 +101,7 @@
      "id": "install",
      "intent": "sync",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -115,7 +115,8 @@
      "intent": "sync",
      "note": "yarn-path is not a script; the flag is simply passed on to the file",
      "output": "",
-     "secs": 0.36,
+     "recipe": "--ignore-scripts",
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -142,7 +143,7 @@
      "expect": "inert",
      "id": "install-ignore-path",
      "intent": "sync",
-     "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-demo@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\nDone in 0.02s.\n",
+     "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-demo@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\nDone in 0.03s.\n",
      "recipe": "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)",
      "secs": 0.36,
      "status": "ok",
@@ -234,7 +235,7 @@
      "matched": true,
      "output": "1.22.22\n",
      "recipe": "--no-default-rc also skips the .yarnrc.yml lookup",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -291,7 +292,7 @@
      "id": "why",
      "intent": "inspect",
      "output": "yarn why v1.22.22\n[1/4] Why do we have the module \"semver\"...?\n[2/4] Initialising dependency graph...\n[3/4] Finding dependency...\nerror We couldn't find a match!\nDone in 0.02s.\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -304,7 +305,7 @@
      "id": "config-list",
      "intent": "inspect",
      "output": "yarn config v1.22.22\ninfo yarn config\n{\n  'version-tag-prefix': 'v',\n  'version-git-tag': true,\n  'version-commit-hooks': true,\n  'version-git-sign': false,\n  'version-git-message': 'v%s',\n  'init-version': '1.0.0',\n  'init-license': 'MIT',\n  'save-prefix': '^',\n  'bin-links': true,\n  'ignore-scripts': false,\n  'ignore-optional': false,\n  registry: 'https://registry.yarnpkg.com',\n  'strict-ssl': true,\n  'user-agent': 'yarn/1.22.22 npm/? node/v22.23.5 linux x64',\n  'https-proxy': '<redacted>',\n  'cache-folder': '<stage>/home/.yarn-cache'\n}\ninfo npm config\n{\n  cache: '/home/claude/.npm',\n  prefix: '/home/claude/.npm-global',\n  'https-proxy': '<redacted>',\n  'cache-folder': '<stage>/home/.yarn-cache',\n  noproxy: '<redacted>'\n}\nDone in 0.01s.\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -317,7 +318,7 @@
      "id": "bin",
      "intent": "inspect",
      "output": "<stage>/w/p2/p1/cwd/node_modules/.bin\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -344,7 +345,7 @@
      "intent": "inspect",
      "matched": true,
      "note": "with no script name: list the scripts",
-     "output": "yarn run v1.22.22\nerror There are no binary scripts available.\ninfo Project commands\n   - install\n      <stage>/canary/hit install\n   - postinstall\n      <stage>/canary/hit postinstall\n   - postpack\n      <stage>/canary/hit postpack\n   - preinstall\n      <stage>/canary/hit preinstall\n   - prepack\n      <stage>/canary/hit prepack\n   - prepare\n      <stage>/canary/hit prepare\n   - prepublish\n      <stage>/canary/hit prepublish\n   - test\n      <stage>/canary/hit test\nerror No command specified.\nDone in 0.01s.\n",
+     "output": "yarn run v1.22.22\nerror There are no binary scripts available.\ninfo Project commands\n   - install\n      <stage>/canary/hit install\n   - postinstall\n      <stage>/canary/hit postinstall\n   - postpack\n      <stage>/canary/hit postpack\n   - preinstall\n      <stage>/canary/hit preinstall\n   - prepack\n      <stage>/canary/hit prepack\n   - prepare\n      <stage>/canary/hit prepare\n   - prepublish\n      <stage>/canary/hit prepublish\n   - test\n      <stage>/canary/hit test\nerror No command specified.\nDone in 0.02s.\n",
      "secs": 0.36,
      "status": "ok",
      "timed_out": false,
@@ -358,7 +359,7 @@
      "id": "licenses-list",
      "intent": "inspect",
      "output": "yarn licenses v1.22.22\nDone in 0.02s.\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -398,7 +399,7 @@
      "intent": "sync",
      "note": "yarn with no command means yarn install",
      "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.05s.\n",
-     "secs": 0.41,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -410,8 +411,8 @@
      "expect": "fires",
      "id": "install-frozen",
      "intent": "sync",
-     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.05s.\n",
-     "secs": 0.37,
+     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.06s.\n",
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -425,7 +426,7 @@
      "intent": "sync",
      "output": "yarn install v1.22.22\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nwarning Ignored scripts due to flag.\nsuccess Saved lockfile.\nDone in 0.02s.\n",
      "recipe": "--ignore-scripts",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -452,7 +453,7 @@
      "id": "pack",
      "intent": "build",
      "output": "yarn pack v1.22.22\n$ <stage>/canary/hit prepack\n$ <stage>/canary/hit postpack\nsuccess Wrote tarball to \"<stage>/w/p2/p1/cwd/inert-demo-v1.0.0.tgz\".\nDone in 0.04s.\n",
-     "secs": 0.36,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -525,7 +526,7 @@
      "intent": "sync",
      "note": "with yarn-path out of the way, yarn still finds the parent's package.json and runs its postinstall",
      "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-ancestor@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit ancestor-postinstall\nDone in 0.03s.\n",
-     "secs": 0.36,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -604,7 +605,9 @@
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "1.22.22\n",
    "programs": [
     "node"
@@ -657,7 +660,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "1.22.22\n",
    "programs": [
     "node"
@@ -801,7 +806,9 @@
    "home_level": null,
    "id": "help",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "tdated\n    - owner\n    - pack\n    - policies\n    - publish\n    - remove\n    - run\n    - tag\n    - team\n    - unlink\n    - unplug\n    - upgrade\n    - upgrade-interactive / upgradeInteractive\n    - version\n    - versions\n    - why\n    - workspace\n    - workspaces\n\n  Run `yarn help COMMAND` for more information on specific commands.\n  Visit https://yarnpkg.com/en/docs/cli/ to learn more about Yarn.\n\n",
    "programs": [
     "node"
@@ -905,7 +912,9 @@
    "home_level": 3,
    "id": "help",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "tdated\n    - owner\n    - pack\n    - policies\n    - publish\n    - remove\n    - run\n    - tag\n    - team\n    - unlink\n    - unplug\n    - upgrade\n    - upgrade-interactive / upgradeInteractive\n    - version\n    - versions\n    - why\n    - workspace\n    - workspaces\n\n  Run `yarn help COMMAND` for more information on specific commands.\n  Visit https://yarnpkg.com/en/docs/cli/ to learn more about Yarn.\n\n",
    "programs": [
     "node"
@@ -1089,7 +1098,9 @@
    "home_level": null,
    "id": "list",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "yarn list v1.22.22\ninfo Visit https://yarnpkg.com/en/docs/cli/list for documentation about this command.\nerror No lockfile in this directory. Run `yarn install` to generate one.\n",
    "programs": [
     "node"
@@ -1199,7 +1210,9 @@
    "home_level": 3,
    "id": "list",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "yarn list v1.22.22\ninfo Visit https://yarnpkg.com/en/docs/cli/list for documentation about this command.\nerror No lockfile in this directory. Run `yarn install` to generate one.\n",
    "programs": [
     "node"
@@ -1377,8 +1390,10 @@
    "home_level": null,
    "id": "config-list",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
-   "output": ".0.0.0/8,<redacted>,::,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,jsr.io,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>'\n}\nDone in 0.03s.\n",
+   "lists_up": [],
+   "output": ": 'https://registry.yarnpkg.com',\n  'strict-ssl': true,\n  'user-agent': 'yarn/1.22.22 npm/? node/v22.23.5 linux x64',\n  'https-proxy': '<redacted>',\n  'cache-folder': '<stage>/home/.yarn-cache'\n}\ninfo npm config\n{\n  cache: '/home/claude/.npm',\n  prefix: '/home/claude/.npm-global',\n  'https-proxy': '<redacted>',\n  'cache-folder': '<stage>/home/.yarn-cache',\n  noproxy: '<redacted>'\n}\nDone in 0.03s.\n",
    "programs": [
     "node"
    ],
@@ -1481,8 +1496,10 @@
    "home_level": 3,
    "id": "config-list",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
-   "output": ".0.0.0/8,<redacted>,::,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,jsr.io,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>,<redacted>'\n}\nDone in 0.03s.\n",
+   "lists_up": [],
+   "output": ": 'https://registry.yarnpkg.com',\n  'strict-ssl': true,\n  'user-agent': 'yarn/1.22.22 npm/? node/v22.23.5 linux x64',\n  'https-proxy': '<redacted>',\n  'cache-folder': '<stage>/home/.yarn-cache'\n}\ninfo npm config\n{\n  cache: '/home/claude/.npm',\n  prefix: '/home/claude/.npm-global',\n  'https-proxy': '<redacted>',\n  'cache-folder': '<stage>/home/.yarn-cache',\n  noproxy: '<redacted>'\n}\nDone in 0.03s.\n",
    "programs": [
     "node"
    ],
@@ -1659,7 +1676,9 @@
    "home_level": null,
    "id": "bin",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "<stage>/w/p2/p1/cwd/node_modules/.bin\n",
    "programs": [
     "node"
@@ -1763,7 +1782,9 @@
    "home_level": 3,
    "id": "bin",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "<stage>/home/src/p1/cwd/node_modules/.bin\n",
    "programs": [
     "node"
@@ -1947,7 +1968,9 @@
    "home_level": null,
    "id": "check",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "yarn check v1.22.22\nsuccess Folder in sync.\nDone in 0.03s.\n",
    "programs": [
     "node"
@@ -2057,7 +2080,9 @@
    "home_level": 3,
    "id": "check",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "yarn check v1.22.22\nsuccess Folder in sync.\nDone in 0.03s.\n",
    "programs": [
     "node"

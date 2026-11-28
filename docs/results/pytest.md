@@ -22,14 +22,14 @@ Traced with `strace`: `pytest --version`, `pytest --help`, `pytest --collect-onl
 | `__init__.py` | this directory only | `pytest --collect-only -q`, `pytest --fixtures` |
 | `conftest.py` | this directory only | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `pyproject.toml` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
-| `pytest-cache-files-_uk21b4n` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-_uk21b4n/.gitignore` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-_uk21b4n/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-_uk21b4n/README.md` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-easf2g45` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-easf2g45/.gitignore` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-easf2g45/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-easf2g45/README.md` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-6fv2rqns` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-6fv2rqns/.gitignore` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-6fv2rqns/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-6fv2rqns/README.md` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-t9op8rh3` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-t9op8rh3/.gitignore` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-t9op8rh3/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-t9op8rh3/README.md` | this directory only | `pytest --fixtures` |
 | `pytest.ini` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `pytest.toml` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `setup.cfg` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
@@ -121,7 +121,7 @@ Documented: <https://docs.pytest.org/en/stable/how-to/usage.html#other-ways-of-c
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `pytest --collect-only -q` | check | inert | tool printed its refusal |
+| `pytest --collect-only -q` | check | inert | printed the recorded message; exit 4 |
 | `python -m pytest --collect-only -q` | check | **fires** | run with the interpreter pytest is installed in |
 | `python -m pytest --help` | inspect | **fires** | run with the interpreter pytest is installed in |
 

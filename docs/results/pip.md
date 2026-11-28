@@ -27,7 +27,7 @@ Documented: <https://pip.pypa.io/en/stable/reference/build-system/> · <https://
 | `pip --version` | inspect | inert |  |
 | `pip list` | inspect | inert |  |
 | `pip freeze` | inspect | inert |  |
-| `pip check` | inspect | inert |  |
+| `pip check` | inspect | inert | exit 1 |
 | `pip config list` | inspect | inert |  |
 | `pip install --user .` | sync | **fires** |  |
 | `pip install --user -e .` | sync | **fires** |  |
@@ -49,7 +49,7 @@ Documented: <https://pip.pypa.io/en/stable/reference/build-system/> · <https://
 | `pip --version` | inspect | inert |  |
 | `pip list` | inspect | inert |  |
 | `pip freeze` | inspect | inert |  |
-| `pip check` | inspect | inert |  |
+| `pip check` | inspect | inert | exit 1 |
 | `pip config list` | inspect | inert |  |
 | `pip install --user .` | sync | **fires** |  |
 | `pip install --user -e .` | sync | **fires** |  |
@@ -74,5 +74,5 @@ Documented: <https://pip.pypa.io/en/stable/reference/requirements-file-format/> 
 | `pip install --user --dry-run -r requirements.txt` | sync | **fires** | nothing is installed, but pip has to ask the project for its metadata |
 | `pip download --no-deps -d '$HOME/dl' -r requirements.txt` | sync | **fires** |  |
 | `pip install --user --only-binary :all: -r requirements.txt` | sync | **fires** | mitigation: --only-binary :all: |
-| `pip install --user --require-hashes -r requirements.txt` | sync | inert | mitigation: --require-hashes: hash-checking mode refuses requirements that are directories; tool printed its refusal |
-| `pip install --user --require-hashes -r requirements-dev.txt` | sync | inert | mitigation: --require-hashes; tool printed its refusal |
+| `pip install --user --require-hashes -r requirements.txt` | sync | inert | mitigation: --require-hashes: hash-checking mode refuses requirements that are directories; printed the recorded message; exit 1 |
+| `pip install --user --require-hashes -r requirements-dev.txt` | sync | inert | mitigation: --require-hashes; printed the recorded message; exit 1 |

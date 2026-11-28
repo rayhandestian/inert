@@ -11,7 +11,9 @@
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "0.36.0\n",
    "programs": [
     "node"
@@ -31,7 +33,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "0.36.0\n",
    "programs": [
     "node"
@@ -71,7 +75,9 @@
    "home_level": null,
    "id": "yarn-version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Network access disabled by the environment; can't reach npm repository https://<redacted>\n",
    "programs": [
     "node"
@@ -124,7 +130,9 @@
    "home_level": 3,
    "id": "yarn-version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Network access disabled by the environment; can't reach npm repository https://<redacted>\n",
    "programs": [
     "node"
@@ -187,7 +195,9 @@
    "home_level": null,
    "id": "pnpm-version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Network access disabled by the environment; can't reach npm repository https://<redacted>\n",
    "programs": [
     "node"
@@ -240,7 +250,9 @@
    "home_level": 3,
    "id": "pnpm-version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Network access disabled by the environment; can't reach npm repository https://<redacted>\n",
    "programs": [
     "node"
@@ -303,7 +315,9 @@
    "home_level": null,
    "id": "yarn-shim",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Network access disabled by the environment; can't reach npm repository https://<redacted>\n",
    "programs": [
     "readlink",
@@ -358,7 +372,9 @@
    "home_level": 3,
    "id": "yarn-shim",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Network access disabled by the environment; can't reach npm repository https://<redacted>\n",
    "programs": [
     "readlink",
@@ -438,7 +454,7 @@
      ],
      "found": true
     },
-    ".cache/node/corepack/v1/corepack-13587-38691f86.c8b6f": {
+    ".cache/node/corepack/v1/corepack-7468-e4c337cb.6d2d6": {
      "calls": [
       "mkdir"
      ],
@@ -460,7 +476,9 @@
    "home_level": null,
    "id": "yarn-version-pinned",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Network access disabled by the environment; can't reach https://repo.yarnpkg.com/4.19.0/packages/yarnpkg-cli/bin/yarn.js\n",
    "programs": [
     "corepack",
@@ -495,7 +513,9 @@
    "home_level": 3,
    "id": "yarn-version-pinned",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Network access disabled by the environment; can't reach https://repo.yarnpkg.com/4.19.0/packages/yarnpkg-cli/bin/yarn.js\n",
    "programs": [
     "corepack",
@@ -518,7 +538,7 @@
     ".cache/node/corepack/v1": [
      3
     ],
-    ".cache/node/corepack/v1/corepack-13646-8fc08ebc.6a207": [
+    ".cache/node/corepack/v1/corepack-7527-dffb0d63.3a4e": [
      3
     ],
     ".cache/node/corepack/v1/yarn": [
@@ -552,7 +572,9 @@
    "home_level": null,
    "id": "pnpm-in-yarn-project",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "This project is configured to use yarn because <stage>/w/p2/p1/cwd/package.json has a \"packageManager\" field\n",
    "programs": [
     "corepack",
@@ -587,7 +609,9 @@
    "home_level": 3,
    "id": "pnpm-in-yarn-project",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "This project is configured to use yarn because <stage>/home/src/p1/cwd/package.json has a \"packageManager\" field\n",
    "programs": [
     "corepack",

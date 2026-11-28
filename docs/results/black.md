@@ -14,7 +14,7 @@ Traced with `strace`: `black --version`, `black --check .`, `black --diff .`, `e
 |---|---|---|
 | `-` | this directory only | `echo 'x = 1' \| black --check -` |
 | `.git` | every parent, up to `/` | `black --check .`, `black --diff .`, `echo 'x = 1' \| black --check -`, `black --check --verbose .` |
-| `.gitignore` | every parent, up to `/` | `black --check .`, `black --diff .`, `black --check --verbose .` |
+| `.gitignore` | `/` as well (not the directories between) | `black --check .`, `black --diff .`, `black --check --verbose .` |
 | `.hg` | every parent, up to `/` | `black --check .`, `black --diff .`, `echo 'x = 1' \| black --check -`, `black --check --verbose .` |
 | `pyproject.toml` | every parent, up to `/` | `black --check .`, `black --diff .`, `echo 'x = 1' \| black --check -`, `black --check --verbose .` |
 

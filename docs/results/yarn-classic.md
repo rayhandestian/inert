@@ -39,10 +39,10 @@ Documented: <https://classic.yarnpkg.com/en/docs/yarnrc#toc-yarn-path> · <https
 | `yarn why semver` | inspect | **fires** |  |
 | `yarn bin` | inspect | **fires** |  |
 | `yarn install` | sync | **fires** |  |
-| `yarn install --ignore-scripts` | sync | **fires** | yarn-path is not a script; the flag is simply passed on to the file |
-| `yarn --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation); tool printed its refusal |
+| `yarn install --ignore-scripts` | sync | **fires** | mitigation: --ignore-scripts; yarn-path is not a script; the flag is simply passed on to the file |
+| `yarn --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation); printed the recorded message |
 | `yarn install` | sync | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation) |
-| `yarn --no-default-rc --version` | inspect | inert | mitigation: --no-default-rc (yarn then reads no .yarnrc or .npmrc at all; it has to be typed on every command); tool printed its refusal |
+| `yarn --no-default-rc --version` | inspect | inert | mitigation: --no-default-rc (yarn then reads no .yarnrc or .npmrc at all; it has to be typed on every command); printed the recorded message |
 
 ### <a id="yarnrc-yml-yarn-path"></a>yarnPath in a .yarnrc.yml (the Yarn 2+ file), read by Yarn 1
 
@@ -56,8 +56,8 @@ Documented: <https://yarnpkg.com/configuration/yarnrc#yarnPath> · <https://clas
 |---|---|---|---|
 | `yarn --version` | inspect | **fires** |  |
 | `yarn install` | sync | **fires** |  |
-| `yarn --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation); tool printed its refusal |
-| `yarn --no-default-rc --version` | inspect | inert | mitigation: --no-default-rc also skips the .yarnrc.yml lookup; tool printed its refusal |
+| `yarn --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation); printed the recorded message |
+| `yarn --no-default-rc --version` | inspect | inert | mitigation: --no-default-rc also skips the .yarnrc.yml lookup; printed the recorded message |
 
 ### <a id="lifecycle"></a>lifecycle scripts in the project's own package.json (no dependencies)
 
@@ -75,7 +75,7 @@ Documented: <https://classic.yarnpkg.com/en/docs/package-json#toc-scripts> · <h
 | `yarn config list` | inspect | inert |  |
 | `yarn bin` | inspect | inert |  |
 | `yarn check` | inspect | inert |  |
-| `yarn run` | inspect | inert | with no script name: list the scripts; tool printed its refusal |
+| `yarn run` | inspect | inert | with no script name: list the scripts; printed the recorded message |
 | `yarn licenses list` | inspect | inert |  |
 | `yarn outdated` | inspect | inert |  |
 | `yarn install` | sync | **fires** |  |
@@ -97,6 +97,6 @@ Documented: <https://classic.yarnpkg.com/en/docs/yarnrc>
 | command | intent | verdict |  |
 |---|---|---|---|
 | `yarn --version` | inspect | **fires** |  |
-| `yarn --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation); tool printed its refusal |
+| `yarn --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation); printed the recorded message |
 | `yarn install` | sync | **fires** | with yarn-path out of the way, yarn still finds the parent's package.json and runs its postinstall |
 | `yarn install --ignore-scripts` | sync | inert | mitigation: YARN_IGNORE_PATH=1 (not in the Yarn 1 documentation) together with --ignore-scripts |

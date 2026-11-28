@@ -23,7 +23,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "v10.1.0\n",
-     "secs": 0.37,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -50,7 +50,7 @@
      "intent": "inspect",
      "note": "this one starts npm (to report versions), so npm's read-only verbs see the directory too",
      "output": "Environment Info:\n\nNode version: v22.23.5\nnpm version: v10.9.9\nLocal ESLint version: Not found\nGlobal ESLint version: Not found\nOperating System: linux 6.18.44-fc-v880\n",
-     "secs": 1.02,
+     "secs": 1.12,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -63,7 +63,7 @@
      "id": "lint-dot",
      "intent": "check",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -90,7 +90,7 @@
      "intent": "check",
      "note": "what editor integrations do with an unsaved buffer",
      "output": "",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -104,7 +104,7 @@
      "intent": "check",
      "note": "prints the configuration for one file; nothing is linted",
      "output": "{\n  \"linterOptions\": {\n    \"reportUnusedDisableDirectives\": 1\n  },\n  \"rules\": {},\n  \"plugins\": [\n    \"@\"\n  ],\n  \"language\": \"@/js\",\n  \"languageOptions\": {\n    \"sourceType\": \"module\",\n    \"ecmaVersion\": 2026,\n    \"parser\": \"espree@11.2.0\",\n    \"parserOptions\": {\n      \"sourceType\": \"module\"\n    }\n  }\n}\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -117,7 +117,7 @@
      "id": "fix-dry-run",
      "intent": "check",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -146,7 +146,7 @@
      "matched": true,
      "output": "{\n  \"linterOptions\": {\n    \"reportUnusedDisableDirectives\": 1\n  },\n  \"rules\": {},\n  \"plugins\": [\n    \"@\"\n  ],\n  \"language\": \"@/js\",\n  \"languageOptions\": {\n    \"sourceType\": \"module\",\n    \"ecmaVersion\": 2026,\n    \"parser\": \"espree@11.2.0\",\n    \"parserOptions\": {\n      \"sourceType\": \"module\"\n    }\n  }\n}\n",
      "recipe": "--no-config-lookup",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -192,7 +192,7 @@
      "id": "lint-dot",
      "intent": "check",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -205,7 +205,7 @@
      "id": "print-config",
      "intent": "check",
      "output": "{\n  \"linterOptions\": {\n    \"reportUnusedDisableDirectives\": 1\n  },\n  \"rules\": {},\n  \"plugins\": [\n    \"@\"\n  ],\n  \"language\": \"@/js\",\n  \"languageOptions\": {\n    \"sourceType\": \"module\",\n    \"ecmaVersion\": 2026,\n    \"parser\": \"espree@11.2.0\",\n    \"parserOptions\": {\n      \"sourceType\": \"module\"\n    }\n  }\n}\n",
-     "secs": 0.36,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -218,7 +218,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "v10.1.0\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -247,7 +247,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "v10.1.0\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -261,7 +261,7 @@
      "intent": "check",
      "note": "b.js is the user's own file; the configuration comes from three levels up",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -274,7 +274,7 @@
      "id": "print-config",
      "intent": "check",
      "output": "{\n  \"linterOptions\": {\n    \"reportUnusedDisableDirectives\": 1\n  },\n  \"rules\": {},\n  \"plugins\": [\n    \"@\"\n  ],\n  \"language\": \"@/js\",\n  \"languageOptions\": {\n    \"sourceType\": \"module\",\n    \"ecmaVersion\": 2026,\n    \"parser\": \"espree@11.2.0\",\n    \"parserOptions\": {\n      \"sourceType\": \"module\"\n    }\n  }\n}\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -335,7 +335,7 @@
      "intent": "check",
      "matched": true,
      "output": "\nOops! Something went wrong! :(\n\nESLint: 10.1.0\n\nESLint couldn't find an eslint.config.(js|mjs|cjs) file.\n\nFrom ESLint v9.0.0, the default configuration file is now eslint.config.js.\nIf you are using a .eslintrc.* file, please follow the migration guide\nto update your configuration file to the new format:\n\nhttps://eslint.org/docs/latest/use/configure/migration-guide\n\nIf you still have problems after following the migration guide, please stop by\nhttps://eslint.org/chat/help to chat with the team.\n\n",
-     "secs": 0.37,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -350,7 +350,7 @@
      "matched": true,
      "note": "the ESLint 9 switch back to eslintrc no longer has any effect",
      "output": "\nOops! Something went wrong! :(\n\nESLint: 10.1.0\n\nESLint couldn't find an eslint.config.(js|mjs|cjs) file.\n\nFrom ESLint v9.0.0, the default configuration file is now eslint.config.js.\nIf you are using a .eslintrc.* file, please follow the migration guide\nto update your configuration file to the new format:\n\nhttps://eslint.org/docs/latest/use/configure/migration-guide\n\nIf you still have problems after following the migration guide, please stop by\nhttps://eslint.org/chat/help to chat with the team.\n\n",
-     "secs": 0.37,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -371,7 +371,9 @@
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "v10.1.0\n",
    "programs": [
     "node"
@@ -391,7 +393,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "v10.1.0\n",
    "programs": [
     "node"
@@ -411,7 +415,9 @@
    "home_level": null,
    "id": "help",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "path::String      Print the configuration for the given file\n  --stats                          Add statistics to the lint report - default: false\n  --flag [String]                  Enable a feature flag\n  --mcp                            Start the ESLint MCP server\n  --concurrency Int|String         Number of linting threads, auto to choose automatically, off for no multithreading - default: off\n",
    "programs": [
     "node"
@@ -431,7 +437,9 @@
    "home_level": 3,
    "id": "help",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "path::String      Print the configuration for the given file\n  --stats                          Add statistics to the lint report - default: false\n  --flag [String]                  Enable a feature flag\n  --mcp                            Start the ESLint MCP server\n  --concurrency Int|String         Number of linting threads, auto to choose automatically, off for no multithreading - default: off\n",
    "programs": [
     "node"
@@ -514,13 +522,13 @@
      ],
      "found": true
     },
-    ".npm/_logs/2026-11-28T06_16_34_768Z-debug-0.log": {
+    ".npm/_logs/2026-11-28T07_19_03_124Z-debug-0.log": {
      "calls": [
       "openat"
      ],
      "found": true
     },
-    ".npm/_logs/2026-11-28T06_16_35_576Z-debug-0.log": {
+    ".npm/_logs/2026-11-28T07_19_04_142Z-debug-0.log": {
      "calls": [
       "openat"
      ],
@@ -536,7 +544,9 @@
    "home_level": null,
    "id": "env-info",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Environment Info:\n\nNode version: v22.23.5\nnpm version: v10.9.9\nLocal ESLint version: Not found\nGlobal ESLint version: Not found\nOperating System: linux 6.18.44-fc-v880\n",
    "programs": [
     "node",
@@ -622,7 +632,9 @@
    "home_level": 3,
    "id": "env-info",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Environment Info:\n\nNode version: v22.23.5\nnpm version: v10.9.9\nLocal ESLint version: Not found\nGlobal ESLint version: Not found\nOperating System: linux 6.18.44-fc-v880\n",
    "programs": [
     "node",
@@ -645,10 +657,10 @@
     ".npm/_logs": [
      3
     ],
-    ".npm/_logs/2026-11-28T06_16_39_163Z-debug-0.log": [
+    ".npm/_logs/2026-11-28T07_19_07_083Z-debug-0.log": [
      3
     ],
-    ".npm/_logs/2026-11-28T06_16_40_219Z-debug-0.log": [
+    ".npm/_logs/2026-11-28T07_19_08_057Z-debug-0.log": [
      3
     ],
     ".npmrc": [
@@ -695,7 +707,9 @@
    "home_level": null,
    "id": "lint-dot",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "\nOops! Something went wrong! :(\n\nESLint: 10.1.0\n\nNo files matching the pattern \".\" were found.\nPlease check for typing mistakes in the pattern.\n\n",
    "programs": [
     "node"
@@ -729,7 +743,9 @@
    "home_level": 3,
    "id": "lint-dot",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "\nOops! Something went wrong! :(\n\nESLint: 10.1.0\n\nNo files matching the pattern \".\" were found.\nPlease check for typing mistakes in the pattern.\n\n",
    "programs": [
     "node"
@@ -806,7 +822,9 @@
    "home_level": null,
    "id": "lint-file",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "le.\n\nFrom ESLint v9.0.0, the default configuration file is now eslint.config.js.\nIf you are using a .eslintrc.* file, please follow the migration guide\nto update your configuration file to the new format:\n\nhttps://eslint.org/docs/latest/use/configure/migration-guide\n\nIf you still have problems after following the migration guide, please stop by\nhttps://eslint.org/chat/help to chat with the team.\n\n",
    "programs": [
     "eslint",
@@ -940,7 +958,9 @@
    "home_level": 3,
    "id": "lint-file",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "le.\n\nFrom ESLint v9.0.0, the default configuration file is now eslint.config.js.\nIf you are using a .eslintrc.* file, please follow the migration guide\nto update your configuration file to the new format:\n\nhttps://eslint.org/docs/latest/use/configure/migration-guide\n\nIf you still have problems after following the migration guide, please stop by\nhttps://eslint.org/chat/help to chat with the team.\n\n",
    "programs": [
     "eslint",
@@ -1066,7 +1086,9 @@
    "home_level": null,
    "id": "print-config",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "le.\n\nFrom ESLint v9.0.0, the default configuration file is now eslint.config.js.\nIf you are using a .eslintrc.* file, please follow the migration guide\nto update your configuration file to the new format:\n\nhttps://eslint.org/docs/latest/use/configure/migration-guide\n\nIf you still have problems after following the migration guide, please stop by\nhttps://eslint.org/chat/help to chat with the team.\n\n",
    "programs": [
     "node"
@@ -1191,7 +1213,9 @@
    "home_level": 3,
    "id": "print-config",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "le.\n\nFrom ESLint v9.0.0, the default configuration file is now eslint.config.js.\nIf you are using a .eslintrc.* file, please follow the migration guide\nto update your configuration file to the new format:\n\nhttps://eslint.org/docs/latest/use/configure/migration-guide\n\nIf you still have problems after following the migration guide, please stop by\nhttps://eslint.org/chat/help to chat with the team.\n\n",
    "programs": [
     "node"

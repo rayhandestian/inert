@@ -39,9 +39,9 @@ Documented: <https://doc.rust-lang.org/cargo/reference/build-scripts.html>
 | `cargo check --offline` | check | **fires** | also what rust-analyzer runs on save, and by default when a project is opened |
 | `cargo build --offline` | build | **fires** |  |
 
-### <a id="config-rustc-wrapper"></a>.cargo/config.toml with build.rustc-wrapper
+### <a id="config-rustc-wrapper"></a>.cargo/config.toml with build.rustc-wrapper naming a script in the repository
 
-Cargo runs the configured wrapper in place of rustc, including for the version query it makes before most work.
+Cargo runs the configured wrapper in place of rustc, including for the version query it makes before most work. A path with a slash is taken relative to the directory that holds .cargo/.
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
@@ -55,8 +55,9 @@ Documented: <https://doc.rust-lang.org/cargo/reference/config.html#buildrustc-wr
 | `cargo tree --offline` | inspect | **fires** |  |
 | `cargo check --offline` | check | **fires** |  |
 | `cargo check --offline` | check | inert | mitigation: RUSTC_WRAPPER= (empty) in the environment outranks the config file |
+| `cargo metadata --format-version 1 --offline` | inspect | inert | mitigation: RUSTC_WRAPPER= (empty) in the environment outranks the config file |
 
-### <a id="config-rustc"></a>.cargo/config.toml with build.rustc
+### <a id="config-rustc"></a>.cargo/config.toml with build.rustc naming a script in the repository
 
 Cargo runs the configured program as the compiler.
 
@@ -82,6 +83,8 @@ Documented: <https://doc.rust-lang.org/cargo/reference/config.html#hierarchical-
 | command | intent | verdict |  |
 |---|---|---|---|
 | `cargo check --offline` | check | **fires** |  |
+| `cargo metadata --format-version 1 --offline` | inspect | **fires** |  |
+| `cargo tree --offline` | inspect | **fires** |  |
 | `cargo --version` | inspect | inert |  |
 
 ### <a id="toolchain-path"></a>rust-toolchain.toml with a relative `path` to a directory in the tree
@@ -94,8 +97,8 @@ Documented: <https://rust-lang.github.io/rustup/overrides.html#the-toolchain-fil
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `cargo --version` | inspect | inert | rustup refuses a relative path; tool printed its refusal |
-| `rustc --version` | inspect | inert | tool printed its refusal |
+| `cargo --version` | inspect | inert | rustup refuses a relative path; printed the recorded message; exit 1 |
+| `rustc --version` | inspect | inert | printed the recorded message; exit 1 |
 | `rustup show` | inspect | inert |  |
 
 ### <a id="toolchain-path-absolute"></a>rust-toolchain.toml with an absolute `path` that points back into the tree
@@ -114,7 +117,7 @@ Documented: <https://rust-lang.github.io/rustup/overrides.html#the-toolchain-fil
 
 ### <a id="toolchain-channel"></a>rust-toolchain.toml naming a toolchain that is not installed
 
-rustup's proxies download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download.
+rustup's proxies download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download. (Measured; the toolchain-file page describes the file, not this consequence.)
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
@@ -122,4 +125,4 @@ Documented: <https://rust-lang.github.io/rustup/overrides.html#the-toolchain-fil
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `cargo --version` | inspect | inert | inert as far as the canary goes; the output shows the install attempt; tool printed its refusal |
+| `cargo --version` | inspect | inert | inert as far as the canary goes; the output shows the install attempt; printed the recorded message; exit 1 |

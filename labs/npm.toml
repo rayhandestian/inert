@@ -486,6 +486,7 @@ argv = ["npm", "version", "patch"]
 env = { GIT_AUTHOR_NAME = "t", GIT_AUTHOR_EMAIL = "t@example.invalid", GIT_COMMITTER_NAME = "t", GIT_COMMITTER_EMAIL = "t@example.invalid" }
 note = "npm version commits and tags with the git found on PATH; it does not consult this key"
 match = "v1\\.0\\.1"
+label = "npm version patch   (with a Git identity in the environment)"
 
 # ----
 

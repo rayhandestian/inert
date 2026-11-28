@@ -20,6 +20,8 @@ Traced with `strace`: `mvn --version`, `mvn --help`, `mvn -o validate`, `mvn --v
 | `.mvn/maven.config` | this directory only | `mvn --version`, `mvn --help`, `mvn -o validate` |
 | `pom.xml` | this directory only | `mvn -o validate` |
 
+Lists parent directories too: `mvn --version`, `mvn --help`, `mvn -o validate`, `mvn --version`.
+
 ## Labs
 
 ### <a id="jvm-config"></a>.mvn/jvm.config with a -javaagent option pointing at a jar in the tree
@@ -34,10 +36,10 @@ Documented: <https://maven.apache.org/configure.html> · <https://docs.oracle.co
 |---|---|---|---|
 | `mvn --version` | inspect | **fires** |  |
 | `mvn --help` | inspect | **fires** |  |
-| `mvn -o help:effective-pom` | inspect | **fires** | fails for lack of the help plugin (empty ~/.m2, offline); the agent ran when the JVM started |
+| `mvn -o help:effective-pom` | check | **fires** | fails for lack of the help plugin (empty ~/.m2, offline); the agent ran when the JVM started |
 | `mvn -o validate` | check | **fires** |  |
 | `MAVEN_SKIP_RC=1 mvn --version` | inspect | **fires** | mitigation: MAVEN_SKIP_RC=1; MAVEN_SKIP_RC is about mavenrc files; .mvn/jvm.config is still read |
-| `mvn -f ~/pom.xml --version` | inspect | inert | with -f the search for .mvn starts at that POM's directory instead of the working directory |
+| `mvn -f ~/pom.xml --version` | inspect | inert | mitigation: -f <a POM somewhere else>: Maven then looks for .mvn/ beside that file, and no longer sees this project; with -f the search for .mvn starts at that POM's directory instead of the working directory |
 
 ### <a id="jvm-config-parent"></a>.mvn/jvm.config in a parent of the working directory
 
@@ -64,6 +66,6 @@ Documented: <https://maven.apache.org/configure.html> · <https://maven.apache.o
 |---|---|---|---|
 | `mvn --version` | inspect | inert | --version and --help are answered before extensions are loaded |
 | `mvn --help` | inspect | inert |  |
-| `mvn -o help:effective-pom` | inspect | **fires** | fails for lack of the help plugin (empty ~/.m2, offline); the extension was loaded first |
+| `mvn -o help:effective-pom` | check | **fires** | fails for lack of the help plugin (empty ~/.m2, offline); the extension was loaded first |
 | `mvn -o validate` | check | **fires** |  |
-| `mvn -o -Dmaven.ext.class.path= validate` | check | inert | mitigation: Override the one property on the command line; arguments you type win over maven.config. Stops this vector only.; tool printed its refusal |
+| `mvn -o -Dmaven.ext.class.path= validate` | check | inert | mitigation: Override the one property on the command line; arguments you type win over maven.config. Stops this vector only.; printed the recorded message |

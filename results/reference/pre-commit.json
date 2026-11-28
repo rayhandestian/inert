@@ -62,7 +62,7 @@
      "id": "run-all",
      "intent": "check",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -77,7 +77,7 @@
      "matched": true,
      "output": "canary..................................................................Skipped\n",
      "recipe": "SKIP=<hook id> (you must already know the ids; there is no switch that runs no hooks)",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -91,7 +91,7 @@
      "intent": "check",
      "note": "nothing staged; the hook has always_run",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.36,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -106,7 +106,7 @@
      "intent": "edit",
      "note": "a clone has no Git hooks; the configuration file alone does nothing on commit",
      "output": "",
-     "secs": 0.23,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -134,7 +134,7 @@
      "id": "commit-installed",
      "intent": "edit",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.46,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -164,7 +164,7 @@
      "intent": "edit",
      "output": "canary..................................................................Skipped\n",
      "recipe": "SKIP=<hook id> (you must already know the ids)",
-     "secs": 0.46,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -207,7 +207,7 @@
      "id": "run-all",
      "intent": "check",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.36,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -228,7 +228,9 @@
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "pre-commit 4.7.0\n",
    "programs": [],
    "reaches_root": [],
@@ -246,7 +248,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "pre-commit 4.7.0\n",
    "programs": [],
    "reaches_root": [],
@@ -264,7 +268,9 @@
    "home_level": null,
    "id": "help",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "                    new hooks.\n    uninstall           Uninstall the pre-commit script.\n    validate-config     Validate .pre-commit-config.yaml files\n    validate-manifest   Validate .pre-commit-hooks.yaml files\n    help                Show help for a specific command.\n\noptions:\n  -h, --help            show this help message and exit\n  -V, --version         show program's version number and exit\n",
    "programs": [],
    "reaches_root": [],
@@ -282,7 +288,9 @@
    "home_level": 3,
    "id": "help",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "                    new hooks.\n    uninstall           Uninstall the pre-commit script.\n    validate-config     Validate .pre-commit-config.yaml files\n    validate-manifest   Validate .pre-commit-hooks.yaml files\n    help                Show help for a specific command.\n\noptions:\n  -h, --help            show this help message and exit\n  -V, --version         show program's version number and exit\n",
    "programs": [],
    "reaches_root": [],
@@ -340,7 +348,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpniy9xoz3": {
+    ".cache/pre-commit/tmp_u3fgqoz": {
      "calls": [
       "openat",
       "lstat",
@@ -349,7 +357,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpniy9xoz3-journal": {
+    ".cache/pre-commit/tmp_u3fgqoz-journal": {
      "calls": [
       "stat",
       "openat",
@@ -357,7 +365,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpniy9xoz3-wal": {
+    ".cache/pre-commit/tmp_u3fgqoz-wal": {
      "calls": [
       "stat"
      ],
@@ -367,7 +375,9 @@
    "home_level": null,
    "id": "validate-config",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "\n=====> .pre-commit-config.yaml is not a file\n",
    "programs": [],
    "reaches_root": [],
@@ -392,7 +402,9 @@
    "home_level": 3,
    "id": "validate-config",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "\n=====> .pre-commit-config.yaml is not a file\n",
    "programs": [],
    "reaches_root": [],
@@ -415,13 +427,13 @@
     ".cache/pre-commit/db.db": [
      3
     ],
-    ".cache/pre-commit/tmp7nbm4gzc": [
+    ".cache/pre-commit/tmp8ko83tbs": [
      3
     ],
-    ".cache/pre-commit/tmp7nbm4gzc-journal": [
+    ".cache/pre-commit/tmp8ko83tbs-journal": [
      3
     ],
-    ".cache/pre-commit/tmp7nbm4gzc-wal": [
+    ".cache/pre-commit/tmp8ko83tbs-wal": [
      3
     ]
    }
@@ -506,7 +518,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmp70lzohz2": {
+    ".cache/pre-commit/tmpv5hijx6c": {
      "calls": [
       "openat",
       "lstat",
@@ -515,7 +527,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmp70lzohz2-journal": {
+    ".cache/pre-commit/tmpv5hijx6c-journal": {
      "calls": [
       "stat",
       "openat",
@@ -523,7 +535,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmp70lzohz2-wal": {
+    ".cache/pre-commit/tmpv5hijx6c-wal": {
      "calls": [
       "stat"
      ],
@@ -545,7 +557,9 @@
    "home_level": null,
    "id": "run",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "An error has occurred: FatalError: git failed. Is it installed, and are you in a Git repository directory?\nCheck the log at <stage>/home/.cache/pre-commit/pre-commit.log\n",
    "programs": [
     "git"
@@ -625,7 +639,9 @@
    "home_level": 3,
    "id": "run",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "An error has occurred: FatalError: git failed. Is it installed, and are you in a Git repository directory?\nCheck the log at <stage>/home/.cache/pre-commit/pre-commit.log\n",
    "programs": [
     "git"
@@ -657,13 +673,13 @@
     ".cache/pre-commit/pre-commit.log": [
      3
     ],
-    ".cache/pre-commit/tmpopxnykxq": [
+    ".cache/pre-commit/tmp93__zfk7": [
      3
     ],
-    ".cache/pre-commit/tmpopxnykxq-journal": [
+    ".cache/pre-commit/tmp93__zfk7-journal": [
      3
     ],
-    ".cache/pre-commit/tmpopxnykxq-wal": [
+    ".cache/pre-commit/tmp93__zfk7-wal": [
      3
     ],
     ".config/git/config": [

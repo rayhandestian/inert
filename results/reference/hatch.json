@@ -61,8 +61,8 @@
      "expect": "inert",
      "id": "env-find",
      "intent": "inspect",
-     "output": "<stage>/home/hatch-data/env/virtual/x/0oFCyqTW/x\n",
-     "secs": 0.37,
+     "output": "<stage>/home/hatch-data/env/virtual/x/-Opf15Ad/x\n",
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -88,7 +88,7 @@
      "id": "project-version",
      "intent": "inspect",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n0\n",
-     "secs": 0.72,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -101,7 +101,7 @@
      "id": "project-metadata",
      "intent": "inspect",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n{\n    \"name\": \"x\",\n    \"version\": \"0\",\n    \"readme\": {\n        \"content-type\": \"text/markdown\",\n        \"text\": \"\"\n    }\n}\n",
-     "secs": 0.82,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -114,7 +114,7 @@
      "id": "build",
      "intent": "build",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sdist \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0.tar.gz\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 wheel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0-py2.py3-none-any.whl\n",
-     "secs": 1.02,
+     "secs": 0.87,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -159,7 +159,7 @@
      "id": "status",
      "intent": "inspect",
      "output": "[Project] - cwd (current directory)\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
-     "secs": 0.36,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -172,7 +172,7 @@
      "id": "env-show",
      "intent": "inspect",
      "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -185,7 +185,7 @@
      "id": "project-version",
      "intent": "inspect",
      "output": "0\n",
-     "secs": 0.42,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -211,7 +211,7 @@
      "id": "build",
      "intent": "build",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sdist \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0.tar.gz\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 wheel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0-py2.py3-none-any.whl\n",
-     "secs": 0.92,
+     "secs": 0.97,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -242,7 +242,7 @@
      "id": "project-version",
      "intent": "inspect",
      "output": "0\n",
-     "secs": 0.36,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -314,7 +314,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "Hatch, version 1.18.2\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -366,7 +366,7 @@
      "id": "project-version",
      "intent": "inspect",
      "output": "0\n",
-     "secs": 0.42,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -379,7 +379,7 @@
      "id": "dep-show",
      "intent": "inspect",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -392,7 +392,7 @@
      "id": "run",
      "intent": "build",
      "output": "Checking dependencies\n",
-     "secs": 0.36,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -426,7 +426,9 @@
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Hatch, version 1.18.2\n",
    "programs": [],
    "reaches_root": [],
@@ -444,7 +446,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Hatch, version 1.18.2\n",
    "programs": [],
    "reaches_root": [],
@@ -516,7 +520,7 @@
      ],
      "found": true
     },
-    ".config/hatch/tmp5qkzc7vr": {
+    ".config/hatch/tmpzv1lyzd6": {
      "calls": [
       "openat",
       "rename"
@@ -533,7 +537,9 @@
    "home_level": null,
    "id": "status",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "[Project] - <no project detected>\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
    "programs": [
     "git"
@@ -631,7 +637,9 @@
    "home_level": 3,
    "id": "status",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "[Project] - <no project detected>\n[Location] - <stage>/home/src/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
    "programs": [
     "git"
@@ -659,7 +667,7 @@
     ".config/hatch/config.toml": [
      3
     ],
-    ".config/hatch/tmphm73_u3s": [
+    ".config/hatch/tmprgicnjyt": [
      3
     ],
     ".git": [
@@ -770,7 +778,7 @@
      ],
      "found": true
     },
-    ".config/hatch/tmpsmh5b0f7": {
+    ".config/hatch/tmpsh2srpel": {
      "calls": [
       "openat",
       "rename"
@@ -787,7 +795,9 @@
    "home_level": null,
    "id": "project-version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "No project detected\n",
    "programs": [
     "git"
@@ -885,7 +895,9 @@
    "home_level": 3,
    "id": "project-version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "No project detected\n",
    "programs": [
     "git"
@@ -913,7 +925,7 @@
     ".config/hatch/config.toml": [
      3
     ],
-    ".config/hatch/tmpyjl4rsr3": [
+    ".config/hatch/tmpoa_fiyp5": [
      3
     ],
     ".git": [
@@ -1036,7 +1048,7 @@
      ],
      "found": true
     },
-    ".config/hatch/tmpxwqhehw3": {
+    ".config/hatch/tmpuptc1r43": {
      "calls": [
       "openat",
       "rename"
@@ -1071,7 +1083,9 @@
    "home_level": null,
    "id": "env-show",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
    "programs": [
     "git"
@@ -1181,7 +1195,9 @@
    "home_level": 3,
    "id": "env-show",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
    "programs": [
     "git"
@@ -1209,7 +1225,7 @@
     ".config/hatch/config.toml": [
      3
     ],
-    ".config/hatch/tmpzu8amc63": [
+    ".config/hatch/tmpdev979td": [
      3
     ],
     ".git": [

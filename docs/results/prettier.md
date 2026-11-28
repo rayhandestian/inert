@@ -61,7 +61,7 @@ Documented: <https://prettier.io/docs/configuration> · <https://prettier.io/doc
 |---|---|---|---|
 | `prettier --version` | inspect | inert |  |
 | `prettier --help` | inspect | inert |  |
-| `prettier --find-config-path a.js` | inspect | inert | finds the file and prints its path without loading it; tool printed its refusal |
+| `prettier --find-config-path a.js` | inspect | inert | finds the file and prints its path without loading it; printed the recorded message |
 | `prettier --support-info` | inspect | inert |  |
 | `prettier --check .` | check | **fires** |  |
 | `prettier --check a.js` | check | **fires** |  |
@@ -70,9 +70,9 @@ Documented: <https://prettier.io/docs/configuration> · <https://prettier.io/doc
 | `prettier --stdin-filepath x.js` | check | **fires** | what editor integrations do with an unsaved buffer |
 | `prettier --file-info a.js` | check | **fires** | used by editor integrations to ask whether a file is ignored and which parser applies |
 | `prettier --write a.js` | edit | **fires** |  |
-| `prettier --no-config --check .` | check | inert | mitigation: --no-config (formats with Prettier's defaults, so project options are lost) |
-| `prettier --no-config --stdin-filepath x.js` | check | inert | mitigation: --no-config; tool printed its refusal |
-| `prettier --no-config --file-info a.js` | check | inert | mitigation: --no-config; tool printed its refusal |
+| `prettier --no-config --check .` | check | inert | mitigation: --no-config (formats with Prettier's defaults, so project options are lost); exit 1 |
+| `prettier --no-config --stdin-filepath x.js` | check | inert | mitigation: --no-config; printed the recorded message |
+| `prettier --no-config --file-info a.js` | check | inert | mitigation: --no-config; printed the recorded message |
 
 ### <a id="json-plugins"></a>a JSON .prettierrc that names a plugin file in the repository
 
@@ -85,11 +85,11 @@ Documented: <https://prettier.io/docs/plugins#using-plugins> · <https://prettie
 | command | intent | verdict |  |
 |---|---|---|---|
 | `prettier --version` | inspect | inert |  |
-| `prettier --find-config-path a.js` | inspect | inert | tool printed its refusal |
+| `prettier --find-config-path a.js` | inspect | inert | printed the recorded message |
 | `prettier --check .` | check | **fires** |  |
 | `prettier --check a.js` | check | **fires** |  |
 | `prettier --file-info a.js` | check | **fires** |  |
-| `prettier --no-config --check .` | check | inert | mitigation: --no-config |
+| `prettier --no-config --check .` | check | inert | mitigation: --no-config; exit 1 |
 
 ### <a id="package-json-plugins"></a>a "prettier" key in package.json that names a plugin file
 
@@ -116,6 +116,6 @@ Documented: <https://prettier.io/docs/configuration>
 | command | intent | verdict |  |
 |---|---|---|---|
 | `prettier --version` | inspect | inert |  |
-| `prettier --find-config-path b.js` | inspect | inert | prints the parent's file: a quick way to see which configuration would be loaded; tool printed its refusal |
+| `prettier --find-config-path b.js` | inspect | inert | prints the parent's file: a quick way to see which configuration would be loaded; printed the recorded message |
 | `prettier --check .` | check | **fires** | b.js is the user's own file; the configuration comes from three levels up |
 | `prettier --no-config --check .` | check | inert | mitigation: --no-config |

@@ -48,5 +48,5 @@ Documented: <https://go.dev/doc/toolchain>
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `go version` | inspect | inert | inert as far as the canary goes; the output shows the download attempt; tool printed its refusal |
-| `go version` | inspect | inert | mitigation: GOTOOLCHAIN=local: never download a toolchain |
+| `go version` | inspect | inert | inert as far as the canary goes; the output shows the download attempt; printed the recorded message; exit 1 |
+| `go version` | inspect | inert | with GOTOOLCHAIN=local there is no download attempt (the canary is not involved either way) |

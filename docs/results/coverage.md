@@ -39,11 +39,11 @@ Documented: <https://coverage.readthedocs.io/en/latest/config.html#run-plugins> 
 | `coverage debug sys` | inspect | **fires** |  |
 | `coverage debug config` | inspect | inert |  |
 | `coverage debug data` | inspect | inert |  |
-| `coverage json -o '$HOME/coverage.json'` | inspect | **fires** |  |
+| `coverage json -o '$HOME/coverage.json'` | edit | **fires** |  |
 | `coverage erase` | edit | **fires** |  |
-| `coverage run x.py` | build | inert | `run` does not put the working directory on sys.path before plugins load, so this fails instead; tool printed its refusal |
-| `coverage report '--rcfile=$HOME/empty.coveragerc'` | inspect | inert | mitigation: --rcfile={{HOME}}/empty.coveragerc |
-| `coverage report` | inspect | inert | mitigation: COVERAGE_RCFILE=<an empty file> |
+| `coverage run x.py` | build | inert | `run` does not put the working directory on sys.path before plugins load, so this fails instead; printed the recorded message; exit 1 |
+| `coverage report '--rcfile=$HOME/empty.coveragerc'` | inspect | inert | mitigation: --rcfile=$HOME/empty.coveragerc; exit 1 |
+| `coverage report` | inspect | inert | mitigation: COVERAGE_RCFILE=<an empty file>; exit 1 |
 
 ### <a id="plugins-pyproject"></a>pyproject.toml with [tool.coverage.run] plugins
 
@@ -80,5 +80,5 @@ Documented: <https://coverage.readthedocs.io/en/latest/config.html#configuration
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `coverage report` | inspect | inert |  |
+| `coverage report` | inspect | inert | exit 1 |
 | `cd <dir> && coverage report` | inspect | **fires** | control: fires where the file lives |

@@ -40,20 +40,39 @@ command, and checks whether the canary ran.
 - **Each run gets a fresh fixture.** Runs never see each other's side effects.
 - **Isolation.** By default a run gets an empty `HOME` and a short allowlist of
   environment variables (PATH, locale, proxy and CA settings, toolchain
-  locations). Everything that configures a tool's behaviour is dropped. This
+  locations). Variables that configure a tool's behaviour are dropped. This
   matters: the machine the reference results were measured on had `GIT_EDITOR`,
   `GIT_CONFIG_COUNT`, `PIP_CONFIG_FILE` and a dozen others set, and a
-  user-level Git config that changes two verdicts. `--home real` (the default
-  for `inert audit`) uses your environment untouched instead.
-- **Terminals.** Runs marked `pty` get a real pseudo-terminal and their input
-  is typed into it, waiting for the program to go quiet between lines. That
-  is how Tab completion, pagers and prompts are measured.
+  user-level Git config; together they change 6 of the Git verdicts
+  (`results/reference/audit-git.txt`). `--home real` (the default for
+  `inert audit`) uses your environment and home directory instead, except
+  where a lab file sets a variable itself.
+  What isolation does not cover: system-wide configuration files
+  (`/etc/gitconfig`, a global npmrc) still apply, and rustup's toolchain
+  directory is the real one.
+- **Terminals.** Runs marked `pty` get a real pseudo-terminal as their
+  controlling terminal, and their input is typed into it, waiting for the
+  program to go quiet between lines. Tab was pressed this way for
+  bash-completion and Git's completion. Other tools' completions were
+  measured by calling the entry point their shell function calls. Prompts
+  were measured by calling the function the prompt calls; oh-my-zsh was also
+  measured in a real interactive shell, by typing `cd`.
 - **Leftovers.** When the command exits, anything it left running gets 0.2 s
-  and is then killed. A canary launched by a detached process later than that
-  would be missed.
+  (more where a lab asks for it) and its process group is then killed. A
+  canary launched later than that would be missed.
+- **No verdict without a finished command.** A command that times out before
+  the canary ran, or that could not be started, is reported as an error, not
+  as inert.
+- **Sandbox.** When the harness runs as root on Linux, every command it starts
+  for a lab runs with the file system read-only except the temp directory,
+  `/dev/shm` and paths a lab file lists as writable. This protects the
+  measuring machine. It can change what a tool prints when the tool wanted to
+  write somewhere else; the labs were checked for that and one needed a
+  writable path to behave as it does outside (rustup's download directory).
 - **Positive controls.** Every lab has at least one run that fires, or asserts
-  the tool's refusal message, so that an all-inert lab cannot be a broken
-  fixture in disguise.
+  a message the tool prints, or names a sibling lab in which the same plant
+  fires. The harness rejects a lab file with none of these, so that an
+  all-inert lab cannot be a broken fixture in disguise.
 
 ### Probes
 
@@ -104,7 +123,9 @@ reader who disagrees can re-sort.
 ## Limits
 
 - **One machine.** Ubuntu 24.04 in a container, as root, x86-64. Versions are
-  in the results. macOS and Windows differ in real ways (case-insensitive file
+  in the results, and several are behind current releases. The documentation
+  links in the lab files point at current pages, not at the measured
+  version's. macOS and Windows differ in real ways (case-insensitive file
   systems, a different Python `sys.path` story for some launchers, `C:\` as a
   writable ancestor) and are not measured.
 - **Root.** Some tools behave differently for root. Where a lab author noticed,

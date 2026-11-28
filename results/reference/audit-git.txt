@@ -1,0 +1,37 @@
+92 runs measured with your environment and HOME.
+
+Commands for looking or checking that ran the canary here (26):
+  Git                git status                                           <- core.fsmonitor in a .git/config that came with the directory [archive]
+  Git                git diff                                             <- core.fsmonitor in a .git/config that came with the directory [archive]
+  Git                git ls-files                                         <- core.fsmonitor in a .git/config that came with the directory [archive]
+  Git                git describe --always --dirty                        <- core.fsmonitor in a .git/config that came with the directory [archive]
+  Git                git blame a.txt                                      <- core.fsmonitor in a .git/config that came with the directory [archive]
+  Git                git grep hello                                       <- core.fsmonitor in a .git/config that came with the directory [archive]
+  Git                git log -1                                           <- core.pager in a .git/config that came with the directory [archive]
+  Git                git diff                                             <- core.pager in a .git/config that came with the directory [archive]
+  Git                git branch                                           <- core.pager in a .git/config that came with the directory [archive]
+  Git                git config --list                                    <- core.pager in a .git/config that came with the directory [archive]
+  Git                git status                                           <- hook scripts in a .git/hooks that came with the directory [archive]
+  Git                git describe --always --dirty                        <- hook scripts in a .git/hooks that came with the directory [archive]
+  Git                git status                                           <- core.hooksPath pointing at ordinary files in the tree [archive]
+  Git                git status                                           <- a clean filter in .git/config plus a .gitattributes line [archive]
+  Git                git diff                                             <- a clean filter in .git/config plus a .gitattributes line [archive]
+  Git                git diff                                             <- a textconv diff driver in .git/config plus a .gitattributes line [archive]
+  Git                git log -p -1                                        <- a textconv diff driver in .git/config plus a .gitattributes line [archive]
+  Git                git show HEAD                                        <- a textconv diff driver in .git/config plus a .gitattributes line [archive]
+  Git                git blame a.txt                                      <- a textconv diff driver in .git/config plus a .gitattributes line [archive]
+  Git                git diff                                             <- diff.external in .git/config [archive]
+  Git                git st                                               <- an alias in .git/config that shadows one you type from habit [archive]
+  Git                git status                                           <- a tracked sub-directory shaped like a bare repository [clone]
+  Git                git diff                                             <- a tracked sub-directory shaped like a bare repository [clone]
+  Git                git status                                           <- a .git directory in a parent of where you are standing [ancestor]
+  Git                cd / && git --git-dir=<dir>/.git --work-tree=<dir> s <- cloning or fetching FROM a directory that carries every trick above [archive]
+  Git                cd / && git -C <dir> status                          <- cloning or fetching FROM a directory that carries every trick above [archive]
+
+Where this machine differs from the reference verdicts (6):
+  Git                git diff                                             reference: fires, here: inert  (hook scripts in a .git/hooks that came with the directory)
+  Git                git --no-optional-locks diff                         reference: fires, here: inert  (hook scripts in a .git/hooks that came with the directory)
+  Git                git log -1                                           reference: fires, here: inert  (gpg.program plus log.showSignature, with one signed commit i)
+  Git                git log -1 --oneline                                 reference: fires, here: inert  (gpg.program plus log.showSignature, with one signed commit i)
+  Git                git show --stat HEAD                                 reference: fires, here: inert  (gpg.program plus log.showSignature, with one signed commit i)
+  Git                git -c user.name=t -c user.email=t@example.invalid c reference: fires, here: inert  (core.editor in .git/config)

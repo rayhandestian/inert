@@ -35,7 +35,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "Usage: mkdocs [OPTIONS] COMMAND [ARGS]...\n\n  MkDocs - Project documentation with Markdown.\n\nOptions:\n  -V, --version         Show the version and exit.\n  -q, --quiet           Silence warnings\n  -v, --verbose         Enable verbose output\n  --color / --no-color  Force enable or disable color and wrapping for the\n                        output. Default is auto-detect.\n  -h, --help            Show this message and exit.\n\nCommands:\n  build      Build the MkDocs documentation.\n  get-deps   Show required PyPI packages inferred from plugins in...\n  gh-deploy  Deploy your documentation to GitHub Pages.\n  new        Create a new MkDocs project.\n  serve      Run the builtin development server.\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -48,7 +48,7 @@
      "id": "build-help",
      "intent": "inspect",
      "output": "Usage: mkdocs build [OPTIONS]\n\n  Build the MkDocs documentation.\n\nOptions:\n  -c, --clean / --dirty           Remove old files from the site_dir before\n                                  building (the default).\n  -f, --config-file FILENAME      Provide a specific MkDocs config. This can\n                                  be a file name, or '-' to read from stdin.\n  -s, --strict / --no-strict      Enable strict mode. This will cause MkDocs\n                                  to abort the build on any warnings.\n  -t, --theme [mkdocs|readthedocs]\n                                  The theme to use when building your\n                                  documentation.\n  --use-directory-urls / --no-directory-urls\n                                  Use directory URLs when building pages (the\n                                  default).\n  -d, --site-dir PATH             The directory to output the result of the\n                                  documentation build.\n  -q, --quiet                     Silence warnings\n  -v, --verbose                   Enable verbose output\n  -h, --help                      Show this message and exit.\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -62,7 +62,7 @@
      "intent": "inspect",
      "note": "reads mkdocs.yml with its own loader and does not validate it",
      "output": "mkdocs\n",
-     "secs": 0.46,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -75,7 +75,7 @@
      "id": "build",
      "intent": "build",
      "output": "",
-     "secs": 0.57,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -107,7 +107,7 @@
      "intent": "build",
      "matched": true,
      "output": "Error: Config file 'mkdocs.yml' does not exist.\n",
-     "secs": 0.47,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -142,7 +142,9 @@
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "mkdocs, version 1.6.1 from /root/.local/share/uv/tools/mkdocs/lib/python3.14/site-packages/mkdocs (Python 3.14)\n",
    "programs": [],
    "reaches_root": [],
@@ -160,7 +162,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "mkdocs, version 1.6.1 from /root/.local/share/uv/tools/mkdocs/lib/python3.14/site-packages/mkdocs (Python 3.14)\n",
    "programs": [],
    "reaches_root": [],
@@ -178,7 +182,9 @@
    "home_level": null,
    "id": "help",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "nd wrapping for the\n                        output. Default is auto-detect.\n  -h, --help            Show this message and exit.\n\nCommands:\n  build      Build the MkDocs documentation.\n  get-deps   Show required PyPI packages inferred from plugins in...\n  gh-deploy  Deploy your documentation to GitHub Pages.\n  new        Create a new MkDocs project.\n  serve      Run the builtin development server.\n",
    "programs": [],
    "reaches_root": [],
@@ -196,7 +202,9 @@
    "home_level": 3,
    "id": "help",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "nd wrapping for the\n                        output. Default is auto-detect.\n  -h, --help            Show this message and exit.\n\nCommands:\n  build      Build the MkDocs documentation.\n  get-deps   Show required PyPI packages inferred from plugins in...\n  gh-deploy  Deploy your documentation to GitHub Pages.\n  new        Create a new MkDocs project.\n  serve      Run the builtin development server.\n",
    "programs": [],
    "reaches_root": [],
@@ -251,7 +259,7 @@
      ],
      "found": true
     },
-    ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml.ed806b4d.part": {
+    ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml.cec537ea.part": {
      "calls": [
       "openat",
       "rename"
@@ -262,7 +270,9 @@
    "home_level": null,
    "id": "get-deps",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Error: Config file 'mkdocs.yml' does not exist.\n",
    "programs": [],
    "reaches_root": [],
@@ -293,7 +303,9 @@
    "home_level": 3,
    "id": "get-deps",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Error: Config file 'mkdocs.yml' does not exist.\n",
    "programs": [],
    "reaches_root": [],
@@ -313,7 +325,7 @@
     ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml": [
      3
     ],
-    ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml.8d1cf2a6.part": [
+    ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml.6c56adff.part": [
      3
     ]
    }
@@ -340,7 +352,9 @@
    "home_level": null,
    "id": "build",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Error: Config file 'mkdocs.yml' does not exist.\n",
    "programs": [],
    "reaches_root": [],
@@ -371,7 +385,9 @@
    "home_level": 3,
    "id": "build",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Error: Config file 'mkdocs.yml' does not exist.\n",
    "programs": [],
    "reaches_root": [],

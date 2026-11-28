@@ -22,6 +22,7 @@ argv = ["eslint", "--help"]
 
 [[probe]]
 id = "env-info"
+label = "eslint --env-info   (npm kept offline and inside the run's HOME)"
 argv = ["eslint", "--env-info"]
 env = { npm_config_cache = "{{HOME}}/.npm", npm_config_update_notifier = "false", npm_config_offline = "true" }
 note = "--env-info asks npm for versions; the three npm settings keep that npm inside the run's HOME and off the network"
@@ -71,6 +72,7 @@ expect = "inert"
 argv = ["eslint", "--env-info"]
 env = { npm_config_cache = "{{HOME}}/.npm", npm_config_update_notifier = "false", npm_config_offline = "true" }
 note = "this one starts npm (to report versions), so npm's read-only verbs see the directory too"
+label = "eslint --env-info   (npm kept offline and inside the run's HOME)"
 
 [[lab.run]]
 id = "lint-dot"

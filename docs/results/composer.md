@@ -34,7 +34,7 @@ Documented: <https://getcomposer.org/doc/articles/scripts.md#command-events> · 
 | `composer install` | sync | **fires** |  |
 | `composer update` | sync | **fires** |  |
 | `composer dump-autoload` | edit | **fires** |  |
-| `composer test` | build | inert | root default: Composer refuses commands it would have to look up among plugins and custom scripts; tool printed its refusal |
+| `composer test` | build | inert | root default: Composer refuses commands it would have to look up among plugins and custom scripts; printed the recorded message; exit 1 |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer test` | build | **fires** |  |
 | `composer status --no-scripts` | inspect | inert | mitigation: --no-scripts (a global option): skips execution of scripts defined in composer.json |
 | `composer install --no-scripts` | sync | inert | mitigation: --no-scripts |
@@ -62,11 +62,12 @@ Documented: <https://getcomposer.org/doc/articles/scripts.md#plugin-events> · <
 | `composer sh<TAB> (bash completion)` | inspect | inert | pressing TAB after `composer sh`, with the completion script from `composer completion bash` installed. Root default: command names are completed without loading the project |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer sh<TAB> (bash completion)` | inspect | **fires** |  |
 | `composer show a<TAB> (bash completion)` | inspect | **fires** | completing a package name needs the project, root or not |
-| `composer list` | inspect | inert | root default: refused before the project is loaded; tool printed its refusal |
+| `composer list` | inspect | inert | root default: refused before the project is loaded; printed the recorded message; exit 1 |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer list` | inspect | **fires** |  |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer help show` | inspect | **fires** |  |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer` | inspect | **fires** |  |
 | `composer show --no-scripts` | inspect | inert | mitigation: --no-scripts (a global option): skips execution of scripts defined in composer.json |
+| `composer show --no-scripts --no-plugins` | inspect | inert | mitigation: --no-scripts --no-plugins together |
 | `composer validate --no-scripts` | check | inert | mitigation: --no-scripts |
 | `COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run composer show` | inspect | inert | mitigation: COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run in the environment; unlike a flag it also covers shell completion |
 | `COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run composer sh<TAB>` | inspect | inert | mitigation: COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run in the environment |
@@ -82,9 +83,9 @@ Documented: <https://getcomposer.org/doc/articles/plugins.md#using-plugins> · <
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `composer show` | inspect | inert | root default, no terminal: plugins are disabled; tool printed its refusal |
-| `composer show` | inspect | inert | on a terminal; root default, at a terminal: Composer asks first; answering n; tool printed its refusal |
-| `composer show` | inspect | **fires** | on a terminal; root default, at a terminal: answering y (yes is also what Enter gives) |
+| `composer show` | inspect | inert | root default, no terminal: plugins are disabled; printed the recorded message |
+| `composer show` | inspect | inert | on a terminal; root default, at a terminal: Composer asks first; answering n; printed the recorded message; exit 1 |
+| `composer show` | build | **fires** | on a terminal; root default, at a terminal: answering y (yes is also what Enter gives) |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer --version` | inspect | inert |  |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer` | inspect | **fires** |  |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer list` | inspect | **fires** |  |
@@ -98,6 +99,8 @@ Documented: <https://getcomposer.org/doc/articles/plugins.md#using-plugins> · <
 | `COMPOSER_ALLOW_SUPERUSER=1 composer install` | sync | **fires** |  |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload` | edit | **fires** |  |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer show --no-plugins` | inspect | inert | mitigation: --no-plugins (a global option): disables all installed plugins |
+| `COMPOSER_ALLOW_SUPERUSER=1 composer show --no-scripts --no-plugins` | inspect | inert | mitigation: --no-scripts --no-plugins together |
+| `COMPOSER_ALLOW_SUPERUSER=1 composer show --no-scripts` | inspect | **fires** | mitigation: --no-scripts; --no-scripts is about scripts; an allowed plugin still loads |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer list --no-plugins` | inspect | inert | mitigation: --no-plugins |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer install --no-plugins` | sync | inert | mitigation: --no-plugins |
 
@@ -111,10 +114,10 @@ Documented: <https://getcomposer.org/doc/06-config.md#allow-plugins> · <https:/
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `composer show` | inspect | inert | no terminal: Composer fails rather than load a plugin nobody allowed; tool printed its refusal |
+| `composer show` | inspect | inert | no terminal: Composer fails rather than load a plugin nobody allowed; printed the recorded message; exit 1 |
 | `composer list` | inspect | inert | no terminal: the command list is printed and the plugin is skipped without a word |
-| `composer show` | inspect | inert | on a terminal; at a terminal: answering n to the trust question; tool printed its refusal |
-| `composer show` | inspect | **fires** | on a terminal; answering y, the documented approval; the plugin is loaded in the same run; tool printed its refusal |
+| `composer show` | inspect | inert | on a terminal; at a terminal: answering n to the trust question; printed the recorded message |
+| `composer show` | build | **fires** | on a terminal; answering y, the documented approval; the plugin is loaded in the same run |
 
 ### <a id="parent-composer-json"></a>a composer.json with an init script in a parent of the working directory
 
@@ -126,8 +129,8 @@ Documented: <https://getcomposer.org/doc/06-config.md#use-parent-dir> · <https:
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `composer show` | inspect | inert | no terminal; tool printed its refusal |
-| `COMPOSER_ALLOW_SUPERUSER=1 composer show (Enter at the prompt)` | inspect | **fires** | on a terminal; tool printed its refusal |
-| `COMPOSER_ALLOW_SUPERUSER=1 composer show (n at the prompt)` | inspect | inert | on a terminal; tool printed its refusal |
-| `COMPOSER_ALLOW_SUPERUSER=1 composer show (after: cd ~ && composer config --global use-parent-dir false)` | inspect | inert | mitigation: composer config --global use-parent-dir false, set from somewhere else: never prompted, the parent's composer.json is never used; on a terminal; tool printed its refusal |
-| `COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false (Enter at the prompt)` | edit | **fires** | on a terminal; typed inside the directory, even the command that switches the question off asks it first; tool printed its refusal |
+| `composer show` | inspect | inert | no terminal; printed the recorded message; exit 1 |
+| `COMPOSER_ALLOW_SUPERUSER=1 composer show (Enter at the prompt)` | build | **fires** | on a terminal; the prompt was answered with its default; counted as consent, like the other opened gates |
+| `COMPOSER_ALLOW_SUPERUSER=1 composer show (n at the prompt)` | inspect | inert | on a terminal; printed the recorded message; exit 1 |
+| `COMPOSER_ALLOW_SUPERUSER=1 composer show (after: cd ~ && composer config --global use-parent-dir false)` | inspect | inert | mitigation: composer config --global use-parent-dir false, set from somewhere else: never prompted, the parent's composer.json is never used; on a terminal; printed the recorded message; exit 1 |
+| `COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false (Enter at the prompt)` | edit | **fires** | on a terminal; typed inside the directory, even the command that switches the question off asks it first |

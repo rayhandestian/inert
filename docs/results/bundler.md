@@ -38,6 +38,7 @@ Documented: <https://guides.rubygems.org/gemfile/>
 | `bundle config list` | inspect | inert |  |
 | `bundle env` | inspect | **fires** | prints the Gemfile for a bug report, and evaluates it on the way |
 | `bundle list` | inspect | **fires** |  |
+| `BUNDLE_GEMFILE=~/Gemfile bundle list` | inspect | inert | mitigation: BUNDLE_GEMFILE pointing at a Gemfile of your own: the one in the directory is not read |
 | `bundle show` | inspect | **fires** |  |
 | `bundle info bundler` | inspect | **fires** |  |
 | `bundle platform` | inspect | **fires** |  |
@@ -92,4 +93,4 @@ Documented: <https://guides.rubygems.org/command-reference/bundle-config/>
 | `bundle list` | inspect | **fires** |  |
 | `bundle check` | check | **fires** |  |
 | `BUNDLE_GEMFILE=~/Gemfile bundle list` | inspect | inert | mitigation: BUNDLE_GEMFILE pointing at a Gemfile of your own: the project root moves there and this directory's .bundle/config is not read |
-| `BUNDLE_APP_CONFIG=~/.bundle-app bundle list` | inspect | inert | mitigation: BUNDLE_APP_CONFIG pointing somewhere of your own: the directory's .bundle/config is not read; tool printed its refusal |
+| `BUNDLE_APP_CONFIG=~/.bundle-app bundle list` | inspect | inert | mitigation: BUNDLE_APP_CONFIG pointing somewhere of your own: the directory's .bundle/config is not read; printed the recorded message; exit 10 |

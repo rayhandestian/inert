@@ -28,7 +28,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "Version 7.0.2\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -69,7 +69,7 @@
      "id": "project",
      "intent": "check",
      "output": "",
-     "secs": 0.51,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -82,8 +82,8 @@
      "id": "list-files",
      "intent": "check",
      "matched": true,
-     "output": "ative-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.promise.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.regexp.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.sharedmemory.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.string.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.collection.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.float16.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.intl.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.iterator.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.promise.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.regexp.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.legacy.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.full.d.ts\n<stage>/w/p2/p1/cwd/a.ts\n",
-     "secs": 0.31,
+     "output": ".d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.promise.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.regexp.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.sharedmemory.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.string.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.collection.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.float16.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.intl.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.iterator.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.promise.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.regexp.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.legacy.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.full.d.ts\n<stage>/w/p2/p1/cwd/a.ts\n",
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -95,8 +95,8 @@
      "expect": "inert",
      "id": "build-mode",
      "intent": "build",
-     "output": "06:29:10 AM - Projects in this build: \r\n    * tsconfig.json\n\n06:29:10 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n06:29:10 AM - Building project 'tsconfig.json'...\n\n",
-     "secs": 0.52,
+     "output": "07:31:47 AM - Projects in this build: \r\n    * tsconfig.json\n\n07:31:47 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n07:31:47 AM - Building project 'tsconfig.json'...\n\n",
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -125,7 +125,7 @@
      "id": "js-no-emit",
      "intent": "check",
      "output": "",
-     "secs": 1.37,
+     "secs": 1.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -138,8 +138,8 @@
      "expect": "inert",
      "id": "js-build-mode",
      "intent": "build",
-     "output": "6:29:13 AM - Projects in this build: \r\n    * tsconfig.json\n\n6:29:13 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n6:29:13 AM - Building project '<stage>/w/p2/p1/cwd/tsconfig.json'...\n\n",
-     "secs": 1.47,
+     "output": "7:31:50 AM - Projects in this build: \r\n    * tsconfig.json\n\n7:31:50 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n7:31:50 AM - Building project '<stage>/w/p2/p1/cwd/tsconfig.json'...\n\n",
+     "secs": 1.53,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -154,8 +154,8 @@
      "intent": "check",
      "matched": true,
      "note": "by default tsserver resolves plugins next to its own typescript package, not in the project; its log says so",
-     "output": "Info 15   [06:29:15.673] Enabling plugin ts-plugin-demo from candidate paths: /opt/npm-tools/node_modules/typescript/lib/typescript.js/../../..\nInfo 18   [06:29:15.682] Couldn't find ts-plugin-demo\n",
-     "secs": 0.92,
+     "output": "Info 15   [07:31:52.040] Enabling plugin ts-plugin-demo from candidate paths: /opt/npm-tools/node_modules/typescript/lib/typescript.js/../../..\nInfo 18   [07:31:52.050] Couldn't find ts-plugin-demo\n",
+     "secs": 1.02,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -192,7 +192,9 @@
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Version 7.0.2\n",
    "programs": [
     "node"
@@ -212,7 +214,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Version 7.0.2\n",
    "programs": [
     "node"
@@ -232,7 +236,9 @@
    "home_level": null,
    "id": "help",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "ecking options.\ntype: boolean\ndefault: true\n\n--types\nSpecify type package names to be included without being referenced in a source file.\n\n--esModuleInterop\nEmit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility.\ntype: boolean\ndefault: true\n\nYou can learn about all of the compiler options at https://aka.ms/tsc\n\n",
    "programs": [
     "node"
@@ -252,7 +258,9 @@
    "home_level": 3,
    "id": "help",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "ecking options.\ntype: boolean\ndefault: true\n\n--types\nSpecify type package names to be included without being referenced in a source file.\n\n--esModuleInterop\nEmit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility.\ntype: boolean\ndefault: true\n\nYou can learn about all of the compiler options at https://aka.ms/tsc\n\n",
    "programs": [
     "node"
@@ -279,7 +287,9 @@
    "home_level": null,
    "id": "bare",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "ecking options.\ntype: boolean\ndefault: true\n\n--types\nSpecify type package names to be included without being referenced in a source file.\n\n--esModuleInterop\nEmit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility.\ntype: boolean\ndefault: true\n\nYou can learn about all of the compiler options at https://aka.ms/tsc\n\n",
    "programs": [
     "node"
@@ -317,7 +327,9 @@
    "home_level": 3,
    "id": "bare",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "ecking options.\ntype: boolean\ndefault: true\n\n--types\nSpecify type package names to be included without being referenced in a source file.\n\n--esModuleInterop\nEmit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility.\ntype: boolean\ndefault: true\n\nYou can learn about all of the compiler options at https://aka.ms/tsc\n\n",
    "programs": [
     "node"
@@ -355,7 +367,9 @@
    "home_level": null,
    "id": "show-config",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "error TS5081: Cannot find a tsconfig.json file at the current directory: <stage>/w/p2/p1/cwd.\n",
    "programs": [
     "node"
@@ -393,7 +407,9 @@
    "home_level": 3,
    "id": "show-config",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "error TS5081: Cannot find a tsconfig.json file at the current directory: <stage>/home/src/p1/cwd.\n",
    "programs": [
     "node"
@@ -431,7 +447,9 @@
    "home_level": null,
    "id": "no-emit",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "error TS5081: Cannot find a tsconfig.json file at the current directory: <stage>/w/p2/p1/cwd/tsconfig.json.\n",
    "programs": [
     "node"
@@ -458,7 +476,9 @@
    "home_level": 3,
    "id": "no-emit",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "error TS5081: Cannot find a tsconfig.json file at the current directory: <stage>/home/src/p1/cwd/tsconfig.json.\n",
    "programs": [
     "node"
@@ -485,7 +505,9 @@
    "home_level": null,
    "id": "build",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "error TS6053: File '<stage>/w/p2/p1/cwd/tsconfig.json' not found.\n",
    "programs": [
     "node"
@@ -512,7 +534,9 @@
    "home_level": 3,
    "id": "build",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "error TS6053: File '<stage>/home/src/p1/cwd/tsconfig.json' not found.\n",
    "programs": [
     "node"

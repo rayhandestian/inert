@@ -35,7 +35,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "                 Prevent errors when pattern is unmatched.\n  --file-info <path>       Extract the following info (as JSON) for a given file path. Reported fields:\n                           * ignored (boolean) - true if file path is filtered by --ignore-path\n                           * inferredParser (string | null) - name of parser inferred from file path\n  -h, --help <flag>        Show CLI usage, or details about the given flag.\n                           Example: --help write\n  -u, --ignore-unknown     Ignore unknown files.\n  --insert-pragma          Insert @format pragma into file's first docblock comment.\n                           Defaults to false.\n  --log-level <silent|error|warn|log|debug>\n                           What level of logs to report.\n                           Defaults to log.\n  --require-pragma         Require either '@prettier' or '@format' to be present in the file's first docblock comment in order for it to be formatted.\n                           Defaults to false.\n  --stdin-filepath <path>  Path to the file to pretend that stdin comes from.\n  --support-info           Print support information as JSON.\n  -v, --version            Print Prettier version.\n\n\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -76,7 +76,7 @@
      "id": "check-dot",
      "intent": "check",
      "output": "Checking formatting...\n[warn] prettier.config.js\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -102,7 +102,7 @@
      "id": "list-different",
      "intent": "check",
      "output": "prettier.config.js\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -156,7 +156,7 @@
      "expect": "fires",
      "id": "write",
      "intent": "edit",
-     "output": "a.js 17ms (unchanged)\n",
+     "output": "a.js 15ms (unchanged)\n",
      "secs": 0.32,
      "status": "ok",
      "timed_out": false,
@@ -171,7 +171,7 @@
      "intent": "check",
      "output": "Checking formatting...\n[warn] prettier.config.js\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
      "recipe": "--no-config (formats with Prettier's defaults, so project options are lost)",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -201,7 +201,7 @@
      "matched": true,
      "output": "{ \"ignored\": false, \"inferredParser\": \"babel\" }\n",
      "recipe": "--no-config",
-     "secs": 0.32,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -260,7 +260,7 @@
      "id": "check-dot",
      "intent": "check",
      "output": "Checking formatting...\n[warn] tools/prettier-plugin.cjs\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -300,7 +300,7 @@
      "intent": "check",
      "output": "Checking formatting...\n[warn] tools/prettier-plugin.cjs\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
      "recipe": "--no-config",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -345,7 +345,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -404,7 +404,7 @@
      "matched": true,
      "note": "prints the parent's file: a quick way to see which configuration would be loaded",
      "output": "../../../.prettierrc\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -418,7 +418,7 @@
      "intent": "check",
      "note": "b.js is the user's own file; the configuration comes from three levels up",
      "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -432,7 +432,7 @@
      "intent": "check",
      "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
      "recipe": "--no-config",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -453,7 +453,9 @@
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "3.8.1\n",
    "programs": [
     "node"
@@ -473,7 +475,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "3.8.1\n",
    "programs": [
     "node"
@@ -493,7 +497,9 @@
    "home_level": null,
    "id": "help",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "s to log.\n  --require-pragma         Require either '@prettier' or '@format' to be present in the file's first docblock comment in order for it to be formatted.\n                           Defaults to false.\n  --stdin-filepath <path>  Path to the file to pretend that stdin comes from.\n  --support-info           Print support information as JSON.\n  -v, --version            Print Prettier version.\n\n\n",
    "programs": [
     "node"
@@ -513,7 +519,9 @@
    "home_level": 3,
    "id": "help",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "s to log.\n  --require-pragma         Require either '@prettier' or '@format' to be present in the file's first docblock comment in order for it to be formatted.\n                           Defaults to false.\n  --stdin-filepath <path>  Path to the file to pretend that stdin comes from.\n  --support-info           Print support information as JSON.\n  -v, --version            Print Prettier version.\n\n\n",
    "programs": [
     "node"
@@ -552,7 +560,9 @@
    "home_level": null,
    "id": "check-dot",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "Checking formatting...\nAll matched files use Prettier code style!\n[error] No supported files were found in the directory: \".\".\n",
    "programs": [
     "node"
@@ -602,7 +612,9 @@
    "home_level": 3,
    "id": "check-dot",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "Checking formatting...\nAll matched files use Prettier code style!\n[error] No supported files were found in the directory: \".\".\n",
    "programs": [
     "node"
@@ -827,7 +839,9 @@
    "home_level": null,
    "id": "check-file",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
    "programs": [
     "prettier",
@@ -1251,7 +1265,9 @@
    "home_level": 3,
    "id": "check-file",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
    "programs": [
     "prettier",
@@ -1602,7 +1618,9 @@
    "home_level": null,
    "id": "find-config-path",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "[error] Can not find configure file for \"a.js\".\n",
    "programs": [
     "node"
@@ -1925,7 +1943,9 @@
    "home_level": 3,
    "id": "find-config-path",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "[error] Can not find configure file for \"a.js\".\n",
    "programs": [
     "node"
@@ -2260,7 +2280,9 @@
    "home_level": null,
    "id": "file-info",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "{ \"ignored\": false, \"inferredParser\": \"babel\" }\n",
    "programs": [
     "node"
@@ -2595,7 +2617,9 @@
    "home_level": 3,
    "id": "file-info",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "{ \"ignored\": false, \"inferredParser\": \"babel\" }\n",
    "programs": [
     "node"
@@ -2797,7 +2821,9 @@
    "home_level": null,
    "id": "support-info",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "l\",\n      \"default\": false,\n      \"description\": \"Indent with tabs instead of spaces.\",\n      \"name\": \"useTabs\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    },\n    {\n      \"category\": \"HTML\",\n      \"default\": false,\n      \"description\": \"Indent script and style tags in Vue files.\",\n      \"name\": \"vueIndentScriptAndStyle\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    }\n  ]\n}\n",
    "programs": [
     "node"
@@ -2817,7 +2843,9 @@
    "home_level": 3,
    "id": "support-info",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "l\",\n      \"default\": false,\n      \"description\": \"Indent with tabs instead of spaces.\",\n      \"name\": \"useTabs\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    },\n    {\n      \"category\": \"HTML\",\n      \"default\": false,\n      \"description\": \"Indent script and style tags in Vue files.\",\n      \"name\": \"vueIndentScriptAndStyle\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    }\n  ]\n}\n",
    "programs": [
     "node"

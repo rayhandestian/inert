@@ -13,6 +13,7 @@ Traced with `strace`: `jupyter --paths`, `jupyter kernelspec list`, `jupyter ser
 | name | also searched in | by |
 |---|---|---|
 | `.virtual_documents` | this directory only | `jupyter server --show-config` |
+| `.yarnrc.yml` | 6 levels up | `jupyter server --show-config` |
 
 Lists the directory (so may react to names not shown above): `ipython -c pass`, `ipython profile list`.
 
@@ -66,7 +67,7 @@ Documented: <https://ipython.readthedocs.io/en/stable/config/intro.html> · <htt
 |---|---|---|---|
 | `ipython --version` | inspect | inert |  |
 | `ipython --help` | inspect | inert |  |
-| `ipython profile list` | inspect | inert | tool printed its refusal |
+| `ipython profile list` | inspect | inert | printed the recorded message |
 | `ipython locate` | inspect | inert |  |
 | `ipython -c pass` | inspect | inert | runs the one statement given on the command line |
 

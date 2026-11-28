@@ -37,7 +37,7 @@ Documented: <https://yarnpkg.com/configuration/yarnrc#yarnPath> · <https://yarn
 | `yarn-berry workspaces list` | inspect | **fires** |  |
 | `yarn-berry install` | sync | **fires** |  |
 | `yarn-berry install --mode=skip-build` | sync | **fires** | yarnPath is not a build script; the flag is simply passed on to the file |
-| `yarn-berry --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment; tool printed its refusal |
+| `yarn-berry --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment; printed the recorded message |
 | `yarn-berry install` | sync | inert | mitigation: YARN_IGNORE_PATH=1 in the environment |
 
 ### <a id="plugins"></a>plugins in .yarnrc.yml, naming a file in the repository
@@ -56,9 +56,9 @@ Documented: <https://yarnpkg.com/advanced/plugin-tutorial#writing-our-first-plug
 | `yarn-berry info` | inspect | **fires** |  |
 | `yarn-berry workspaces list` | inspect | **fires** |  |
 | `yarn-berry install` | sync | **fires** |  |
-| `yarn-berry --version` | inspect | **fires** | YARN_IGNORE_PATH is about yarnPath only; plugins still load |
-| `yarn-berry --version` | inspect | **fires** | enableScripts is about dependency build scripts; plugins still load |
-| `yarn-berry --version` | inspect | inert | mitigation: YARN_RC_FILENAME=<a name that does not exist>: Yarn then reads no .yarnrc.yml at all, the user's own included. Documented for Yarn 2 and 3 (rcFilename); the Yarn 4 settings page no longer lists it; tool printed its refusal |
+| `yarn-berry --version` | inspect | **fires** | mitigation: YARN_IGNORE_PATH=1 in the environment; YARN_IGNORE_PATH is about yarnPath only; plugins still load |
+| `yarn-berry --version` | inspect | **fires** | mitigation: YARN_ENABLE_SCRIPTS=0 in the environment; enableScripts is about dependency build scripts; plugins still load |
+| `yarn-berry --version` | inspect | inert | mitigation: YARN_RC_FILENAME=<a name that does not exist>: Yarn then reads no .yarnrc.yml at all, the user's own included. Documented for Yarn 2 and 3 (rcFilename); the Yarn 4 settings page no longer lists it; printed the recorded message |
 | `yarn-berry install` | sync | inert | mitigation: YARN_RC_FILENAME=<a name that does not exist> (see the plugins lab for its documentation status) |
 
 ### <a id="lifecycle"></a>lifecycle scripts in the project's own package.json (no dependencies)
@@ -113,4 +113,4 @@ Documented: <https://yarnpkg.com/configuration/yarnrc> · <https://yarnpkg.com/a
 |---|---|---|---|
 | `yarn-berry --version` | inspect | **fires** |  |
 | `yarn-berry config get cacheFolder` | inspect | **fires** |  |
-| `yarn-berry --version` | inspect | inert | mitigation: YARN_RC_FILENAME=<a name that does not exist> (see the plugins lab for its documentation status); tool printed its refusal |
+| `yarn-berry --version` | inspect | inert | mitigation: YARN_RC_FILENAME=<a name that does not exist> (see the plugins lab for its documentation status); printed the recorded message |

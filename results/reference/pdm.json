@@ -23,7 +23,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "PDM, version 2.29.7\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -35,8 +35,8 @@
      "expect": "inert",
      "id": "config",
      "intent": "inspect",
-     "output": "ome/.cache/pdm\ncheck_update = True\nglobal_project.fallback = False\nglobal_project.fallback_verbose = True\nglobal_project.path = <stage>/home/.config/pdm/global-project\nglobal_project.user_site = False\ninstall.cache = False\ninstall.cache_method = symlink\ninstall.parallel = True\nlock.format = pdm\nlog_dir = <stage>/home/.local/state/pdm/log\npypi.ignore_stored_index = False\npypi.json_api = False\npypi.url = https://<redacted>/simple\npypi.verify_ssl = True\npython.install_root = <stage>/home/.local/share/pdm/python\npython.providers = ['venv', 'path', 'asdf', 'pyenv', 'rye', 'uv', 'winreg', 'macos']\npython.use_pyenv = True\npython.use_python_version = True\npython.use_venv = True\nrequest_timeout = 15\nscripts.show_header = False\nstrategy.inherit_metadata = True\nstrategy.resolve_max_rounds = 10000\nstrategy.save = minimum\nstrategy.update = reuse\ntheme.error = red\ntheme.info = blue\ntheme.primary = cyan\ntheme.req = bold green\ntheme.success = green\ntheme.warning = yellow\nuse_uv = False\nvenv.backend = virtualenv\nvenv.in_project = True\nvenv.location = <stage>/home/.local/share/pdm/venvs\nvenv.prompt = {project_name}-{python_version}\nvenv.with_pip = False\n",
-     "secs": 0.51,
+     "output": "n\nbuild_isolation = True\ncache_dir = <stage>/home/.cache/pdm\ncheck_update = True\nglobal_project.fallback = False\nglobal_project.fallback_verbose = True\nglobal_project.path = <stage>/home/.config/pdm/global-project\nglobal_project.user_site = False\ninstall.cache = False\ninstall.cache_method = symlink\ninstall.parallel = True\nlock.format = pdm\nlog_dir = <stage>/home/.local/state/pdm/log\npypi.ignore_stored_index = False\npypi.json_api = False\npypi.url = https://<redacted>/simple\npypi.verify_ssl = True\npython.install_root = <stage>/home/.local/share/pdm/python\npython.providers = ['venv', 'path', 'asdf', 'pyenv', 'rye', 'uv', 'winreg', 'macos']\npython.use_pyenv = True\npython.use_python_version = True\npython.use_venv = True\nrequest_timeout = 15\nscripts.show_header = False\nstrategy.inherit_metadata = True\nstrategy.resolve_max_rounds = 10000\nstrategy.save = minimum\nstrategy.update = reuse\ntheme.error = red\ntheme.info = blue\ntheme.primary = cyan\ntheme.req = bold green\ntheme.success = green\ntheme.warning = yellow\nuse_uv = False\nvenv.backend = virtualenv\nvenv.in_project = True\nvenv.location = <stage>/home/.local/share/pdm/venvs\nvenv.prompt = {project_name}-{python_version}\nvenv.with_pip = False\n",
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -49,7 +49,7 @@
      "id": "info",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
-     "secs": 0.72,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -88,7 +88,7 @@
      "id": "install",
      "intent": "sync",
      "output": "WARNING: Lockfile does not exist\nUpdating the lock file...\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \nSTATUS: Resolving packages from lockfile...\nAll packages are synced to date, nothing to do.\n\n  0:00:00 \ud83c\udf89 All complete! 0/0\n",
-     "secs": 0.82,
+     "secs": 0.87,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -115,7 +115,7 @@
      "intent": "inspect",
      "output": "INFO: __pypackages__ is detected, using the PEP 582 mode\nPDM version:\n  2.29.7\nPython Interpreter:\n  /usr/local/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/__pypackages__/3.13\n",
      "recipe": "PDM_USE_VENV=false (python.use_venv off)",
-     "secs": 0.51,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -129,7 +129,7 @@
      "intent": "inspect",
      "output": "INFO: __pypackages__ is detected, using the PEP 582 mode\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 name \u2502 version \u2502 location \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
      "recipe": "PDM_USE_VENV=false (python.use_venv off)",
-     "secs": 0.57,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -161,7 +161,7 @@
      "id": "info",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
-     "secs": 0.77,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -174,7 +174,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 name \u2502 version \u2502 location \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
-     "secs": 0.77,
+     "secs": 0.87,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -188,7 +188,7 @@
      "intent": "inspect",
      "output": "INFO: __pypackages__ is detected, using the PEP 582 mode\nPDM version:\n  2.29.7\nPython Interpreter:\n  /usr/local/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/__pypackages__/3.13\n",
      "recipe": "PDM_USE_VENV=false (python.use_venv off)",
-     "secs": 0.51,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -220,7 +220,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "PDM, version 2.29.7\n",
-     "secs": 0.46,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -232,8 +232,8 @@
      "expect": "inert",
      "id": "config",
      "intent": "inspect",
-     "output": "ome/.cache/pdm\ncheck_update = True\nglobal_project.fallback = False\nglobal_project.fallback_verbose = True\nglobal_project.path = <stage>/home/.config/pdm/global-project\nglobal_project.user_site = False\ninstall.cache = False\ninstall.cache_method = symlink\ninstall.parallel = True\nlock.format = pdm\nlog_dir = <stage>/home/.local/state/pdm/log\npypi.ignore_stored_index = False\npypi.json_api = False\npypi.url = https://<redacted>/simple\npypi.verify_ssl = True\npython.install_root = <stage>/home/.local/share/pdm/python\npython.providers = ['venv', 'path', 'asdf', 'pyenv', 'rye', 'uv', 'winreg', 'macos']\npython.use_pyenv = True\npython.use_python_version = True\npython.use_venv = True\nrequest_timeout = 15\nscripts.show_header = False\nstrategy.inherit_metadata = True\nstrategy.resolve_max_rounds = 10000\nstrategy.save = minimum\nstrategy.update = reuse\ntheme.error = red\ntheme.info = blue\ntheme.primary = cyan\ntheme.req = bold green\ntheme.success = green\ntheme.warning = yellow\nuse_uv = False\nvenv.backend = virtualenv\nvenv.in_project = True\nvenv.location = <stage>/home/.local/share/pdm/venvs\nvenv.prompt = {project_name}-{python_version}\nvenv.with_pip = False\n",
-     "secs": 0.46,
+     "output": "n\nbuild_isolation = True\ncache_dir = <stage>/home/.cache/pdm\ncheck_update = True\nglobal_project.fallback = False\nglobal_project.fallback_verbose = True\nglobal_project.path = <stage>/home/.config/pdm/global-project\nglobal_project.user_site = False\ninstall.cache = False\ninstall.cache_method = symlink\ninstall.parallel = True\nlock.format = pdm\nlog_dir = <stage>/home/.local/state/pdm/log\npypi.ignore_stored_index = False\npypi.json_api = False\npypi.url = https://<redacted>/simple\npypi.verify_ssl = True\npython.install_root = <stage>/home/.local/share/pdm/python\npython.providers = ['venv', 'path', 'asdf', 'pyenv', 'rye', 'uv', 'winreg', 'macos']\npython.use_pyenv = True\npython.use_python_version = True\npython.use_venv = True\nrequest_timeout = 15\nscripts.show_header = False\nstrategy.inherit_metadata = True\nstrategy.resolve_max_rounds = 10000\nstrategy.save = minimum\nstrategy.update = reuse\ntheme.error = red\ntheme.info = blue\ntheme.primary = cyan\ntheme.req = bold green\ntheme.success = green\ntheme.warning = yellow\nuse_uv = False\nvenv.backend = virtualenv\nvenv.in_project = True\nvenv.location = <stage>/home/.local/share/pdm/venvs\nvenv.prompt = {project_name}-{python_version}\nvenv.with_pip = False\n",
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -246,7 +246,7 @@
      "id": "info",
      "intent": "inspect",
      "output": "INFO: The saved Python interpreter does not exist or broken. Trying to find another one.\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
-     "secs": 0.77,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -259,7 +259,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "INFO: The saved Python interpreter does not exist or broken. Trying to find another one.\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 name \u2502 version \u2502 location \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
-     "secs": 0.77,
+     "secs": 0.87,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -272,7 +272,7 @@
      "id": "install",
      "intent": "sync",
      "output": "WARNING: Lockfile does not exist\nUpdating the lock file...\nINFO: The saved Python interpreter does not exist or broken. Trying to find another one.\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \nSTATUS: Resolving packages from lockfile...\nAll packages are synced to date, nothing to do.\n\n  0:00:00 \ud83c\udf89 All complete! 0/0\n",
-     "secs": 0.82,
+     "secs": 0.87,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -299,7 +299,7 @@
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
      "recipe": "PDM_IGNORE_SAVED_PYTHON=1",
-     "secs": 0.72,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -356,7 +356,7 @@
      "id": "info",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -369,7 +369,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 name \u2502 version \u2502 location \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
-     "secs": 0.82,
+     "secs": 0.87,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -396,7 +396,7 @@
      "id": "lock",
      "intent": "edit",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \n",
-     "secs": 0.92,
+     "secs": 0.97,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -482,7 +482,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "PDM, version 2.29.7\n",
-     "secs": 0.51,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -495,7 +495,7 @@
      "id": "info",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -508,7 +508,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 name \u2502 version \u2502 location \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
-     "secs": 0.87,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -522,7 +522,7 @@
      "intent": "inspect",
      "note": "prints the project's own metadata",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nName:            x\nLatest version:  0\nSummary:          \nRequires Python:  \nAuthor:           \nAuthor email:     \nLicense:          \nHomepage:         \nProject URLs:     \nPlatform:         \nKeywords:         \n",
-     "secs": 1.12,
+     "secs": 1.22,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -658,7 +658,7 @@
      "id": "install",
      "intent": "sync",
      "output": "WARNING: Lockfile does not exist\nUpdating the lock file...\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \nSTATUS: Resolving packages from lockfile...\nAll packages are synced to date, nothing to do.\n  \u2714 Install x 0 successful\n\n  0:00:00 \ud83c\udf89 All complete! 0/0\n",
-     "secs": 1.37,
+     "secs": 1.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -709,7 +709,7 @@
    "exec_in_tree": [],
    "exit": 0,
    "home": {
-    ".cache/pdm/plugins/cwd-5c42ee525712": {
+    ".cache/pdm/plugins/cwd-2d00f0901e9f": {
      "calls": [
       "stat"
      ],
@@ -725,7 +725,9 @@
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "PDM, version 2.29.7\n",
    "programs": [],
    "reaches_root": [
@@ -773,7 +775,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "PDM, version 2.29.7\n",
    "programs": [],
    "reaches_root": [
@@ -783,7 +787,7 @@
    "status": "ok",
    "timed_out": false,
    "up": {
-    ".cache/pdm/plugins/cwd-c43662a98d08": [
+    ".cache/pdm/plugins/cwd-fe215d152026": [
      3
     ],
     ".config/pdm/config.toml": [
@@ -845,7 +849,7 @@
    "exec_in_tree": [],
    "exit": 1,
    "home": {
-    ".cache/pdm/plugins/cwd-caa178dd7134": {
+    ".cache/pdm/plugins/cwd-3497c912df13": {
      "calls": [
       "stat"
      ],
@@ -861,7 +865,9 @@
    "home_level": null,
    "id": "info",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "[ProjectError]: The pyproject.toml has not been initialized yet. You can do this by running `pdm init`.\n",
    "programs": [],
    "reaches_root": [
@@ -930,7 +936,9 @@
    "home_level": 3,
    "id": "info",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "[ProjectError]: The pyproject.toml has not been initialized yet. You can do this by running `pdm init`.\n",
    "programs": [],
    "reaches_root": [
@@ -940,7 +948,7 @@
    "status": "ok",
    "timed_out": false,
    "up": {
-    ".cache/pdm/plugins/cwd-97417a2d2d6e": [
+    ".cache/pdm/plugins/cwd-5fff8816682f": [
      3
     ],
     ".config/pdm/config.toml": [
@@ -1002,7 +1010,7 @@
    "exec_in_tree": [],
    "exit": 1,
    "home": {
-    ".cache/pdm/plugins/cwd-428c5a74f717": {
+    ".cache/pdm/plugins/cwd-af45e70662bd": {
      "calls": [
       "stat"
      ],
@@ -1018,7 +1026,9 @@
    "home_level": null,
    "id": "list",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "[ProjectError]: The pyproject.toml has not been initialized yet. You can do this by running `pdm init`.\n",
    "programs": [],
    "reaches_root": [
@@ -1087,7 +1097,9 @@
    "home_level": 3,
    "id": "list",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "[ProjectError]: The pyproject.toml has not been initialized yet. You can do this by running `pdm init`.\n",
    "programs": [],
    "reaches_root": [
@@ -1097,7 +1109,7 @@
    "status": "ok",
    "timed_out": false,
    "up": {
-    ".cache/pdm/plugins/cwd-c520d3cec9cd": [
+    ".cache/pdm/plugins/cwd-0cacfda4e856": [
      3
     ],
     ".config/pdm/config.toml": [
@@ -1159,7 +1171,7 @@
    "exec_in_tree": [],
    "exit": 0,
    "home": {
-    ".cache/pdm/plugins/cwd-b88b2605a17e": {
+    ".cache/pdm/plugins/cwd-b1e4b2977bdc": {
      "calls": [
       "stat"
      ],
@@ -1175,8 +1187,10 @@
    "home_level": null,
    "id": "config",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
-   "output": "egy.resolve_max_rounds = 10000\nstrategy.save = minimum\nstrategy.update = reuse\ntheme.error = red\ntheme.info = blue\ntheme.primary = cyan\ntheme.req = bold green\ntheme.success = green\ntheme.warning = yellow\nuse_uv = False\nvenv.backend = virtualenv\nvenv.in_project = True\nvenv.location = <stage>/home/.local/share/pdm/venvs\nvenv.prompt = {project_name}-{python_version}\nvenv.with_pip = False\n",
+   "lists_up": [],
+   "output": "= True\nstrategy.resolve_max_rounds = 10000\nstrategy.save = minimum\nstrategy.update = reuse\ntheme.error = red\ntheme.info = blue\ntheme.primary = cyan\ntheme.req = bold green\ntheme.success = green\ntheme.warning = yellow\nuse_uv = False\nvenv.backend = virtualenv\nvenv.in_project = True\nvenv.location = <stage>/home/.local/share/pdm/venvs\nvenv.prompt = {project_name}-{python_version}\nvenv.with_pip = False\n",
    "programs": [],
    "reaches_root": [
     "pyproject.toml"
@@ -1244,8 +1258,10 @@
    "home_level": 3,
    "id": "config",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
-   "output": "egy.resolve_max_rounds = 10000\nstrategy.save = minimum\nstrategy.update = reuse\ntheme.error = red\ntheme.info = blue\ntheme.primary = cyan\ntheme.req = bold green\ntheme.success = green\ntheme.warning = yellow\nuse_uv = False\nvenv.backend = virtualenv\nvenv.in_project = True\nvenv.location = <stage>/home/.local/share/pdm/venvs\nvenv.prompt = {project_name}-{python_version}\nvenv.with_pip = False\n",
+   "lists_up": [],
+   "output": "= True\nstrategy.resolve_max_rounds = 10000\nstrategy.save = minimum\nstrategy.update = reuse\ntheme.error = red\ntheme.info = blue\ntheme.primary = cyan\ntheme.req = bold green\ntheme.success = green\ntheme.warning = yellow\nuse_uv = False\nvenv.backend = virtualenv\nvenv.in_project = True\nvenv.location = <stage>/home/.local/share/pdm/venvs\nvenv.prompt = {project_name}-{python_version}\nvenv.with_pip = False\n",
    "programs": [],
    "reaches_root": [
     "pyproject.toml"
@@ -1254,7 +1270,7 @@
    "status": "ok",
    "timed_out": false,
    "up": {
-    ".cache/pdm/plugins/cwd-c260f7b03ba0": [
+    ".cache/pdm/plugins/cwd-a1c9a35f7889": [
      3
     ],
     ".config/pdm/config.toml": [

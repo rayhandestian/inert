@@ -56,12 +56,14 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `tc/bin/cargo` | clone | inspect | `cargo --version`, `rustc --version` | [cargo](cargo.md#toolchain-path-absolute) |
 | `tc/bin/rustc` | clone | inspect | `cargo --version`, `rustc --version` | [cargo](cargo.md#toolchain-path-absolute) |
 | `tc/lib/keep` | clone | inspect | `cargo --version`, `rustc --version` | [cargo](cargo.md#toolchain-path-absolute) |
+| `tools/rustc.sh` | clone | check, inspect | `cargo metadata --format-version 1 --offline`, `cargo tree --offline`, `cargo check --offline` | [cargo](cargo.md#config-rustc) |
+| `tools/wrap.sh` | clone | check, inspect | `cargo metadata --format-version 1 --offline`, `cargo tree --offline`, `cargo check --offline` | [cargo](cargo.md#config-rustc-wrapper) |
 | `composer.json` | clone | build, edit, inspect, sync | `composer status`, `composer install`, `composer update` … | [composer](composer.md#scripts) |
 | `composer.json` | clone | check, inspect | `composer show`, `composer validate`, `composer licenses` … | [composer](composer.md#scripts-every-command) |
 | `composer.lock` | clone | build, edit, inspect, sync | `composer status`, `composer install`, `composer update` … | [composer](composer.md#scripts) |
-| `packages/hello-plugin/src/Plugin.php` | clone | check, edit, inspect, sync | `composer show`, `COMPOSER_ALLOW_SUPERUSER=1 composer`, `COMPOSER_ALLOW_SUPERUSER=1 composer list` … | [composer](composer.md#plugin) |
-| `vendor/acme/hello-plugin/src/Plugin.php` | clone | check, edit, inspect, sync | `composer show`, `COMPOSER_ALLOW_SUPERUSER=1 composer`, `COMPOSER_ALLOW_SUPERUSER=1 composer list` … | [composer](composer.md#plugin) |
-| `vendor/acme/hello-plugin/src/Plugin.php` | clone | inspect | `composer show` | [composer](composer.md#plugin-not-allowed) |
+| `packages/hello-plugin/src/Plugin.php` | clone | build, check, edit, inspect, sync | `composer show`, `COMPOSER_ALLOW_SUPERUSER=1 composer`, `COMPOSER_ALLOW_SUPERUSER=1 composer list` … | [composer](composer.md#plugin) |
+| `vendor/acme/hello-plugin/src/Plugin.php` | clone | build, check, edit, inspect, sync | `composer show`, `COMPOSER_ALLOW_SUPERUSER=1 composer`, `COMPOSER_ALLOW_SUPERUSER=1 composer list` … | [composer](composer.md#plugin) |
+| `vendor/acme/hello-plugin/src/Plugin.php` | clone | build | `composer show` | [composer](composer.md#plugin-not-allowed) |
 | `.coveragerc` | clone | edit, inspect | `coverage report`, `coverage debug sys`, `coverage json -o '$HOME/coverage.json'` … | [coverage](coverage.md#plugins) |
 | `p.py` | clone | edit, inspect | `coverage report`, `coverage debug sys`, `coverage json -o '$HOME/coverage.json'` … | [coverage](coverage.md#plugins) |
 | `p.py` | clone | inspect | `coverage report`, `coverage debug sys` | [coverage](coverage.md#plugins-pyproject) |
@@ -87,7 +89,7 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `x.py` | clone | check, inspect | `flake8 --help`, `flake8 x.py` | [flake8](flake8.md#local-plugins-tox-ini) |
 | `.gdbinit` | clone | build | `gdb -iex 'set auto-load safe-path /' -batch` | [gdb](gdb.md#gdbinit) |
 | `vendor/lib/config` | clone | inspect | `git status`, `git diff` | [git](git.md#embedded-bare) |
-| `vendor/lib/config` | clone | inspect | `__git_ps1 (git-prompt.sh, GIT_PS1_SHOWDIRTYSTATE=1)`, `oh-my-zsh git_prompt_info (default theme)` | [git-prompt](git-prompt.md#embedded-bare) |
+| `vendor/lib/config` | clone | inspect | `__git_ps1 (git-prompt.sh, GIT_PS1_SHOWDIRTYSTATE=1)`, `oh-my-zsh git_prompt_info (default theme)`, `cd vendor/lib (interactive zsh, oh-my-zsh with its default theme and settings)` | [git-prompt](git-prompt.md#embedded-bare) |
 | `go.mod` | clone | build | `go test ./...`, `go run .`, `go generate ./...` | [go](go.md#package-code) |
 | `main.go` | clone | build | `go test ./...`, `go run .`, `go generate ./...` | [go](go.md#package-code) |
 | `main_test.go` | clone | build | `go test ./...`, `go run .`, `go generate ./...` | [go](go.md#package-code) |
@@ -123,9 +125,9 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `Makefile` | clone | build, inspect | `make -n`, `make --dry-run all`, `make -q` … | [make](make.md#shell-function) |
 | `Makefile` | clone | inspect | `make -n`, `make -q`, `make -pn` | [make](make.md#plus-recipe) |
 | `.mvn/jvm.config` | clone | check, inspect | `mvn --version`, `mvn --help`, `mvn -o help:effective-pom` … | [maven](maven.md#jvm-config) |
-| `.mvn/maven.config` | clone | check, inspect | `mvn -o help:effective-pom`, `mvn -o validate` | [maven](maven.md#maven-config-extension) |
+| `.mvn/maven.config` | clone | check | `mvn -o help:effective-pom`, `mvn -o validate` | [maven](maven.md#maven-config-extension) |
 | `pom.xml` | clone | check, inspect | `mvn --version`, `mvn --help`, `mvn -o help:effective-pom` … | [maven](maven.md#jvm-config) |
-| `pom.xml` | clone | check, inspect | `mvn -o help:effective-pom`, `mvn -o validate` | [maven](maven.md#maven-config-extension) |
+| `pom.xml` | clone | check | `mvn -o help:effective-pom`, `mvn -o validate` | [maven](maven.md#maven-config-extension) |
 | `docs/index.md` | clone | build | `mkdocs build -q` | [mkdocs](mkdocs.md#hooks) |
 | `hook.py` | clone | build | `mkdocs build -q` | [mkdocs](mkdocs.md#hooks) |
 | `mkdocs.yml` | clone | build | `mkdocs build -q` | [mkdocs](mkdocs.md#hooks) |
@@ -148,7 +150,7 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `noxfile.py` | clone | build, inspect | `nox --list`, `nox --list --json`, `nox -s <TAB>` … | [nox](nox.md#noxfile) |
 | `.npmrc` | clone | build | `npm run hello`, `npm exec -c 'echo hello'`, `npx -c 'echo hello'` | [npm](npm.md#npmrc-script-shell) |
 | `.npmrc` | clone | build | `npm run hello`, `npx -c 'node -p 1'` | [npm](npm.md#npmrc-node-options) |
-| `.npmrc` | clone | sync | `npm install`, `npm install --ignore-scripts` | [npm](npm.md#npmrc-git) |
+| `.npmrc` | clone | sync | `npm install` | [npm](npm.md#npmrc-git) |
 | `.npmrc` | clone | sync | `npm install` | [npm](npm.md#npmrc-ignore-scripts) |
 | `index.js` | clone | build, sync | `npm install`, `npm ci`, `npm install --dry-run` … | [npm](npm.md#lifecycle) |
 | `node_modules/.bin/cowsay` | clone | build | `npx cowsay hi`, `npm exec cowsay hi` | [npm](npm.md#npx-local-bin-committed) |
@@ -156,9 +158,11 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `package.json` | clone | build, sync | `npm install`, `npm ci`, `npm install --dry-run` … | [npm](npm.md#lifecycle) |
 | `package.json` | clone | build | `npm run hello`, `npm exec -c 'echo hello'`, `npx -c 'echo hello'` | [npm](npm.md#npmrc-script-shell) |
 | `package.json` | clone | build | `npm run hello`, `npx -c 'node -p 1'` | [npm](npm.md#npmrc-node-options) |
-| `package.json` | clone | sync | `npm install`, `npm install --ignore-scripts` | [npm](npm.md#npmrc-git) |
+| `package.json` | clone | sync | `npm install` | [npm](npm.md#npmrc-git) |
 | `package.json` | clone | sync | `npm install` | [npm](npm.md#npmrc-ignore-scripts) |
 | `pre.js` | clone | build | `npm run hello`, `npx -c 'node -p 1'` | [npm](npm.md#npmrc-node-options) |
+| `tools/git.sh` | clone | sync | `npm install` | [npm](npm.md#npmrc-git) |
+| `tools/sh.sh` | clone | build | `npm run hello`, `npm exec -c 'echo hello'`, `npx -c 'echo hello'` | [npm](npm.md#npmrc-script-shell) |
 | `.pdm-python` | clone | build, inspect, sync | `pdm info`, `pdm list`, `pdm install` … | [pdm](pdm.md#pdm-python-file) |
 | `.venv/bin/python` | clone | build, inspect, sync | `pdm info`, `pdm list`, `pdm install` … | [pdm](pdm.md#planted-venv) |
 | `.venv/pyvenv.cfg` | clone | build, inspect, sync | `pdm info`, `pdm list`, `pdm install` … | [pdm](pdm.md#planted-venv) |
@@ -287,9 +291,9 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `.git/config` | archive | inspect | `git diff`, `git log -p -1`, `git show HEAD` … | [git](git.md#textconv) |
 | `.git/config` | archive | inspect | `git diff` | [git](git.md#diff-external) |
 | `.git/config` | archive | inspect | `git log -1`, `git log -1 --oneline`, `git show --stat HEAD` | [git](git.md#gpg-program) |
-| `.git/config` | archive | inspect, sync | `git remote show origin`, `git ls-remote`, `git fetch` | [git](git.md#ssh-command) |
+| `.git/config` | archive | sync | `git remote show origin`, `git ls-remote`, `git fetch` | [git](git.md#ssh-command) |
 | `.git/config` | archive | sync | `git fetch`, `git pull` | [git](git.md#ext-remote) |
-| `.git/config` | archive | inspect, sync | `git fetch`, `git remote show origin` | [git](git.md#uploadpack) |
+| `.git/config` | archive | sync | `git fetch`, `git remote show origin` | [git](git.md#uploadpack) |
 | `.git/config` | archive | sync | `git fetch (remote answers 401)` | [git](git.md#credential-helper) |
 | `.git/config` | archive | inspect | `git st` | [git](git.md#alias) |
 | `.git/config` | archive | edit | `git -c user.name=t -c user.email=t@example.invalid commit --allow-empty` | [git](git.md#editor) |
@@ -316,10 +320,11 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `package.json` | ancestor | sync | `bun install` | [bun](bun.md#ancestor) |
 | `preload.ts` | ancestor | sync | `bun install` | [bun](bun.md#ancestor) |
 | `Gemfile` | ancestor | check, inspect | `bundle list`, `bundle check` | [bundler](bundler.md#gemfile-parent) |
-| `.cargo/config.toml` | ancestor | check | `cargo check --offline` | [cargo](cargo.md#config-in-parent) |
-| `work/demo/Cargo.toml` | ancestor | check | `cargo check --offline` | [cargo](cargo.md#config-in-parent) |
-| `work/demo/src/main.rs` | ancestor | check | `cargo check --offline` | [cargo](cargo.md#config-in-parent) |
-| `composer.json` | ancestor | edit, inspect | `COMPOSER_ALLOW_SUPERUSER=1 composer show (Enter at the prompt)`, `COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false (Enter at the prompt)` | [composer](composer.md#parent-composer-json) |
+| `.cargo/config.toml` | ancestor | check, inspect | `cargo check --offline`, `cargo metadata --format-version 1 --offline`, `cargo tree --offline` | [cargo](cargo.md#config-in-parent) |
+| `tools/wrap.sh` | ancestor | check, inspect | `cargo check --offline`, `cargo metadata --format-version 1 --offline`, `cargo tree --offline` | [cargo](cargo.md#config-in-parent) |
+| `work/demo/Cargo.toml` | ancestor | check, inspect | `cargo check --offline`, `cargo metadata --format-version 1 --offline`, `cargo tree --offline` | [cargo](cargo.md#config-in-parent) |
+| `work/demo/src/main.rs` | ancestor | check, inspect | `cargo check --offline`, `cargo metadata --format-version 1 --offline`, `cargo tree --offline` | [cargo](cargo.md#config-in-parent) |
+| `composer.json` | ancestor | build, edit | `COMPOSER_ALLOW_SUPERUSER=1 composer show (Enter at the prompt)`, `COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false (Enter at the prompt)` | [composer](composer.md#parent-composer-json) |
 | `.envrc` | ancestor | build | `direnv allow ../.. then the shell hook` | [direnv](direnv.md#envrc-in-parent) |
 | `eslint.config.js` | ancestor | check | `eslint .`, `eslint --print-config b.js` | [eslint](eslint.md#ancestor) |
 | `.flake8` | ancestor | check, inspect | `flake8 --version`, `flake8 x.py` | [flake8](flake8.md#ancestor-config) |

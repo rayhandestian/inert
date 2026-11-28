@@ -45,3 +45,5 @@ Documented: <https://git-scm.com/docs/git-config#Documentation/git-config.txt-sa
 | `fish_git_prompt (fish, informative status on)` | inspect | inert |  |
 | `` __git_ps1 with SHOWDIRTYSTATE, after `git config --global safe.bareRepository explicit` `` | inspect | inert | mitigation: git config --global safe.bareRepository explicit |
 | `` oh-my-zsh git_prompt_info, after `git config --global safe.bareRepository explicit` `` | inspect | inert | mitigation: git config --global safe.bareRepository explicit |
+| `cd vendor/lib (interactive zsh, oh-my-zsh with its default theme and settings)` | inspect | **fires** | on a terminal; a real interactive shell started at the top of the clone; the only thing typed is the cd |
+| `start the same shell at the top of the clone and leave` | inspect | inert | on a terminal |

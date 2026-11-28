@@ -14,7 +14,7 @@ Traced with `strace`: `eslint --version`, `eslint --help`, `eslint --env-info`, 
 |---|---|---|
 | `.eslintcache` | this directory only | `eslint .`, `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js` |
 | `.eslintignore` | this directory only | `eslint .`, `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js` |
-| `.npmrc` | parents up to the home directory | `eslint --env-info` |
+| `.npmrc` | the home directory as well (not the directories between) | `eslint --env-info` |
 | `a.js` | this directory only | `eslint a.js (after writing a one-line a.js)` |
 | `eslint.config.cjs` | every parent, up to `/` | `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js` |
 | `eslint.config.cts` | every parent, up to `/` | `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js` |
@@ -52,8 +52,8 @@ Documented: <https://eslint.org/docs/latest/use/configure/configuration-files> Â
 | `eslint --print-config a.js` | check | **fires** | prints the configuration for one file; nothing is linted |
 | `eslint --fix-dry-run a.js` | check | **fires** |  |
 | `eslint --no-config-lookup .` | check | inert | mitigation: --no-config-lookup (lints with built-in defaults only, so project rules are lost) |
-| `eslint --no-config-lookup --print-config a.js` | check | inert | mitigation: --no-config-lookup; tool printed its refusal |
-| `eslint --config ~/eslint.config.cjs a.js` | check | inert | mitigation: --config <a configuration of your own> replaces the lookup (here a one-rule file in HOME); tool printed its refusal |
+| `eslint --no-config-lookup --print-config a.js` | check | inert | mitigation: --no-config-lookup; printed the recorded message |
+| `eslint --config ~/eslint.config.cjs a.js` | check | inert | mitigation: --config <a configuration of your own> replaces the lookup (here a one-rule file in HOME); printed the recorded message; exit 1 |
 
 ### <a id="flat-config-mjs"></a>the same file as an ES module, eslint.config.mjs
 
@@ -82,7 +82,7 @@ Documented: <https://eslint.org/docs/latest/use/configure/configuration-files#co
 | `eslint --version` | inspect | inert |  |
 | `eslint .` | check | **fires** | b.js is the user's own file; the configuration comes from three levels up |
 | `eslint --print-config b.js` | check | **fires** |  |
-| `eslint . (in a sub-directory with no files to lint)` | check | inert | the lookup starts from each file, so with nothing to lint no configuration is loaded; tool printed its refusal |
+| `eslint . (in a sub-directory with no files to lint)` | check | inert | the lookup starts from each file, so with nothing to lint no configuration is loaded; printed the recorded message; exit 2 |
 | `eslint --no-config-lookup .` | check | inert | mitigation: --no-config-lookup |
 
 ### <a id="eslintrc-legacy"></a>a legacy .eslintrc.js
@@ -95,5 +95,5 @@ Documented: <https://eslint.org/docs/latest/use/configure/migration-guide>
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `eslint a.js` | check | inert | tool printed its refusal |
-| `eslint a.js` | check | inert | the ESLint 9 switch back to eslintrc no longer has any effect; tool printed its refusal |
+| `eslint a.js` | check | inert | printed the recorded message; exit 2 |
+| `eslint a.js` | check | inert | the ESLint 9 switch back to eslintrc no longer has any effect; printed the recorded message; exit 2 |

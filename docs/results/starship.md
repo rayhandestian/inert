@@ -17,6 +17,8 @@ Traced with `strace`: `starship prompt`.
 
 Lists the directory (so may react to names not shown above): `starship prompt`.
 
+Lists parent directories too: `starship prompt`.
+
 ## Labs
 
 ### <a id="fsmonitor"></a>a .git/config with core.fsmonitor, and the default Starship prompt

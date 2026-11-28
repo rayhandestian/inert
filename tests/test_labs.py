@@ -736,3 +736,53 @@ def test_pairing_with_a_sibling_lab_counts_as_a_control(tmp_path):
         expect = "inert"
     """)
     assert [l["id"] for l in t["lab"]] == ["live", "quiet"]
+
+
+def test_variables_a_run_sets_itself_are_shown_in_front_of_its_command(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "env-shown"
+        title = "a run that sets a variable"
+        arrives = "clone"
+        [lab.env]
+        LAB_WIDE = "not shown: it applies to every run of the lab"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "plain"
+        intent = "build"
+        argv = ["sh", "-c", ". ./plant.sh"]
+        [[lab.run]]
+        id = "with-env"
+        intent = "inspect"
+        argv = ["sh", "-c", "true"]
+        env = { SWITCH = "off", WHERE = "{{HOME}}/x y", EMPTY = "" }
+        [[lab.run]]
+        id = "shell-line"
+        intent = "inspect"
+        sh = "cd . && true"
+        env = { SWITCH = "off" }
+        [[lab.run]]
+        id = "labelled"
+        intent = "inspect"
+        argv = ["sh", "-c", "true"]
+        env = { SWITCH = "off" }
+        label = "sh, switched off"
+    """)
+    shown = {run["id"]: run["command"] for run in r["runs"]}
+    assert shown["plain"] == "sh -c '. ./plant.sh'"
+    assert shown["with-env"] == "SWITCH=off WHERE='$HOME/x y' EMPTY= sh -c true"
+    assert shown["shell-line"] == "cd . && true   (with SWITCH=off)"
+    assert shown["labelled"] == "sh, switched off"
+
+
+@pytest.mark.skipif(not have_strace(), reason="needs strace")
+def test_variables_a_probe_sets_itself_are_shown_in_front_of_its_command(tmp_path):
+    t = tool(tmp_path, BASE + """
+        [[probe]]
+        id = "with-env"
+        argv = ["sh", "-c", "true"]
+        env = { SWITCH = "off" }
+    """)
+    r = run_probe(t, t["probe"][0], layout="outside")
+    assert r["command"] == "SWITCH=off sh -c true"

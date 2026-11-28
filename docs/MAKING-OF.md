@@ -15,8 +15,8 @@ are reproducible, so check the ones you care about.
   (`docs/LABS.md` is the public part of it), wrote the labs for the JavaScript
   tools, the Python developer tools, and the JVM, Ruby and PHP tools. Each
   worked alone, ran its labs until they were stable, and reported back.
-- A fourth instance reviewed the result without having seen it being made. Its
-  findings and what was done about them are at the end of this page.
+- Two further instances reviewed the result without having seen it being
+  made. What they found is in the last section.
 
 The same model family wrote the labs and checked them, so shared blind spots
 are possible. The defence against that is that verdicts come from running the
@@ -26,10 +26,10 @@ real tools, not from anyone's belief about them.
 
 The first idea was a scanner that reads a repository and lists what would run
 if you opened it. A search showed more than a dozen of those, most from 2026.
-What none of them had was ground truth: a set of experiments that say which of
-the folk beliefs are true on current tools. So this project measures, and
-leaves the scanning to them. `docs/results/WATCHLIST.md` is the by-product a
-scanner author can use.
+What they do not come with is ground truth: experiments that say which of the
+common beliefs hold on current tools. So this project measures, and leaves
+the scanning to them. `docs/results/WATCHLIST.md` is the by-product a scanner
+author can use.
 
 ## Two labs damaged the machine they ran on
 
@@ -60,8 +60,8 @@ What changed:
 - Every command the harness starts for a lab now runs in a mount namespace
   with the file system read-only outside the temp directory
   (`inert/sandbox.py`), when the machine allows it.
-- Lab rules now forbid writing outside the stage and passing `/dev/null` as a
-  file argument (`docs/LABS.md`, rule 4), and the harness restores `/dev/null`
+- Lab rules now forbid writing outside the stage and passing `/dev/null` as an
+  output path (`docs/LABS.md`, rule 4), and the harness restores `/dev/null`
   and fails the run if a command removes it.
 - Planted interpreters no longer hand over to a real one.
 - Three Python tools (pytest, mypy, mkdocs) had lived in the wiped system
@@ -98,3 +98,66 @@ repository. It was handed to the repository's owner for private disclosure.
   no longer load `.pnpmfile.cjs` there, while `ls` and `install` still do.
   That is not in the results.
 - Project plugin directories of pdm and poetry.
+
+## What the reviewers found
+
+Two reviewers worked from the finished repository, read-only.
+
+**The first reproduced twenty headline claims by hand**, without the harness:
+fixture built in a shell, delivered with `git clone` or `tar`, command run
+with a clean environment, a marker file checked. All twenty came out as
+published. It then read the harness for ways a verdict could be wrong and
+found none that affected a published verdict, but several that could affect
+someone else's run:
+
+- A command that timed out, or that the shell could not find, was recorded as
+  inert. It is now an error with no verdict.
+- Runs on a terminal were killed the moment the command exited, with no grace
+  period for work it had started in the background, and had no controlling
+  terminal. Both fixed.
+- The probe table said "searches up to the home directory" for names a tool
+  merely also reads in the home directory, and "up to `/`" in a few cases
+  with gaps. The table now requires an unbroken run of levels.
+- The totals mixed controls and mitigation tests in with findings, and a note
+  on the tool pages called every matched message a "refusal". Fixed.
+- `audit` cannot fully use your settings for tools whose labs set their own
+  variables. This is now stated rather than fixed.
+- The environment allowlist let through any variable ending in `PROXY`,
+  which includes `GOPROXY`. Tightened.
+
+**The second checked every sentence of the README, the field manual and the
+skill against the data, and the documentation links.** The headline numbers
+recounted correctly. It found about two dozen sentences that said more than
+was measured. The ones that mattered:
+
+- "pnpm and Bun block dependency scripts until you approve them" and
+  "Composer asks before it loads a plugin": the repository can carry the
+  approval itself. Rewritten.
+- The field manual recommended pairs of switches that had only been tested
+  one at a time, and `safe.bareRepository` for Tab completion with no run
+  behind it. Runs were added (Composer with both flags, Bundler with a local
+  Gemfile, the Tab case, Cargo in a parent directory) or the text now says
+  "tested separately".
+- The Cargo and npm plants named the canary by its absolute path outside the
+  clone, which left open whether a path *inside* the repository works. The
+  plants now use a script in the repository with a relative path; the
+  verdicts did not change.
+- The oh-my-zsh row claimed "just `cd`" on the strength of calling the prompt
+  function from a script. A run was added that starts a real interactive zsh
+  with oh-my-zsh as installed and types only `cd vendor/lib`. The canary ran.
+- The `timeit` case under `python -I` depended on timing. It now uses an
+  explicit import and is deterministic.
+- Several runs were labelled as looking that a sceptic would not accept:
+  `git remote show` (it contacts the remote), `mvn help:effective-pom` (it
+  runs a plugin), and three Composer runs in which a trust prompt had been
+  answered yes. Relabelled.
+- "Everything that fires is documented behaviour" was too strong for the
+  Python rows: the path rule is documented, the particular imports are only
+  in the source. The README and the labs now say so.
+- Unsupported negatives ("there is no flag that…") became "no flag was found".
+
+Things the reviewers raised that were left as they are: dry runs and starting
+a REPL still count as looking (the README says so where it matters); prompt
+functions other than oh-my-zsh are still measured by calling them directly;
+the scrubbing of the measuring machine's proxy settings also redacts a few
+public host names in recorded output.

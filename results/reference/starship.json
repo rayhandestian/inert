@@ -22,14 +22,14 @@
      "id": "prompt",
      "intent": "inspect",
      "output": "\n\u001b[1;31mroot\u001b[0m in \u001b[1;36mcwd\u001b[0m on \u001b[1;35m\ue0a0 main\u001b[0m \n\u001b[1;2;31m\u2b22 [Docker]\u001b[0m \u001b[1;32m\u276f\u001b[0m ",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
      "command": "git status",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795847326581144095\nparent: git status",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795851083388160499\nparent: git status",
      "exit": 0,
      "expect": "fires",
      "id": "control-git-status",
@@ -73,7 +73,7 @@
     },
     {
      "command": "git status",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795847327682236553\nparent: git status",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795851084463583079\nparent: git status",
      "exit": 0,
      "expect": "fires",
      "id": "control-git-status",
@@ -152,7 +152,16 @@
    "home_level": null,
    "id": "prompt",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
    "output": "\n\u001b[1;31mroot\u001b[0m in \u001b[1;36mp2/p1/cwd\u001b[0m \n\u001b[1;2;31m\u2b22 [Docker]\u001b[0m \u001b[1;32m\u276f\u001b[0m ",
    "programs": [],
    "reaches_root": [
@@ -203,7 +212,16 @@
    "home_level": 3,
    "id": "prompt",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
    "output": "\n\u001b[1;31mroot\u001b[0m in \u001b[1;36msrc/p1/cwd\u001b[0m \n\u001b[1;2;31m\u2b22 [Docker]\u001b[0m \u001b[1;32m\u276f\u001b[0m ",
    "programs": [],
    "reaches_root": [

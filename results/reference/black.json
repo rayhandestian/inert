@@ -20,13 +20,13 @@
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmp2w0a6byp": {
+    ".cache/black/26.5.1/tmpgs2xg_fj": {
      "calls": [
       "openat"
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmp9gxnaotl": {
+    ".cache/black/26.5.1/tmptr1wwlbw": {
      "calls": [
       "openat"
      ],
@@ -36,7 +36,9 @@
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "black, 26.5.1 (compiled: yes)\nPython (CPython) 3.13.18\n",
    "programs": [],
    "reaches_root": [],
@@ -54,7 +56,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "black, 26.5.1 (compiled: yes)\nPython (CPython) 3.13.18\n",
    "programs": [],
    "reaches_root": [],
@@ -68,10 +72,10 @@
     ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
      3
     ],
-    ".cache/black/26.5.1/tmp8yrfc80c": [
+    ".cache/black/26.5.1/tmpoejy12cn": [
      3
     ],
-    ".cache/black/26.5.1/tmpwr04zey1": [
+    ".cache/black/26.5.1/tmpyfeti1sl": [
      3
     ]
    }
@@ -119,13 +123,13 @@
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmpfmkwmbos": {
+    ".cache/black/26.5.1/tmp02ogdoeq": {
      "calls": [
       "openat"
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmphb6mj_l3": {
+    ".cache/black/26.5.1/tmpbitys36i": {
      "calls": [
       "openat"
      ],
@@ -148,7 +152,9 @@
    "home_level": null,
    "id": "check",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "No Python files are present to be formatted. Nothing to do \ud83d\ude34\n",
    "programs": [],
    "reaches_root": [
@@ -224,7 +230,9 @@
    "home_level": 3,
    "id": "check",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "No Python files are present to be formatted. Nothing to do \ud83d\ude34\n",
    "programs": [],
    "reaches_root": [
@@ -243,10 +251,10 @@
     ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
      3
     ],
-    ".cache/black/26.5.1/tmpq6nh8n5r": [
+    ".cache/black/26.5.1/tmph6745_6f": [
      3
     ],
-    ".cache/black/26.5.1/tmprmg8habp": [
+    ".cache/black/26.5.1/tmptd4ly_js": [
      3
     ],
     ".config": [
@@ -327,13 +335,13 @@
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmp2imbttqz": {
+    ".cache/black/26.5.1/tmp5zm0ux12": {
      "calls": [
       "openat"
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmpegas702o": {
+    ".cache/black/26.5.1/tmpz0e7cy3y": {
      "calls": [
       "openat"
      ],
@@ -356,7 +364,9 @@
    "home_level": null,
    "id": "diff",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "No Python files are present to be formatted. Nothing to do \ud83d\ude34\n",
    "programs": [],
    "reaches_root": [
@@ -432,7 +442,9 @@
    "home_level": 3,
    "id": "diff",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "No Python files are present to be formatted. Nothing to do \ud83d\ude34\n",
    "programs": [],
    "reaches_root": [
@@ -451,10 +463,10 @@
     ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
      3
     ],
-    ".cache/black/26.5.1/tmp79yd64wx": [
+    ".cache/black/26.5.1/tmpd8ixksju": [
      3
     ],
-    ".cache/black/26.5.1/tmp860a7uw2": [
+    ".cache/black/26.5.1/tmpzeb9y19r": [
      3
     ],
     ".config": [
@@ -536,13 +548,13 @@
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmp93ub9x18": {
+    ".cache/black/26.5.1/tmpubmr_3un": {
      "calls": [
       "openat"
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmpm4ako6sr": {
+    ".cache/black/26.5.1/tmpuwh2bu28": {
      "calls": [
       "openat"
      ],
@@ -565,7 +577,9 @@
    "home_level": null,
    "id": "check-stdin",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "All done! \u2728 \ud83c\udf70 \u2728\n1 file would be left unchanged.\n",
    "programs": [
     "black"
@@ -640,7 +654,9 @@
    "home_level": 3,
    "id": "check-stdin",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "All done! \u2728 \ud83c\udf70 \u2728\n1 file would be left unchanged.\n",
    "programs": [
     "black"
@@ -660,10 +676,10 @@
     ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
      3
     ],
-    ".cache/black/26.5.1/tmpd0dizws7": [
+    ".cache/black/26.5.1/tmpb318pmqm": [
      3
     ],
-    ".cache/black/26.5.1/tmpja6zkjw4": [
+    ".cache/black/26.5.1/tmpl9_6a7mc": [
      3
     ],
     ".config": [
@@ -741,13 +757,13 @@
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmpq8lsfuzv": {
+    ".cache/black/26.5.1/tmpin2v20og": {
      "calls": [
       "openat"
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmpsmh90e2g": {
+    ".cache/black/26.5.1/tmpydworl_o": {
      "calls": [
       "openat"
      ],
@@ -770,7 +786,9 @@
    "home_level": null,
    "id": "check-verbose",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "Identified `/` as project root containing a file system root.\nFound input source directory: \"<stage>/w/p2/p1/cwd\"\nNo Python files are present to be formatted. Nothing to do \ud83d\ude34\n",
    "programs": [],
    "reaches_root": [
@@ -846,7 +864,9 @@
    "home_level": 3,
    "id": "check-verbose",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "Identified `/` as project root containing a file system root.\nFound input source directory: \"<stage>/home/src/p1/cwd\"\nNo Python files are present to be formatted. Nothing to do \ud83d\ude34\n",
    "programs": [],
    "reaches_root": [
@@ -865,10 +885,10 @@
     ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
      3
     ],
-    ".cache/black/26.5.1/tmp5628aqk_": [
+    ".cache/black/26.5.1/tmpbv0tfloy": [
      3
     ],
-    ".cache/black/26.5.1/tmpwby1az0c": [
+    ".cache/black/26.5.1/tmph_xc7fvg": [
      3
     ],
     ".config": [

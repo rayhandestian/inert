@@ -12,7 +12,7 @@ Traced with `strace`: `gdb -batch`.
 
 | name | also searched in | by |
 |---|---|---|
-| `.gdbinit` | parents up to the home directory | `gdb -batch` |
+| `.gdbinit` | the home directory as well (not the directories between) | `gdb -batch` |
 
 ## Labs
 
@@ -26,5 +26,5 @@ Documented: <https://sourceware.org/gdb/current/onlinedocs/gdb.html/Auto_002dloa
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `gdb -batch` | inspect | inert | tool printed its refusal |
+| `gdb -batch` | inspect | inert | printed the recorded message |
 | `gdb -iex 'set auto-load safe-path /' -batch` | build | **fires** | the gate, opened on purpose |

@@ -69,4 +69,4 @@ Documented: <https://ruby.github.io/rake/doc/command_line_usage_rdoc.html>
 | `rake --version` | inspect | inert |  |
 | `rake -T` | inspect | **fires** |  |
 | `rake -n` | inspect | **fires** |  |
-| `rake -N -T` | inspect | inert | mitigation: rake -N (--no-search): do not search parent directories for the Rakefile; tool printed its refusal |
+| `rake -N -T` | inspect | inert | mitigation: rake -N (--no-search): do not search parent directories for the Rakefile; printed the recorded message; exit 1 |

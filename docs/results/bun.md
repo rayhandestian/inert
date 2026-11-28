@@ -17,6 +17,8 @@ Traced with `strace`: `bun --version`, `bun --help`, `bun -e 0`, `bun -p 1`, `bu
 
 Lists the directory (so may react to names not shown above): `bun -e 0`, `bun -p 1`, `bun run`.
 
+Lists parent directories too: `bun -e 0`, `bun -p 1`, `bun run`.
+
 ## Labs
 
 ### <a id="bunfig-preload"></a>preload in a bunfig.toml that came with the directory
@@ -33,18 +35,18 @@ Documented: <https://bun.com/docs/runtime/bunfig#preload> · <https://bun.com/do
 | `bun --help` | inspect | inert |  |
 | `bun pm bin` | inspect | inert |  |
 | `bun pm cache` | inspect | inert |  |
-| `bun run` | inspect | inert | with no script name: list the scripts; tool printed its refusal |
+| `bun run` | inspect | inert | with no script name: list the scripts; printed the recorded message |
 | `bun -e 0` | inspect | **fires** | a one-liner that touches nothing in the project |
 | `bun -p process.versions.bun` | inspect | **fires** |  |
-| `bun fmt --check .` | check | inert | the built-in formatter does not start the runtime |
-| `bun check` | check | inert | the built-in type checker does not start the runtime |
+| `bun fmt --check .` | check | inert | the built-in formatter does not start the runtime; exit 1 |
+| `bun check` | check | inert | the built-in type checker does not start the runtime; exit 1 |
 | `bun install` | sync | inert | the package manager does not run preload scripts |
 | `bun run hello` | build | inert | a package.json script that never starts the Bun runtime |
 | `bun app.js` | build | **fires** |  |
 | `bun ~/tool.js (the user's own script, kept outside the directory)` | build | **fires** | the script is not the project's, but the working directory's bunfig.toml still applies |
 | `bun test` | build | **fires** |  |
-| `bun --config=~/empty-bunfig.toml -p process.versions.bun` | inspect | inert | mitigation: --config=<a bunfig of your own> (here an empty file in HOME): Bun then does not read ./bunfig.toml; tool printed its refusal |
-| `bun --config=~/empty-bunfig.toml ~/tool.js` | build | inert | mitigation: --config=<a bunfig of your own>; tool printed its refusal |
+| `bun --config=~/empty-bunfig.toml -p process.versions.bun` | inspect | inert | mitigation: --config=<a bunfig of your own> (here an empty file in HOME): Bun then does not read ./bunfig.toml; printed the recorded message |
+| `bun --config=~/empty-bunfig.toml ~/tool.js` | build | inert | mitigation: --config=<a bunfig of your own>; printed the recorded message |
 
 ### <a id="lifecycle"></a>lifecycle scripts in the project's own package.json (no dependencies)
 
@@ -58,8 +60,8 @@ Documented: <https://bun.com/docs/pm/cli/install#lifecycle-scripts> · <https://
 |---|---|---|---|
 | `bun --version` | inspect | inert |  |
 | `bun pm bin` | inspect | inert |  |
-| `bun run` | inspect | inert | tool printed its refusal |
-| `bun pm pkg get name` | inspect | inert | tool printed its refusal |
+| `bun run` | inspect | inert | printed the recorded message |
+| `bun pm pkg get name` | inspect | inert | printed the recorded message |
 | `bun install` | sync | **fires** |  |
 | `bun install --frozen-lockfile` | sync | **fires** |  |
 | `bun install --dry-run` | sync | inert | documented: a dry run does not run the project's lifecycle scripts (npm's does) |
@@ -77,9 +79,9 @@ Documented: <https://bun.com/docs/pm/lifecycle#trusteddependencies> · <https://
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `bun install` | sync | inert | tool printed its refusal |
+| `bun install` | sync | inert | printed the recorded message |
 | `bun pm ls (after bun install)` | inspect | inert |  |
-| `bun pm untrusted (after bun install)` | inspect | inert | tool printed its refusal |
+| `bun pm untrusted (after bun install)` | inspect | inert | printed the recorded message |
 | `bun pm trust dep (after bun install)` | build | **fires** | the documented approval step: runs the blocked script and adds the name to trustedDependencies |
 
 ### <a id="trusted-deps-in-project"></a>the same dependency, listed in the project's own trustedDependencies
@@ -105,7 +107,7 @@ Documented: <https://bun.com/docs/runtime/bunfig> · <https://bun.com/docs/pm/cl
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `bun -p process.versions.bun` | inspect | inert | the parent's bunfig.toml is not picked up; tool printed its refusal |
-| `bun own.js (a file the user just wrote in the sub-directory)` | build | inert | tool printed its refusal |
+| `bun -p process.versions.bun` | inspect | inert | the parent's bunfig.toml is not picked up; printed the recorded message |
+| `bun own.js (a file the user just wrote in the sub-directory)` | build | inert | printed the recorded message |
 | `bun install` | sync | **fires** | run in an empty sub-directory, it installs the parent project |
 | `bun install --ignore-scripts` | sync | inert | mitigation: --ignore-scripts |

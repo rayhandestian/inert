@@ -285,6 +285,7 @@ expect = "inert"
 argv = ["yarn", "install"]
 env = { YARN_IGNORE_SCRIPTS = "true" }
 note = "an environment form of --ignore-scripts works on this version; the Yarn 1 documentation does not describe it"
+recipe = "YARN_IGNORE_SCRIPTS=true in the environment (not in the Yarn 1 documentation)"
 
 [[lab.run]]
 id = "pack"
@@ -334,6 +335,7 @@ expect = "fires"
 argv = ["yarn", "install"]
 env = { YARN_IGNORE_PATH = "1" }
 note = "with yarn-path out of the way, yarn still finds the parent's package.json and runs its postinstall"
+recipe = "YARN_IGNORE_PATH=1 in the environment, on its own"
 
 [[lab.run]]
 id = "install-ignore-path-ignore-scripts"

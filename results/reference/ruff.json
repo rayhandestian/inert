@@ -11,7 +11,9 @@
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "ruff 0.16.9\n",
    "programs": [],
    "reaches_root": [],
@@ -29,7 +31,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "ruff 0.16.9\n",
    "programs": [],
    "reaches_root": [],
@@ -103,7 +107,9 @@
    "home_level": null,
    "id": "check",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "All checks passed!\nwarning: No Python files found under the given path(s)\n",
    "programs": [],
    "reaches_root": [
@@ -214,7 +220,9 @@
    "home_level": 3,
    "id": "check",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "All checks passed!\nwarning: No Python files found under the given path(s)\n",
    "programs": [],
    "reaches_root": [
@@ -380,7 +388,9 @@
    "home_level": null,
    "id": "format-check",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "warning: No Python files found under the given path(s)\n",
    "programs": [],
    "reaches_root": [
@@ -491,7 +501,9 @@
    "home_level": 3,
    "id": "format-check",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "warning: No Python files found under the given path(s)\n",
    "programs": [],
    "reaches_root": [
@@ -657,7 +669,9 @@
    "home_level": null,
    "id": "show-settings",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "ruff failed\n  Cause: No files found under the given path\n",
    "programs": [],
    "reaches_root": [
@@ -768,7 +782,9 @@
    "home_level": 3,
    "id": "show-settings",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "ruff failed\n  Cause: No files found under the given path\n",
    "programs": [],
    "reaches_root": [
@@ -922,7 +938,9 @@
    "home_level": null,
    "id": "check-stdin",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "All checks passed!\n",
    "programs": [
     "ruff"
@@ -996,7 +1014,9 @@
    "home_level": 3,
    "id": "check-stdin",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "All checks passed!\n",
    "programs": [
     "ruff"

@@ -27,13 +27,13 @@ Documented: <https://www.typescriptlang.org/tsconfig/#plugins> · <https://www.t
 | command | intent | verdict |  |
 |---|---|---|---|
 | `tsc --version` | inspect | inert |  |
-| `tsc --showConfig` | check | inert | strict comes from the extended package, so the tsconfig and its extends were read; tool printed its refusal |
+| `tsc --showConfig` | check | inert | strict comes from the extended package, so the tsconfig and its extends were read; printed the recorded message |
 | `tsc --noEmit` | check | inert |  |
 | `tsc -p .` | check | inert |  |
-| `tsc --listFilesOnly` | check | inert | tool printed its refusal |
+| `tsc --listFilesOnly` | check | inert | printed the recorded message |
 | `tsc -b --verbose` | build | inert |  |
-| `tsc --showConfig (TypeScript 6.0.2, the JavaScript implementation)` | check | inert | tool printed its refusal |
+| `tsc --showConfig (TypeScript 6.0.2, the JavaScript implementation)` | check | inert | printed the recorded message |
 | `tsc --noEmit (TypeScript 6.0.2, the JavaScript implementation)` | check | inert |  |
 | `tsc -b --verbose (TypeScript 6.0.2, the JavaScript implementation)` | build | inert |  |
-| `tsserver (an editor opening a.ts)` | check | inert | by default tsserver resolves plugins next to its own typescript package, not in the project; its log says so; tool printed its refusal |
-| `tsserver --allowLocalPluginLoads (an editor opening a.ts)` | check | **fires** | control: the gate, opened. With this flag tsserver also resolves plugins from the project's node_modules; tool printed its refusal |
+| `tsserver (an editor opening a.ts)` | check | inert | by default tsserver resolves plugins next to its own typescript package, not in the project; its log says so; printed the recorded message |
+| `tsserver --allowLocalPluginLoads (an editor opening a.ts)` | check | **fires** | control: the gate, opened. With this flag tsserver also resolves plugins from the project's node_modules |

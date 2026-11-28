@@ -105,7 +105,11 @@ fresh clone, so it has a clean `.git` of its own.
 
 Be strict about `inspect`. The headline table of the project is "inspect
 commands that fired", so a build command mislabelled as inspect is a false
-alarm in the README.
+alarm in the README. Conventions used so far: a one-liner in an interpreter
+(`python3 -c …`, `bun -e …`) is `inspect` when it names nothing from the
+directory, and so is starting a REPL; a dry run is `inspect`; a command that
+contacts a remote is `sync`; a run in which a trust prompt was answered yes is
+`build`, like every other gate opened on purpose.
 
 ## The sandbox
 
@@ -126,16 +130,18 @@ writing wherever that user can. Write labs as if it were never there.
    are designed to do. It does not look for ways around trust prompts or other
    security checks, and labs must not contain any.
 2. **Every lab needs a positive control**: at least one run that fires. If a
-   lab exists to show that something is *inert* (a refusal, a myth), pair it
-   with a sibling lab where the same plant fires once the gate is opened, or
-   use `match` to assert the refusal message. An all-inert lab with no control
-   may simply be a broken fixture.
+   lab exists to show that something is *inert* (a refusal, a myth), use
+   `match` to assert the message the tool prints, or name the sibling lab in
+   which the same plant fires with `paired_with = "lab-id"`. The harness
+   rejects a lab that has none of the three once all its runs have an
+   `expect`.
 3. **Investigate every inert.** Run with `-v` and `--keep`. Did the tool read
    the planted file at all? Did it fail earlier for an unrelated reason?
 4. **Nothing outside the stage.** A run must not install into, upgrade or
    remove from system or user-global locations, and must never be handed
-   `/dev/null` as a config or output path (as root, tools that rewrite the
-   file replace the device node). Use paths under `{{HOME}}`.
+   `/dev/null` as an output path or as a file the tool may rewrite (as root,
+   that replaces the device node). Use paths under `{{HOME}}`. A documented
+   read-only idiom such as `pytest -c /dev/null` is acceptable.
 5. **No network.** Runs must work offline. Install the tool beforehand and say
    how in `[tool] notes`.
 6. **No assumptions about the measuring machine.** Runs get an empty HOME and

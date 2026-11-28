@@ -12,13 +12,13 @@ Traced with `strace`: `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root`, `
 
 | name | also searched in | by |
 |---|---|---|
-| `.npmrc` | parents up to the home directory | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
+| `.npmrc` | the home directory as well (not the directories between) | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
 | `.pnpmfile.cjs` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
 | `.pnpmfile.cjs.js` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
 | `.pnpmfile.cjs.json` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
 | `.pnpmfile.cjs.node` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
-| `_tmp_20391_58555a718a3c3913de38b8b3d23b3f44` | this directory only | `pnpm store path` |
-| `_tmp_20450_b8765aea2d424add5c7b864bd28be587` | this directory only | `pnpm store path` |
+| `_tmp_16048_d6f6bb74096790666841960d6812e169` | this directory only | `pnpm store path` |
+| `_tmp_16108_9e4d238d80b8ec745e50b1688f011eec` | this directory only | `pnpm store path` |
 | `node_modules` | this directory only | `pnpm ls`, `pnpm why semver` |
 | `node_modules/.modules.yaml` | this directory only | `pnpm ls`, `pnpm why semver` |
 | `node_modules/.pnpm/lock.yaml` | this directory only | `pnpm ls`, `pnpm why semver` |
@@ -32,6 +32,8 @@ Traced with `strace`: `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root`, `
 | `pnpm-workspaces.yml` | every parent, up to `/` | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
 
 Lists the directory (so may react to names not shown above): `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root`, `pnpm config list`, `pnpm why semver`, `pnpm store path`.
+
+Lists parent directories too: `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root`, `pnpm config list`, `pnpm why semver`, `pnpm store path`.
 
 ## Labs
 
@@ -56,11 +58,11 @@ Documented: <https://pnpm.io/10.x/pnpmfile> · <https://pnpm.io/10.x/pnpmfile#ig
 | `pnpm run` | inspect | **fires** | with no script name: list the scripts |
 | `pnpm <TAB> (the command the installed bash completion runs)` | inspect | **fires** | pressing TAB after `pnpm ` in a shell that has sourced `pnpm completion bash` |
 | `pnpm install` | sync | **fires** |  |
-| `pnpm install --ignore-scripts` | sync | **fires** | documented: ignoreScripts does not prevent the execution of .pnpmfile.cjs |
+| `pnpm install --ignore-scripts` | sync | **fires** | mitigation: --ignore-scripts; documented: ignoreScripts does not prevent the execution of .pnpmfile.cjs |
 | `pnpm install --ignore-pnpmfile` | sync | inert | mitigation: pnpm install --ignore-pnpmfile (the ignorePnpmfile setting, as an install flag) |
 | `pnpm --ignore-pnpmfile --version` | inspect | **fires** | mitigation: --ignore-pnpmfile on a command other than install; the install flag is accepted here and has no effect |
 | `pnpm ls --config.ignore-pnpmfile=true` | inspect | inert | mitigation: --config.ignore-pnpmfile=true works for commands that have no --ignore-pnpmfile flag (not for --version) |
-| `pnpm --version` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment: the one form that covers every command; tool printed its refusal |
+| `pnpm --version` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment: the one form that covers every command; printed the recorded message |
 | `pnpm ls` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment |
 | `pnpm install` | sync | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment |
 
@@ -79,7 +81,7 @@ Documented: <https://pnpm.io/10.x/scripts#lifecycle-scripts> · <https://pnpm.io
 | `pnpm why semver` | inspect | inert |  |
 | `pnpm root` | inspect | inert |  |
 | `pnpm config list` | inspect | inert |  |
-| `pnpm run` | inspect | inert | tool printed its refusal |
+| `pnpm run` | inspect | inert | printed the recorded message |
 | `pnpm install` | sync | **fires** |  |
 | `pnpm install --lockfile-only` | sync | inert |  |
 | `pnpm install --ignore-scripts` | sync | inert | mitigation: --ignore-scripts |
@@ -99,7 +101,7 @@ Documented: <https://pnpm.io/10.x/cli/approve-builds> · <https://pnpm.io/10.x/s
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `pnpm install` | sync | inert | tool printed its refusal |
+| `pnpm install` | sync | inert | printed the recorded message |
 | `pnpm ls` | inspect | inert |  |
 | `pnpm rebuild (after pnpm install)` | build | inert | the approval list applies to rebuild as well |
 
@@ -129,6 +131,6 @@ Documented: <https://pnpm.io/10.x/pnpmfile> · <https://pnpm.io/10.x/pnpmfile#ig
 |---|---|---|---|
 | `pnpm --version` | inspect | **fires** |  |
 | `pnpm root` | inspect | **fires** |  |
-| `pnpm --version` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment; tool printed its refusal |
+| `pnpm --version` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment; printed the recorded message |
 | `pnpm install --ignore-pnpmfile` | sync | **fires** | run in an empty sub-directory, it installs the parent project and runs its postinstall |
 | `pnpm install --ignore-pnpmfile --ignore-scripts` | sync | inert | mitigation: --ignore-pnpmfile together with --ignore-scripts |

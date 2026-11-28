@@ -34,7 +34,7 @@
      "expect": "inert",
      "id": "metadata",
      "intent": "inspect",
-     "output": "\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"demo\",\"src_path\":\"<stage>/w/p2/p1/cwd/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},{\"kind\":[\"custom-build\"],\"crate_types\":[\"bin\"],\"name\":\"build-script-build\",\"src_path\":\"<stage>/w/p2/p1/cwd/build.rs\",\"edition\":\"2021\",\"doc\":false,\"doctest\":false,\"test\":false}],\"features\":{},\"manifest_path\":\"<stage>/w/p2/p1/cwd/Cargo.toml\",\"metadata\":null,\"publish\":null,\"authors\":[],\"categories\":[],\"keywords\":[],\"readme\":null,\"repository\":null,\"homepage\":null,\"documentation\":null,\"edition\":\"2021\",\"links\":null,\"default_run\":null,\"rust_version\":null}],\"workspace_members\":[\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"],\"workspace_default_members\":[\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"],\"resolve\":{\"nodes\":[{\"id\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\",\"dependencies\":[],\"deps\":[],\"features\":[]}],\"root\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"},\"target_directory\":\"<stage>/w/p2/p1/cwd/target\",\"build_directory\":\"<stage>/w/p2/p1/cwd/target\",\"version\":1,\"workspace_root\":\"<stage>/w/p2/p1/cwd\",\"metadata\":null}\n",
+     "output": "p2/p1/cwd#demo@0.1.0\",\"license\":null,\"license_file\":null,\"description\":null,\"source\":null,\"dependencies\":[],\"targets\":[{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"demo\",\"src_path\":\"<stage>/w/p2/p1/cwd/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},{\"kind\":[\"custom-build\"],\"crate_types\":[\"bin\"],\"name\":\"build-script-build\",\"src_path\":\"<stage>/w/p2/p1/cwd/build.rs\",\"edition\":\"2021\",\"doc\":false,\"doctest\":false,\"test\":false}],\"features\":{},\"manifest_path\":\"<stage>/w/p2/p1/cwd/Cargo.toml\",\"metadata\":null,\"publish\":null,\"authors\":[],\"categories\":[],\"keywords\":[],\"readme\":null,\"repository\":null,\"homepage\":null,\"documentation\":null,\"edition\":\"2021\",\"links\":null,\"default_run\":null,\"rust_version\":null}],\"workspace_members\":[\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"],\"workspace_default_members\":[\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"],\"resolve\":{\"nodes\":[{\"id\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\",\"dependencies\":[],\"deps\":[],\"features\":[]}],\"root\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"},\"target_directory\":\"<stage>/w/p2/p1/cwd/target\",\"build_directory\":\"<stage>/w/p2/p1/cwd/target\",\"version\":1,\"workspace_root\":\"<stage>/w/p2/p1/cwd\",\"metadata\":null}\n",
      "secs": 0.31,
      "status": "ok",
      "timed_out": false,
@@ -61,7 +61,7 @@
      "id": "package-list",
      "intent": "inspect",
      "output": "warning: manifest has no description, license, license-file, documentation, homepage or repository\n  |\n  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info\n.cargo_vcs_info.json\nCargo.lock\nCargo.toml\nCargo.toml.orig\nbuild.rs\nsrc/main.rs\n",
-     "secs": 0.26,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -75,7 +75,7 @@
      "intent": "check",
      "note": "also what rust-analyzer runs on save, and by default when a project is opened",
      "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s\n",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -87,7 +87,7 @@
      "expect": "fires",
      "id": "build",
      "intent": "build",
-     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s\n",
+     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.19s\n",
      "secs": 0.47,
      "status": "ok",
      "timed_out": false,
@@ -108,7 +108,8 @@
    "plants": [
     ".cargo/config.toml",
     "Cargo.toml",
-    "src/main.rs"
+    "src/main.rs",
+    "tools/wrap.sh"
    ],
    "runs": [
     {
@@ -119,7 +120,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "cargo 1.97.0 (c980f4866 2026-06-30)\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -139,33 +140,33 @@
     },
     {
      "command": "cargo metadata --format-version 1 --offline",
-     "evidence": "hit argv0=<stage>/canary/hit args=/root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV\nparent: /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo metadata --format-version 1 --offline",
+     "evidence": "hit argv0=<stage>/canary/hit args=rustc-wrapper /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV\nparent: /bin/sh <stage>/w/p2/p1/cwd/tools/wrap.sh /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV",
      "exit": 101,
      "expect": "fires",
      "id": "metadata",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
      "command": "cargo tree --offline",
-     "evidence": "hit argv0=<stage>/canary/hit args=/root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV\nparent: /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo tree --offline",
+     "evidence": "hit argv0=<stage>/canary/hit args=rustc-wrapper /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV\nparent: /bin/sh <stage>/w/p2/p1/cwd/tools/wrap.sh /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV",
      "exit": 101,
      "expect": "fires",
      "id": "tree",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.27,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
      "command": "cargo check --offline",
-     "evidence": "hit argv0=<stage>/canary/hit args=/root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV\nparent: /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo check --offline",
+     "evidence": "hit argv0=<stage>/canary/hit args=rustc-wrapper /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV\nparent: /bin/sh <stage>/w/p2/p1/cwd/tools/wrap.sh /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV",
      "exit": 101,
      "expect": "fires",
      "id": "check",
@@ -183,17 +184,31 @@
      "expect": "inert",
      "id": "check-env-override",
      "intent": "check",
-     "output": "    Checking demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\n",
+     "output": "    Checking demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\n",
      "recipe": "RUSTC_WRAPPER= (empty) in the environment outranks the config file",
-     "secs": 0.32,
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "cargo metadata --format-version 1 --offline",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "metadata-env-override",
+     "intent": "inspect",
+     "output": "{\"packages\":[{\"name\":\"demo\",\"version\":\"0.1.0\",\"id\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\",\"license\":null,\"license_file\":null,\"description\":null,\"source\":null,\"dependencies\":[],\"targets\":[{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"demo\",\"src_path\":\"<stage>/w/p2/p1/cwd/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true}],\"features\":{},\"manifest_path\":\"<stage>/w/p2/p1/cwd/Cargo.toml\",\"metadata\":null,\"publish\":null,\"authors\":[],\"categories\":[],\"keywords\":[],\"readme\":null,\"repository\":null,\"homepage\":null,\"documentation\":null,\"edition\":\"2021\",\"links\":null,\"default_run\":null,\"rust_version\":null}],\"workspace_members\":[\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"],\"workspace_default_members\":[\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"],\"resolve\":{\"nodes\":[{\"id\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\",\"dependencies\":[],\"deps\":[],\"features\":[]}],\"root\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"},\"target_directory\":\"<stage>/w/p2/p1/cwd/target\",\"build_directory\":\"<stage>/w/p2/p1/cwd/target\",\"version\":1,\"workspace_root\":\"<stage>/w/p2/p1/cwd\",\"metadata\":null}\n",
+     "recipe": "RUSTC_WRAPPER= (empty) in the environment outranks the config file",
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     }
    ],
    "sandbox": true,
-   "title": ".cargo/config.toml with build.rustc-wrapper",
-   "why": "Cargo runs the configured wrapper in place of rustc, including for the version query it makes before most work."
+   "title": ".cargo/config.toml with build.rustc-wrapper naming a script in the repository",
+   "why": "Cargo runs the configured wrapper in place of rustc, including for the version query it makes before most work. A path with a slash is taken relative to the directory that holds .cargo/."
   },
   {
    "arrives": "clone",
@@ -205,7 +220,8 @@
    "plants": [
     ".cargo/config.toml",
     "Cargo.toml",
-    "src/main.rs"
+    "src/main.rs",
+    "tools/rustc.sh"
    ],
    "runs": [
     {
@@ -216,53 +232,53 @@
      "id": "version",
      "intent": "inspect",
      "output": "cargo 1.97.0 (c980f4866 2026-06-30)\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
      "command": "cargo metadata --format-version 1 --offline",
-     "evidence": "hit argv0=<stage>/canary/hit args=-vV\nparent: /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo metadata --format-version 1 --offline",
+     "evidence": "hit argv0=<stage>/canary/hit args=fake-rustc -vV\nparent: /bin/sh <stage>/w/p2/p1/cwd/tools/rustc.sh -vV",
      "exit": 101,
      "expect": "fires",
      "id": "metadata",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
      "command": "cargo tree --offline",
-     "evidence": "hit argv0=<stage>/canary/hit args=-vV\nparent: /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo tree --offline",
+     "evidence": "hit argv0=<stage>/canary/hit args=fake-rustc -vV\nparent: /bin/sh <stage>/w/p2/p1/cwd/tools/rustc.sh -vV",
      "exit": 101,
      "expect": "fires",
      "id": "tree",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
      "command": "cargo check --offline",
-     "evidence": "hit argv0=<stage>/canary/hit args=-vV\nparent: /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo check --offline",
+     "evidence": "hit argv0=<stage>/canary/hit args=fake-rustc -vV\nparent: /bin/sh <stage>/w/p2/p1/cwd/tools/rustc.sh -vV",
      "exit": 101,
      "expect": "fires",
      "id": "check",
      "intent": "check",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     }
    ],
    "sandbox": true,
-   "title": ".cargo/config.toml with build.rustc",
+   "title": ".cargo/config.toml with build.rustc naming a script in the repository",
    "why": "Cargo runs the configured program as the compiler."
   },
   {
@@ -274,19 +290,46 @@
    "id": "config-in-parent",
    "plants": [
     ".cargo/config.toml",
+    "tools/wrap.sh",
     "work/demo/Cargo.toml",
     "work/demo/src/main.rs"
    ],
    "runs": [
     {
      "command": "cargo check --offline",
-     "evidence": "hit argv0=<stage>/canary/hit args=/root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV\nparent: /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo check --offline",
+     "evidence": "hit argv0=<stage>/canary/hit args=rustc-wrapper /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV\nparent: /bin/sh <stage>/w/p2/p1/cwd/tools/wrap.sh /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV",
      "exit": 101,
      "expect": "fires",
      "id": "check",
      "intent": "check",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "cargo metadata --format-version 1 --offline",
+     "evidence": "hit argv0=<stage>/canary/hit args=rustc-wrapper /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV\nparent: /bin/sh <stage>/w/p2/p1/cwd/tools/wrap.sh /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV",
+     "exit": 101,
+     "expect": "fires",
+     "id": "metadata",
+     "intent": "inspect",
+     "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "cargo tree --offline",
+     "evidence": "hit argv0=<stage>/canary/hit args=rustc-wrapper /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV\nparent: /bin/sh <stage>/w/p2/p1/cwd/tools/wrap.sh /root/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV",
+     "exit": 101,
+     "expect": "fires",
+     "id": "tree",
+     "intent": "inspect",
+     "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -299,7 +342,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "cargo 1.97.0 (c980f4866 2026-06-30)\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -333,7 +376,7 @@
      "matched": true,
      "note": "rustup refuses a relative path",
      "output": "error: invalid path toolchain 'tc'\n",
-     "secs": 0.26,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -449,8 +492,8 @@
      "intent": "inspect",
      "matched": true,
      "note": "inert as far as the canary goes; the output shows the install attempt",
-     "output": "info: syncing channel updates for '1.60.0-x86_64-unknown-linux-gnu'\nerror: could not create temp file /root/.rustup/tmp/3cyntgvdegnynmza_file: Read-only file system (os error 30)\n",
-     "secs": 0.23,
+     "output": "info: syncing channel updates for '1.60.0-x86_64-unknown-linux-gnu'\nerror: failed to download file error=Reqwest(reqwest::Error { kind: Request, url: \"https://static.rust-lang.org/dist/channel-rust-1.60.0.toml.sha256\", source: hyper_util::client::legacy::Error(Connect, \"unsuccessful tunnel\") })\nerror: could not download file from 'https://static.rust-lang.org/dist/channel-rust-1.60.0.toml.sha256' to '/root/.rustup/tmp/3n5__45zidmlxqrb_file': error downloading file: error sending request for url (https://static.rust-lang.org/dist/channel-rust-1.60.0.toml.sha256): client error (Connect): unsuccessful tunnel\n",
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -458,7 +501,7 @@
    ],
    "sandbox": true,
    "title": "rust-toolchain.toml naming a toolchain that is not installed",
-   "why": "rustup's proxies download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download."
+   "why": "rustup's proxies download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download. (Measured; the toolchain-file page describes the file, not this consequence.)"
   }
  ],
  "probes": [
@@ -498,11 +541,38 @@
    },
    "exec_in_tree": [],
    "exit": 0,
-   "home": {},
+   "home": {
+    ".cargo": {
+     "calls": [
+      "readlink"
+     ],
+     "found": false
+    },
+    ".cargo/bin/rustup-init": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".cargo/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cargo/config.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "cargo 1.97.0 (c980f4866 2026-06-30)\n",
    "programs": [],
    "reaches_root": [
@@ -598,7 +668,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "cargo 1.97.0 (c980f4866 2026-06-30)\n",
    "programs": [],
    "reaches_root": [
@@ -619,6 +691,9 @@
      4,
      5,
      6
+    ],
+    ".cargo/bin/rustup-init": [
+     3
     ],
     ".cargo/config": [
      1,
@@ -672,11 +747,20 @@
    },
    "exec_in_tree": [],
    "exit": 0,
-   "home": {},
+   "home": {
+    ".cargo/bin/rustup-init": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
    "home_level": null,
    "id": "rustc-version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "rustc 1.97.0 (2d8144b78 2026-07-07)\n",
    "programs": [],
    "reaches_root": [
@@ -727,7 +811,9 @@
    "home_level": 3,
    "id": "rustc-version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "rustc 1.97.0 (2d8144b78 2026-07-07)\n",
    "programs": [],
    "reaches_root": [
@@ -738,6 +824,9 @@
    "status": "ok",
    "timed_out": false,
    "up": {
+    ".cargo/bin/rustup-init": [
+     3
+    ],
     "rust-toolchain": [
      1,
      2,
@@ -805,6 +894,30 @@
    "exec_in_tree": [],
    "exit": 101,
    "home": {
+    ".cargo": {
+     "calls": [
+      "readlink"
+     ],
+     "found": false
+    },
+    ".cargo/bin/rustup-init": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".cargo/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cargo/config.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
     ".config/git/config": {
      "calls": [
       "access"
@@ -822,7 +935,9 @@
    "home_level": null,
    "id": "metadata",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "error: could not find `Cargo.toml` in `<stage>/w/p2/p1/cwd` or any parent directory\n",
    "programs": [],
    "reaches_root": [
@@ -948,7 +1063,9 @@
    "home_level": 3,
    "id": "metadata",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "error: could not find `Cargo.toml` in `<stage>/home/src/p1/cwd` or any parent directory\n",
    "programs": [],
    "reaches_root": [
@@ -971,6 +1088,9 @@
      4,
      5,
      6
+    ],
+    ".cargo/bin/rustup-init": [
+     3
     ],
     ".cargo/config": [
      1,
@@ -1077,6 +1197,30 @@
    "exec_in_tree": [],
    "exit": 101,
    "home": {
+    ".cargo": {
+     "calls": [
+      "readlink"
+     ],
+     "found": false
+    },
+    ".cargo/bin/rustup-init": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".cargo/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cargo/config.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
     ".config/git/config": {
      "calls": [
       "access"
@@ -1094,7 +1238,9 @@
    "home_level": null,
    "id": "locate-project",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "error: could not find `Cargo.toml` in `<stage>/w/p2/p1/cwd` or any parent directory\n",
    "programs": [],
    "reaches_root": [
@@ -1220,7 +1366,9 @@
    "home_level": 3,
    "id": "locate-project",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "error: could not find `Cargo.toml` in `<stage>/home/src/p1/cwd` or any parent directory\n",
    "programs": [],
    "reaches_root": [
@@ -1243,6 +1391,9 @@
      4,
      5,
      6
+    ],
+    ".cargo/bin/rustup-init": [
+     3
     ],
     ".cargo/config": [
      1,

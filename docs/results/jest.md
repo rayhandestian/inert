@@ -37,11 +37,11 @@ Documented: <https://jestjs.io/docs/configuration> · <https://jestjs.io/docs/cl
 | `jest --version` | inspect | inert |  |
 | `jest --help` | inspect | inert |  |
 | `jest --showConfig` | check | **fires** | prints the resolved configuration and exits; no test is run |
-| `jest --listTests` | check | **fires** | test discovery: the canary log shows the config file ran and the test file did not; tool printed its refusal |
+| `jest --listTests` | check | **fires** | test discovery: the canary log shows the config file ran and the test file did not |
 | `jest --clearCache` | edit | **fires** |  |
 | `jest` | build | **fires** |  |
-| `jest --config '{}' --showConfig` | check | inert | mitigation: --config '{}' (an inline JSON configuration replaces the project's; its settings are lost); tool printed its refusal |
-| `jest --config '{}' --listTests` | check | inert | mitigation: --config '{}'; tool printed its refusal |
+| `jest --config '{}' --showConfig` | check | inert | mitigation: --config '{}' (an inline JSON configuration replaces the project's; its settings are lost); printed the recorded message |
+| `jest --config '{}' --listTests` | check | inert | mitigation: --config '{}'; printed the recorded message |
 
 ### <a id="package-json-preset"></a>a "jest" key in package.json whose preset is a file in the repository
 
@@ -55,8 +55,8 @@ Documented: <https://jestjs.io/docs/configuration#preset-string>
 |---|---|---|---|
 | `jest --version` | inspect | inert |  |
 | `jest --showConfig` | check | **fires** |  |
-| `jest --listTests` | check | **fires** | tool printed its refusal |
-| `jest --config '{}' --listTests` | check | inert | mitigation: --config '{}'; tool printed its refusal |
+| `jest --listTests` | check | **fires** |  |
+| `jest --config '{}' --listTests` | check | inert | mitigation: --config '{}'; printed the recorded message |
 
 ### <a id="ancestor"></a>a jest.config.js in a parent of where you are standing
 
@@ -71,4 +71,4 @@ Documented: <https://jestjs.io/docs/configuration>
 | `jest --version` | inspect | inert |  |
 | `jest --showConfig` | check | **fires** |  |
 | `jest --listTests` | check | **fires** | mine.test.js is the user's own file; the configuration comes from three levels up |
-| `jest --config '{}' --listTests` | check | inert | mitigation: --config '{}'; tool printed its refusal |
+| `jest --config '{}' --listTests` | check | inert | mitigation: --config '{}'; printed the recorded message |

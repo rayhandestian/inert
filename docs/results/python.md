@@ -22,7 +22,7 @@ python -m puts the working directory first on sys.path, and the machinery that r
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
-Documented: <https://docs.python.org/3/using/cmdline.html#cmdoption-m> · <https://docs.python.org/3/using/cmdline.html#cmdoption-P>
+Documented: <https://docs.python.org/3/using/cmdline.html#cmdoption-m> · <https://docs.python.org/3/using/cmdline.html#cmdoption-P> · <https://github.com/python/cpython/blob/3.13/Lib/runpy.py>
 
 | command | intent | verdict |  |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Since 3.13 the interpreter imports linecache for every -c command, to show the s
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
-Documented: <https://docs.python.org/3/using/cmdline.html#cmdoption-c>
+Documented: <https://docs.python.org/3/using/cmdline.html#cmdoption-c> · <https://github.com/python/cpython/blob/3.13/Modules/main.c>
 
 | command | intent | verdict |  |
 |---|---|---|---|
@@ -79,7 +79,7 @@ subprocess tries `import msvcrt` and expects it to fail everywhere except Window
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
-Documented: <https://docs.python.org/3/library/sys_path_init.html>
+Documented: <https://docs.python.org/3/library/sys_path_init.html> · <https://github.com/python/cpython/blob/3.13/Lib/subprocess.py>
 
 | command | intent | verdict |  |
 |---|---|---|---|
@@ -138,6 +138,6 @@ Documented: <https://docs.python.org/3/library/timeit.html> · <https://docs.pyt
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `python3 -I -m timeit -n 1 pass` | inspect | **fires** | mitigation: python -I (isolated mode); timeit adds the working directory back |
+| `python3 -I -m timeit -n 1 -s 'import token' pass` | inspect | **fires** | mitigation: python -I (isolated mode); timeit adds the working directory back, so the benchmark's own import finds the planted file |
 | `python3 -I -m pydoc -h` | inspect | **fires** | mitigation: python -I (isolated mode); pydoc adds the working directory back |
 | `python3 -I -c 'import token, locale'` | inspect | inert | mitigation: python -I (isolated mode); an ordinary import under -I does not see the directory |

@@ -569,7 +569,7 @@
   ],
   "lab": "config-rustc-wrapper",
   "path": ".cargo/config.toml",
-  "title": ".cargo/config.toml with build.rustc-wrapper",
+  "title": ".cargo/config.toml with build.rustc-wrapper naming a script in the repository",
   "tool": "cargo"
  },
  {
@@ -585,7 +585,7 @@
   ],
   "lab": "config-rustc",
   "path": ".cargo/config.toml",
-  "title": ".cargo/config.toml with build.rustc",
+  "title": ".cargo/config.toml with build.rustc naming a script in the repository",
   "tool": "cargo"
  },
  {
@@ -616,7 +616,7 @@
   ],
   "lab": "config-rustc-wrapper",
   "path": "Cargo.toml",
-  "title": ".cargo/config.toml with build.rustc-wrapper",
+  "title": ".cargo/config.toml with build.rustc-wrapper naming a script in the repository",
   "tool": "cargo"
  },
  {
@@ -632,7 +632,7 @@
   ],
   "lab": "config-rustc",
   "path": "Cargo.toml",
-  "title": ".cargo/config.toml with build.rustc",
+  "title": ".cargo/config.toml with build.rustc naming a script in the repository",
   "tool": "cargo"
  },
  {
@@ -692,7 +692,7 @@
   ],
   "lab": "config-rustc-wrapper",
   "path": "src/main.rs",
-  "title": ".cargo/config.toml with build.rustc-wrapper",
+  "title": ".cargo/config.toml with build.rustc-wrapper naming a script in the repository",
   "tool": "cargo"
  },
  {
@@ -708,7 +708,7 @@
   ],
   "lab": "config-rustc",
   "path": "src/main.rs",
-  "title": ".cargo/config.toml with build.rustc",
+  "title": ".cargo/config.toml with build.rustc naming a script in the repository",
   "tool": "cargo"
  },
  {
@@ -751,6 +751,38 @@
   "lab": "toolchain-path-absolute",
   "path": "tc/lib/keep",
   "title": "rust-toolchain.toml with an absolute `path` that points back into the tree",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo metadata --format-version 1 --offline",
+   "cargo tree --offline",
+   "cargo check --offline"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "config-rustc",
+  "path": "tools/rustc.sh",
+  "title": ".cargo/config.toml with build.rustc naming a script in the repository",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo metadata --format-version 1 --offline",
+   "cargo tree --offline",
+   "cargo check --offline"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "config-rustc-wrapper",
+  "path": "tools/wrap.sh",
+  "title": ".cargo/config.toml with build.rustc-wrapper naming a script in the repository",
   "tool": "cargo"
  },
  {
@@ -836,6 +868,7 @@
    "COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload"
   ],
   "intents": [
+   "build",
    "check",
    "edit",
    "inspect",
@@ -863,6 +896,7 @@
    "COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload"
   ],
   "intents": [
+   "build",
    "check",
    "edit",
    "inspect",
@@ -879,7 +913,7 @@
    "composer show"
   ],
   "intents": [
-   "inspect"
+   "build"
   ],
   "lab": "plugin-not-allowed",
   "path": "vendor/acme/hello-plugin/src/Plugin.php",
@@ -1271,7 +1305,8 @@
   "arrives": "clone",
   "fired_for": [
    "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWDIRTYSTATE=1)",
-   "oh-my-zsh git_prompt_info   (default theme)"
+   "oh-my-zsh git_prompt_info   (default theme)",
+   "cd vendor/lib   (interactive zsh, oh-my-zsh with its default theme and settings)"
   ],
   "intents": [
    "inspect"
@@ -1825,8 +1860,7 @@
    "mvn -o validate"
   ],
   "intents": [
-   "check",
-   "inspect"
+   "check"
   ],
   "lab": "maven-config-extension",
   "path": ".mvn/maven.config",
@@ -1857,8 +1891,7 @@
    "mvn -o validate"
   ],
   "intents": [
-   "check",
-   "inspect"
+   "check"
   ],
   "lab": "maven-config-extension",
   "path": "pom.xml",
@@ -2153,7 +2186,7 @@
   ],
   "lab": "npmrc-script-shell",
   "path": ".npmrc",
-  "title": "script-shell in a project .npmrc",
+  "title": "script-shell in a project .npmrc naming a script in the repository",
   "tool": "npm"
  },
  {
@@ -2173,15 +2206,14 @@
  {
   "arrives": "clone",
   "fired_for": [
-   "npm install",
-   "npm install --ignore-scripts"
+   "npm install"
   ],
   "intents": [
    "sync"
   ],
   "lab": "npmrc-git",
   "path": ".npmrc",
-  "title": "git in a project .npmrc, with a git dependency in package.json",
+  "title": "git in a project .npmrc naming a script in the repository, with a git dependency in package.json",
   "tool": "npm"
  },
  {
@@ -2286,7 +2318,7 @@
   ],
   "lab": "npmrc-script-shell",
   "path": "package.json",
-  "title": "script-shell in a project .npmrc",
+  "title": "script-shell in a project .npmrc naming a script in the repository",
   "tool": "npm"
  },
  {
@@ -2306,15 +2338,14 @@
  {
   "arrives": "clone",
   "fired_for": [
-   "npm install",
-   "npm install --ignore-scripts"
+   "npm install"
   ],
   "intents": [
    "sync"
   ],
   "lab": "npmrc-git",
   "path": "package.json",
-  "title": "git in a project .npmrc, with a git dependency in package.json",
+  "title": "git in a project .npmrc naming a script in the repository, with a git dependency in package.json",
   "tool": "npm"
  },
  {
@@ -2342,6 +2373,34 @@
   "lab": "npmrc-node-options",
   "path": "pre.js",
   "title": "node-options in a project .npmrc",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "npmrc-git",
+  "path": "tools/git.sh",
+  "title": "git in a project .npmrc naming a script in the repository, with a git dependency in package.json",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm run hello",
+   "npm exec -c 'echo hello'",
+   "npx -c 'echo hello'"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "npmrc-script-shell",
+  "path": "tools/sh.sh",
+  "title": "script-shell in a project .npmrc naming a script in the repository",
   "tool": "npm"
  },
  {
@@ -2664,8 +2723,7 @@
    "pnpm store path",
    "pnpm run",
    "pnpm <TAB>   (the command the installed bash completion runs)",
-   "pnpm install",
-   "pnpm install --ignore-scripts"
+   "pnpm install"
   ],
   "intents": [
    "inspect",
@@ -2689,8 +2747,7 @@
    "pnpm store path",
    "pnpm run",
    "pnpm <TAB>   (the command the installed bash completion runs)",
-   "pnpm install",
-   "pnpm install --ignore-scripts"
+   "pnpm install"
   ],
   "intents": [
    "inspect",
@@ -3960,9 +4017,7 @@
    "yarn-berry config get cacheFolder",
    "yarn-berry info",
    "yarn-berry workspaces list",
-   "yarn-berry install",
-   "yarn-berry --version",
-   "yarn-berry --version"
+   "yarn-berry install"
   ],
   "intents": [
    "inspect",
@@ -4023,9 +4078,7 @@
    "yarn-berry config get cacheFolder",
    "yarn-berry info",
    "yarn-berry workspaces list",
-   "yarn-berry install",
-   "yarn-berry --version",
-   "yarn-berry --version"
+   "yarn-berry install"
   ],
   "intents": [
    "inspect",
@@ -4065,9 +4118,7 @@
    "yarn-berry config get cacheFolder",
    "yarn-berry info",
    "yarn-berry workspaces list",
-   "yarn-berry install",
-   "yarn-berry --version",
-   "yarn-berry --version"
+   "yarn-berry install"
   ],
   "intents": [
    "inspect",
@@ -4152,9 +4203,7 @@
    "yarn-berry config get cacheFolder",
    "yarn-berry info",
    "yarn-berry workspaces list",
-   "yarn-berry install",
-   "yarn-berry --version",
-   "yarn-berry --version"
+   "yarn-berry install"
   ],
   "intents": [
    "inspect",
@@ -4206,8 +4255,7 @@
    "yarn config list",
    "yarn why semver",
    "yarn bin",
-   "yarn install",
-   "yarn install --ignore-scripts"
+   "yarn install"
   ],
   "intents": [
    "inspect",
@@ -4242,8 +4290,7 @@
    "yarn config list",
    "yarn why semver",
    "yarn bin",
-   "yarn install",
-   "yarn install --ignore-scripts"
+   "yarn install"
   ],
   "intents": [
    "inspect",
@@ -4278,8 +4325,7 @@
    "yarn config list",
    "yarn why semver",
    "yarn bin",
-   "yarn install",
-   "yarn install --ignore-scripts"
+   "yarn install"
   ],
   "intents": [
    "inspect",
@@ -4473,7 +4519,6 @@
    "git fetch"
   ],
   "intents": [
-   "inspect",
    "sync"
   ],
   "lab": "ssh-command",
@@ -4502,7 +4547,6 @@
    "git remote show origin"
   ],
   "intents": [
-   "inspect",
    "sync"
   ],
   "lab": "uploadpack",
@@ -4910,10 +4954,13 @@
  {
   "arrives": "ancestor",
   "fired_for": [
-   "cargo check --offline"
+   "cargo check --offline",
+   "cargo metadata --format-version 1 --offline",
+   "cargo tree --offline"
   ],
   "intents": [
-   "check"
+   "check",
+   "inspect"
   ],
   "lab": "config-in-parent",
   "path": ".cargo/config.toml",
@@ -4923,10 +4970,29 @@
  {
   "arrives": "ancestor",
   "fired_for": [
-   "cargo check --offline"
+   "cargo check --offline",
+   "cargo metadata --format-version 1 --offline",
+   "cargo tree --offline"
   ],
   "intents": [
-   "check"
+   "check",
+   "inspect"
+  ],
+  "lab": "config-in-parent",
+  "path": "tools/wrap.sh",
+  "title": ".cargo/config.toml in a parent directory",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "cargo check --offline",
+   "cargo metadata --format-version 1 --offline",
+   "cargo tree --offline"
+  ],
+  "intents": [
+   "check",
+   "inspect"
   ],
   "lab": "config-in-parent",
   "path": "work/demo/Cargo.toml",
@@ -4936,10 +5002,13 @@
  {
   "arrives": "ancestor",
   "fired_for": [
-   "cargo check --offline"
+   "cargo check --offline",
+   "cargo metadata --format-version 1 --offline",
+   "cargo tree --offline"
   ],
   "intents": [
-   "check"
+   "check",
+   "inspect"
   ],
   "lab": "config-in-parent",
   "path": "work/demo/src/main.rs",
@@ -4953,8 +5022,8 @@
    "COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false   (Enter at the prompt)"
   ],
   "intents": [
-   "edit",
-   "inspect"
+   "build",
+   "edit"
   ],
   "lab": "parent-composer-json",
   "path": "composer.json",

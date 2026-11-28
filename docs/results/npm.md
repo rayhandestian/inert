@@ -12,7 +12,7 @@ Traced with `strace`: `npm --version`, `npm prefix`, `npm root`, `npm ls`, `npm 
 
 | name | also searched in | by |
 |---|---|---|
-| `.npmrc` | parents up to the home directory | `npm --version`, `npm prefix`, `npm root`, `npm ls` … |
+| `.npmrc` | the home directory as well (not the directories between) | `npm --version`, `npm prefix`, `npm root`, `npm ls` … |
 | `node_modules` | every parent, up to `/` | `npm --version`, `npm prefix`, `npm root`, `npm ls` … |
 | `node_modules/.package-lock.json` | this directory only | `npm ls` |
 | `npm-shrinkwrap.json` | this directory only | `npm ls` |
@@ -35,10 +35,10 @@ Documented: <https://docs.npmjs.com/cli/v10/using-npm/scripts#life-cycle-operati
 | `npm --version` | inspect | inert |  |
 | `npm ls` | inspect | inert |  |
 | `npm ls --all --long` | inspect | inert |  |
-| `npm run` | inspect | inert | lists the scripts without running any; tool printed its refusal |
+| `npm run` | inspect | inert | lists the scripts without running any; printed the recorded message |
 | `npm config list` | inspect | inert |  |
-| `npm pkg get name` | inspect | inert | tool printed its refusal |
-| `npm explain semver` | inspect | inert |  |
+| `npm pkg get name` | inspect | inert | printed the recorded message |
+| `npm explain semver` | inspect | inert | exit 1 |
 | `npm prefix` | inspect | inert |  |
 | `npm root` | inspect | inert |  |
 | `npm query :root` | inspect | inert |  |
@@ -61,7 +61,7 @@ Documented: <https://docs.npmjs.com/cli/v10/using-npm/scripts#life-cycle-operati
 | `npm publish --dry-run` | build | **fires** | --dry-run stops the upload, not the scripts |
 | `npm test` | build | **fires** |  |
 
-### <a id="npmrc-script-shell"></a>script-shell in a project .npmrc
+### <a id="npmrc-script-shell"></a>script-shell in a project .npmrc naming a script in the repository
 
 npm hands every script to the configured shell, and a .npmrc in the project outranks the user's.
 
@@ -72,13 +72,13 @@ Documented: <https://docs.npmjs.com/cli/v10/using-npm/config#script-shell> · <h
 | command | intent | verdict |  |
 |---|---|---|---|
 | `npm --version` | inspect | inert |  |
-| `npm config get script-shell` | inspect | inert | shows that the project's value is the one in force; tool printed its refusal |
+| `npm config get script-shell` | inspect | inert | shows that the project's value is the one in force; printed the recorded message |
 | `npm run` | inspect | inert |  |
 | `npm install` | sync | inert | no lifecycle script is defined, so no shell is started |
 | `npm run hello` | build | **fires** | the script itself is only `echo hello` |
 | `npm exec -c 'echo hello'` | build | **fires** |  |
 | `npx -c 'echo hello'` | build | **fires** |  |
-| `npm run hello --script-shell=/bin/sh` | build | inert | mitigation: --script-shell=/bin/sh on the command line (or npm_config_script_shell in the environment) outranks the project .npmrc; tool printed its refusal |
+| `npm run hello --script-shell=/bin/sh` | build | inert | mitigation: --script-shell=/bin/sh on the command line (or npm_config_script_shell in the environment) outranks the project .npmrc; printed the recorded message |
 
 ### <a id="npmrc-node-options"></a>node-options in a project .npmrc
 
@@ -98,7 +98,7 @@ Documented: <https://docs.npmjs.com/cli/v10/using-npm/config#node-options> · <h
 | `npx -c 'node -p 1'` | build | **fires** |  |
 | `npm run hello --node-options=` | build | inert | mitigation: --node-options= on the command line outranks the project .npmrc |
 
-### <a id="npmrc-git"></a>git in a project .npmrc, with a git dependency in package.json
+### <a id="npmrc-git"></a>git in a project .npmrc naming a script in the repository, with a git dependency in package.json
 
 The git config key names the program npm runs to fetch git dependencies. It is not a script, so --ignore-scripts does not apply to it.
 
@@ -109,15 +109,15 @@ Documented: <https://docs.npmjs.com/cli/v10/using-npm/config#git> · <https://do
 | command | intent | verdict |  |
 |---|---|---|---|
 | `npm --version` | inspect | inert |  |
-| `npm ls` | inspect | inert |  |
+| `npm ls` | inspect | inert | exit 1 |
 | `npm config list` | inspect | inert |  |
 | `npm version` | inspect | inert |  |
-| `npm explain dep` | inspect | inert |  |
+| `npm explain dep` | inspect | inert | exit 1 |
 | `npm install` | sync | **fires** |  |
-| `npm install --ignore-scripts` | sync | **fires** | --ignore-scripts is about package.json scripts; the git command is not one |
-| `npm install --git=git` | sync | inert | mitigation: --git=git on the command line (or npm_config_git=git in the environment) outranks the project .npmrc |
-| `npm install` | sync | inert | mitigation: npm_config_git=git in the environment outranks the project .npmrc |
-| `npm version patch` | edit | inert | npm version commits and tags with the git found on PATH; it does not consult this key; tool printed its refusal |
+| `npm install --ignore-scripts` | sync | **fires** | mitigation: --ignore-scripts; --ignore-scripts is about package.json scripts; the git command is not one |
+| `npm install --git=git` | sync | inert | mitigation: --git=git on the command line (or npm_config_git=git in the environment) outranks the project .npmrc; exit 128 |
+| `npm install` | sync | inert | mitigation: npm_config_git=git in the environment outranks the project .npmrc; exit 128 |
+| `npm version patch` | edit | inert | npm version commits and tags with the git found on PATH; it does not consult this key; printed the recorded message |
 
 ### <a id="npmrc-ignore-scripts"></a>ignore-scripts=false in a project .npmrc, against ignore-scripts=true in ~/.npmrc
 
@@ -129,7 +129,7 @@ Documented: <https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files> · <htt
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `npm config get ignore-scripts` | inspect | inert | tool printed its refusal |
+| `npm config get ignore-scripts` | inspect | inert | printed the recorded message |
 | `npm install` | sync | **fires** | the user's ~/.npmrc says ignore-scripts=true; the project's .npmrc wins |
 | `npm install (same project with its .npmrc removed)` | sync | inert | control: the user's ignore-scripts=true is honoured when the project does not set the key |
 | `npm install --ignore-scripts` | sync | inert | mitigation: --ignore-scripts on the command line outranks every .npmrc |

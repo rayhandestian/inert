@@ -35,7 +35,7 @@
      "id": "help",
      "intent": "inspect",
      "output": " use\n                        disable=duplicate-code instead. (default: 4)\n  --ignore-comments <y or n>\n                        Comments are removed from the similarity computation\n                        (default: True)\n  --ignore-docstrings <y or n>\n                        Docstrings are removed from the similarity computation\n                        (default: True)\n  --ignore-imports <y or n>\n                        Imports are removed from the similarity computation\n                        (default: True)\n  --ignore-signatures <y or n>\n                        Signatures are removed from the similarity computation\n                        (default: True)\n\nLogging:\n  Checks use of the logging module.\n\n  --logging-modules <comma separated list>\n                        Logging modules to check that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
-     "secs": 0.37,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -48,7 +48,7 @@
      "id": "list-msgs",
      "intent": "inspect",
      "output": "tring-in-unsupported-version (W2601)\n  using-final-decorator-in-unsupported-version (W2602)\n  using-exception-groups-in-unsupported-version (W2603)\n  using-generic-type-syntax-in-unsupported-version (W2604)\n  using-assignment-expression-in-unsupported-version (W2605)\n  using-positional-only-args-in-unsupported-version (W2606)\n  using-comprehension-unpacking-in-unsupported-version (W2607)\n  missing-timeout (W3101)\n  nested-min-max (W3301)\n  bad-chained-comparison (W3601)\n  modified-iterating-list (W4701)\n  looping-through-iterator (W4801)\n  deprecated-module (W4901)\n  deprecated-method (W4902)\n  deprecated-argument (W4903)\n  deprecated-class (W4904)\n  deprecated-decorator (W4905)\n  deprecated-attribute (W4906)\n\nDisabled messages:\n  use-implicit-booleaness-not-comparison-to-string (C1804)\n  use-implicit-booleaness-not-comparison-to-zero (C1805)\n  raw-checker-failed (I0001)\n  bad-inline-option (I0010)\n  locally-disabled (I0011)\n  file-ignored (I0013)\n  suppressed-message (I0020)\n  useless-suppression (I0021)\n  deprecated-pragma (I0022)\n  use-symbolic-message-instead (I0023)\n\nNon-emittable messages with current interpreter:\n  return-arg-in-generator (E0106)\n  boolean-datetime (W1502)\n\n",
-     "secs": 0.41,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -61,7 +61,7 @@
      "id": "lint",
      "intent": "check",
      "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
-     "secs": 0.51,
+     "secs": 0.56,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -102,7 +102,7 @@
      "id": "pyreverse-help",
      "intent": "inspect",
      "output": "nal formats are available (see `Graphviz\n                        output formats\n                        <https://graphviz.org/docs/outputs/>`_). (default:\n                        dot)\n  --output-directory, -d <output_directory>\n                        Set the output directory path. (default: )\n\nProject Configuration:\n  --ignore <file[,file...]>\n                        Files or directories to be skipped. They should be\n                        base names, not paths. (default: ('CVS',))\n  --project, -p <project name>\n                        Set the project name. This will later be appended to\n                        the output file names. (default: )\n  --source-roots <path>[,<path>...]\n                        Add paths to the list of the source roots. Supports\n                        globbing patterns. The source root is an absolute path\n                        or a path relative to the current working directory\n                        used to determine a package namespace for modules\n                        located under the source root. (default: ())\n  --verbose             Makes pyreverse more verbose/talkative. Mostly useful\n                        for debugging. (default: False)\n",
-     "secs": 0.36,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -116,7 +116,7 @@
      "intent": "inspect",
      "output": " use\n                        disable=duplicate-code instead. (default: 4)\n  --ignore-comments <y or n>\n                        Comments are removed from the similarity computation\n                        (default: True)\n  --ignore-docstrings <y or n>\n                        Docstrings are removed from the similarity computation\n                        (default: True)\n  --ignore-imports <y or n>\n                        Imports are removed from the similarity computation\n                        (default: True)\n  --ignore-signatures <y or n>\n                        Signatures are removed from the similarity computation\n                        (default: True)\n\nLogging:\n  Checks use of the logging module.\n\n  --logging-modules <comma separated list>\n                        Logging modules to check that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
      "recipe": "--rcfile <an empty file>",
-     "secs": 0.42,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -234,7 +234,7 @@
      "intent": "check",
      "note": "control: with the directory on sys.path the plugin is imported",
      "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
-     "secs": 0.62,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -292,7 +292,7 @@
      "intent": "check",
      "note": "control: fires where the file lives",
      "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
-     "secs": 0.62,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -326,7 +326,7 @@
      "id": "lint",
      "intent": "check",
      "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
-     "secs": 0.62,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -382,7 +382,7 @@
      "id": "help",
      "intent": "inspect",
      "output": " use\n                        disable=duplicate-code instead. (default: 4)\n  --ignore-comments <y or n>\n                        Comments are removed from the similarity computation\n                        (default: True)\n  --ignore-docstrings <y or n>\n                        Docstrings are removed from the similarity computation\n                        (default: True)\n  --ignore-imports <y or n>\n                        Imports are removed from the similarity computation\n                        (default: True)\n  --ignore-signatures <y or n>\n                        Signatures are removed from the similarity computation\n                        (default: True)\n\nLogging:\n  Checks use of the logging module.\n\n  --logging-modules <comma separated list>\n                        Logging modules to check that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -396,7 +396,7 @@
      "intent": "check",
      "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
      "recipe": "--rcfile <an empty file>",
-     "secs": 0.57,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -417,7 +417,9 @@
    "home_level": null,
    "id": "version",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "pylint 4.1.4\nastroid 4.3.4\nPython 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]\n",
    "programs": [],
    "reaches_root": [],
@@ -435,7 +437,9 @@
    "home_level": 3,
    "id": "version",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "pylint 4.1.4\nastroid 4.3.4\nPython 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]\n",
    "programs": [],
    "reaches_root": [],
@@ -527,7 +531,9 @@
    "home_level": null,
    "id": "help",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "ck that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
    "programs": [],
    "reaches_root": [
@@ -631,7 +637,9 @@
    "home_level": 3,
    "id": "help",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "ck that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
    "programs": [],
    "reaches_root": [
@@ -754,7 +762,9 @@
    "home_level": null,
    "id": "list-msgs",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "use-implicit-booleaness-not-comparison-to-zero (C1805)\n  raw-checker-failed (I0001)\n  bad-inline-option (I0010)\n  locally-disabled (I0011)\n  file-ignored (I0013)\n  suppressed-message (I0020)\n  useless-suppression (I0021)\n  deprecated-pragma (I0022)\n  use-symbolic-message-instead (I0023)\n\nNon-emittable messages with current interpreter:\n  return-arg-in-generator (E0106)\n  boolean-datetime (W1502)\n\n",
    "programs": [],
    "reaches_root": [
@@ -858,7 +868,9 @@
    "home_level": 3,
    "id": "list-msgs",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "use-implicit-booleaness-not-comparison-to-zero (C1805)\n  raw-checker-failed (I0001)\n  bad-inline-option (I0010)\n  locally-disabled (I0011)\n  file-ignored (I0013)\n  suppressed-message (I0020)\n  useless-suppression (I0021)\n  deprecated-pragma (I0022)\n  use-symbolic-message-instead (I0023)\n\nNon-emittable messages with current interpreter:\n  return-arg-in-generator (E0106)\n  boolean-datetime (W1502)\n\n",
    "programs": [],
    "reaches_root": [
@@ -1030,7 +1042,9 @@
    "home_level": null,
    "id": "lint-missing-file",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "************* Module x.py\nx.py:1:0: F0001: No module named x.py (fatal)\n",
    "programs": [],
    "reaches_root": [
@@ -1183,7 +1197,9 @@
    "home_level": 3,
    "id": "lint-missing-file",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": true,
+   "lists_up": [],
    "output": "************* Module x.py\nx.py:1:0: F0001: No module named x.py (fatal)\n",
    "programs": [],
    "reaches_root": [

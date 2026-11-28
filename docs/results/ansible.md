@@ -39,7 +39,7 @@ Documented: <https://docs.ansible.com/ansible/latest/reference_appendices/config
 | `ansible-playbook site.yml` | build | **fires** |  |
 | `ANSIBLE_CONFIG=<empty .cfg file> ansible-inventory --list` | inspect | inert | mitigation: ANSIBLE_CONFIG=<an empty file whose name ends in .cfg> |
 | `ANSIBLE_CONFIG=<empty .cfg file> ansible-playbook --syntax-check site.yml` | check | inert | mitigation: ANSIBLE_CONFIG=<an empty file whose name ends in .cfg> |
-| `ANSIBLE_CONFIG=<empty file, name without .cfg> ansible-inventory --list` | inspect | inert | mitigation: ANSIBLE_CONFIG=<an empty file with another name>; the file name must end in .cfg or .ini; otherwise this version stops with an error and nothing runs, including what you asked for; tool printed its refusal |
+| `ANSIBLE_CONFIG=<empty file, name without .cfg> ansible-inventory --list` | inspect | inert | mitigation: ANSIBLE_CONFIG=<an empty file with another name>; the file name must end in .cfg or .ini; otherwise this version stops with an error and nothing runs, including what you asked for; printed the recorded message; exit 5 |
 | `ansible-inventory -i localhost, --list` | inspect | inert | mitigation: -i on the command line replaces the configured inventory. Stops this key only. |
 
 ### <a id="cfg-vault-password-file"></a>ansible.cfg with vault_password_file = ./vault.sh, an executable file
@@ -91,8 +91,8 @@ Documented: <https://docs.ansible.com/ansible/latest/reference_appendices/config
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `ansible --version` | inspect | inert | tool printed its refusal |
-| `ansible-inventory --list` | inspect | inert | tool printed its refusal |
+| `ansible --version` | inspect | inert | printed the recorded message |
+| `ansible-inventory --list` | inspect | inert | printed the recorded message |
 | `ansible-inventory --list` | inspect | **fires** | control: the documented approval step, naming the file yourself in ANSIBLE_CONFIG |
 
 ### <a id="playbook-adjacent-plugins"></a>vars_plugins/ and callback_plugins/ directories next to a playbook, no ansible.cfg

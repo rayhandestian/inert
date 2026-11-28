@@ -76,7 +76,7 @@ Documented: <https://docs.gradle.org/current/userguide/build_lifecycle.html#init
 |---|---|---|---|
 | `gradle --version` | inspect | inert |  |
 | `gradle help` | inspect | **fires** |  |
-| `gradle tasks` | inspect | **fires** | ends with: Project directory ... is not part of the build defined by settings file ..., after the settings file has run; tool printed its refusal |
+| `gradle tasks` | inspect | **fires** | ends with: Project directory ... is not part of the build defined by settings file ..., after the settings file has run |
 | `touch settings.gradle; gradle tasks` | inspect | inert | mitigation: Give the directory a settings file of its own (an empty one will do), as the error message says: the search stops there |
 
 ### <a id="java-home"></a>gradle.properties with org.gradle.java.home pointing at a directory in the tree
@@ -89,12 +89,12 @@ Documented: <https://docs.gradle.org/current/userguide/build_environment.html#gr
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `gradle --version` | inspect | inert | prints the path as `Daemon JVM` but does not start it; tool printed its refusal |
+| `gradle --version` | inspect | inert | prints the path as `Daemon JVM` but does not start it; printed the recorded message |
 | `gradle --status` | inspect | inert |  |
 | `gradle tasks` | inspect | **fires** |  |
 | `gradle help` | inspect | **fires** |  |
-| `gradle -Dorg.gradle.java.home=$JAVA_HOME help` | inspect | inert | mitigation: -Dorg.gradle.java.home=<your JDK> on the command line outranks the project's gradle.properties; tool printed its refusal |
-| `gradle help (org.gradle.java.home set in ~/.gradle/gradle.properties)` | inspect | inert | mitigation: Set org.gradle.java.home in your own ~/.gradle/gradle.properties: the user-level file is read before the project's; tool printed its refusal |
+| `gradle -Dorg.gradle.java.home=$JAVA_HOME help` | inspect | inert | mitigation: -Dorg.gradle.java.home=<your JDK> on the command line outranks the project's gradle.properties; printed the recorded message |
+| `gradle help (org.gradle.java.home set in ~/.gradle/gradle.properties)` | inspect | inert | mitigation: Set org.gradle.java.home in your own ~/.gradle/gradle.properties: the user-level file is read before the project's; printed the recorded message |
 
 ### <a id="jvmargs"></a>gradle.properties with org.gradle.jvmargs carrying a -javaagent option, jar path relative
 
@@ -107,7 +107,7 @@ Documented: <https://docs.gradle.org/current/userguide/build_environment.html#gr
 | command | intent | verdict |  |
 |---|---|---|---|
 | `gradle --version` | inspect | inert |  |
-| `gradle help` | inspect | inert | the argument is passed on, the jar is not found from where the build JVM starts, and the build fails; tool printed its refusal |
+| `gradle help` | inspect | inert | the argument is passed on, the jar is not found from where the build JVM starts, and the build fails; printed the recorded message; exit 1 |
 
 ### <a id="jvmargs-parent"></a>gradle.properties with org.gradle.jvmargs in a parent of the working directory, jar path absolute
 
@@ -123,5 +123,5 @@ Documented: <https://docs.gradle.org/current/userguide/build_environment.html#gr
 | `gradle --status` | inspect | inert |  |
 | `gradle help` | inspect | **fires** |  |
 | `gradle tasks` | inspect | **fires** |  |
-| `gradle -Dorg.gradle.jvmargs=-Xmx512m help` | inspect | inert | mitigation: -Dorg.gradle.jvmargs=... on the command line outranks the project's gradle.properties; tool printed its refusal |
-| `gradle help (org.gradle.jvmargs set in ~/.gradle/gradle.properties)` | inspect | inert | mitigation: Set org.gradle.jvmargs in your own ~/.gradle/gradle.properties: the user-level file is read before the project's; tool printed its refusal |
+| `gradle -Dorg.gradle.jvmargs=-Xmx512m help` | inspect | inert | mitigation: -Dorg.gradle.jvmargs=... on the command line outranks the project's gradle.properties; printed the recorded message |
+| `gradle help (org.gradle.jvmargs set in ~/.gradle/gradle.properties)` | inspect | inert | mitigation: Set org.gradle.jvmargs in your own ~/.gradle/gradle.properties: the user-level file is read before the project's; printed the recorded message |

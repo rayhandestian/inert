@@ -22,7 +22,7 @@
      "intent": "inspect",
      "matched": true,
      "output": "warning: File \"<stage>/w/p2/p1/cwd/.gdbinit\" auto-loading has been declined by your `auto-load safe-path' set to \"$debugdir:$datadir/auto-load\".\nTo enable execution of this file add\n\tadd-auto-load-safe-path <stage>/w/p2/p1/cwd/.gdbinit\nline to your configuration file \"<stage>/home/.config/gdb/gdbinit\".\nTo completely disable this security protection add\n\tset auto-load safe-path /\nline to your configuration file \"<stage>/home/.config/gdb/gdbinit\".\nFor more information about this security protection see the\n\"Auto-loading safe path\" section in the GDB manual.  E.g., run from the shell:\n\tinfo \"(gdb)Auto-loading safe path\"\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -36,7 +36,7 @@
      "intent": "build",
      "note": "the gate, opened on purpose",
      "output": "",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -101,7 +101,9 @@
    "home_level": null,
    "id": "batch",
    "layout": "outside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "",
    "programs": [
     "iconv"
@@ -128,7 +130,9 @@
    "home_level": 3,
    "id": "batch",
    "layout": "inside",
+   "levels": 6,
    "lists_cwd": false,
+   "lists_up": [],
    "output": "",
    "programs": [
     "iconv"
