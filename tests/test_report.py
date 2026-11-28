@@ -101,3 +101,61 @@ def test_write_report_writes_the_watchlist(tmp_path):
     wl = json.loads((out / "watchlist.json").read_text())
     assert any(w["path"] == ".git/config" for w in wl)
     assert "`.git/config`" in (out / "WATCHLIST.md").read_text()
+
+
+# ---- review fixes
+
+
+def _probe(up, cwd=(".x",), home_level=None, levels=6, command="tool"):
+    return {"id": "p", "layout": "inside" if home_level else "outside", "status": "ok", "command": command,
+            "lists_cwd": False, "lists_up": [], "cwd": {n: {"found": False, "calls": ["openat"]} for n in cwd},
+            "up": up, "reaches_root": [n for n, lv in up.items() if levels in lv], "home": {},
+            "home_level": home_level, "levels": levels, "exec_in_tree": [], "programs": []}
+
+
+def _reach(probe):
+    from inert.report import _probe_summary
+    return {k: v["reach"] for k, v in _probe_summary({"probes": [probe]}).items()}
+
+
+def test_up_to_the_root_needs_every_level_without_a_gap():
+    assert _reach(_probe({".x": [1, 2, 3, 4, 5, 6]})) == {".x": "root"}
+    assert _reach(_probe({".x": [6]})) == {".x": "root-only"}
+    assert _reach(_probe({".x": [1, 2]})) == {".x": "levels"}
+    assert _reach(_probe({})) == {".x": "here"}
+
+
+def test_reading_the_same_name_in_home_is_not_an_upward_search():
+    assert _reach(_probe({".x": [3]}, home_level=3)) == {".x": "home-only"}
+    assert _reach(_probe({".x": [1, 2, 3]}, home_level=3)) == {".x": "home"}
+
+
+def test_a_file_looked_for_only_in_home_is_not_listed():
+    assert _reach(_probe({".toolrc": [3]}, cwd=(), home_level=3)) == {}
+
+
+def test_a_mitigation_only_counts_as_held_where_something_fires_without_it(tmp_path):
+    from inert.report import recipes_untested
+    d = make_results(tmp_path)
+    doc = json.loads((d / "git.json").read_text())
+    doc["labs"].append({"id": "quiet", "title": "nothing fires here", "arrives": "clone", "delivery": "git clone",
+                        "plants": [], "why": "", "docs": [],
+                        "runs": [{"id": "plain", "intent": "inspect", "command": "git x", "verdict": "inert",
+                                  "expect": "inert", "status": "ok"},
+                                 {"id": "switch", "intent": "inspect", "command": "git --safe x", "verdict": "inert",
+                                  "expect": "inert", "status": "ok", "recipe": "--safe"}]})
+    (d / "git.json").write_text(json.dumps(doc))
+    rows = collect(str(d))["rows"]
+    held, failed = recipes(rows)
+    assert [r["run"] for r in held] == ["override"]
+    assert [r["run"] for r in recipes_untested(rows)] == ["switch"]
+
+
+def test_headline_counts_ordinary_runs_separately_from_controls_and_mitigations(tmp_path):
+    from inert.report import headline
+    h = headline(collect(str(make_results(tmp_path))))
+    # ordinary: fsmonitor status/log/add + embedded status; control and two mitigation runs are not ordinary
+    assert (h["plain"], h["plain_fired"], h["controls"]) == (4, 3, 1)
+    assert (h["look"], h["look_fired"], h["look_clone"]) == (3, 2, 1)
+    assert (h["mitigations"], h["held"], h["failed"]) == (2, 1, 1)
+    assert h["tools"] == 1 and h["tools_with_labs"] == 1 and h["root_tools"] == 1

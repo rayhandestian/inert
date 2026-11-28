@@ -48,7 +48,7 @@ def collect(results_dir: str) -> dict:
                        "lab": lab["id"], "title": lab["title"], "arrives": lab["arrives"],
                        "why": lab.get("why", ""), "docs": lab.get("docs", []), "run": run["id"]}
                 for k in ("command", "exact", "intent", "verdict", "expect", "status", "recipe", "note", "matched",
-                          "pty", "skip_reason", "error", "evidence"):
+                          "pty", "skip_reason", "error", "evidence", "exit", "timed_out"):
                     if k in run:
                         row[k] = run[k]
                 rows.append(row)
@@ -78,12 +78,55 @@ def stayed_inert(rows: list, intent: str) -> list:
     return sorted(out, key=lambda r: (ARRIVAL_ORDER[r["arrives"]], r["tool"]))
 
 
+def _live_labs(rows: list) -> set:
+    """(tool, lab) pairs in which at least one run without a mitigation ran the canary."""
+    return {(r["tool"], r["lab"]) for r in rows
+            if _measured(r) and r["verdict"] == "fires" and "recipe" not in r}
+
+
 def recipes(rows: list) -> tuple:
-    """(held, failed): mitigation runs where the canary stayed quiet, and where it ran anyway."""
+    """(held, failed): mitigation runs where the canary stayed quiet, and where it ran anyway.
+
+    A mitigation only counts as having held in a lab where the canary does run
+    without it; otherwise there was nothing to hold. Those are returned by
+    ``recipes_untested``.
+    """
+    live = _live_labs(rows)
     rec = [r for r in rows if _measured(r) and "recipe" in r]
     key = lambda r: (r["tool"], r["lab"])   # noqa: E731
-    return (sorted([r for r in rec if r["verdict"] == "inert"], key=key),
+    return (sorted([r for r in rec if r["verdict"] == "inert" and (r["tool"], r["lab"]) in live], key=key),
             sorted([r for r in rec if r["verdict"] == "fires"], key=key))
+
+
+def recipes_untested(rows: list) -> list:
+    live = _live_labs(rows)
+    return sorted([r for r in rows if _measured(r) and "recipe" in r and r["verdict"] == "inert"
+                   and (r["tool"], r["lab"]) not in live], key=lambda r: (r["tool"], r["lab"]))
+
+
+def headline(data: dict) -> dict:
+    """The numbers quoted in the README, computed in one place."""
+    rows, tools = data["rows"], data["tools"]
+    measured = [r for r in rows if _measured(r)]
+    plain = [r for r in measured if "recipe" not in r and not _control(r)]
+    look = [r for r in plain if r["intent"] == "inspect"]
+    check = [r for r in plain if r["intent"] == "check"]
+    hit = lambda rs: [r for r in rs if r["verdict"] == "fires"]   # noqa: E731
+    held, failed = recipes(rows)
+    with_labs = [t for t in tools if t.get("labs")]
+    root_tools = [t["tool"]["id"] for t in tools
+                  if any(v["reach"] == "root" for v in _probe_summary(t).values())]
+    return {
+        "tools": len(tools), "tools_with_labs": len(with_labs), "labs": sum(len(t.get("labs", [])) for t in tools),
+        "runs": len(measured), "plain": len(plain), "plain_fired": len(hit(plain)),
+        "controls": len([r for r in measured if _control(r) and "recipe" not in r]),
+        "look": len(look), "look_fired": len(hit(look)),
+        "look_clone": len([r for r in hit(look) if r["arrives"] == "clone"]),
+        "check": len(check), "check_fired": len(hit(check)),
+        "tools_clone": len({r["tool"] for r in hit(look) + hit(check) if r["arrives"] == "clone"}),
+        "mitigations": len(held) + len(failed), "held": len(held), "failed": len(failed),
+        "root_tools": len(root_tools),
+    }
 
 
 def watchlist(data: dict) -> list:
@@ -137,43 +180,59 @@ def _fired_table(rows: list) -> list:
     return _table(["tool", "command", "what was in the directory", "arrives by", "note"], body)
 
 
-def _probe_summary(tool: dict) -> list:
-    """One line per name the tool looked for in an empty directory, merged over probes and layouts."""
+def _probe_summary(tool: dict) -> dict:
+    """One entry per name the tool looked for in an empty directory, merged over probes and layouts.
+
+    ``reach`` is "root" only if the name was looked for at every level from
+    the working directory's parent up to ``/`` without a gap, and "home" only
+    for an unbroken run up to the home directory. A tool that reads ``./x``
+    and ``~/x`` and nothing in between is "also in the home directory".
+    """
+    order = ["here", "levels", "home-only", "root-only", "home", "root"]
     names: dict = {}
     for p in tool.get("probes", []):
         if p.get("status") != "ok":
             continue
-        top = max((max(v) for v in p["up"].values()), default=0)
-        for name, b in p["cwd"].items():
-            n = names.setdefault(name, {"cmds": [], "up": 0, "root": False, "home_stop": False})
+        top = p.get("levels") or max([max(v) for v in p["up"].values()] + [0])
+        home = p.get("home_level")
+        for name in set(p["cwd"]) | set(p["up"]):
+            lv = set(p["up"].get(name, []))
+            run = 0
+            while run + 1 in lv:
+                run += 1
+            if top and run == top:
+                reach = "root"
+            elif home and run == home:
+                reach = "home"
+            elif home and lv == {home}:
+                reach = "home-only"
+            elif top and lv == {top}:
+                reach = "root-only"
+            elif lv:
+                reach = "levels"
+            else:
+                reach = "here"
+            if reach == "home-only" and name not in p["cwd"]:
+                continue        # the tool's own file in HOME, nothing to do with the directory
+            n = names.setdefault(name, {"cmds": [], "reach": "here", "up": 0})
             if p["command"] not in n["cmds"]:
                 n["cmds"].append(p["command"])
-            lv = p["up"].get(name, [])
-            if lv:
+            if order.index(reach) > order.index(n["reach"]):
+                n["reach"] = reach
+            if reach == "levels":
                 n["up"] = max(n["up"], max(lv))
-            if name in p.get("reaches_root", []):
-                n["root"] = True
-            if p.get("home_level") and lv and max(lv) == p["home_level"] and name not in p.get("reaches_root", []):
-                n["home_stop"] = True
-        for name, lv in p["up"].items():
-            if name not in p["cwd"] and p.get("home_level") not in lv:
-                n = names.setdefault(name, {"cmds": [], "up": 0, "root": False, "home_stop": False, "only_up": True})
-                if p["command"] not in n["cmds"]:
-                    n["cmds"].append(p["command"])
-                n["up"] = max(n["up"], max(lv))
-                if name in p.get("reaches_root", []):
-                    n["root"] = True
     return names
 
 
+_REACH = {"root": "every parent, up to `/`", "home": "every parent up to the home directory",
+          "home-only": "the home directory as well (not the directories between)",
+          "root-only": "`/` as well (not the directories between)", "here": "this directory only"}
+
+
 def _reach(n: dict) -> str:
-    if n["root"]:
-        return "every parent, up to `/`"
-    if n.get("home_stop"):
-        return "parents up to the home directory"
-    if n["up"]:
+    if n["reach"] == "levels":
         return "%d level%s up" % (n["up"], "" if n["up"] == 1 else "s")
-    return "this directory only"
+    return _REACH[n["reach"]]
 
 
 def _tool_page(tool: dict, rows: list) -> str:
@@ -198,6 +257,9 @@ def _tool_page(tool: dict, rows: list) -> str:
         if listers:
             out += ["Lists the directory (so may react to names not shown above): " +
                     ", ".join(code(c) for c in listers) + ".", ""]
+        uplisters = [p["command"] for p in probes if p.get("lists_up")]
+        if uplisters:
+            out += ["Lists parent directories too: " + ", ".join(code(c) for c in uplisters) + ".", ""]
         ex = [(p["command"], e) for p in probes for e in p.get("exec_in_tree", [])]
         if ex:
             out += ["Tried to execute a program from the tree: " +
@@ -227,8 +289,10 @@ def _tool_page(tool: dict, rows: list) -> str:
                 notes.append("on a terminal")
             if r.get("note"):
                 notes.append(cell(r["note"]))
-            if r.get("matched") is True:
-                notes.append("tool printed its refusal")
+            if r.get("matched") is True and r["verdict"] == "inert":
+                notes.append("printed the recorded message")
+            if r["verdict"] == "inert" and r.get("exit") not in (0, None):
+                notes.append("exit %s" % r["exit"])
             if r.get("status") == "CHANGED" and r.get("matched") is False and r.get("expect") == r.get("verdict"):
                 notes.append("the tool did not print the recorded message")
             elif r.get("status") == "CHANGED":
@@ -266,7 +330,9 @@ def _shadow_section(shadow: list) -> list:
         out.append("- %s: %s" % (d["python"], ", ".join(code(n) for n in common) or "none"))
     out.append("")
 
-    out += ["With a guard (`-I`, `-P`, `PYTHONSAFEPATH=1`), every command above drops to 0, except:", ""]
+    out += ["With a guard (`-I`, `-P`, `PYTHONSAFEPATH=1`), every command above drops to 0, except the ones below.",
+            "`timeit` and `pydoc` put the working directory back on the path themselves. For `timeit` the count",
+            "varies from run to run: it imports more only when it prints its \"results are likely unreliable\" warning.", ""]
     seen = False
     for d in shadow:
         for c in d["commands"]:
@@ -293,13 +359,15 @@ def write_report(results_dir: str, out_dir: str) -> None:
     os.makedirs(out_dir, exist_ok=True)
 
     measured = [r for r in rows if _measured(r)]
+    h = headline(data)
     out = ["# Results", "",
            "Generated by `python3 -m inert report`. Do not edit by hand.", "",
            "Measured %s on %s (%s), Python %s." % (host.get("when", "?"), host.get("os", host.get("system", "?")),
                                                    host.get("machine", "?"), host.get("python", "?")), "",
-           "%d tools, %d labs, %d measured runs. The canary ran in %d of them." % (
-               len(tools), sum(len(t.get("labs", [])) for t in tools), len(measured),
-               sum(r["verdict"] == "fires" for r in measured)), ""]
+           "%(tools)d tools (%(tools_with_labs)d with experiments, the rest traced only), %(labs)d labs, "
+           "%(runs)d measured runs: %(plain)d ordinary runs, %(mitigations_all)d tests of a mitigation and "
+           "%(controls)d controls. The canary ran in %(plain_fired)d of the ordinary runs." % dict(
+               h, mitigations_all=len([r for r in measured if "recipe" in r])), ""]
 
     changed = [r for r in rows if r.get("status") == "CHANGED"]
     errors = [r for r in rows if r.get("status") == "error"]
@@ -311,9 +379,11 @@ def write_report(results_dir: str, out_dir: str) -> None:
     body = []
     for t in tools:
         runs = [r for r in rows if r["tool"] == t["tool"]["id"] and _measured(r)]
+        found = [r for r in runs if r["verdict"] == "fires" and "recipe" not in r and not _control(r)
+                 and r["intent"] in ("inspect", "check")]
         body.append(["[%s](%s.md)" % (t["tool"]["name"], t["tool"]["id"]), code(t.get("version") or "not installed"),
-                     str(len(t.get("labs", []))), str(len(runs)), str(sum(r["verdict"] == "fires" for r in runs))])
-    out += _table(["tool", "version", "labs", "runs", "fired"], body)
+                     str(len(t.get("labs", []))), str(len(runs)), str(len(found))])
+    out += _table(["tool", "version", "labs", "runs", "looking or checking commands that ran the canary"], body)
 
     for intent in ("inspect", "check"):
         f = fired(rows, intent)
@@ -328,38 +398,56 @@ def write_report(results_dir: str, out_dir: str) -> None:
         out += ["</details>", ""]
 
     ins = stayed_inert(rows, "inspect") + stayed_inert(rows, "check")
-    out += ["## Commands that stayed inert with a live plant in the directory (%d)" % len(ins), "",
-            "Each of these ran next to something that does fire for another command in the same lab.", "",
+    live = _live_labs(rows)
+    out += ["## Looking and checking commands that stayed inert (%d)" % len(ins), "",
+            "\"Plant live\" says whether another command in the same lab did run the canary. Where it says no,",
+            "the lab relies on the tool's printed refusal or on a paired lab; see the lab.", "",
             "<details><summary>show</summary>", ""]
-    out += _table(["tool", "command", "what was in the directory", "arrives by", "note"],
+    out += _table(["tool", "command", "what was in the directory", "arrives by", "plant live", "note"],
                   [[r["tool_name"], code(r["command"]), _link(r), r["arrives"],
-                    cell(r.get("note", "")) + (" (tool printed its refusal)" if r.get("matched") else "")] for r in ins])
+                    "yes" if (r["tool"], r["lab"]) in live else "no",
+                    cell(r.get("note", "")) + (" (printed the recorded message)" if r.get("matched") else "")]
+                   for r in ins])
     out += ["</details>", ""]
 
     held, failed = recipes(rows)
-    out += ["## Mitigations that held (%d)" % len(held), ""]
-    out += _table(["tool", "mitigation", "tested as", "against"],
-                  [[r["tool_name"], cell(r["recipe"]), code(r["command"]), _link(r)] for r in held])
+    out += ["## Mitigations that held (%d)" % len(held), "",
+            "A mitigation is a switch, variable or habit tried against a plant that fires without it.",
+            "\"Held\" means the canary did not run. The exit column matters: some of these hold because",
+            "the tool refuses to go on, which is a fine outcome but not the same as working normally.", ""]
+    out += _table(["tool", "mitigation", "tested as", "exit", "against"],
+                  [[r["tool_name"], cell(r["recipe"]), code(r["command"]),
+                    "" if r.get("exit") is None else str(r["exit"]), _link(r)] for r in held])
     out += ["## Mitigations that did not hold (%d)" % len(failed), "",
             "Tested because someone might reasonably expect them to work.", ""]
     out += _table(["tool", "mitigation", "tested as", "against", "note"],
                   [[r["tool_name"], cell(r["recipe"]), code(r["command"]), _link(r), cell(r.get("note", ""))]
                    for r in failed])
 
+    vac = recipes_untested(rows)
+    if vac:
+        out += ["## Switches tried where nothing fired without them (%d)" % len(vac), "",
+                "Not counted above: in these labs no ordinary run ran the canary, so the switch had nothing to stop.", "",
+                "<details><summary>show</summary>", ""]
+        out += _table(["tool", "switch", "tested as", "lab"],
+                      [[r["tool_name"], cell(r["recipe"]), code(r["command"]), _link(r)] for r in vac])
+        out += ["</details>", ""]
+
     out += ["## What each tool looks for in an empty directory", "",
-            "From the `strace` probes. \"Up to `/`\" means the tool checked every parent directory, including",
-            "`/tmp` and `/`, for that name.", ""]
+            "From the `strace` probes. \"Up to `/`\" means the tool checked every parent directory without a gap,",
+            "including `/tmp` and `/`, for that name. %d tools did that for at least one name." % h["root_tools"], ""]
     body = []
     for t in tools:
         names = _probe_summary(t)
         if not any(p.get("status") == "ok" for p in t.get("probes", [])):
             continue
-        root = sorted(n for n, v in names.items() if v["root"])
-        home = sorted(n for n, v in names.items() if v.get("home_stop") and not v["root"])
-        here = sorted(n for n, v in names.items() if not v["root"] and not v.get("home_stop"))
+        root = sorted(n for n, v in names.items() if v["reach"] == "root")
+        home = sorted(n for n, v in names.items() if v["reach"] == "home")
+        here = sorted(n for n, v in names.items() if v["reach"] not in ("root", "home"))
         show = lambda xs: (", ".join(code(x) for x in xs[:8]) + (" … (%d)" % len(xs) if len(xs) > 8 else "")) or "–"  # noqa: E731
         body.append(["[%s](%s.md)" % (t["tool"]["name"], t["tool"]["id"]), show(root), show(home), show(here)])
-    out += _table(["tool", "searched for in every parent up to `/`", "up to the home directory", "this directory or a few levels"], body)
+    out += _table(["tool", "searched for in every parent up to `/`", "in every parent up to the home directory",
+                   "this directory, a few levels, or one fixed place"], body)
 
     out += _shadow_section(data["shadow"])
 
