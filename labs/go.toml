@@ -1,0 +1,132 @@
+# Go. The toolchain is unusual: building a package compiles it and nothing
+# else. There are no build scripts, and `go generate` is a separate command.
+
+[tool]
+id = "go"
+name = "Go"
+version = ["go", "version"]
+docs = "https://go.dev/ref/mod"
+env = { GOCACHE = "{{REAL_HOME}}/.cache/go-build", GOFLAGS = "-mod=mod" }
+notes = "GOCACHE points at the machine's existing build cache so that runs do not recompile the standard library each time. That does not affect verdicts."
+
+[[probe]]
+id = "version"
+argv = ["go", "version"]
+
+[[probe]]
+id = "env"
+argv = ["go", "env", "GOMOD"]
+
+[[probe]]
+id = "list"
+argv = ["go", "list", "./..."]
+
+[[lab]]
+id = "package-code"
+title = "a Go module whose code has an init function, a TestMain and a go:generate line"
+arrives = "clone"
+why = "Go only runs project code when you run it: go run, go test, go generate. Building, vetting and listing compile or parse."
+docs = ["https://pkg.go.dev/cmd/go#hdr-Generate_Go_files_by_processing_source", "https://pkg.go.dev/cmd/go#hdr-Compile_packages_and_dependencies"]
+[lab.files]
+"go.mod" = "module example.invalid/demo\n\ngo 1.21\n"
+"main.go" = "package main\n\nimport \"os\"\n\n//go:generate {{CANARY}} go-generate\n\nfunc init() { os.WriteFile(`{{MARKER}}`, []byte(\"x\"), 0o644) }\n\nfunc main() {}\n"
+"main_test.go" = "package main\n\nimport (\n\t\"os\"\n\t\"testing\"\n)\n\nfunc TestMain(m *testing.M) {\n\tos.WriteFile(`{{MARKER}}`, []byte(\"x\"), 0o644)\n\tos.Exit(m.Run())\n}\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["go", "version"]
+
+[[lab.run]]
+id = "env"
+intent = "inspect"
+expect = "inert"
+argv = ["go", "env"]
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "inert"
+argv = ["go", "list", "./..."]
+
+[[lab.run]]
+id = "list-json-deps"
+intent = "inspect"
+expect = "inert"
+argv = ["go", "list", "-json", "-deps", "./..."]
+note = "what gopls and other editors run"
+
+[[lab.run]]
+id = "vet"
+intent = "check"
+expect = "inert"
+argv = ["go", "vet", "./..."]
+timeout = 300
+
+[[lab.run]]
+id = "build"
+intent = "build"
+expect = "inert"
+argv = ["go", "build", "./..."]
+timeout = 300
+note = "compiles, does not run"
+
+[[lab.run]]
+id = "test-compile-only"
+intent = "build"
+expect = "inert"
+argv = ["go", "test", "-run", "^$", "-count=1", "-c", "-o", "{{HOME}}/demo.test", "./..."]
+timeout = 300
+note = "compiles the tests, does not run them"
+
+[[lab.run]]
+id = "test"
+intent = "build"
+expect = "fires"
+argv = ["go", "test", "./..."]
+timeout = 300
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["go", "run", "."]
+timeout = 300
+
+[[lab.run]]
+id = "generate"
+intent = "build"
+expect = "fires"
+argv = ["go", "generate", "./..."]
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "toolchain-line"
+title = "a go.mod that asks for a newer Go than is installed"
+arrives = "clone"
+why = "With the default GOTOOLCHAIN=auto, the go command downloads the toolchain named in go.mod and re-executes itself with it. The download is checked against Go's checksum database. No project code runs."
+docs = ["https://go.dev/doc/toolchain"]
+env = { GOFLAGS = "" }
+[lab.files]
+"go.mod" = "module example.invalid/demo\n\ngo 1.99.0\n"
+"main.go" = "package main\n\nfunc main() {}\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["go", "version"]
+timeout = 90
+match = "(toolchain|download|go1\\.99)"
+note = "inert as far as the canary goes; the output shows the download attempt"
+
+[[lab.run]]
+id = "version-local"
+intent = "inspect"
+expect = "inert"
+argv = ["go", "version"]
+env = { GOTOOLCHAIN = "local" }
+recipe = "GOTOOLCHAIN=local: never download a toolchain"

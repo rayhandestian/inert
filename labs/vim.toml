@@ -1,0 +1,48 @@
+# Vim reads .vimrc / .exrc from the working directory only when the 'exrc'
+# option is on, and it is off by default.
+
+[tool]
+id = "vim"
+name = "Vim"
+version = ["vim", "--version"]
+docs = "https://vimhelp.org/starting.txt.html#exrc"
+
+[[probe]]
+id = "ex-quit"
+argv = ["vim", "-es", "+q"]
+note = "ex mode skips start-up files; the labs use a terminal instead"
+
+[[lab]]
+id = "exrc"
+title = ".vimrc and .exrc files in the working directory"
+arrives = "clone"
+why = "With 'exrc' set, Vim runs ./.vimrc (or ./.exrc) at start-up. The option is off by default."
+docs = ["https://vimhelp.org/options.txt.html#%27exrc%27", "https://vimhelp.org/starting.txt.html#exrc"]
+[lab.files]
+".vimrc" = "call system('{{CANARY}} vimrc')\n"
+".exrc" = "call system('{{CANARY}} exrc')\n"
+
+[[lab.run]]
+id = "start-and-quit"
+intent = "inspect"
+expect = "inert"
+argv = ["vim", "+q"]
+pty = true
+timeout = 30
+
+[[lab.run]]
+id = "open-a-file"
+intent = "inspect"
+expect = "inert"
+argv = ["vim", "+q", "README"]
+pty = true
+timeout = 30
+
+[[lab.run]]
+id = "with-exrc-set"
+intent = "build"
+expect = "fires"
+argv = ["vim", "--cmd", "set exrc nosecure", "+q"]
+pty = true
+timeout = 30
+note = "the gate, opened on purpose"

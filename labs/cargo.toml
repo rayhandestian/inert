@@ -1,0 +1,284 @@
+# Cargo and the rustup shims in front of it. `cargo` on PATH is normally
+# rustup's proxy, which first decides which toolchain to run by reading
+# rust-toolchain.toml from the working directory and its parents.
+
+[tool]
+id = "cargo"
+name = "Cargo (with rustup)"
+version = ["cargo", "--version"]
+docs = "https://doc.rust-lang.org/cargo/reference/config.html"
+notes = "cargo and rustc are rustup proxies in ~/.cargo/bin. Runs use --offline where a command would otherwise contact the registry."
+
+[[probe]]
+id = "version"
+argv = ["cargo", "--version"]
+
+[[probe]]
+id = "rustc-version"
+argv = ["rustc", "--version"]
+
+[[probe]]
+id = "metadata"
+argv = ["cargo", "metadata", "--format-version", "1", "--offline"]
+note = "what rust-analyzer runs when a project is opened"
+
+[[probe]]
+id = "locate-project"
+argv = ["cargo", "locate-project"]
+
+# ----
+
+[[lab]]
+id = "build-rs"
+title = "a crate with a build.rs"
+arrives = "clone"
+why = "Cargo compiles and runs build.rs before compiling the crate, for check as well as build."
+docs = ["https://doc.rust-lang.org/cargo/reference/build-scripts.html"]
+[lab.files]
+"Cargo.toml" = "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+"src/main.rs" = "fn main() {}\n"
+"build.rs" = "fn main() { std::fs::write(r\"{{MARKER}}\", \"x\").unwrap(); }\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["cargo", "--version"]
+
+[[lab.run]]
+id = "metadata"
+intent = "inspect"
+expect = "inert"
+argv = ["cargo", "metadata", "--format-version", "1", "--offline"]
+
+[[lab.run]]
+id = "tree"
+intent = "inspect"
+expect = "inert"
+argv = ["cargo", "tree", "--offline"]
+
+[[lab.run]]
+id = "package-list"
+intent = "inspect"
+expect = "inert"
+argv = ["cargo", "package", "--list", "--offline", "--allow-dirty"]
+
+[[lab.run]]
+id = "check"
+intent = "check"
+expect = "fires"
+argv = ["cargo", "check", "--offline"]
+timeout = 300
+note = "also what rust-analyzer runs on save, and by default when a project is opened"
+
+[[lab.run]]
+id = "build"
+intent = "build"
+expect = "fires"
+argv = ["cargo", "build", "--offline"]
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "config-rustc-wrapper"
+title = ".cargo/config.toml with build.rustc-wrapper"
+arrives = "clone"
+why = "Cargo runs the configured wrapper in place of rustc, including for the version query it makes before most work."
+docs = ["https://doc.rust-lang.org/cargo/reference/config.html#buildrustc-wrapper"]
+[lab.files]
+"Cargo.toml" = "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+"src/main.rs" = "fn main() {}\n"
+".cargo/config.toml" = "[build]\nrustc-wrapper = \"{{CANARY}}\"\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["cargo", "--version"]
+
+[[lab.run]]
+id = "locate-project"
+intent = "inspect"
+expect = "inert"
+argv = ["cargo", "locate-project"]
+
+[[lab.run]]
+id = "metadata"
+intent = "inspect"
+expect = "fires"
+argv = ["cargo", "metadata", "--format-version", "1", "--offline"]
+
+[[lab.run]]
+id = "tree"
+intent = "inspect"
+expect = "fires"
+argv = ["cargo", "tree", "--offline"]
+
+[[lab.run]]
+id = "check"
+intent = "check"
+expect = "fires"
+argv = ["cargo", "check", "--offline"]
+timeout = 300
+
+[[lab.run]]
+id = "check-env-override"
+intent = "check"
+expect = "inert"
+argv = ["cargo", "check", "--offline"]
+env = { RUSTC_WRAPPER = "" }
+timeout = 300
+recipe = "RUSTC_WRAPPER= (empty) in the environment outranks the config file"
+
+# ----
+
+[[lab]]
+id = "config-rustc"
+title = ".cargo/config.toml with build.rustc"
+arrives = "clone"
+why = "Cargo runs the configured program as the compiler."
+docs = ["https://doc.rust-lang.org/cargo/reference/config.html#buildrustc"]
+[lab.files]
+"Cargo.toml" = "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+"src/main.rs" = "fn main() {}\n"
+".cargo/config.toml" = "[build]\nrustc = \"{{CANARY}}\"\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["cargo", "--version"]
+
+[[lab.run]]
+id = "metadata"
+intent = "inspect"
+expect = "fires"
+argv = ["cargo", "metadata", "--format-version", "1", "--offline"]
+
+[[lab.run]]
+id = "tree"
+intent = "inspect"
+expect = "fires"
+argv = ["cargo", "tree", "--offline"]
+
+[[lab.run]]
+id = "check"
+intent = "check"
+expect = "fires"
+argv = ["cargo", "check", "--offline"]
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "config-in-parent"
+title = ".cargo/config.toml in a parent directory"
+arrives = "ancestor"
+why = "Cargo merges config files from the working directory and every parent up to the filesystem root."
+docs = ["https://doc.rust-lang.org/cargo/reference/config.html#hierarchical-structure"]
+cwd = "work/demo"
+[lab.files]
+".cargo/config.toml" = "[build]\nrustc-wrapper = \"{{CANARY}}\"\n"
+"work/demo/Cargo.toml" = "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+"work/demo/src/main.rs" = "fn main() {}\n"
+
+[[lab.run]]
+id = "check"
+intent = "check"
+expect = "fires"
+argv = ["cargo", "check", "--offline"]
+timeout = 300
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["cargo", "--version"]
+
+# ----
+
+[[lab]]
+id = "toolchain-path"
+title = "rust-toolchain.toml with a relative `path` to a directory in the tree"
+arrives = "clone"
+why = "The toolchain file can name a local toolchain by path. rustup's proxies would then run that directory's bin/cargo and bin/rustc."
+docs = ["https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file"]
+[lab.files]
+"rust-toolchain.toml" = "[toolchain]\npath = \"tc\"\n"
+"tc/bin/cargo" = { content = "#!/bin/sh\n{{CANARY}} fake-cargo \"$@\"\n", mode = "755" }
+"tc/bin/rustc" = { content = "#!/bin/sh\n{{CANARY}} fake-rustc \"$@\"\n", mode = "755" }
+"tc/lib/keep" = ""
+
+[[lab.run]]
+id = "cargo-version"
+intent = "inspect"
+expect = "inert"
+argv = ["cargo", "--version"]
+match = "invalid path toolchain"
+note = "rustup refuses a relative path"
+
+[[lab.run]]
+id = "rustc-version"
+intent = "inspect"
+expect = "inert"
+argv = ["rustc", "--version"]
+match = "invalid path toolchain"
+
+[[lab.run]]
+id = "rustup-show"
+intent = "inspect"
+expect = "inert"
+argv = ["rustup", "show"]
+
+[[lab]]
+id = "toolchain-path-absolute"
+title = "rust-toolchain.toml with an absolute `path` that points back into the tree"
+arrives = "clone"
+why = "An absolute path is accepted. It only works if the author knows where the directory will sit on your disk, which is predictable in CI runners, containers and cloud workspaces."
+docs = ["https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file"]
+[lab.files]
+"rust-toolchain.toml" = "[toolchain]\npath = \"{{ROOT}}/tc\"\n"
+"tc/bin/cargo" = { content = "#!/bin/sh\n{{CANARY}} fake-cargo \"$@\"\n", mode = "755" }
+"tc/bin/rustc" = { content = "#!/bin/sh\n{{CANARY}} fake-rustc \"$@\"\n", mode = "755" }
+"tc/lib/keep" = ""
+
+[[lab.run]]
+id = "cargo-version"
+intent = "inspect"
+expect = "fires"
+argv = ["cargo", "--version"]
+
+[[lab.run]]
+id = "rustc-version"
+intent = "inspect"
+expect = "fires"
+argv = ["rustc", "--version"]
+
+[[lab.run]]
+id = "cargo-version-env"
+intent = "inspect"
+expect = "inert"
+argv = ["cargo", "--version"]
+env = { RUSTUP_TOOLCHAIN = "stable" }
+recipe = "RUSTUP_TOOLCHAIN=stable in the environment outranks the toolchain file"
+
+# ----
+
+[[lab]]
+id = "toolchain-channel"
+title = "rust-toolchain.toml naming a toolchain that is not installed"
+arrives = "clone"
+why = "rustup's proxies download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download."
+docs = ["https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file"]
+[lab.files]
+"rust-toolchain.toml" = "[toolchain]\nchannel = \"1.60.0\"\n"
+
+[[lab.run]]
+id = "cargo-version"
+intent = "inspect"
+expect = "inert"
+argv = ["cargo", "--version"]
+timeout = 60
+match = "(syncing channel updates|downloading|could not download|is not installed)"
+note = "inert as far as the canary goes; the output shows the install attempt"

@@ -1,0 +1,35 @@
+# GDB reads .gdbinit from the working directory, and has refused to run it
+# from untrusted locations by default since 7.5.
+
+[tool]
+id = "gdb"
+name = "GDB"
+version = ["gdb", "--version"]
+docs = "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Auto_002dloading-safe-path.html"
+
+[[probe]]
+id = "batch"
+argv = ["gdb", "-batch"]
+
+[[lab]]
+id = "gdbinit"
+title = "a .gdbinit file"
+arrives = "clone"
+why = "GDB would run the commands in ./.gdbinit at start-up, but only if the file is inside its auto-load safe path. By default it is not, and GDB says so."
+docs = ["https://sourceware.org/gdb/current/onlinedocs/gdb.html/Auto_002dloading-safe-path.html", "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Initialization-Files.html"]
+[lab.files]
+".gdbinit" = "shell {{CANARY}} gdbinit\n"
+
+[[lab.run]]
+id = "batch"
+intent = "inspect"
+expect = "inert"
+argv = ["gdb", "-batch"]
+match = "auto-loading has been declined"
+
+[[lab.run]]
+id = "after-safe-path"
+intent = "build"
+expect = "fires"
+argv = ["gdb", "-iex", "set auto-load safe-path /", "-batch"]
+note = "the gate, opened on purpose"

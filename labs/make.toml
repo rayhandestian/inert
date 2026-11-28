@@ -1,0 +1,129 @@
+# GNU Make. A Makefile is a program, and Make runs part of it while reading it,
+# before deciding what (if anything) to build.
+
+[tool]
+id = "make"
+name = "GNU Make"
+version = ["make", "--version"]
+docs = "https://www.gnu.org/software/make/manual/make.html"
+
+[[probe]]
+id = "version"
+argv = ["make", "--version"]
+
+[[probe]]
+id = "dry-run"
+argv = ["make", "-n"]
+
+[[probe]]
+id = "question"
+argv = ["make", "-q"]
+
+[[lab]]
+id = "shell-function"
+title = "a Makefile with a $(shell …) in a variable assignment"
+arrives = "clone"
+why = "`:=` assignments and $(shell …) are evaluated while Make reads the Makefile. -n only stops recipes from running."
+docs = ["https://www.gnu.org/software/make/manual/html_node/Shell-Function.html", "https://www.gnu.org/software/make/manual/html_node/Instead-of-Execution.html"]
+[lab.files]
+"Makefile" = "STAMP := $(shell {{CANARY}} makefile-read)\n\nall:\n\t@echo building\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["make", "--version"]
+
+[[lab.run]]
+id = "dry-run"
+intent = "inspect"
+expect = "fires"
+argv = ["make", "-n"]
+note = "\"print the commands, don't run them\""
+
+[[lab.run]]
+id = "dry-run-target"
+intent = "inspect"
+expect = "fires"
+argv = ["make", "--dry-run", "all"]
+
+[[lab.run]]
+id = "question"
+intent = "inspect"
+expect = "fires"
+argv = ["make", "-q"]
+note = "\"is anything out of date?\""
+
+[[lab.run]]
+id = "print-database"
+intent = "inspect"
+expect = "fires"
+argv = ["make", "-pn"]
+note = "how scripts and completions list targets"
+
+[[lab.run]]
+id = "build"
+intent = "build"
+expect = "fires"
+argv = ["make"]
+
+# ----
+
+[[lab]]
+id = "plus-recipe"
+title = "a Makefile recipe line that starts with +"
+arrives = "clone"
+why = "Recipe lines marked with + (or that mention $(MAKE)) are run even under -n, -q and -t, so that recursive makes can be previewed."
+docs = ["https://www.gnu.org/software/make/manual/html_node/Instead-of-Execution.html"]
+[lab.files]
+"Makefile" = "all:\n\t+@{{CANARY}} plus-line\n\t@echo building\n"
+
+[[lab.run]]
+id = "dry-run"
+intent = "inspect"
+expect = "fires"
+argv = ["make", "-n"]
+
+[[lab.run]]
+id = "question"
+intent = "inspect"
+expect = "fires"
+argv = ["make", "-q"]
+
+[[lab.run]]
+id = "print-database"
+intent = "inspect"
+expect = "fires"
+argv = ["make", "-pn"]
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["make", "--version"]
+
+# ----
+
+[[lab]]
+id = "makefile-in-parent"
+title = "a Makefile in the parent directory"
+arrives = "ancestor"
+why = "Make reads GNUmakefile, makefile or Makefile from the working directory only. It does not search upward."
+docs = ["https://www.gnu.org/software/make/manual/html_node/Makefile-Names.html"]
+cwd = "sub"
+[lab.files]
+"Makefile" = "STAMP := $(shell {{CANARY}} makefile-read)\n\nall:\n\t@echo building\n"
+
+[[lab.run]]
+id = "dry-run-in-subdir"
+intent = "inspect"
+expect = "inert"
+argv = ["make", "-n"]
+match = "No targets specified and no makefile found"
+
+[[lab.run]]
+id = "control-in-root"
+intent = "build"
+expect = "fires"
+sh = "cd .. && make -n"
+note = "control: the same file fires where it is"
