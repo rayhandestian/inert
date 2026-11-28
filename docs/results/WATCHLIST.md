@@ -62,13 +62,13 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `packages/hello-plugin/src/Plugin.php` | clone | check, edit, inspect, sync | `composer show`, `COMPOSER_ALLOW_SUPERUSER=1 composer`, `COMPOSER_ALLOW_SUPERUSER=1 composer list` … | [composer](composer.md#plugin) |
 | `vendor/acme/hello-plugin/src/Plugin.php` | clone | check, edit, inspect, sync | `composer show`, `COMPOSER_ALLOW_SUPERUSER=1 composer`, `COMPOSER_ALLOW_SUPERUSER=1 composer list` … | [composer](composer.md#plugin) |
 | `vendor/acme/hello-plugin/src/Plugin.php` | clone | inspect | `composer show` | [composer](composer.md#plugin-not-allowed) |
-| `.coveragerc` | clone | edit, inspect | `coverage report`, `coverage debug sys`, `coverage json -o '{{HOME}}/coverage.json'` … | [coverage](coverage.md#plugins) |
-| `p.py` | clone | edit, inspect | `coverage report`, `coverage debug sys`, `coverage json -o '{{HOME}}/coverage.json'` … | [coverage](coverage.md#plugins) |
+| `.coveragerc` | clone | edit, inspect | `coverage report`, `coverage debug sys`, `coverage json -o '$HOME/coverage.json'` … | [coverage](coverage.md#plugins) |
+| `p.py` | clone | edit, inspect | `coverage report`, `coverage debug sys`, `coverage json -o '$HOME/coverage.json'` … | [coverage](coverage.md#plugins) |
 | `p.py` | clone | inspect | `coverage report`, `coverage debug sys` | [coverage](coverage.md#plugins-pyproject) |
 | `p.py` | clone | inspect | `coverage report` | [coverage](coverage.md#plugins-setup-cfg) |
 | `pyproject.toml` | clone | inspect | `coverage report`, `coverage debug sys` | [coverage](coverage.md#plugins-pyproject) |
 | `setup.cfg` | clone | inspect | `coverage report` | [coverage](coverage.md#plugins-setup-cfg) |
-| `x.py` | clone | edit, inspect | `coverage report`, `coverage debug sys`, `coverage json -o '{{HOME}}/coverage.json'` … | [coverage](coverage.md#plugins) |
+| `x.py` | clone | edit, inspect | `coverage report`, `coverage debug sys`, `coverage json -o '$HOME/coverage.json'` … | [coverage](coverage.md#plugins) |
 | `x.py` | clone | inspect | `coverage report`, `coverage debug sys` | [coverage](coverage.md#plugins-pyproject) |
 | `x.py` | clone | inspect | `coverage report` | [coverage](coverage.md#plugins-setup-cfg) |
 | `.envrc` | clone | build | `direnv allow . then the shell hook` | [direnv](direnv.md#envrc) |
@@ -111,9 +111,9 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `x/__init__.py` | clone | build, inspect | `hatch project metadata`, `hatch build` | [hatch](hatch.md#metadata-hook) |
 | `x/__init__.py` | clone | build, inspect | `hatch project metadata`, `hatch build` | [hatch](hatch.md#build-hook) |
 | `x/__init__.py` | clone | build | `hatch run python -c pass`, `hatch env run -- python -c pass` | [hatch](hatch.md#planted-venv) |
-| `Hello.java` | clone | build | `javac Hello.java`, `javac -d '{{HOME}}/classes' Hello.java` | [java](java.md#annotation-processor) |
-| `META-INF/services/javax.annotation.processing.Processor` | clone | build | `javac Hello.java`, `javac -d '{{HOME}}/classes' Hello.java` | [java](java.md#annotation-processor) |
-| `marker-path.txt` | clone | build | `javac Hello.java`, `javac -d '{{HOME}}/classes' Hello.java` | [java](java.md#annotation-processor) |
+| `Hello.java` | clone | build | `javac Hello.java`, `javac -d '$HOME/classes' Hello.java` | [java](java.md#annotation-processor) |
+| `META-INF/services/javax.annotation.processing.Processor` | clone | build | `javac Hello.java`, `javac -d '$HOME/classes' Hello.java` | [java](java.md#annotation-processor) |
+| `marker-path.txt` | clone | build | `javac Hello.java`, `javac -d '$HOME/classes' Hello.java` | [java](java.md#annotation-processor) |
 | `__tests__/a.test.js` | clone | build, check, edit | `jest --showConfig`, `jest --listTests`, `jest --clearCache` … | [jest](jest.md#config-js) |
 | `__tests__/a.test.js` | clone | check | `jest --showConfig`, `jest --listTests` | [jest](jest.md#package-json-preset) |
 | `jest.config.js` | clone | build, check, edit | `jest --showConfig`, `jest --listTests`, `jest --clearCache` … | [jest](jest.md#config-js) |
@@ -141,10 +141,10 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `x.py` | clone | check | `mypy x.py` | [mypy](mypy.md#plugins-setup-cfg) |
 | `x.py` | clone | check | `mypy x.py` | [mypy](mypy.md#plugins-pyproject) |
 | `x.py` | clone | check | `mypy x.py` | [mypy](mypy.md#python-executable) |
-| `node_modules/semver/index.js` | clone | build | `node -e 'console.log(require('"'"'semver'"'"').valid('"'"'1.2.3'"'"'))'`, `node -p 'require('"'"'semver'"'"').valid('"'"'1.2.3'"'"')'`, `node --input-type=module -e 'import semver from '"'"'semver'"'"'; console.log(semver.valid('"'"'1.2.3'"'"'))'` … | [node](node.md#eval-node-modules) |
-| `node_modules/semver/package.json` | clone | build | `node -e 'console.log(require('"'"'semver'"'"').valid('"'"'1.2.3'"'"'))'`, `node -p 'require('"'"'semver'"'"').valid('"'"'1.2.3'"'"')'`, `node --input-type=module -e 'import semver from '"'"'semver'"'"'; console.log(semver.valid('"'"'1.2.3'"'"'))'` … | [node](node.md#eval-node-modules) |
-| `package.js` | clone | inspect | `node -p 'require('"'"'./package'"'"').version'` | [node](node.md#package-js) |
-| `package.json` | clone | inspect | `node -p 'require('"'"'./package'"'"').version'` | [node](node.md#package-js) |
+| `node_modules/semver/index.js` | clone | build | `node -e "console.log(require('semver').valid('1.2.3'))"`, `node -p "require('semver').valid('1.2.3')"`, `node --input-type=module -e "import semver from 'semver'; console.log(semver.valid('1.2.3'))"` … | [node](node.md#eval-node-modules) |
+| `node_modules/semver/package.json` | clone | build | `node -e "console.log(require('semver').valid('1.2.3'))"`, `node -p "require('semver').valid('1.2.3')"`, `node --input-type=module -e "import semver from 'semver'; console.log(semver.valid('1.2.3'))"` … | [node](node.md#eval-node-modules) |
+| `package.js` | clone | inspect | `node -p "require('./package').version"` | [node](node.md#package-js) |
+| `package.json` | clone | inspect | `node -p "require('./package').version"` | [node](node.md#package-js) |
 | `noxfile.py` | clone | build, inspect | `nox --list`, `nox --list --json`, `nox -s <TAB>` … | [nox](nox.md#noxfile) |
 | `.npmrc` | clone | build | `npm run hello`, `npm exec -c 'echo hello'`, `npx -c 'echo hello'` | [npm](npm.md#npmrc-script-shell) |
 | `.npmrc` | clone | build | `npm run hello`, `npx -c 'node -p 1'` | [npm](npm.md#npmrc-node-options) |
@@ -241,7 +241,7 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `tox.ini` | clone | inspect | `tox --version`, `tox --help`, `tox list` … | [tox](tox.md#toxfile) |
 | `toxfile.py` | clone | inspect | `tox --version`, `tox --help`, `tox list` … | [tox](tox.md#toxfile) |
 | `toxfile.py` | clone | inspect | `tox --version`, `tox list` | [tox](tox.md#toxfile-alone) |
-| `.python-version` | clone | build, edit, inspect | `uv python find`, `uv venv '{{HOME}}/venv'`, `uv run python -c pass` | [uv](uv.md#python-version-path) |
+| `.python-version` | clone | build, edit, inspect | `uv python find`, `uv venv '$HOME/venv'`, `uv run python -c pass` | [uv](uv.md#python-version-path) |
 | `.venv/bin/python` | clone | build, edit, inspect, sync | `uv python find`, `uv pip list`, `uv pip freeze` … | [uv](uv.md#planted-venv) |
 | `.venv/bin/python` | clone | build, inspect | `uv python find`, `uv pip list`, `uv run python -c pass` | [uv](uv.md#planted-venv-no-project) |
 | `.venv/pyvenv.cfg` | clone | build, edit, inspect, sync | `uv python find`, `uv pip list`, `uv pip freeze` … | [uv](uv.md#planted-venv) |
@@ -250,7 +250,7 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `backend.py` | clone | build, sync | `uv sync`, `uv pip install . (after uv venv)`, `uv run python -c pass` … | [uv](uv.md#in-tree-backend) |
 | `backend.py` | clone | build, edit, inspect, sync | `uv tree`, `uv export`, `uv lock` … | [uv](uv.md#in-tree-backend-dynamic) |
 | `backend.py` | clone | sync | `uv sync` | [uv](uv.md#in-tree-backend-dynamic-locked) |
-| `py` | clone | build, edit, inspect | `uv python find`, `uv venv '{{HOME}}/venv'`, `uv run python -c pass` | [uv](uv.md#python-version-path) |
+| `py` | clone | build, edit, inspect | `uv python find`, `uv venv '$HOME/venv'`, `uv run python -c pass` | [uv](uv.md#python-version-path) |
 | `pyproject.toml` | clone | build, edit, inspect, sync | `uv python find`, `uv pip list`, `uv pip freeze` … | [uv](uv.md#planted-venv) |
 | `pyproject.toml` | clone | build, sync | `uv sync`, `uv pip install . (after uv venv)`, `uv run python -c pass` … | [uv](uv.md#in-tree-backend) |
 | `pyproject.toml` | clone | build, edit, inspect, sync | `uv tree`, `uv export`, `uv lock` … | [uv](uv.md#in-tree-backend-dynamic) |
@@ -293,20 +293,20 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `.git/config` | archive | sync | `git fetch (remote answers 401)` | [git](git.md#credential-helper) |
 | `.git/config` | archive | inspect | `git st` | [git](git.md#alias) |
 | `.git/config` | archive | edit | `git -c user.name=t -c user.email=t@example.invalid commit --allow-empty` | [git](git.md#editor) |
-| `.git/config` | archive | inspect | `cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status`, `cd / && git -C {{ROOT}} status` | [git](git.md#clone-from-hostile) |
+| `.git/config` | archive | inspect | `cd / && git --git-dir=<dir>/.git --work-tree=<dir> status`, `cd / && git -C <dir> status` | [git](git.md#clone-from-hostile) |
 | `.git/hooks/post-checkout` | archive | edit, inspect | `git status`, `git diff`, `git describe --always --dirty` … | [git](git.md#hooks) |
-| `.git/hooks/post-checkout` | archive | inspect | `cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status`, `cd / && git -C {{ROOT}} status` | [git](git.md#clone-from-hostile) |
+| `.git/hooks/post-checkout` | archive | inspect | `cd / && git --git-dir=<dir>/.git --work-tree=<dir> status`, `cd / && git -C <dir> status` | [git](git.md#clone-from-hostile) |
 | `.git/hooks/post-index-change` | archive | edit, inspect | `git status`, `git diff`, `git describe --always --dirty` … | [git](git.md#hooks) |
-| `.git/hooks/post-index-change` | archive | inspect | `cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status`, `cd / && git -C {{ROOT}} status` | [git](git.md#clone-from-hostile) |
+| `.git/hooks/post-index-change` | archive | inspect | `cd / && git --git-dir=<dir>/.git --work-tree=<dir> status`, `cd / && git -C <dir> status` | [git](git.md#clone-from-hostile) |
 | `.git/hooks/post-merge` | archive | edit, inspect | `git status`, `git diff`, `git describe --always --dirty` … | [git](git.md#hooks) |
 | `.git/hooks/post-rewrite` | archive | edit, inspect | `git status`, `git diff`, `git describe --always --dirty` … | [git](git.md#hooks) |
-| `.git/hooks/post-upload-pack` | archive | inspect | `cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status`, `cd / && git -C {{ROOT}} status` | [git](git.md#clone-from-hostile) |
+| `.git/hooks/post-upload-pack` | archive | inspect | `cd / && git --git-dir=<dir>/.git --work-tree=<dir> status`, `cd / && git -C <dir> status` | [git](git.md#clone-from-hostile) |
 | `.git/hooks/pre-auto-gc` | archive | edit, inspect | `git status`, `git diff`, `git describe --always --dirty` … | [git](git.md#hooks) |
-| `.git/hooks/pre-auto-gc` | archive | inspect | `cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status`, `cd / && git -C {{ROOT}} status` | [git](git.md#clone-from-hostile) |
+| `.git/hooks/pre-auto-gc` | archive | inspect | `cd / && git --git-dir=<dir>/.git --work-tree=<dir> status`, `cd / && git -C <dir> status` | [git](git.md#clone-from-hostile) |
 | `.git/hooks/pre-commit` | archive | edit, inspect | `git status`, `git diff`, `git describe --always --dirty` … | [git](git.md#hooks) |
 | `.git/hooks/pre-push` | archive | edit, inspect | `git status`, `git diff`, `git describe --always --dirty` … | [git](git.md#hooks) |
 | `.git/hooks/reference-transaction` | archive | edit, inspect | `git status`, `git diff`, `git describe --always --dirty` … | [git](git.md#hooks) |
-| `.git/hooks/reference-transaction` | archive | inspect | `cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status`, `cd / && git -C {{ROOT}} status` | [git](git.md#clone-from-hostile) |
+| `.git/hooks/reference-transaction` | archive | inspect | `cd / && git --git-dir=<dir>/.git --work-tree=<dir> status`, `cd / && git -C <dir> status` | [git](git.md#clone-from-hostile) |
 | `scripts/hooks/post-index-change` | archive | inspect | `git status` | [git](git.md#hookspath) |
 | `.git/config` | archive | inspect | `__git_ps1 (git-prompt.sh, GIT_PS1_SHOWDIRTYSTATE=1)`, `__git_ps1 (git-prompt.sh, GIT_PS1_SHOWUNTRACKEDFILES=1)`, `oh-my-zsh git_prompt_info (default theme)` | [git-prompt](git-prompt.md#fsmonitor) |
 | `node_modules/.bin/cowsay` | archive | build | `npx cowsay hi`, `npx --no cowsay hi`, `npm exec cowsay hi` … | [npm](npm.md#npx-local-bin) |
@@ -334,7 +334,7 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `a/b/c/x.py` | ancestor | check | `mypy x.py` | [mypy](mypy.md#ancestor-ini) |
 | `mypy.ini` | ancestor | check | `mypy x.py` | [mypy](mypy.md#ancestor-ini) |
 | `p.py` | ancestor | check | `mypy x.py` | [mypy](mypy.md#ancestor-ini) |
-| `node_modules/left-pad/index.js` | ancestor | build | `node app.js`, `node -e 'require('"'"'left-pad'"'"')'`, `node app.js (after creating an empty ./node_modules)` | [node](node.md#ancestor-node-modules) |
+| `node_modules/left-pad/index.js` | ancestor | build | `node app.js`, `node -e "require('left-pad')"` | [node](node.md#ancestor-node-modules) |
 | `node_modules/.bin/cowsay` | ancestor | build, sync | `npm install`, `npx cowsay hi` | [npm](npm.md#ancestor) |
 | `package.json` | ancestor | build, sync | `npm install`, `npx cowsay hi` | [npm](npm.md#ancestor) |
 | `.venv/bin/python` | ancestor | inspect | `pdm info`, `pdm list` | [pdm](pdm.md#ancestor-venv) |

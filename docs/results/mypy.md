@@ -94,4 +94,4 @@ Documented: <https://mypy.readthedocs.io/en/stable/config_file.html#the-mypy-con
 | command | intent | verdict |  |
 |---|---|---|---|
 | `mypy x.py` | check | **fires** |  |
-| `cd {{ROOT}} && mypy a/b/c/x.py` | check | **fires** | control: fires where the file lives |
+| `cd <dir> && mypy a/b/c/x.py` | check | **fires** | control: fires where the file lives |

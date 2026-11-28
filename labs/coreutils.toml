@@ -1,0 +1,38 @@
+# The plain file tools. Probes only: this file exists to show, by tracing, that
+# they look for nothing of their own in the working directory.
+
+[tool]
+id = "coreutils"
+name = "ls, cat, find, grep and friends"
+version = ["ls", "--version"]
+requires = ["ls", "cat", "find", "grep", "head", "wc", "stat", "file", "tar"]
+docs = "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+notes = "GNU coreutils, findutils, grep, file and tar from Ubuntu. No labs: there is no documented way for a directory to make these run something. Your own environment can (LESSOPEN for less, GREP_OPTIONS in old greps, aliases); that is not the directory's doing."
+
+[[probe]]
+id = "ls"
+argv = ["ls", "-la"]
+
+[[probe]]
+id = "cat"
+sh = "cat README 2>/dev/null; true"
+
+[[probe]]
+id = "find"
+argv = ["find", ".", "-maxdepth", "2"]
+
+[[probe]]
+id = "grep"
+sh = "grep -rn pattern . ; true"
+
+[[probe]]
+id = "head-wc-stat"
+sh = "head -5 README 2>/dev/null; wc -l README 2>/dev/null; stat . >/dev/null; true"
+
+[[probe]]
+id = "file"
+sh = "file README; true"
+
+[[probe]]
+id = "tar-list"
+sh = "tar -tf archive.tar 2>/dev/null; true"

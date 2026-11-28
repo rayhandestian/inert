@@ -308,9 +308,9 @@ Documented: <https://git-scm.com/docs/git-config#Documentation/git-config.txt-up
 | `git status` | inspect | **fires** | control: running Git inside it does fire |
 | `cd .. && git clone -q cwd out && cd out && git status && git log -1 --oneline` | sync | inert | mitigation: Clone it from outside, then work in the clone |
 | `cd .. && git clone -q --no-local cwd out && cd out && git status && git log -1 --oneline` | sync | inert | mitigation: Clone it with --no-local from outside, then work in the clone |
-| `cd .. && git clone -q file://{{ROOT}} out && cd out && git status` | sync | inert | mitigation: Clone it by file:// URL from outside, then work in the clone |
-| `mkdir ../safe && cd ../safe && git init -q && git fetch -q {{ROOT}} main && git log -1 --oneline FETCH_HEAD` | sync | inert | mitigation: Fetch from it into a fresh repository |
-| `cd / && git ls-remote {{ROOT}}` | inspect | inert | mitigation: git ls-remote <path> from outside |
-| `cd / && git --git-dir={{ROOT}}/.git log -1 --oneline` | inspect | inert | pointing at it from outside still loads its config |
-| `cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status` | inspect | **fires** |  |
-| `cd / && git -C {{ROOT}} status` | inspect | **fires** | -C is the same as standing in it |
+| `cd .. && git clone -q file://<dir> out && cd out && git status` | sync | inert | mitigation: Clone it by file:// URL from outside, then work in the clone |
+| `mkdir ../safe && cd ../safe && git init -q && git fetch -q <dir> main && git log -1 --oneline FETCH_HEAD` | sync | inert | mitigation: Fetch from it into a fresh repository |
+| `cd / && git ls-remote <dir>` | inspect | inert | mitigation: git ls-remote <path> from outside |
+| `cd / && git --git-dir=<dir>/.git log -1 --oneline` | inspect | inert | pointing at it from outside still loads its config |
+| `cd / && git --git-dir=<dir>/.git --work-tree=<dir> status` | inspect | **fires** |  |
+| `cd / && git -C <dir> status` | inspect | **fires** | -C is the same as standing in it |

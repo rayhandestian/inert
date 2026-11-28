@@ -38,7 +38,7 @@ Documented: <https://flake8.pycqa.org/en/latest/user/configuration.html#using-lo
 | `flake8 -` | check | **fires** | linting standard input, as editors do |
 | `flake8 --isolated --version` | inspect | inert | mitigation: --isolated |
 | `flake8 --isolated x.py` | check | inert | mitigation: --isolated |
-| `flake8 --config '{{HOME}}/empty.cfg' x.py` | check | inert | mitigation: --config <an empty file> |
+| `flake8 --config '$HOME/empty.cfg' x.py` | check | inert | mitigation: --config <an empty file> |
 
 ### <a id="local-plugins-setup-cfg"></a>the same section in setup.cfg
 
@@ -78,4 +78,4 @@ Documented: <https://flake8.pycqa.org/en/latest/user/configuration.html#configur
 |---|---|---|---|
 | `flake8 --version` | inspect | **fires** |  |
 | `flake8 x.py` | check | **fires** |  |
-| `cd {{ROOT}} && flake8 a/b/c/x.py` | check | **fires** | control: fires where the file lives |
+| `cd <dir> && flake8 a/b/c/x.py` | check | **fires** | control: fires where the file lives |

@@ -20,7 +20,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\n",
-     "secs": 0.46,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -33,7 +33,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "default environments:\npy -> [no description]\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -46,7 +46,7 @@
      "id": "list-short",
      "intent": "inspect",
      "output": "py\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -71,8 +71,8 @@
      "expect": "fires",
      "id": "run",
      "intent": "build",
-     "output": "py: commands[0]> <stage>/canary/hit tox-commands\n  py: OK (0.27=setup[0.26]+cmd[0.00] seconds)\n  congratulations :) (0.28 seconds)\n",
-     "secs": 0.72,
+     "output": "py: commands[0]> <stage>/canary/hit tox-commands\n  py: OK (0.57=setup[0.56]+cmd[0.00] seconds)\n  congratulations :) (0.59 seconds)\n",
+     "secs": 1.02,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -102,7 +102,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\ninline plugin: <stage>/w/p2/p1/cwd/toxfile.py\n",
-     "secs": 0.46,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -141,7 +141,7 @@
      "id": "list-short",
      "intent": "inspect",
      "output": "py\n",
-     "secs": 0.46,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -160,7 +160,7 @@
      "verdict": "fires"
     },
     {
-     "command": ": > {{HOME}}/tox.ini && tox -c {{HOME}}/tox.ini --version",
+     "command": ": > $HOME/tox.ini && tox -c $HOME/tox.ini --version",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -168,7 +168,7 @@
      "intent": "inspect",
      "output": "4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\n",
      "recipe": "-c <an empty tox.ini elsewhere>: toxfile.py is looked for next to the configuration file tox was given. tox also stops seeing the project; there is no switch that keeps tox.ini and skips toxfile.py.",
-     "secs": 0.41,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -197,7 +197,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd\n4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\ninline plugin: <stage>/w/p2/p1/cwd/toxfile.py\n",
-     "secs": 0.46,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -210,7 +210,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd\ndefault environments:\npy -> [no description]\n",
-     "secs": 0.46,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -241,7 +241,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\ninline plugin: <stage>/w/p2/p1/cwd/toxfile.py\n",
-     "secs": 0.46,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -283,13 +283,13 @@
      "id": "list",
      "intent": "inspect",
      "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd/a/b/c\ndefault environments:\npy -> [no description]\n",
-     "secs": 0.41,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
-     "command": "cd {{ROOT}} && tox list",
+     "command": "cd <dir> && tox list",
      "evidence": "hit argv0=<stage>/canary/hit args=toxfile.py\nparent: sh -c -- <stage>/canary/hit toxfile.py",
      "exit": 0,
      "expect": "fires",
@@ -297,7 +297,7 @@
      "intent": "inspect",
      "note": "control: fires where the file lives",
      "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd\ndefault environments:\npy -> [no description]\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

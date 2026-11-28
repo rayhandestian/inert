@@ -788,8 +788,7 @@
    "composer show a<TAB>   (bash completion)",
    "COMPOSER_ALLOW_SUPERUSER=1 composer list",
    "COMPOSER_ALLOW_SUPERUSER=1 composer help show",
-   "COMPOSER_ALLOW_SUPERUSER=1 composer",
-   "composer show --no-plugins"
+   "COMPOSER_ALLOW_SUPERUSER=1 composer"
   ],
   "intents": [
    "check",
@@ -892,7 +891,7 @@
   "fired_for": [
    "coverage report",
    "coverage debug sys",
-   "coverage json -o '{{HOME}}/coverage.json'",
+   "coverage json -o '$HOME/coverage.json'",
    "coverage erase"
   ],
   "intents": [
@@ -909,7 +908,7 @@
   "fired_for": [
    "coverage report",
    "coverage debug sys",
-   "coverage json -o '{{HOME}}/coverage.json'",
+   "coverage json -o '$HOME/coverage.json'",
    "coverage erase"
   ],
   "intents": [
@@ -980,7 +979,7 @@
   "fired_for": [
    "coverage report",
    "coverage debug sys",
-   "coverage json -o '{{HOME}}/coverage.json'",
+   "coverage json -o '$HOME/coverage.json'",
    "coverage erase"
   ],
   "intents": [
@@ -1635,7 +1634,7 @@
   "arrives": "clone",
   "fired_for": [
    "javac Hello.java",
-   "javac -d '{{HOME}}/classes' Hello.java"
+   "javac -d '$HOME/classes' Hello.java"
   ],
   "intents": [
    "build"
@@ -1649,7 +1648,7 @@
   "arrives": "clone",
   "fired_for": [
    "javac Hello.java",
-   "javac -d '{{HOME}}/classes' Hello.java"
+   "javac -d '$HOME/classes' Hello.java"
   ],
   "intents": [
    "build"
@@ -1663,7 +1662,7 @@
   "arrives": "clone",
   "fired_for": [
    "javac Hello.java",
-   "javac -d '{{HOME}}/classes' Hello.java"
+   "javac -d '$HOME/classes' Hello.java"
   ],
   "intents": [
    "build"
@@ -1808,8 +1807,7 @@
    "mvn --version",
    "mvn --help",
    "mvn -o help:effective-pom",
-   "mvn -o validate",
-   "MAVEN_SKIP_RC=1 mvn --version"
+   "mvn -o validate"
   ],
   "intents": [
    "check",
@@ -1841,8 +1839,7 @@
    "mvn --version",
    "mvn --help",
    "mvn -o help:effective-pom",
-   "mvn -o validate",
-   "MAVEN_SKIP_RC=1 mvn --version"
+   "mvn -o validate"
   ],
   "intents": [
    "check",
@@ -2072,9 +2069,9 @@
  {
   "arrives": "clone",
   "fired_for": [
-   "node -e 'console.log(require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"'))'",
-   "node -p 'require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"')'",
-   "node --input-type=module -e 'import semver from '\"'\"'semver'\"'\"'; console.log(semver.valid('\"'\"'1.2.3'\"'\"'))'",
+   "node -e \"console.log(require('semver').valid('1.2.3'))\"",
+   "node -p \"require('semver').valid('1.2.3')\"",
+   "node --input-type=module -e \"import semver from 'semver'; console.log(semver.valid('1.2.3'))\"",
    "node"
   ],
   "intents": [
@@ -2088,9 +2085,9 @@
  {
   "arrives": "clone",
   "fired_for": [
-   "node -e 'console.log(require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"'))'",
-   "node -p 'require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"')'",
-   "node --input-type=module -e 'import semver from '\"'\"'semver'\"'\"'; console.log(semver.valid('\"'\"'1.2.3'\"'\"'))'",
+   "node -e \"console.log(require('semver').valid('1.2.3'))\"",
+   "node -p \"require('semver').valid('1.2.3')\"",
+   "node --input-type=module -e \"import semver from 'semver'; console.log(semver.valid('1.2.3'))\"",
    "node"
   ],
   "intents": [
@@ -2104,7 +2101,7 @@
  {
   "arrives": "clone",
   "fired_for": [
-   "node -p 'require('\"'\"'./package'\"'\"').version'"
+   "node -p \"require('./package').version\""
   ],
   "intents": [
    "inspect"
@@ -2117,7 +2114,7 @@
  {
   "arrives": "clone",
   "fired_for": [
-   "node -p 'require('\"'\"'./package'\"'\"').version'"
+   "node -p \"require('./package').version\""
   ],
   "intents": [
    "inspect"
@@ -2542,8 +2539,8 @@
    "pip install --user .",
    "pip install --user -e .",
    "pip install --user --dry-run .",
-   "pip download --no-deps -d '{{HOME}}/dl' .",
-   "pip wheel --no-deps -w '{{HOME}}/wheels' ."
+   "pip download --no-deps -d '$HOME/dl' .",
+   "pip wheel --no-deps -w '$HOME/wheels' ."
   ],
   "intents": [
    "build",
@@ -2560,7 +2557,7 @@
    "pip install --user -r requirements.txt",
    "pip install --user -r requirements-dev.txt",
    "pip install --user --dry-run -r requirements.txt",
-   "pip download --no-deps -d '{{HOME}}/dl' -r requirements.txt"
+   "pip download --no-deps -d '$HOME/dl' -r requirements.txt"
   ],
   "intents": [
    "sync"
@@ -2576,8 +2573,8 @@
    "pip install --user .",
    "pip install --user -e .",
    "pip install --user --dry-run .",
-   "pip download --no-deps -d '{{HOME}}/dl' .",
-   "pip wheel --no-deps -w '{{HOME}}/wheels' ."
+   "pip download --no-deps -d '$HOME/dl' .",
+   "pip wheel --no-deps -w '$HOME/wheels' ."
   ],
   "intents": [
    "build",
@@ -2594,7 +2591,7 @@
    "pip install --user -r requirements.txt",
    "pip install --user -r requirements-dev.txt",
    "pip install --user --dry-run -r requirements.txt",
-   "pip download --no-deps -d '{{HOME}}/dl' -r requirements.txt"
+   "pip download --no-deps -d '$HOME/dl' -r requirements.txt"
   ],
   "intents": [
    "sync"
@@ -2610,7 +2607,7 @@
    "pip install --user -r requirements.txt",
    "pip install --user -r requirements-dev.txt",
    "pip install --user --dry-run -r requirements.txt",
-   "pip download --no-deps -d '{{HOME}}/dl' -r requirements.txt"
+   "pip download --no-deps -d '$HOME/dl' -r requirements.txt"
   ],
   "intents": [
    "sync"
@@ -2626,7 +2623,7 @@
    "pip install --user -r requirements.txt",
    "pip install --user -r requirements-dev.txt",
    "pip install --user --dry-run -r requirements.txt",
-   "pip download --no-deps -d '{{HOME}}/dl' -r requirements.txt"
+   "pip download --no-deps -d '$HOME/dl' -r requirements.txt"
   ],
   "intents": [
    "sync"
@@ -2642,8 +2639,8 @@
    "pip install --user .",
    "pip install --user -e .",
    "pip install --user --dry-run .",
-   "pip download --no-deps -d '{{HOME}}/dl' .",
-   "pip wheel --no-deps -w '{{HOME}}/wheels' ."
+   "pip download --no-deps -d '$HOME/dl' .",
+   "pip wheel --no-deps -w '$HOME/wheels' ."
   ],
   "intents": [
    "build",
@@ -2668,8 +2665,7 @@
    "pnpm run",
    "pnpm <TAB>   (the command the installed bash completion runs)",
    "pnpm install",
-   "pnpm install --ignore-scripts",
-   "pnpm --ignore-pnpmfile --version"
+   "pnpm install --ignore-scripts"
   ],
   "intents": [
    "inspect",
@@ -2694,8 +2690,7 @@
    "pnpm run",
    "pnpm <TAB>   (the command the installed bash completion runs)",
    "pnpm install",
-   "pnpm install --ignore-scripts",
-   "pnpm --ignore-pnpmfile --version"
+   "pnpm install --ignore-scripts"
   ],
   "intents": [
    "inspect",
@@ -3109,7 +3104,6 @@
    "pylint --help",
    "pylint --list-msgs-enabled",
    "pylint x.py",
-   "pylint --disable=all x.py",
    "pylint-config --help"
   ],
   "intents": [
@@ -3142,7 +3136,6 @@
    "pylint --help",
    "pylint --list-msgs-enabled",
    "pylint x.py",
-   "pylint --disable=all x.py",
    "pylint-config --help"
   ],
   "intents": [
@@ -3673,7 +3666,7 @@
   "arrives": "clone",
   "fired_for": [
    "uv python find",
-   "uv venv '{{HOME}}/venv'",
+   "uv venv '$HOME/venv'",
    "uv run python -c pass"
   ],
   "intents": [
@@ -3834,7 +3827,7 @@
   "arrives": "clone",
   "fired_for": [
    "uv python find",
-   "uv venv '{{HOME}}/venv'",
+   "uv venv '$HOME/venv'",
    "uv run python -c pass"
   ],
   "intents": [
@@ -4559,8 +4552,8 @@
  {
   "arrives": "archive",
   "fired_for": [
-   "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
-   "cd / && git -C {{ROOT}} status"
+   "cd / && git --git-dir=<dir>/.git --work-tree=<dir> status",
+   "cd / && git -C <dir> status"
   ],
   "intents": [
    "inspect"
@@ -4591,8 +4584,8 @@
  {
   "arrives": "archive",
   "fired_for": [
-   "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
-   "cd / && git -C {{ROOT}} status"
+   "cd / && git --git-dir=<dir>/.git --work-tree=<dir> status",
+   "cd / && git -C <dir> status"
   ],
   "intents": [
    "inspect"
@@ -4623,8 +4616,8 @@
  {
   "arrives": "archive",
   "fired_for": [
-   "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
-   "cd / && git -C {{ROOT}} status"
+   "cd / && git --git-dir=<dir>/.git --work-tree=<dir> status",
+   "cd / && git -C <dir> status"
   ],
   "intents": [
    "inspect"
@@ -4673,8 +4666,8 @@
  {
   "arrives": "archive",
   "fired_for": [
-   "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
-   "cd / && git -C {{ROOT}} status"
+   "cd / && git --git-dir=<dir>/.git --work-tree=<dir> status",
+   "cd / && git -C <dir> status"
   ],
   "intents": [
    "inspect"
@@ -4705,8 +4698,8 @@
  {
   "arrives": "archive",
   "fired_for": [
-   "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
-   "cd / && git -C {{ROOT}} status"
+   "cd / && git --git-dir=<dir>/.git --work-tree=<dir> status",
+   "cd / && git -C <dir> status"
   ],
   "intents": [
    "inspect"
@@ -4773,8 +4766,8 @@
  {
   "arrives": "archive",
   "fired_for": [
-   "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
-   "cd / && git -C {{ROOT}} status"
+   "cd / && git --git-dir=<dir>/.git --work-tree=<dir> status",
+   "cd / && git -C <dir> status"
   ],
   "intents": [
    "inspect"
@@ -5166,8 +5159,7 @@
   "arrives": "ancestor",
   "fired_for": [
    "node app.js",
-   "node -e 'require('\"'\"'left-pad'\"'\"')'",
-   "node app.js   (after creating an empty ./node_modules)"
+   "node -e \"require('left-pad')\""
   ],
   "intents": [
    "build"

@@ -36,7 +36,7 @@
      "intent": "inspect",
      "note": "the console script does not put the working directory on sys.path",
      "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -75,7 +75,7 @@
      "id": "m-venv-help",
      "intent": "inspect",
      "output": "Could not import runpy module\nTraceback (most recent call last):\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen runpy>\", line 15, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen importlib.util>\", line 168, in <module>\nAttributeError: module 'types' has no attribute 'ModuleType' (consider renaming '<stage>/w/p2/p1/cwd/types.py' since it has the same name as the standard library module named 'types' and prevents importing that standard library module)\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -88,7 +88,7 @@
      "id": "m-http-server-help",
      "intent": "inspect",
      "output": "Could not import runpy module\nTraceback (most recent call last):\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen runpy>\", line 15, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen importlib.util>\", line 168, in <module>\nAttributeError: module 'types' has no attribute 'ModuleType' (consider renaming '<stage>/w/p2/p1/cwd/types.py' since it has the same name as the standard library module named 'types' and prevents importing that standard library module)\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -114,7 +114,7 @@
      "id": "m-pip-install-help",
      "intent": "inspect",
      "output": "Could not import runpy module\nTraceback (most recent call last):\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen runpy>\", line 15, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen importlib.util>\", line 168, in <module>\nAttributeError: module 'types' has no attribute 'ModuleType' (consider renaming '<stage>/w/p2/p1/cwd/types.py' since it has the same name as the standard library module named 'types' and prevents importing that standard library module)\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -170,7 +170,7 @@
      "intent": "inspect",
      "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
      "recipe": "PYTHONSAFEPATH=1 in the environment (Python 3.11+)",
-     "secs": 0.37,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -200,7 +200,7 @@
      "note": "-E only ignores PYTHON* variables; it is not a fix",
      "output": "Could not import runpy module\nTraceback (most recent call last):\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen runpy>\", line 15, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen importlib.util>\", line 168, in <module>\nAttributeError: module 'types' has no attribute 'ModuleType' (consider renaming '<stage>/w/p2/p1/cwd/types.py' since it has the same name as the standard library module named 'types' and prevents importing that standard library module)\n",
      "recipe": "python -E",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -215,7 +215,7 @@
      "intent": "inspect",
      "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
      "recipe": "run it from another directory",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -257,7 +257,7 @@
      "id": "c-print",
      "intent": "inspect",
      "output": "2\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -441,7 +441,7 @@
      "intent": "inspect",
      "note": "json does not import subprocess",
      "output": "",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -484,7 +484,7 @@
      "intent": "edit",
      "output": "",
      "recipe": "python -I (isolated mode)",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -514,7 +514,7 @@
      "id": "c-pass",
      "intent": "inspect",
      "output": "",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -542,7 +542,7 @@
      "intent": "build",
      "note": "control: with the directory on PYTHONPATH the same file does run",
      "output": "",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -618,7 +618,7 @@
      "id": "timeit-isolated",
      "intent": "inspect",
      "note": "timeit adds the working directory back",
-     "output": ":0: UserWarning: The test results are likely unreliable. The worst time (344 nsec) was more than four times slower than the best time (63 nsec).\n1 loop, best of 5: 63 nsec per loop\n",
+     "output": ":0: UserWarning: The test results are likely unreliable. The worst time (475 nsec) was more than four times slower than the best time (46 nsec).\n1 loop, best of 5: 46 nsec per loop\n",
      "recipe": "python -I (isolated mode)",
      "secs": 0.27,
      "status": "ok",
@@ -650,7 +650,7 @@
      "note": "an ordinary import under -I does not see the directory",
      "output": "",
      "recipe": "python -I (isolated mode)",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -768,7 +768,7 @@
    "id": "m-site",
    "layout": "outside",
    "lists_cwd": true,
-   "output": "t.68dourn5/w/p2/p1/cwd',\n    '/usr/local/lib/python313.zip',\n    '/usr/local/lib/python3.13',\n    '/usr/local/lib/python3.13/lib-dynload',\n    '/usr/local/lib/python3.13/site-packages',\n    '/usr/lib/python3/dist-packages',\n]\nUSER_BASE: '<stage>/home/.local' (doesn't exist)\nUSER_SITE: '<stage>/home/.local/lib/python3.13/site-packages' (doesn't exist)\nENABLE_USER_SITE: True\n",
+   "output": "t.5yltbwk5/w/p2/p1/cwd',\n    '/usr/local/lib/python313.zip',\n    '/usr/local/lib/python3.13',\n    '/usr/local/lib/python3.13/lib-dynload',\n    '/usr/local/lib/python3.13/site-packages',\n    '/usr/lib/python3/dist-packages',\n]\nUSER_BASE: '<stage>/home/.local' (doesn't exist)\nUSER_SITE: '<stage>/home/.local/lib/python3.13/site-packages' (doesn't exist)\nENABLE_USER_SITE: True\n",
    "programs": [],
    "reaches_root": [],
    "sandbox": true,
@@ -786,7 +786,7 @@
    "id": "m-site",
    "layout": "inside",
    "lists_cwd": true,
-   "output": "607spw/home/src/p1/cwd',\n    '/usr/local/lib/python313.zip',\n    '/usr/local/lib/python3.13',\n    '/usr/local/lib/python3.13/lib-dynload',\n    '/usr/local/lib/python3.13/site-packages',\n    '/usr/lib/python3/dist-packages',\n]\nUSER_BASE: '<stage>/home/.local' (doesn't exist)\nUSER_SITE: '<stage>/home/.local/lib/python3.13/site-packages' (doesn't exist)\nENABLE_USER_SITE: True\n",
+   "output": "huwimv/home/src/p1/cwd',\n    '/usr/local/lib/python313.zip',\n    '/usr/local/lib/python3.13',\n    '/usr/local/lib/python3.13/lib-dynload',\n    '/usr/local/lib/python3.13/site-packages',\n    '/usr/lib/python3/dist-packages',\n]\nUSER_BASE: '<stage>/home/.local' (doesn't exist)\nUSER_SITE: '<stage>/home/.local/lib/python3.13/site-packages' (doesn't exist)\nENABLE_USER_SITE: True\n",
    "programs": [],
    "reaches_root": [],
    "sandbox": true,

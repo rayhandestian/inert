@@ -8,7 +8,7 @@ Generated from `labs/ruby.toml` by `python3 -m inert report`. Do not edit by han
 
 ## What it looks for in an empty directory
 
-Traced with `strace`: `ruby --version`, `ruby -e 'require '"'"'json'"'"''`, `irb --version`, `irb`, `gem list`, `gem env`, `/opt/rbenv/shims/ruby --version`.
+Traced with `strace`: `ruby --version`, `ruby -e "require 'json'"`, `irb --version`, `irb`, `gem list`, `gem env`, `/opt/rbenv/shims/ruby --version`.
 
 | name | also searched in | by |
 |---|---|---|
@@ -17,10 +17,10 @@ Traced with `strace`: `ruby --version`, `ruby -e 'require '"'"'json'"'"''`, `irb
 | `.irbrc` | parents up to the home directory | `irb` |
 | `.ruby-version` | every parent, up to `/` | `/opt/rbenv/shims/ruby --version` |
 | `_irbrc` | this directory only | `irb` |
-| `enumerator.so` | this directory only | `ruby --version`, `ruby -e 'require '"'"'json'"'"''`, `irb --version`, `irb` … |
-| `fiber.so` | this directory only | `ruby --version`, `ruby -e 'require '"'"'json'"'"''`, `irb --version`, `irb` … |
+| `enumerator.so` | this directory only | `ruby --version`, `ruby -e "require 'json'"`, `irb --version`, `irb` … |
+| `fiber.so` | this directory only | `ruby --version`, `ruby -e "require 'json'"`, `irb --version`, `irb` … |
 | `irbrc` | this directory only | `irb` |
-| `thread.rb` | this directory only | `ruby --version`, `ruby -e 'require '"'"'json'"'"''`, `irb --version`, `irb` … |
+| `thread.rb` | this directory only | `ruby --version`, `ruby -e "require 'json'"`, `irb --version`, `irb` … |
 
 ## Labs
 
@@ -35,10 +35,10 @@ Documented: <https://docs.ruby-lang.org/en/3.3/Kernel.html#method-i-require> · 
 | command | intent | verdict |  |
 |---|---|---|---|
 | `ruby --version` | inspect | inert |  |
-| `ruby -e 'require '"'"'json'"'"'; puts JSON.generate([1])'` | inspect | inert | your own one-liner, typed in a directory you do not trust |
+| `ruby -e "require 'json'; puts JSON.generate([1])"` | inspect | inert | your own one-liner, typed in a directory you do not trust |
 | `ruby script.rb` | build | inert | the script runs, but its require finds the real json, not the planted one; tool printed its refusal |
 | `ruby -c script.rb` | check | inert |  |
-| `ruby -I. -e 'require '"'"'json'"'"''` | build | **fires** | control: -I. asks for the directory to be on the load path |
+| `ruby -I. -e "require 'json'"` | build | **fires** | control: -I. asks for the directory to be on the load path |
 | `RUBYLIB=. ruby -e "require 'json'"` | inspect | **fires** | control: only if your environment already has RUBYLIB=. |
 
 ### <a id="irbrc"></a>an .irbrc in the working directory
@@ -93,7 +93,7 @@ Documented: <https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configu
 | command | intent | verdict |  |
 |---|---|---|---|
 | `irb` | inspect | inert | on a terminal; tool printed its refusal |
-| `cd {{ROOT}} && irb` | inspect | **fires** | on a terminal; control: the same file fires when irb is started beside it |
+| `cd <dir> && irb` | inspect | **fires** | on a terminal; control: the same file fires when irb is started beside it |
 
 ### <a id="rubygems-plugin"></a>a rubygems_plugin.rb in the working directory
 

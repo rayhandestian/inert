@@ -23,7 +23,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "mypy 2.4.1 (compiled: yes)\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -36,7 +36,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "passed (inverse: --no-\n                            explicit-package-bases)\n  --exclude PATTERN         Regular expression to match file names, directory\n                            names or paths which mypy should ignore while\n                            recursively discovering files to check, e.g.\n                            --exclude '/setup\\.py$'. May be specified more\n                            than once, eg. --exclude a --exclude b\n  --exclude-gitignore       Use .gitignore file(s) to exclude files from\n                            checking (in addition to any explicit --exclude if\n                            present) (inverse: --no-exclude-gitignore)\n  -m, --module MODULE       Type-check module; can repeat for more modules\n  -p, --package PACKAGE     Type-check package recursively; can be repeated\n  -c, --command PROGRAM_TEXT\n                            Type-check program passed in as string\n  files                     Type-check given files or directories\n\nEnvironment variables:\n  Define MYPYPATH for additional module search path entries.\n  Define MYPY_CACHE_DIR to override configuration cache_dir path.\n  Define MYPY_NUM_WORKERS to override configuration num_workers value.\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -49,7 +49,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -62,7 +62,7 @@
      "id": "check-dir",
      "intent": "check",
      "output": "Success: no issues found in 2 source files\n",
-     "secs": 1.17,
+     "secs": 1.07,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -76,7 +76,7 @@
      "intent": "check",
      "note": "no file of the project is named, the configuration is read all the same",
      "output": "Success: no issues found in 1 source file\n",
-     "secs": 0.72,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -90,7 +90,7 @@
      "intent": "check",
      "output": "/dev/null: No [mypy] section in config file\nSuccess: no issues found in 1 source file\n",
      "recipe": "--config-file /dev/null",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -104,7 +104,7 @@
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
      "recipe": "--config-file= (empty)",
-     "secs": 0.72,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -135,7 +135,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -166,7 +166,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "mypy 2.4.1 (compiled: yes)\n",
-     "secs": 0.41,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -224,7 +224,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -266,7 +266,7 @@
      "intent": "check",
      "output": "/dev/null: No [mypy] section in config file\nSuccess: no issues found in 1 source file\n",
      "recipe": "--config-file /dev/null",
-     "secs": 0.77,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -303,7 +303,7 @@
      "verdict": "fires"
     },
     {
-     "command": "cd {{ROOT}} && mypy a/b/c/x.py",
+     "command": "cd <dir> && mypy a/b/c/x.py",
      "evidence": "hit argv0=<stage>/canary/hit args=mypy-plugin\nparent: sh -c -- <stage>/canary/hit mypy-plugin",
      "exit": 0,
      "expect": "fires",

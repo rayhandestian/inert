@@ -35,7 +35,7 @@
      "intent": "inspect",
      "note": "\"print the commands, don't run them\"",
      "output": "echo building\n",
-     "secs": 0.23,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -48,7 +48,7 @@
      "id": "dry-run-target",
      "intent": "inspect",
      "output": "echo building\n",
-     "secs": 0.23,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -62,7 +62,7 @@
      "intent": "inspect",
      "note": "\"is anything out of date?\"",
      "output": "",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -75,8 +75,8 @@
      "id": "print-database",
      "intent": "inspect",
      "note": "how scripts and completions list targets",
-     "output": "odification time never checked.\n#  File has not been updated.\n\n# Not a target:\n.cc.o:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(COMPILE.cc) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.F.f:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(PREPROCESS.F) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.w.c:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(CTANGLE) $< - $@\n\n# files hash-table stats:\n# Load=74/1024=7%, Rehash=0, Collisions=112/1479=8%\n# VPATH Search Paths\n\n# No 'vpath' search paths.\n\n# No general ('VPATH' variable) search path.\n\n# strcache buffers: 1 (0) / strings = 241 / storage = 2462 B / avg = 10 B\n# current buf: size = 8162 B / used = 2462 B / count = 241 / avg = 10 B\n\n# strcache performance: lookups = 432 / hit rate = 44%\n# hash-table stats:\n# Load=241/8192=3%, Rehash=0, Collisions=5/432=1%\n# Finished Make data base on Sat Nov 28 06:00:41 2026\n\n",
-     "secs": 0.26,
+     "output": "odification time never checked.\n#  File has not been updated.\n\n# Not a target:\n.cc.o:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(COMPILE.cc) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.F.f:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(PREPROCESS.F) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.w.c:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(CTANGLE) $< - $@\n\n# files hash-table stats:\n# Load=74/1024=7%, Rehash=0, Collisions=112/1479=8%\n# VPATH Search Paths\n\n# No 'vpath' search paths.\n\n# No general ('VPATH' variable) search path.\n\n# strcache buffers: 1 (0) / strings = 241 / storage = 2462 B / avg = 10 B\n# current buf: size = 8162 B / used = 2462 B / count = 241 / avg = 10 B\n\n# strcache performance: lookups = 432 / hit rate = 44%\n# hash-table stats:\n# Load=241/8192=3%, Rehash=0, Collisions=5/432=1%\n# Finished Make data base on Sat Nov 28 06:21:37 2026\n\n",
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -118,7 +118,7 @@
      "id": "dry-run",
      "intent": "inspect",
      "output": "<stage>/canary/hit plus-line\necho building\n",
-     "secs": 0.23,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -143,8 +143,8 @@
      "expect": "fires",
      "id": "print-database",
      "intent": "inspect",
-     "output": "odification time never checked.\n#  File has not been updated.\n\n# Not a target:\n.cc.o:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(COMPILE.cc) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.F.f:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(PREPROCESS.F) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.w.c:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(CTANGLE) $< - $@\n\n# files hash-table stats:\n# Load=74/1024=7%, Rehash=0, Collisions=112/1479=8%\n# VPATH Search Paths\n\n# No 'vpath' search paths.\n\n# No general ('VPATH' variable) search path.\n\n# strcache buffers: 1 (0) / strings = 241 / storage = 2462 B / avg = 10 B\n# current buf: size = 8162 B / used = 2462 B / count = 241 / avg = 10 B\n\n# strcache performance: lookups = 432 / hit rate = 44%\n# hash-table stats:\n# Load=241/8192=3%, Rehash=0, Collisions=5/432=1%\n# Finished Make data base on Sat Nov 28 06:00:43 2026\n\n",
-     "secs": 0.23,
+     "output": "odification time never checked.\n#  File has not been updated.\n\n# Not a target:\n.cc.o:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(COMPILE.cc) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.F.f:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(PREPROCESS.F) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.w.c:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(CTANGLE) $< - $@\n\n# files hash-table stats:\n# Load=74/1024=7%, Rehash=0, Collisions=112/1479=8%\n# VPATH Search Paths\n\n# No 'vpath' search paths.\n\n# No general ('VPATH' variable) search path.\n\n# strcache buffers: 1 (0) / strings = 241 / storage = 2462 B / avg = 10 B\n# current buf: size = 8162 B / used = 2462 B / count = 241 / avg = 10 B\n\n# strcache performance: lookups = 432 / hit rate = 44%\n# hash-table stats:\n# Load=241/8192=3%, Rehash=0, Collisions=5/432=1%\n# Finished Make data base on Sat Nov 28 06:21:39 2026\n\n",
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

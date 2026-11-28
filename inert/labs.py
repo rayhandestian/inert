@@ -407,11 +407,15 @@ def _deliver(arrives: str, src: str, dest: str, env: dict, box=lambda cmd: cmd) 
     return None
 
 
-def _boxer(tool: dict, stage: Stage):
-    """Return (wrap, sandboxed): a function that puts a command in the sandbox, if there is one."""
+def _boxer(tool: dict, stage: Stage, real_home: bool = False):
+    """Return (wrap, sandboxed): a function that puts a command in the sandbox, if there is one.
+
+    With the real HOME (``inert audit``) the home directory stays writable, as
+    it is when you run these tools yourself; the rest of the system does not.
+    """
     if not sandbox.active():
         return (lambda cmd: cmd), False
-    writable = []
+    writable = [os.path.expanduser("~")] if real_home else []
     for w in tool.get("writable", []):
         path = stage.expand(w)
         os.makedirs(path, exist_ok=True)
@@ -448,7 +452,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
             if k in run:
                 rr[k] = run[k]
         if "recipe" in run:
-            rr["recipe"] = run["recipe"]
+            rr["recipe"] = display(run["recipe"])
         miss = _missing(tool, lab, run)
         if miss:
             rr.update(status="skipped", skip_reason="%s not found on PATH" % miss)
@@ -459,7 +463,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
         try:
             fixture = stage.cwd
             cwd = os.path.normpath(os.path.join(fixture, lab.get("cwd", ".")))
-            box, boxed = _boxer(tool, stage)
+            box, boxed = _boxer(tool, stage, real_home)
             result["sandbox"] = boxed
             in_place = lab["arrives"] == "ancestor"
             build = fixture if in_place else os.path.join(stage.root, "src")
@@ -554,7 +558,7 @@ def run_probe(doc: dict, probe: dict, layout: str = "outside", real_home: bool =
         cmd = _command(probe, stage, stage.cwd, stage.cwd)
         trace_file = os.path.join(stage.root, "canary", "trace.txt")
         stdin = probe.get("stdin")
-        box, boxed = _boxer(tool, stage)
+        box, boxed = _boxer(tool, stage, real_home)
         res["sandbox"] = boxed
         r = run_traced(cmd, stage.cwd, env, trace_file, timeout=probe.get("timeout", 120),
                        stdin=stdin.encode() if stdin else None, wrap=box)

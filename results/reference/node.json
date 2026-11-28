@@ -35,7 +35,7 @@
      "id": "eval-plain",
      "intent": "inspect",
      "output": "",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -54,7 +54,7 @@
      "verdict": "inert"
     },
     {
-     "command": "node -e 'console.log(require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"'))'",
+     "command": "node -e \"console.log(require('semver').valid('1.2.3'))\"",
      "evidence": "hit argv0=<stage>/canary/hit args=node_modules/semver\nparent: node -e console.log(require('semver').valid('1.2.3'))",
      "exit": 0,
      "expect": "fires",
@@ -68,20 +68,20 @@
      "verdict": "fires"
     },
     {
-     "command": "node -p 'require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"')'",
+     "command": "node -p \"require('semver').valid('1.2.3')\"",
      "evidence": "hit argv0=<stage>/canary/hit args=node_modules/semver\nparent: node -p require('semver').valid('1.2.3')",
      "exit": 0,
      "expect": "fires",
      "id": "print-require",
      "intent": "build",
      "output": "1.2.3\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
-     "command": "node --input-type=module -e 'import semver from '\"'\"'semver'\"'\"'; console.log(semver.valid('\"'\"'1.2.3'\"'\"'))'",
+     "command": "node --input-type=module -e \"import semver from 'semver'; console.log(semver.valid('1.2.3'))\"",
      "evidence": "hit argv0=<stage>/canary/hit args=node_modules/semver\nparent: node --input-type=module -e import semver from 'semver'; console.log(semver.valid('1.2.3'))",
      "exit": 0,
      "expect": "fires",
@@ -142,7 +142,7 @@
    ],
    "runs": [
     {
-     "command": "node -p 'require('\"'\"'./package.json'\"'\"').version'",
+     "command": "node -p \"require('./package.json').version\"",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -152,13 +152,13 @@
      "note": "the usual way to read a version in scripts and CI: only JSON is parsed",
      "output": "1.0.0\n",
      "recipe": "spell out the extension: require('./package.json')",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
-     "command": "node -p 'require('\"'\"'./package'\"'\"').version'",
+     "command": "node -p \"require('./package').version\"",
      "evidence": "hit argv0=<stage>/canary/hit args=package.js\nparent: node -p require('./package').version",
      "exit": 0,
      "expect": "fires",
@@ -209,13 +209,13 @@
      "intent": "build",
      "note": "app.js is the user's own file; the module it asks for is found three levels up",
      "output": "",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
-     "command": "node -e 'require('\"'\"'left-pad'\"'\"')'",
+     "command": "node -e \"require('left-pad')\"",
      "evidence": "hit argv0=<stage>/canary/hit args=ancestor node_modules/left-pad\nparent: node -e require('left-pad')",
      "exit": 0,
      "expect": "fires",
@@ -237,6 +237,7 @@
      "intent": "build",
      "note": "an empty local node_modules does not stop the upward search",
      "output": "",
+     "recipe": "an empty ./node_modules next to the script",
      "secs": 0.26,
      "status": "ok",
      "timed_out": false,
@@ -394,7 +395,7 @@
    "up": {}
   },
   {
-   "command": "node -e 'try { require('\"'\"'left-pad'\"'\"') } catch (e) {}'",
+   "command": "node -e \"try { require('left-pad') } catch (e) {}\"",
    "cwd": {
     "node_modules": {
      "calls": [
@@ -458,7 +459,7 @@
    }
   },
   {
-   "command": "node -e 'try { require('\"'\"'left-pad'\"'\"') } catch (e) {}'",
+   "command": "node -e \"try { require('left-pad') } catch (e) {}\"",
    "cwd": {
     "node_modules": {
      "calls": [
@@ -515,7 +516,7 @@
    }
   },
   {
-   "command": "node --input-type=module -e 'try { await import('\"'\"'left-pad'\"'\"') } catch (e) {}'",
+   "command": "node --input-type=module -e \"try { await import('left-pad') } catch (e) {}\"",
    "cwd": {
     "[eval1]/node_modules": {
      "calls": [
@@ -600,7 +601,7 @@
    }
   },
   {
-   "command": "node --input-type=module -e 'try { await import('\"'\"'left-pad'\"'\"') } catch (e) {}'",
+   "command": "node --input-type=module -e \"try { await import('left-pad') } catch (e) {}\"",
    "cwd": {
     "[eval1]/node_modules": {
      "calls": [

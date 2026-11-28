@@ -48,7 +48,7 @@
      "id": "tree",
      "intent": "inspect",
      "output": "demo v0.1.0 (<stage>/w/p2/p1/cwd)\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -61,7 +61,7 @@
      "id": "package-list",
      "intent": "inspect",
      "output": "warning: manifest has no description, license, license-file, documentation, homepage or repository\n  |\n  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info\n.cargo_vcs_info.json\nCargo.lock\nCargo.toml\nCargo.toml.orig\nbuild.rs\nsrc/main.rs\n",
-     "secs": 0.32,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -74,8 +74,8 @@
      "id": "check",
      "intent": "check",
      "note": "also what rust-analyzer runs on save, and by default when a project is opened",
-     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.15s\n",
-     "secs": 0.41,
+     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s\n",
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -87,8 +87,8 @@
      "expect": "fires",
      "id": "build",
      "intent": "build",
-     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.19s\n",
-     "secs": 0.46,
+     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s\n",
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -119,7 +119,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "cargo 1.97.0 (c980f4866 2026-06-30)\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -158,7 +158,7 @@
      "id": "tree",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -185,7 +185,7 @@
      "intent": "check",
      "output": "    Checking demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\n",
      "recipe": "RUSTC_WRAPPER= (empty) in the environment outranks the config file",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -242,7 +242,7 @@
      "id": "tree",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.26,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -333,7 +333,7 @@
      "matched": true,
      "note": "rustup refuses a relative path",
      "output": "error: invalid path toolchain 'tc'\n",
-     "secs": 0.23,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -449,7 +449,7 @@
      "intent": "inspect",
      "matched": true,
      "note": "inert as far as the canary goes; the output shows the install attempt",
-     "output": "info: syncing channel updates for '1.60.0-x86_64-unknown-linux-gnu'\nerror: could not create temp file /root/.rustup/tmp/9kpo79caok4tddvx_file: Read-only file system (os error 30)\n",
+     "output": "info: syncing channel updates for '1.60.0-x86_64-unknown-linux-gnu'\nerror: could not create temp file /root/.rustup/tmp/3cyntgvdegnynmza_file: Read-only file system (os error 30)\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,

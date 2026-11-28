@@ -32,8 +32,8 @@ Documented: <https://pip.pypa.io/en/stable/reference/build-system/> · <https://
 | `pip install --user .` | sync | **fires** |  |
 | `pip install --user -e .` | sync | **fires** |  |
 | `pip install --user --dry-run .` | sync | **fires** | nothing is installed, but pip has to ask the project for its metadata |
-| `pip download --no-deps -d '{{HOME}}/dl' .` | sync | **fires** |  |
-| `pip wheel --no-deps -w '{{HOME}}/wheels' .` | build | **fires** |  |
+| `pip download --no-deps -d '$HOME/dl' .` | sync | **fires** |  |
+| `pip wheel --no-deps -w '$HOME/wheels' .` | build | **fires** |  |
 | `pip install --user --only-binary :all: .` | sync | **fires** | mitigation: --only-binary :all:; applies to packages from an index, not to a directory you name |
 
 ### <a id="in-tree-backend"></a>pyproject.toml whose build backend is a module in the tree (backend-path)
@@ -54,8 +54,8 @@ Documented: <https://pip.pypa.io/en/stable/reference/build-system/> · <https://
 | `pip install --user .` | sync | **fires** |  |
 | `pip install --user -e .` | sync | **fires** |  |
 | `pip install --user --dry-run .` | sync | **fires** | nothing is installed, but pip has to ask the project for its metadata |
-| `pip download --no-deps -d '{{HOME}}/dl' .` | sync | **fires** |  |
-| `pip wheel --no-deps -w '{{HOME}}/wheels' .` | build | **fires** |  |
+| `pip download --no-deps -d '$HOME/dl' .` | sync | **fires** |  |
+| `pip wheel --no-deps -w '$HOME/wheels' .` | build | **fires** |  |
 | `pip install --user --only-binary :all: .` | sync | **fires** | mitigation: --only-binary :all: |
 | `pip install --user --no-build-isolation .` | sync | **fires** | mitigation: --no-build-isolation; not a mitigation: the backend runs in your own environment instead of a temporary one |
 
@@ -72,7 +72,7 @@ Documented: <https://pip.pypa.io/en/stable/reference/requirements-file-format/> 
 | `pip install --user -r requirements.txt` | sync | **fires** |  |
 | `pip install --user -r requirements-dev.txt` | sync | **fires** |  |
 | `pip install --user --dry-run -r requirements.txt` | sync | **fires** | nothing is installed, but pip has to ask the project for its metadata |
-| `pip download --no-deps -d '{{HOME}}/dl' -r requirements.txt` | sync | **fires** |  |
+| `pip download --no-deps -d '$HOME/dl' -r requirements.txt` | sync | **fires** |  |
 | `pip install --user --only-binary :all: -r requirements.txt` | sync | **fires** | mitigation: --only-binary :all: |
 | `pip install --user --require-hashes -r requirements.txt` | sync | inert | mitigation: --require-hashes: hash-checking mode refuses requirements that are directories; tool printed its refusal |
 | `pip install --user --require-hashes -r requirements-dev.txt` | sync | inert | mitigation: --require-hashes; tool printed its refusal |

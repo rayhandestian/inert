@@ -208,7 +208,7 @@
    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-host-list",
    "https://docs.ansible.com/ansible/latest/inventory_guide/intro_dynamic_inventory.html"
   ],
-  "exact": ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-inventory --list",
+  "exact": ": > $HOME/empty.cfg && ANSIBLE_CONFIG=$HOME/empty.cfg ansible-inventory --list",
   "expect": "inert",
   "intent": "inspect",
   "lab": "cfg-inventory-script",
@@ -230,7 +230,7 @@
    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-host-list",
    "https://docs.ansible.com/ansible/latest/inventory_guide/intro_dynamic_inventory.html"
   ],
-  "exact": ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-playbook --syntax-check site.yml",
+  "exact": ": > $HOME/empty.cfg && ANSIBLE_CONFIG=$HOME/empty.cfg ansible-playbook --syntax-check site.yml",
   "expect": "inert",
   "intent": "check",
   "lab": "cfg-inventory-script",
@@ -252,7 +252,7 @@
    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-host-list",
    "https://docs.ansible.com/ansible/latest/inventory_guide/intro_dynamic_inventory.html"
   ],
-  "exact": ": > {{HOME}}/empty && ANSIBLE_CONFIG={{HOME}}/empty ansible-inventory --list",
+  "exact": ": > $HOME/empty && ANSIBLE_CONFIG=$HOME/empty ansible-inventory --list",
   "expect": "inert",
   "intent": "inspect",
   "lab": "cfg-inventory-script",
@@ -410,7 +410,7 @@
    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-vault-password-file",
    "https://docs.ansible.com/ansible/latest/vault_guide/vault_managing_passwords.html#storing-passwords-in-third-party-tools-with-vault-password-client-scripts"
   ],
-  "exact": ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-inventory --list",
+  "exact": ": > $HOME/empty.cfg && ANSIBLE_CONFIG=$HOME/empty.cfg ansible-inventory --list",
   "expect": "inert",
   "intent": "inspect",
   "lab": "cfg-vault-password-file",
@@ -592,7 +592,7 @@
    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-callback-plugin-path",
    "https://docs.ansible.com/ansible/latest/plugins/vars.html"
   ],
-  "exact": ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-config dump --only-changed",
+  "exact": ": > $HOME/empty.cfg && ANSIBLE_CONFIG=$HOME/empty.cfg ansible-config dump --only-changed",
   "expect": "inert",
   "intent": "inspect",
   "lab": "cfg-plugin-paths",
@@ -614,7 +614,7 @@
    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-callback-plugin-path",
    "https://docs.ansible.com/ansible/latest/plugins/vars.html"
   ],
-  "exact": ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-inventory --list",
+  "exact": ": > $HOME/empty.cfg && ANSIBLE_CONFIG=$HOME/empty.cfg ansible-inventory --list",
   "expect": "inert",
   "intent": "inspect",
   "lab": "cfg-plugin-paths",
@@ -826,7 +826,7 @@
    "https://docs.ansible.com/ansible/latest/dev_guide/developing_locally.html",
    "https://docs.ansible.com/ansible/latest/plugins/vars.html"
   ],
-  "exact": ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-playbook --syntax-check site.yml",
+  "exact": ": > $HOME/empty.cfg && ANSIBLE_CONFIG=$HOME/empty.cfg ansible-playbook --syntax-check site.yml",
   "expect": "fires",
   "intent": "check",
   "lab": "playbook-adjacent-plugins",
@@ -861,7 +861,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "cd {{ROOT}} && ansible-inventory --list",
+  "command": "cd <dir> && ansible-inventory --list",
   "docs": [
    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#the-configuration-file"
   ],
@@ -2262,7 +2262,7 @@
   "docs": [
    "https://guides.rubygems.org/command-reference/bundle-config/"
   ],
-  "exact": "touch {{HOME}}/Gemfile && BUNDLE_GEMFILE={{HOME}}/Gemfile bundle list",
+  "exact": "touch $HOME/Gemfile && BUNDLE_GEMFILE=$HOME/Gemfile bundle list",
   "expect": "inert",
   "intent": "inspect",
   "lab": "gemfile-parent",
@@ -2354,7 +2354,7 @@
   "docs": [
    "https://guides.rubygems.org/command-reference/bundle-config/"
   ],
-  "exact": "touch {{HOME}}/Gemfile && BUNDLE_GEMFILE={{HOME}}/Gemfile bundle list",
+  "exact": "touch $HOME/Gemfile && BUNDLE_GEMFILE=$HOME/Gemfile bundle list",
   "expect": "inert",
   "intent": "inspect",
   "lab": "bundle-config-gemfile",
@@ -3530,6 +3530,7 @@
   "intent": "inspect",
   "lab": "scripts-every-command",
   "note": "--no-plugins is about plugins; scripts still run",
+  "recipe": "--no-plugins",
   "run": "show-no-plugins",
   "status": "ok",
   "title": "composer.json scripts named init, command and pre-command-run",
@@ -4081,7 +4082,7 @@
    "https://getcomposer.org/doc/06-config.md#use-parent-dir",
    "https://getcomposer.org/doc/articles/scripts.md#plugin-events"
   ],
-  "exact": "(cd {{HOME}} && composer config --global use-parent-dir false) && composer show",
+  "exact": "(cd $HOME && composer config --global use-parent-dir false) && composer show",
   "expect": "inert",
   "intent": "inspect",
   "lab": "parent-composer-json",
@@ -4236,7 +4237,7 @@
  },
  {
   "arrives": "clone",
-  "command": "coverage json -o '{{HOME}}/coverage.json'",
+  "command": "coverage json -o '$HOME/coverage.json'",
   "docs": [
    "https://coverage.readthedocs.io/en/latest/config.html#run-plugins",
    "https://coverage.readthedocs.io/en/latest/plugins.html"
@@ -4295,7 +4296,7 @@
  },
  {
   "arrives": "clone",
-  "command": "coverage report '--rcfile={{HOME}}/empty.coveragerc'",
+  "command": "coverage report '--rcfile=$HOME/empty.coveragerc'",
   "docs": [
    "https://coverage.readthedocs.io/en/latest/config.html#run-plugins",
    "https://coverage.readthedocs.io/en/latest/plugins.html"
@@ -4407,7 +4408,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "cd {{ROOT}} && coverage report",
+  "command": "cd <dir> && coverage report",
   "docs": [
    "https://coverage.readthedocs.io/en/latest/config.html#configuration-reference"
   ],
@@ -5127,7 +5128,7 @@
  },
  {
   "arrives": "clone",
-  "command": "flake8 --config '{{HOME}}/empty.cfg' x.py",
+  "command": "flake8 --config '$HOME/empty.cfg' x.py",
   "docs": [
    "https://flake8.pycqa.org/en/latest/user/configuration.html#using-local-plugins"
   ],
@@ -5254,7 +5255,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "cd {{ROOT}} && flake8 a/b/c/x.py",
+  "command": "cd <dir> && flake8 a/b/c/x.py",
   "docs": [
    "https://flake8.pycqa.org/en/latest/user/configuration.html#configuration-locations"
   ],
@@ -7145,7 +7146,7 @@
  },
  {
   "arrives": "archive",
-  "command": "cd .. && git clone -q file://{{ROOT}} out && cd out && git status",
+  "command": "cd .. && git clone -q file://<dir> out && cd out && git status",
   "docs": [
    "https://git-scm.com/docs/git-config#Documentation/git-config.txt-uploadpackpackObjectsHook"
   ],
@@ -7164,7 +7165,7 @@
  },
  {
   "arrives": "archive",
-  "command": "mkdir ../safe && cd ../safe && git init -q && git fetch -q {{ROOT}} main && git log -1 --oneline FETCH_HEAD",
+  "command": "mkdir ../safe && cd ../safe && git init -q && git fetch -q <dir> main && git log -1 --oneline FETCH_HEAD",
   "docs": [
    "https://git-scm.com/docs/git-config#Documentation/git-config.txt-uploadpackpackObjectsHook"
   ],
@@ -7183,7 +7184,7 @@
  },
  {
   "arrives": "archive",
-  "command": "cd / && git ls-remote {{ROOT}}",
+  "command": "cd / && git ls-remote <dir>",
   "docs": [
    "https://git-scm.com/docs/git-config#Documentation/git-config.txt-uploadpackpackObjectsHook"
   ],
@@ -7202,7 +7203,7 @@
  },
  {
   "arrives": "archive",
-  "command": "cd / && git --git-dir={{ROOT}}/.git log -1 --oneline",
+  "command": "cd / && git --git-dir=<dir>/.git log -1 --oneline",
   "docs": [
    "https://git-scm.com/docs/git-config#Documentation/git-config.txt-uploadpackpackObjectsHook"
   ],
@@ -7221,7 +7222,7 @@
  },
  {
   "arrives": "archive",
-  "command": "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
+  "command": "cd / && git --git-dir=<dir>/.git --work-tree=<dir> status",
   "docs": [
    "https://git-scm.com/docs/git-config#Documentation/git-config.txt-uploadpackpackObjectsHook"
   ],
@@ -7239,7 +7240,7 @@
  },
  {
   "arrives": "archive",
-  "command": "cd / && git -C {{ROOT}} status",
+  "command": "cd / && git -C <dir> status",
   "docs": [
    "https://git-scm.com/docs/git-config#Documentation/git-config.txt-uploadpackpackObjectsHook"
   ],
@@ -7374,7 +7375,7 @@
  },
  {
   "arrives": "clone",
-  "command": "go test -run '^$' -count=1 -c -o '{{HOME}}/demo.test' ./...",
+  "command": "go test -run '^$' -count=1 -c -o '$HOME/demo.test' ./...",
   "docs": [
    "https://pkg.go.dev/cmd/go#hdr-Generate_Go_files_by_processing_source",
    "https://pkg.go.dev/cmd/go#hdr-Compile_packages_and_dependencies"
@@ -7930,7 +7931,7 @@
    "https://docs.gradle.org/current/userguide/build_environment.html#gradle_properties_reference",
    "https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_configuration_properties"
   ],
-  "exact": "mkdir -p {{HOME}}/.gradle && echo \"org.gradle.java.home=$JAVA_HOME\" > {{HOME}}/.gradle/gradle.properties && gradle help",
+  "exact": "mkdir -p $HOME/.gradle && echo \"org.gradle.java.home=$JAVA_HOME\" > $HOME/.gradle/gradle.properties && gradle help",
   "expect": "inert",
   "intent": "inspect",
   "lab": "java-home",
@@ -8095,7 +8096,7 @@
    "https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_configuration_properties",
    "https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html"
   ],
-  "exact": "mkdir -p {{HOME}}/.gradle && echo 'org.gradle.jvmargs=-Xmx512m' > {{HOME}}/.gradle/gradle.properties && gradle help",
+  "exact": "mkdir -p $HOME/.gradle && echo 'org.gradle.jvmargs=-Xmx512m' > $HOME/.gradle/gradle.properties && gradle help",
   "expect": "inert",
   "intent": "inspect",
   "lab": "jvmargs-parent",
@@ -8683,7 +8684,7 @@
  },
  {
   "arrives": "clone",
-  "command": "javac -d '{{HOME}}/classes' Hello.java",
+  "command": "javac -d '$HOME/classes' Hello.java",
   "docs": [
    "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html#annotation-processing",
    "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html#option-proc",
@@ -8752,7 +8753,7 @@
    "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html#option-proc",
    "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html#option-class-path"
   ],
-  "exact": "mkdir -p {{HOME}}/empty && javac --processor-path {{HOME}}/empty Hello.java",
+  "exact": "mkdir -p $HOME/empty && javac --processor-path $HOME/empty Hello.java",
   "expect": "inert",
   "intent": "build",
   "lab": "annotation-processor",
@@ -9870,6 +9871,7 @@
   "intent": "inspect",
   "lab": "jvm-config",
   "note": "MAVEN_SKIP_RC is about mavenrc files; .mvn/jvm.config is still read",
+  "recipe": "MAVEN_SKIP_RC=1",
   "run": "version-skip-rc",
   "status": "ok",
   "title": ".mvn/jvm.config with a -javaagent option pointing at a jar in the tree",
@@ -9886,7 +9888,7 @@
    "https://maven.apache.org/configure.html",
    "https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html"
   ],
-  "exact": "printf '<project><modelVersion>4.0.0</modelVersion><groupId>me</groupId><artifactId>mine</artifactId><version>1</version><packaging>pom</packaging></project>' > {{HOME}}/pom.xml && mvn -f {{HOME}}/pom.xml --version",
+  "exact": "printf '<project><modelVersion>4.0.0</modelVersion><groupId>me</groupId><artifactId>mine</artifactId><version>1</version><packaging>pom</packaging></project>' > $HOME/pom.xml && mvn -f $HOME/pom.xml --version",
   "expect": "inert",
   "intent": "inspect",
   "lab": "jvm-config",
@@ -10147,7 +10149,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "cd {{ROOT}} && mkdocs build -q",
+  "command": "cd <dir> && mkdocs build -q",
   "docs": [
    "https://www.mkdocs.org/user-guide/cli/"
   ],
@@ -10472,7 +10474,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "cd {{ROOT}} && mypy a/b/c/x.py",
+  "command": "cd <dir> && mypy a/b/c/x.py",
   "docs": [
    "https://mypy.readthedocs.io/en/stable/config_file.html#the-mypy-configuration-file"
   ],
@@ -10548,7 +10550,7 @@
  },
  {
   "arrives": "clone",
-  "command": "node -e 'console.log(require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"'))'",
+  "command": "node -e \"console.log(require('semver').valid('1.2.3'))\"",
   "docs": [
    "https://nodejs.org/api/modules.html#loading-from-node_modules-folders",
    "https://nodejs.org/api/cli.html"
@@ -10568,7 +10570,7 @@
  },
  {
   "arrives": "clone",
-  "command": "node -p 'require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"')'",
+  "command": "node -p \"require('semver').valid('1.2.3')\"",
   "docs": [
    "https://nodejs.org/api/modules.html#loading-from-node_modules-folders",
    "https://nodejs.org/api/cli.html"
@@ -10587,7 +10589,7 @@
  },
  {
   "arrives": "clone",
-  "command": "node --input-type=module -e 'import semver from '\"'\"'semver'\"'\"'; console.log(semver.valid('\"'\"'1.2.3'\"'\"'))'",
+  "command": "node --input-type=module -e \"import semver from 'semver'; console.log(semver.valid('1.2.3'))\"",
   "docs": [
    "https://nodejs.org/api/modules.html#loading-from-node_modules-folders",
    "https://nodejs.org/api/cli.html"
@@ -10648,7 +10650,7 @@
  },
  {
   "arrives": "clone",
-  "command": "node -p 'require('\"'\"'./package.json'\"'\"').version'",
+  "command": "node -p \"require('./package.json').version\"",
   "docs": [
    "https://nodejs.org/api/modules.html#all-together",
    "https://nodejs.org/api/modules.html#file-modules"
@@ -10670,7 +10672,7 @@
  },
  {
   "arrives": "clone",
-  "command": "node -p 'require('\"'\"'./package'\"'\"').version'",
+  "command": "node -p \"require('./package').version\"",
   "docs": [
    "https://nodejs.org/api/modules.html#all-together",
    "https://nodejs.org/api/modules.html#file-modules"
@@ -10727,7 +10729,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "node -e 'require('\"'\"'left-pad'\"'\"')'",
+  "command": "node -e \"require('left-pad')\"",
   "docs": [
    "https://nodejs.org/api/modules.html#loading-from-node_modules-folders"
   ],
@@ -10754,6 +10756,7 @@
   "intent": "build",
   "lab": "ancestor-node-modules",
   "note": "an empty local node_modules does not stop the upward search",
+  "recipe": "an empty ./node_modules next to the script",
   "run": "run-own-script-empty-local",
   "status": "ok",
   "title": "a node_modules/ directory in a parent of the script",
@@ -10911,7 +10914,7 @@
  },
  {
   "arrives": "clone",
-  "command": ": > {{HOME}}/noxfile.py && nox -f {{HOME}}/noxfile.py --list",
+  "command": ": > $HOME/noxfile.py && nox -f $HOME/noxfile.py --list",
   "docs": [
    "https://nox.thea.codes/en/stable/usage.html#listing-available-sessions",
    "https://nox.thea.codes/en/stable/config.html",
@@ -10951,7 +10954,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "cd {{ROOT}} && nox --list",
+  "command": "cd <dir> && nox --list",
   "docs": [
    "https://nox.thea.codes/en/stable/usage.html#specifying-a-different-configuration-file"
   ],
@@ -13692,7 +13695,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pip download --no-deps -d '{{HOME}}/dl' .",
+  "command": "pip download --no-deps -d '$HOME/dl' .",
   "docs": [
    "https://pip.pypa.io/en/stable/reference/build-system/",
    "https://pip.pypa.io/en/stable/cli/pip_install/"
@@ -13711,7 +13714,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pip wheel --no-deps -w '{{HOME}}/wheels' .",
+  "command": "pip wheel --no-deps -w '$HOME/wheels' .",
   "docs": [
    "https://pip.pypa.io/en/stable/reference/build-system/",
    "https://pip.pypa.io/en/stable/cli/pip_install/"
@@ -13904,7 +13907,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pip download --no-deps -d '{{HOME}}/dl' .",
+  "command": "pip download --no-deps -d '$HOME/dl' .",
   "docs": [
    "https://pip.pypa.io/en/stable/reference/build-system/",
    "https://peps.python.org/pep-0517/#in-tree-build-backends"
@@ -13923,7 +13926,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pip wheel --no-deps -w '{{HOME}}/wheels' .",
+  "command": "pip wheel --no-deps -w '$HOME/wheels' .",
   "docs": [
    "https://pip.pypa.io/en/stable/reference/build-system/",
    "https://peps.python.org/pep-0517/#in-tree-build-backends"
@@ -14041,7 +14044,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pip download --no-deps -d '{{HOME}}/dl' -r requirements.txt",
+  "command": "pip download --no-deps -d '$HOME/dl' -r requirements.txt",
   "docs": [
    "https://pip.pypa.io/en/stable/reference/requirements-file-format/",
    "https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
@@ -14397,6 +14400,7 @@
   "intent": "inspect",
   "lab": "pnpmfile",
   "note": "the install flag is accepted here and has no effect",
+  "recipe": "--ignore-pnpmfile on a command other than install",
   "run": "version-flag",
   "status": "ok",
   "title": "a .pnpmfile.cjs in the project root",
@@ -16383,6 +16387,7 @@
   "intent": "check",
   "lab": "init-hook",
   "note": "switching every check off does not stop the hook",
+  "recipe": "--disable=all",
   "run": "lint-disable-all",
   "status": "ok",
   "title": ".pylintrc with an init-hook",
@@ -16432,7 +16437,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pylint --rcfile '{{HOME}}/empty.pylintrc' --help",
+  "command": "pylint --rcfile '$HOME/empty.pylintrc' --help",
   "docs": [
    "https://pylint.readthedocs.io/en/stable/user_guide/configuration/all-options.html#init-hook",
    "https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"
@@ -16452,7 +16457,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pylint --rcfile '{{HOME}}/empty.pylintrc' x.py",
+  "command": "pylint --rcfile '$HOME/empty.pylintrc' x.py",
   "docs": [
    "https://pylint.readthedocs.io/en/stable/user_guide/configuration/all-options.html#init-hook",
    "https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"
@@ -16606,7 +16611,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "cd {{ROOT}} && pylint a/b/c/x.py",
+  "command": "cd <dir> && pylint a/b/c/x.py",
   "docs": [
    "https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"
   ],
@@ -16697,7 +16702,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "pylint --rcfile '{{HOME}}/empty.pylintrc' x.py",
+  "command": "pylint --rcfile '$HOME/empty.pylintrc' x.py",
   "docs": [
    "https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"
   ],
@@ -17451,7 +17456,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "cd {{ROOT}} && pytest --collect-only -q",
+  "command": "cd <dir> && pytest --collect-only -q",
   "docs": [
    "https://docs.pytest.org/en/stable/reference/customize.html#finding-the-rootdir"
   ],
@@ -18592,7 +18597,7 @@
  },
  {
   "arrives": "clone",
-  "command": "ruby -e 'require '\"'\"'json'\"'\"'; puts JSON.generate([1])'",
+  "command": "ruby -e \"require 'json'; puts JSON.generate([1])\"",
   "docs": [
    "https://docs.ruby-lang.org/en/3.3/Kernel.html#method-i-require",
    "https://docs.ruby-lang.org/en/3.3/ruby/options_md.html"
@@ -18652,7 +18657,7 @@
  },
  {
   "arrives": "clone",
-  "command": "ruby -I. -e 'require '\"'\"'json'\"'\"''",
+  "command": "ruby -I. -e \"require 'json'\"",
   "docs": [
    "https://docs.ruby-lang.org/en/3.3/Kernel.html#method-i-require",
    "https://docs.ruby-lang.org/en/3.3/ruby/options_md.html"
@@ -18677,7 +18682,7 @@
    "https://docs.ruby-lang.org/en/3.3/Kernel.html#method-i-require",
    "https://docs.ruby-lang.org/en/3.3/ruby/options_md.html"
   ],
-  "exact": "ruby -e 'require '\"'\"'json'\"'\"''",
+  "exact": "ruby -e \"require 'json'\"",
   "expect": "fires",
   "intent": "inspect",
   "lab": "require-shadow",
@@ -18873,7 +18878,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "cd {{ROOT}} && irb",
+  "command": "cd <dir> && irb",
   "docs": [
    "https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"
   ],
@@ -19207,7 +19212,7 @@
  },
  {
   "arrives": "clone",
-  "command": ": > {{HOME}}/tox.ini && tox -c {{HOME}}/tox.ini --version",
+  "command": ": > $HOME/tox.ini && tox -c $HOME/tox.ini --version",
   "docs": [
    "https://tox.wiki/en/latest/plugin/getting_started.html"
   ],
@@ -19318,7 +19323,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "cd {{ROOT}} && tox list",
+  "command": "cd <dir> && tox list",
   "docs": [
    "https://tox.wiki/en/latest/plugin/getting_started.html"
   ],
@@ -19530,7 +19535,7 @@
    "https://www.typescriptlang.org/tsconfig/#extends",
    "https://github.com/microsoft/TypeScript/wiki/Writing-a-Language-Service-Plugin"
   ],
-  "exact": "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --logVerbosity verbose --logFile \"$HOME/tsserver.log\" > \"$HOME/tsserver.out\"; grep -E \"Enabling plugin|Couldn't find\" \"$HOME/tsserver.log\"",
+  "exact": "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"<cwd>/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"<cwd>/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --logVerbosity verbose --logFile \"$HOME/tsserver.log\" > \"$HOME/tsserver.out\"; grep -E \"Enabling plugin|Couldn't find\" \"$HOME/tsserver.log\"",
   "expect": "inert",
   "intent": "check",
   "lab": "tsconfig-plugins",
@@ -19553,7 +19558,7 @@
    "https://www.typescriptlang.org/tsconfig/#extends",
    "https://github.com/microsoft/TypeScript/wiki/Writing-a-Language-Service-Plugin"
   ],
-  "exact": "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --allowLocalPluginLoads",
+  "exact": "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"<cwd>/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"<cwd>/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --allowLocalPluginLoads",
   "expect": "fires",
   "intent": "check",
   "lab": "tsconfig-plugins",
@@ -20240,7 +20245,7 @@
  },
  {
   "arrives": "clone",
-  "command": "uv venv '{{HOME}}/venv'",
+  "command": "uv venv '$HOME/venv'",
   "docs": [
    "https://docs.astral.sh/uv/concepts/python-versions/#requesting-a-version",
    "https://docs.astral.sh/uv/concepts/python-versions/#python-version-files"

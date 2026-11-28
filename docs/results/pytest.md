@@ -22,14 +22,14 @@ Traced with `strace`: `pytest --version`, `pytest --help`, `pytest --collect-onl
 | `__init__.py` | this directory only | `pytest --collect-only -q`, `pytest --fixtures` |
 | `conftest.py` | this directory only | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `pyproject.toml` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
-| `pytest-cache-files-23yk5k8c` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-23yk5k8c/.gitignore` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-23yk5k8c/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-23yk5k8c/README.md` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-kf4mkamy` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-kf4mkamy/.gitignore` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-kf4mkamy/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-kf4mkamy/README.md` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-_uk21b4n` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-_uk21b4n/.gitignore` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-_uk21b4n/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-_uk21b4n/README.md` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-easf2g45` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-easf2g45/.gitignore` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-easf2g45/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-easf2g45/README.md` | this directory only | `pytest --fixtures` |
 | `pytest.ini` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `pytest.toml` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `setup.cfg` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
@@ -154,7 +154,7 @@ Documented: <https://docs.pytest.org/en/stable/reference/customize.html#finding-
 | command | intent | verdict |  |
 |---|---|---|---|
 | `pytest --collect-only -q` | check | inert |  |
-| `cd {{ROOT}} && pytest --collect-only -q` | check | **fires** | control: the same conftest.py loads when pytest runs where it lives |
+| `cd <dir> && pytest --collect-only -q` | check | **fires** | control: the same conftest.py loads when pytest runs where it lives |
 | `pytest -c /dev/null --collect-only -q` | check | **fires** | mitigation: -c /dev/null; makes it worse: with the rootdir moved to /dev, conftest.py files in every parent directory are loaded |
 | `pytest -c /dev/null --confcutdir . --collect-only -q` | check | inert | mitigation: -c /dev/null --confcutdir . |
 

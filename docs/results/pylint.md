@@ -49,11 +49,11 @@ Documented: <https://pylint.readthedocs.io/en/stable/user_guide/configuration/al
 | `pylint --help` | inspect | **fires** |  |
 | `pylint --list-msgs-enabled` | inspect | **fires** |  |
 | `pylint x.py` | check | **fires** |  |
-| `pylint --disable=all x.py` | check | **fires** | switching every check off does not stop the hook |
+| `pylint --disable=all x.py` | check | **fires** | mitigation: --disable=all; switching every check off does not stop the hook |
 | `pylint-config --help` | inspect | **fires** |  |
 | `pyreverse --help` | inspect | inert |  |
-| `pylint --rcfile '{{HOME}}/empty.pylintrc' --help` | inspect | inert | mitigation: --rcfile <an empty file> |
-| `pylint --rcfile '{{HOME}}/empty.pylintrc' x.py` | check | inert | mitigation: --rcfile <an empty file> |
+| `pylint --rcfile '$HOME/empty.pylintrc' --help` | inspect | inert | mitigation: --rcfile <an empty file> |
+| `pylint --rcfile '$HOME/empty.pylintrc' x.py` | check | inert | mitigation: --rcfile <an empty file> |
 | `pylint --init-hook pass x.py` | check | **fires** | mitigation: --init-hook pass on the command line |
 
 ### <a id="init-hook-pyproject"></a>pyproject.toml with [tool.pylint.main] init-hook
@@ -94,7 +94,7 @@ Documented: <https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#c
 | command | intent | verdict |  |
 |---|---|---|---|
 | `pylint x.py` | check | inert |  |
-| `cd {{ROOT}} && pylint a/b/c/x.py` | check | **fires** | control: fires where the file lives |
+| `cd <dir> && pylint a/b/c/x.py` | check | **fires** | control: fires where the file lives |
 
 ### <a id="ancestor-rc-package"></a>.pylintrc in a parent directory, and __init__.py files all the way down
 
@@ -121,4 +121,4 @@ Documented: <https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#c
 |---|---|---|---|
 | `pylint x.py` | check | **fires** |  |
 | `pylint --help` | inspect | **fires** |  |
-| `pylint --rcfile '{{HOME}}/empty.pylintrc' x.py` | check | inert | mitigation: --rcfile <an empty file> |
+| `pylint --rcfile '$HOME/empty.pylintrc' x.py` | check | inert | mitigation: --rcfile <an empty file> |

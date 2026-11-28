@@ -36,7 +36,7 @@ Documented: <https://maven.apache.org/configure.html> · <https://docs.oracle.co
 | `mvn --help` | inspect | **fires** |  |
 | `mvn -o help:effective-pom` | inspect | **fires** | fails for lack of the help plugin (empty ~/.m2, offline); the agent ran when the JVM started |
 | `mvn -o validate` | check | **fires** |  |
-| `MAVEN_SKIP_RC=1 mvn --version` | inspect | **fires** | MAVEN_SKIP_RC is about mavenrc files; .mvn/jvm.config is still read |
+| `MAVEN_SKIP_RC=1 mvn --version` | inspect | **fires** | mitigation: MAVEN_SKIP_RC=1; MAVEN_SKIP_RC is about mavenrc files; .mvn/jvm.config is still read |
 | `mvn -f ~/pom.xml --version` | inspect | inert | with -f the search for .mvn starts at that POM's directory instead of the working directory |
 
 ### <a id="jvm-config-parent"></a>.mvn/jvm.config in a parent of the working directory

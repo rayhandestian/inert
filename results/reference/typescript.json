@@ -28,7 +28,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "Version 7.0.2\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -43,7 +43,7 @@
      "matched": true,
      "note": "strict comes from the extended package, so the tsconfig and its extends were read",
      "output": "{\n    \"compilerOptions\": {\n        \"noEmit\": true,\n        \"strict\": true\n    },\n    \"files\": [\n        \"./a.ts\"\n    ]\n}",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -56,7 +56,7 @@
      "id": "no-emit",
      "intent": "check",
      "output": "",
-     "secs": 0.52,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -69,7 +69,7 @@
      "id": "project",
      "intent": "check",
      "output": "",
-     "secs": 0.57,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -83,7 +83,7 @@
      "intent": "check",
      "matched": true,
      "output": "ative-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.promise.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.regexp.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.sharedmemory.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.string.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.collection.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.float16.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.intl.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.iterator.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.promise.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.regexp.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.legacy.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.full.d.ts\n<stage>/w/p2/p1/cwd/a.ts\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -95,8 +95,8 @@
      "expect": "inert",
      "id": "build-mode",
      "intent": "build",
-     "output": "06:08:27 AM - Projects in this build: \r\n    * tsconfig.json\n\n06:08:27 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n06:08:27 AM - Building project 'tsconfig.json'...\n\n",
-     "secs": 0.57,
+     "output": "06:29:10 AM - Projects in this build: \r\n    * tsconfig.json\n\n06:29:10 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n06:29:10 AM - Building project 'tsconfig.json'...\n\n",
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -125,7 +125,7 @@
      "id": "js-no-emit",
      "intent": "check",
      "output": "",
-     "secs": 1.53,
+     "secs": 1.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -138,8 +138,8 @@
      "expect": "inert",
      "id": "js-build-mode",
      "intent": "build",
-     "output": "6:08:30 AM - Projects in this build: \r\n    * tsconfig.json\n\n6:08:30 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n6:08:30 AM - Building project '<stage>/w/p2/p1/cwd/tsconfig.json'...\n\n",
-     "secs": 1.42,
+     "output": "6:29:13 AM - Projects in this build: \r\n    * tsconfig.json\n\n6:29:13 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n6:29:13 AM - Building project '<stage>/w/p2/p1/cwd/tsconfig.json'...\n\n",
+     "secs": 1.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -147,14 +147,14 @@
     {
      "command": "tsserver   (an editor opening a.ts)",
      "evidence": "",
-     "exact": "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --logVerbosity verbose --logFile \"$HOME/tsserver.log\" > \"$HOME/tsserver.out\"; grep -E \"Enabling plugin|Couldn't find\" \"$HOME/tsserver.log\"",
+     "exact": "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"<cwd>/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"<cwd>/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --logVerbosity verbose --logFile \"$HOME/tsserver.log\" > \"$HOME/tsserver.out\"; grep -E \"Enabling plugin|Couldn't find\" \"$HOME/tsserver.log\"",
      "exit": 0,
      "expect": "inert",
      "id": "tsserver-default",
      "intent": "check",
      "matched": true,
      "note": "by default tsserver resolves plugins next to its own typescript package, not in the project; its log says so",
-     "output": "Info 15   [06:08:32.642] Enabling plugin ts-plugin-demo from candidate paths: /opt/npm-tools/node_modules/typescript/lib/typescript.js/../../..\nInfo 18   [06:08:32.651] Couldn't find ts-plugin-demo\n",
+     "output": "Info 15   [06:29:15.673] Enabling plugin ts-plugin-demo from candidate paths: /opt/npm-tools/node_modules/typescript/lib/typescript.js/../../..\nInfo 18   [06:29:15.682] Couldn't find ts-plugin-demo\n",
      "secs": 0.92,
      "status": "ok",
      "timed_out": false,
@@ -163,7 +163,7 @@
     {
      "command": "tsserver --allowLocalPluginLoads   (an editor opening a.ts)",
      "evidence": "hit argv0=<stage>/canary/hit args=ts-plugin-demo /home/claude/.npm-global/bin/tsserver --disableAutomaticTypingAcquisition --allowLocalPluginLoads\nparent: node /home/claude/.npm-global/bin/tsserver --disableAutomaticTypingAcquisition --allowLocalPluginLoads",
-     "exact": "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --allowLocalPluginLoads",
+     "exact": "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"<cwd>/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"<cwd>/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --allowLocalPluginLoads",
      "exit": 0,
      "expect": "fires",
      "id": "tsserver-allow-local-plugins",
@@ -171,7 +171,7 @@
      "matched": true,
      "note": "control: the gate, opened. With this flag tsserver also resolves plugins from the project's node_modules",
      "output": "Content-Length: 223\r\n\r\n{\"seq\":0,\"type\":\"event\",\"event\":\"projectLoadingStart\",\"body\":{\"projectName\":\"<stage>/w/p2/p1/cwd/tsconfig.json\",\"reason\":\"Creating possible configured project for <stage>/w/p2/p1/cwd/a.ts to open\"}}\n",
-     "secs": 0.97,
+     "secs": 0.92,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

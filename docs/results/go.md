@@ -33,7 +33,7 @@ Documented: <https://pkg.go.dev/cmd/go#hdr-Generate_Go_files_by_processing_sourc
 | `go list -json -deps ./...` | inspect | inert | what gopls and other editors run |
 | `go vet ./...` | check | inert |  |
 | `go build ./...` | build | inert | compiles, does not run |
-| `go test -run '^$' -count=1 -c -o '{{HOME}}/demo.test' ./...` | build | inert | compiles the tests, does not run them |
+| `go test -run '^$' -count=1 -c -o '$HOME/demo.test' ./...` | build | inert | compiles the tests, does not run them |
 | `go test ./...` | build | **fires** |  |
 | `go run .` | build | **fires** |  |
 | `go generate ./...` | build | **fires** |  |

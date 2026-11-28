@@ -22,7 +22,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "2026.10.20\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -35,7 +35,7 @@
      "id": "help",
      "intent": "inspect",
      "output": " internally by\n                        ``--parallel``.\n  --install-only        Skip session.run invocations in the Noxfile.\n  --no-install          Skip invocations of session methods for installing\n                        packages (session.install, session.conda_install,\n                        session.run_install) when a virtualenv is being\n                        reused.\n  --non-interactive     Force session.interactive to always be False, even in\n                        interactive sessions.\n\nReporting options:\n  These arguments are used to control Nox's reporting during execution.\n\n  --report REPORT       Output a report of all sessions to the given filename.\n  -v, --verbose         Logs the output of all commands run including commands\n                        marked silent.\n  --no-verbose          Disables --verbose if it is enabled in the Noxfile.\n  -ts, --add-timestamp  Adds a timestamp to logged output.\n  --nocolor, --no-color\n                        Disable all color output. Environment variable:\n                        NO_COLOR\n  --forcecolor, --force-color\n                        Force color output, even if stdout is not an\n                        interactive terminal.\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -61,7 +61,7 @@
      "id": "list-json",
      "intent": "inspect",
      "output": "[{\"session\": \"lint\", \"name\": \"lint\", \"description\": \"\", \"python\": null, \"tags\": [], \"call_spec\": {}}]\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -77,7 +77,7 @@
      "matched": true,
      "note": "what the shell function installed by `register-python-argcomplete nox` runs when you press TAB after -s",
      "output": "--allow-parallel --no-allow-parallel -db --default-venv-backend --download-python --envdir --error-on-external-run --no-error-on-external-run --error-on-missing-interpreters --no-error-on-missing-interpreters -fb --force-venv-backend -k --keywords -j --parallel -p --pythons --python --report -r --reuse-existing-virtualenvs -N --no-reuse-existing-virtualenvs --reuse-venv -s -e --sessions --session -x --stop-on-first-error --no-stop-on-first-error -t --tags -v --verbose --no-verbose -h --help --version --script-mode --script-venv-backend -f --noxfile -l --list-sessions --list --usage --json --extra-pythons --extra-python -P --force-pythons --force-python --no-venv -R --no-dependencies --install-only --no-install --non-interactive -ts --add-timestamp --nocolor --no-color --forcecolor --force-color lint noxfile.py .git/ __pycache__/",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -112,7 +112,7 @@
      "verdict": "fires"
     },
     {
-     "command": ": > {{HOME}}/noxfile.py && nox -f {{HOME}}/noxfile.py --list",
+     "command": ": > $HOME/noxfile.py && nox -f $HOME/noxfile.py --list",
      "evidence": "",
      "exit": 3,
      "expect": "inert",
@@ -150,13 +150,13 @@
      "intent": "inspect",
      "matched": true,
      "output": "nox > Failed to load Noxfile <stage>/w/p2/p1/cwd/a/b/c/noxfile.py, no such file exists.\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
-     "command": "cd {{ROOT}} && nox --list",
+     "command": "cd <dir> && nox --list",
      "evidence": "hit argv0=<stage>/canary/hit args=noxfile.py\nparent: sh -c -- <stage>/canary/hit noxfile.py",
      "exit": 0,
      "expect": "fires",
@@ -164,7 +164,7 @@
      "intent": "inspect",
      "note": "control: fires where the file lives",
      "output": "Sessions defined in <stage>/w/p2/p1/cwd/noxfile.py:\n\n* lint\n\nsessions marked with * are selected, sessions marked with - are skipped.\n",
-     "secs": 0.36,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

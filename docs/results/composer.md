@@ -70,7 +70,7 @@ Documented: <https://getcomposer.org/doc/articles/scripts.md#plugin-events> · <
 | `composer validate --no-scripts` | check | inert | mitigation: --no-scripts |
 | `COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run composer show` | inspect | inert | mitigation: COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run in the environment; unlike a flag it also covers shell completion |
 | `COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run composer sh<TAB>` | inspect | inert | mitigation: COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run in the environment |
-| `composer show --no-plugins` | inspect | **fires** | --no-plugins is about plugins; scripts still run |
+| `composer show --no-plugins` | inspect | **fires** | mitigation: --no-plugins; --no-plugins is about plugins; scripts still run |
 
 ### <a id="plugin"></a>a vendor/ directory with an installed composer-plugin, allowed by the composer.json beside it
 

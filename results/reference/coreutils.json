@@ -1,0 +1,365 @@
+{
+ "docs": "https://www.gnu.org/software/coreutils/manual/coreutils.html",
+ "labs": [],
+ "probes": [
+  {
+   "command": "ls -la",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "ls",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "total 8\ndrwxr-xr-x 2 root root 4096 Nov 28 06:33 .\ndrwxr-xr-x 3 root root 4096 Nov 28 06:33 ..\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "ls -la",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "ls",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "total 8\ndrwxr-xr-x 2 root root 4096 Nov 28 06:33 .\ndrwxr-xr-x 3 root root 4096 Nov 28 06:33 ..\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "cat README 2>/dev/null; true",
+   "cwd": {
+    "README": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "cat",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [
+    "cat"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "cat README 2>/dev/null; true",
+   "cwd": {
+    "README": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "cat",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [
+    "cat"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "find . -maxdepth 2",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "find",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": ".\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "find . -maxdepth 2",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "find",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": ".\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "grep -rn pattern . ; true",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "grep",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "",
+   "programs": [
+    "grep"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "grep -rn pattern . ; true",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "grep",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "",
+   "programs": [
+    "grep"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "head -5 README 2>/dev/null; wc -l README 2>/dev/null; stat . >/dev/null; true",
+   "cwd": {
+    "README": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "head-wc-stat",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [
+    "head",
+    "wc",
+    "stat"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "head -5 README 2>/dev/null; wc -l README 2>/dev/null; stat . >/dev/null; true",
+   "cwd": {
+    "README": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "head-wc-stat",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [
+    "head",
+    "wc",
+    "stat"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "file README; true",
+   "cwd": {
+    "README": {
+     "calls": [
+      "newfstatat",
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".magic": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".magic.mgc": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "file",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "README: cannot open `README' (No such file or directory)\n",
+   "programs": [
+    "file"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "file README; true",
+   "cwd": {
+    "README": {
+     "calls": [
+      "newfstatat",
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "file",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "README: cannot open `README' (No such file or directory)\n",
+   "programs": [
+    "file"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".magic": [
+     3
+    ],
+    ".magic.mgc": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "tar -tf archive.tar 2>/dev/null; true",
+   "cwd": {
+    "archive.tar": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "tar-list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [
+    "tar"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "tar -tf archive.tar 2>/dev/null; true",
+   "cwd": {
+    "archive.tar": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "tar-list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [
+    "tar"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  }
+ ],
+ "tool": {
+  "id": "coreutils",
+  "name": "ls, cat, find, grep and friends"
+ },
+ "version": "ls (GNU coreutils) 9.4"
+}

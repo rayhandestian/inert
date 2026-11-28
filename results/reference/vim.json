@@ -37,14 +37,14 @@
      "intent": "inspect",
      "output": "\u001b[?1049h\u001b[22;0;0t\u001b[>4;2m\u001b[?1h\u001b=\u001b[?2004h\u001b[?1004h\u001b[1;24r\u001b[?12h\u001b[?12l\u001b[22;2t\u001b[22;1t\u001b[27m\u001b[23m\u001b[29m\u001b[m\u001b[H\u001b[2J\u001b[?25l\u001b[24;1H\"README\" [New]\r\u001b[?2004l\u001b[>4;m\u001b[23;2t\u001b[23;1t\r\n\u001b[?1004l\u001b[?2004l\u001b[?1l\u001b>\u001b[?1049l\u001b[23;0;0t\u001b[?25h\u001b[>4;m",
      "pty": true,
-     "secs": 0.05,
+     "secs": 0.04,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
      "command": "vim --cmd 'set exrc nosecure' +q",
-     "evidence": "hit argv0=<stage>/canary/hit args=vimrc\nparent: /bin/bash -c (<stage>/canary/hit vimrc) > /tmp/vKIKapF/0",
+     "evidence": "hit argv0=<stage>/canary/hit args=vimrc\nparent: /bin/bash -c (<stage>/canary/hit vimrc) > /tmp/vh8tF6H/0",
      "exit": 0,
      "expect": "fires",
      "id": "with-exrc-set",
@@ -52,7 +52,7 @@
      "note": "the gate, opened on purpose",
      "output": "\u001b[?1049h\u001b[22;0;0t\u001b[>4;2m\u001b[?1h\u001b=\u001b[?2004h\u001b[?1004h\u001b[1;24r\u001b[?12h\u001b[?12l\u001b[22;2t\u001b[22;1t\u001b[27m\u001b[23m\u001b[29m\u001b[m\u001b[H\u001b[2J\u001b[24;1H\u001b[?2004l\u001b[>4;m\u001b[23;2t\u001b[23;1t\u001b[?1004l\u001b[?2004l\u001b[?1l\u001b>\u001b[?1049l\u001b[23;0;0t\u001b[>4;m",
      "pty": true,
-     "secs": 0.05,
+     "secs": 0.04,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

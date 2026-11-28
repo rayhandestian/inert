@@ -100,7 +100,7 @@ Documented: <https://docs.astral.sh/uv/concepts/python-versions/#requesting-a-ve
 | `uv tool list` | inspect | inert |  |
 | `uv python find` | inspect | **fires** |  |
 | `uv python pin` | inspect | inert | prints the current pin |
-| `uv venv '{{HOME}}/venv'` | edit | **fires** |  |
+| `uv venv '$HOME/venv'` | edit | **fires** |  |
 | `uv run python -c pass` | build | **fires** |  |
 | `uv python find 3.13` | inspect | inert | mitigation: name the interpreter yourself: an explicit request outranks the file |
 | `uv python find --no-config` | inspect | inert | mitigation: --no-config |

@@ -23,7 +23,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "",
-     "secs": 0.42,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -75,7 +75,7 @@
      "id": "why",
      "intent": "inspect",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -101,7 +101,7 @@
      "id": "install",
      "intent": "sync",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -142,7 +142,7 @@
      "expect": "inert",
      "id": "install-ignore-path",
      "intent": "sync",
-     "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-demo@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\nDone in 0.03s.\n",
+     "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-demo@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\nDone in 0.02s.\n",
      "recipe": "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)",
      "secs": 0.36,
      "status": "ok",
@@ -219,7 +219,7 @@
      "matched": true,
      "output": "1.22.22\n",
      "recipe": "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -234,7 +234,7 @@
      "matched": true,
      "output": "1.22.22\n",
      "recipe": "--no-default-rc also skips the .yarnrc.yml lookup",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -291,7 +291,7 @@
      "id": "why",
      "intent": "inspect",
      "output": "yarn why v1.22.22\n[1/4] Why do we have the module \"semver\"...?\n[2/4] Initialising dependency graph...\n[3/4] Finding dependency...\nerror We couldn't find a match!\nDone in 0.02s.\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -358,7 +358,7 @@
      "id": "licenses-list",
      "intent": "inspect",
      "output": "yarn licenses v1.22.22\nDone in 0.02s.\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -411,7 +411,7 @@
      "id": "install-frozen",
      "intent": "sync",
      "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.05s.\n",
-     "secs": 0.41,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -451,7 +451,7 @@
      "expect": "fires",
      "id": "pack",
      "intent": "build",
-     "output": "yarn pack v1.22.22\n$ <stage>/canary/hit prepack\n$ <stage>/canary/hit postpack\nsuccess Wrote tarball to \"<stage>/w/p2/p1/cwd/inert-demo-v1.0.0.tgz\".\nDone in 0.03s.\n",
+     "output": "yarn pack v1.22.22\n$ <stage>/canary/hit prepack\n$ <stage>/canary/hit postpack\nsuccess Wrote tarball to \"<stage>/w/p2/p1/cwd/inert-demo-v1.0.0.tgz\".\nDone in 0.04s.\n",
      "secs": 0.36,
      "status": "ok",
      "timed_out": false,
@@ -496,7 +496,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -525,7 +525,7 @@
      "intent": "sync",
      "note": "with yarn-path out of the way, yarn still finds the parent's package.json and runs its postinstall",
      "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-ancestor@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit ancestor-postinstall\nDone in 0.03s.\n",
-     "secs": 0.41,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -539,7 +539,7 @@
      "intent": "sync",
      "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-ancestor@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nwarning Ignored scripts due to flag.\nsuccess Saved lockfile.\nDone in 0.02s.\n",
      "recipe": "YARN_IGNORE_PATH=1 (not in the Yarn 1 documentation) together with --ignore-scripts",
-     "secs": 0.42,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -1378,7 +1378,7 @@
    "id": "config-list",
    "layout": "outside",
    "lists_cwd": false,
-   "output": ".0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local'\n}\nDone in 0.04s.\n",
+   "output": ".0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local'\n}\nDone in 0.03s.\n",
    "programs": [
     "node"
    ],
@@ -1948,7 +1948,7 @@
    "id": "check",
    "layout": "outside",
    "lists_cwd": false,
-   "output": "yarn check v1.22.22\nsuccess Folder in sync.\nDone in 0.04s.\n",
+   "output": "yarn check v1.22.22\nsuccess Folder in sync.\nDone in 0.03s.\n",
    "programs": [
     "node"
    ],
@@ -2058,7 +2058,7 @@
    "id": "check",
    "layout": "inside",
    "lists_cwd": false,
-   "output": "yarn check v1.22.22\nsuccess Folder in sync.\nDone in 0.04s.\n",
+   "output": "yarn check v1.22.22\nsuccess Folder in sync.\nDone in 0.03s.\n",
    "programs": [
     "node"
    ],

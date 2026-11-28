@@ -23,7 +23,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "go version go1.24.7 linux/amd64\n",
-     "secs": 0.26,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -35,7 +35,7 @@
      "expect": "inert",
      "id": "env",
      "intent": "inspect",
-     "output": "AR='ar'\nCC='gcc'\nCGO_CFLAGS='-O2 -g'\nCGO_CPPFLAGS=''\nCGO_CXXFLAGS='-O2 -g'\nCGO_ENABLED='1'\nCGO_FFLAGS='-O2 -g'\nCGO_LDFLAGS='-O2 -g'\nCXX='g++'\nGCCGO='gccgo'\nGO111MODULE=''\nGOAMD64='v1'\nGOARCH='amd64'\nGOAUTH='netrc'\nGOBIN=''\nGOCACHE='/root/.cache/go-build'\nGOCACHEPROG=''\nGODEBUG=''\nGOENV='<stage>/home/.config/go/env'\nGOEXE=''\nGOEXPERIMENT=''\nGOFIPS140='off'\nGOFLAGS='-mod=mod'\nGOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build507784770=/tmp/go-build -gno-record-gcc-switches'\nGOHOSTARCH='amd64'\nGOHOSTOS='linux'\nGOINSECURE=''\nGOMOD='<stage>/w/p2/p1/cwd/go.mod'\nGOMODCACHE='<stage>/home/go/pkg/mod'\nGONOPROXY=''\nGONOSUMDB=''\nGOOS='linux'\nGOPATH='<stage>/home/go'\nGOPRIVATE=''\nGOPROXY='https://proxy.golang.org,direct'\nGOROOT='/usr/local/go1.24.7'\nGOSUMDB='sum.golang.org'\nGOTELEMETRY='local'\nGOTELEMETRYDIR='<stage>/home/.config/go/telemetry'\nGOTMPDIR=''\nGOTOOLCHAIN='auto'\nGOTOOLDIR='/usr/local/go1.24.7/pkg/tool/linux_amd64'\nGOVCS=''\nGOVERSION='go1.24.7'\nGOWORK=''\nPKG_CONFIG='pkg-config'\n",
+     "output": "AR='ar'\nCC='gcc'\nCGO_CFLAGS='-O2 -g'\nCGO_CPPFLAGS=''\nCGO_CXXFLAGS='-O2 -g'\nCGO_ENABLED='1'\nCGO_FFLAGS='-O2 -g'\nCGO_LDFLAGS='-O2 -g'\nCXX='g++'\nGCCGO='gccgo'\nGO111MODULE=''\nGOAMD64='v1'\nGOARCH='amd64'\nGOAUTH='netrc'\nGOBIN=''\nGOCACHE='/root/.cache/go-build'\nGOCACHEPROG=''\nGODEBUG=''\nGOENV='<stage>/home/.config/go/env'\nGOEXE=''\nGOEXPERIMENT=''\nGOFIPS140='off'\nGOFLAGS='-mod=mod'\nGOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build436765707=/tmp/go-build -gno-record-gcc-switches'\nGOHOSTARCH='amd64'\nGOHOSTOS='linux'\nGOINSECURE=''\nGOMOD='<stage>/w/p2/p1/cwd/go.mod'\nGOMODCACHE='<stage>/home/go/pkg/mod'\nGONOPROXY=''\nGONOSUMDB=''\nGOOS='linux'\nGOPATH='<stage>/home/go'\nGOPRIVATE=''\nGOPROXY='https://proxy.golang.org,direct'\nGOROOT='/usr/local/go1.24.7'\nGOSUMDB='sum.golang.org'\nGOTELEMETRY='local'\nGOTELEMETRYDIR='<stage>/home/.config/go/telemetry'\nGOTMPDIR=''\nGOTOOLCHAIN='auto'\nGOTOOLDIR='/usr/local/go1.24.7/pkg/tool/linux_amd64'\nGOVCS=''\nGOVERSION='go1.24.7'\nGOWORK=''\nPKG_CONFIG='pkg-config'\n",
      "secs": 0.26,
      "status": "ok",
      "timed_out": false,
@@ -49,7 +49,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "example.invalid/demo\n",
-     "secs": 0.31,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -63,7 +63,7 @@
      "intent": "inspect",
      "note": "what gopls and other editors run",
      "output": "509usepolicies=0\",\n\t\"Stale\": true,\n\t\"StaleReason\": \"build ID mismatch\",\n\t\"GoFiles\": [\n\t\t\"main.go\"\n\t],\n\t\"Imports\": [\n\t\t\"os\"\n\t],\n\t\"Deps\": [\n\t\t\"cmp\",\n\t\t\"errors\",\n\t\t\"internal/abi\",\n\t\t\"internal/asan\",\n\t\t\"internal/bisect\",\n\t\t\"internal/bytealg\",\n\t\t\"internal/byteorder\",\n\t\t\"internal/chacha8rand\",\n\t\t\"internal/coverage/rtcov\",\n\t\t\"internal/cpu\",\n\t\t\"internal/filepathlite\",\n\t\t\"internal/goarch\",\n\t\t\"internal/godebug\",\n\t\t\"internal/godebugs\",\n\t\t\"internal/goexperiment\",\n\t\t\"internal/goos\",\n\t\t\"internal/itoa\",\n\t\t\"internal/msan\",\n\t\t\"internal/oserror\",\n\t\t\"internal/poll\",\n\t\t\"internal/profilerecord\",\n\t\t\"internal/race\",\n\t\t\"internal/reflectlite\",\n\t\t\"internal/runtime/atomic\",\n\t\t\"internal/runtime/exithook\",\n\t\t\"internal/runtime/maps\",\n\t\t\"internal/runtime/math\",\n\t\t\"internal/runtime/sys\",\n\t\t\"internal/runtime/syscall\",\n\t\t\"internal/stringslite\",\n\t\t\"internal/sync\",\n\t\t\"internal/syscall/execenv\",\n\t\t\"internal/syscall/unix\",\n\t\t\"internal/testlog\",\n\t\t\"internal/unsafeheader\",\n\t\t\"io\",\n\t\t\"io/fs\",\n\t\t\"iter\",\n\t\t\"math/bits\",\n\t\t\"os\",\n\t\t\"path\",\n\t\t\"runtime\",\n\t\t\"slices\",\n\t\t\"sync\",\n\t\t\"sync/atomic\",\n\t\t\"syscall\",\n\t\t\"time\",\n\t\t\"unicode/utf8\",\n\t\t\"unsafe\"\n\t],\n\t\"TestGoFiles\": [\n\t\t\"main_test.go\"\n\t],\n\t\"TestImports\": [\n\t\t\"os\",\n\t\t\"testing\"\n\t]\n}\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -76,7 +76,7 @@
      "id": "vet",
      "intent": "check",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -90,13 +90,13 @@
      "intent": "build",
      "note": "compiles, does not run",
      "output": "",
-     "secs": 0.42,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
-     "command": "go test -run '^$' -count=1 -c -o '{{HOME}}/demo.test' ./...",
+     "command": "go test -run '^$' -count=1 -c -o '$HOME/demo.test' ./...",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -104,7 +104,7 @@
      "intent": "build",
      "note": "compiles the tests, does not run them",
      "output": "",
-     "secs": 0.52,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -117,7 +117,7 @@
      "id": "test",
      "intent": "build",
      "output": "ok  \texample.invalid/demo\t0.002s [no tests to run]\n",
-     "secs": 0.47,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -130,7 +130,7 @@
      "id": "run",
      "intent": "build",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

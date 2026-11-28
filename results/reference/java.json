@@ -24,7 +24,7 @@
      "id": "java-version",
      "intent": "inspect",
      "output": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -70,14 +70,14 @@
      "verdict": "fires"
     },
     {
-     "command": "javac -d '{{HOME}}/classes' Hello.java",
+     "command": "javac -d '$HOME/classes' Hello.java",
      "evidence": "marker file created",
      "exit": 0,
      "expect": "fires",
      "id": "compile-out-of-tree",
      "intent": "build",
      "output": "Note: Annotation processing is enabled because one or more processors were found\n  on the class path. A future release of javac may disable annotation processing\n  unless at least one processor is specified by name (-processor), or a search\n  path is specified (--processor-path, --processor-module-path), or annotation\n  processing is enabled explicitly (-proc:only, -proc:full).\n  Use -Xlint:-options to suppress this message.\n  Use -proc:none to disable annotation processing.\n",
-     "secs": 0.72,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -92,7 +92,7 @@
      "matched": true,
      "note": "source-file mode compiles in memory and runs Hello; it does not run annotation processors",
      "output": "hello\n",
-     "secs": 0.67,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -114,14 +114,14 @@
     {
      "command": "javac --processor-path ~/empty Hello.java",
      "evidence": "",
-     "exact": "mkdir -p {{HOME}}/empty && javac --processor-path {{HOME}}/empty Hello.java",
+     "exact": "mkdir -p $HOME/empty && javac --processor-path $HOME/empty Hello.java",
      "exit": 0,
      "expect": "inert",
      "id": "compile-empty-processor-path",
      "intent": "build",
      "output": "",
      "recipe": "--processor-path pointing at a directory of your own: the class path is no longer searched for processors",
-     "secs": 0.67,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"

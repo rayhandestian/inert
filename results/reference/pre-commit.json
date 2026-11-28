@@ -49,7 +49,7 @@
      "id": "validate-config",
      "intent": "inspect",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -164,7 +164,7 @@
      "intent": "edit",
      "output": "canary..................................................................Skipped\n",
      "recipe": "SKIP=<hook id> (you must already know the ids)",
-     "secs": 0.52,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -207,7 +207,7 @@
      "id": "run-all",
      "intent": "check",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -340,7 +340,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpl2z99jvs": {
+    ".cache/pre-commit/tmpniy9xoz3": {
      "calls": [
       "openat",
       "lstat",
@@ -349,7 +349,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpl2z99jvs-journal": {
+    ".cache/pre-commit/tmpniy9xoz3-journal": {
      "calls": [
       "stat",
       "openat",
@@ -357,7 +357,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpl2z99jvs-wal": {
+    ".cache/pre-commit/tmpniy9xoz3-wal": {
      "calls": [
       "stat"
      ],
@@ -415,13 +415,13 @@
     ".cache/pre-commit/db.db": [
      3
     ],
-    ".cache/pre-commit/tmphodc9rm0": [
+    ".cache/pre-commit/tmp7nbm4gzc": [
      3
     ],
-    ".cache/pre-commit/tmphodc9rm0-journal": [
+    ".cache/pre-commit/tmp7nbm4gzc-journal": [
      3
     ],
-    ".cache/pre-commit/tmphodc9rm0-wal": [
+    ".cache/pre-commit/tmp7nbm4gzc-wal": [
      3
     ]
    }
@@ -506,7 +506,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpvzg5mvta": {
+    ".cache/pre-commit/tmp70lzohz2": {
      "calls": [
       "openat",
       "lstat",
@@ -515,7 +515,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpvzg5mvta-journal": {
+    ".cache/pre-commit/tmp70lzohz2-journal": {
      "calls": [
       "stat",
       "openat",
@@ -523,7 +523,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpvzg5mvta-wal": {
+    ".cache/pre-commit/tmp70lzohz2-wal": {
      "calls": [
       "stat"
      ],
@@ -657,13 +657,13 @@
     ".cache/pre-commit/pre-commit.log": [
      3
     ],
-    ".cache/pre-commit/tmpejfd56hq": [
+    ".cache/pre-commit/tmpopxnykxq": [
      3
     ],
-    ".cache/pre-commit/tmpejfd56hq-journal": [
+    ".cache/pre-commit/tmpopxnykxq-journal": [
      3
     ],
-    ".cache/pre-commit/tmpejfd56hq-wal": [
+    ".cache/pre-commit/tmpopxnykxq-wal": [
      3
     ],
     ".config/git/config": [

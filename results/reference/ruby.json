@@ -28,7 +28,7 @@
      "verdict": "inert"
     },
     {
-     "command": "ruby -e 'require '\"'\"'json'\"'\"'; puts JSON.generate([1])'",
+     "command": "ruby -e \"require 'json'; puts JSON.generate([1])\"",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -64,13 +64,13 @@
      "id": "syntax-check",
      "intent": "check",
      "output": "Syntax OK\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
-     "command": "ruby -I. -e 'require '\"'\"'json'\"'\"''",
+     "command": "ruby -I. -e \"require 'json'\"",
      "evidence": "marker file created",
      "exit": 0,
      "expect": "fires",
@@ -78,7 +78,7 @@
      "intent": "build",
      "note": "control: -I. asks for the directory to be on the load path",
      "output": "",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -86,7 +86,7 @@
     {
      "command": "RUBYLIB=. ruby -e \"require 'json'\"",
      "evidence": "marker file created",
-     "exact": "ruby -e 'require '\"'\"'json'\"'\"''",
+     "exact": "ruby -e \"require 'json'\"",
      "exit": 0,
      "expect": "fires",
      "id": "one-liner-rubylib",
@@ -125,7 +125,7 @@
      "note": "opening a Ruby prompt",
      "output": "\nirb(main):001> exit\n",
      "pty": true,
-     "secs": 0.57,
+     "secs": 0.55,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -139,7 +139,7 @@
      "intent": "inspect",
      "note": "no terminal, expression on stdin",
      "output": "Switch to inspect mode.\n1 + 1\n2\n\n",
-     "secs": 0.42,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -152,7 +152,7 @@
      "id": "irb-version",
      "intent": "inspect",
      "output": "irb 1.13.1 (2024-05-05)\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -165,7 +165,7 @@
      "id": "irb-help",
      "intent": "inspect",
      "output": "etion (default).\n  --noautocomplete  Don't use auto-completion.\n  --regexp-completor\n                    Use regexp based completion (default).\n  --type-completor  Use type based completion.\n  --prompt prompt-mode, --prompt-mode prompt-mode\n                    Set prompt mode. Pre-defined prompt modes are:\n                    'default', 'classic', 'simple', 'inf-ruby', 'xmp', 'null'.\n  --inf-ruby-mode   Use prompt appropriate for inf-ruby-mode on emacs.\n                    Suppresses --multiline and --singleline.\n  --sample-book-mode, --simple-prompt\n                    Set prompt mode to 'simple'.\n  --noprompt        Don't output prompt.\n  --script          Script mode (default, treat first argument as script)\n  --noscript        No script mode (leave arguments in argv)\n  --single-irb      Share self with sub-irb.\n  --tracer          Show stack trace for each command.\n  --back-trace-limit n[=16]\n                    Display backtrace top n and bottom n.\n  --verbose         Show details.\n  --noverbose       Don't show details.\n  -v, --version     Print the version of irb.\n  -h, --help        Print help.\n  --                Separate options of irb from the list of command-line args.\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -179,7 +179,7 @@
      "intent": "inspect",
      "note": "plain ruby does not read .irbrc",
      "output": "1\n",
-     "secs": 0.27,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -194,7 +194,7 @@
      "output": "\nirb(main):001> exit\n",
      "pty": true,
      "recipe": "irb -f: no configuration file is looked for",
-     "secs": 0.54,
+     "secs": 0.56,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -226,7 +226,7 @@
      "intent": "inspect",
      "output": "\nirb(main):001> exit\n",
      "pty": true,
-     "secs": 0.56,
+     "secs": 0.59,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -258,7 +258,7 @@
      "matched": true,
      "output": "\nirb(main):001> exit\n",
      "pty": true,
-     "secs": 0.55,
+     "secs": 0.58,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -289,13 +289,13 @@
      "matched": true,
      "output": "\nirb(main):001> exit\n",
      "pty": true,
-     "secs": 0.54,
+     "secs": 0.56,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
-     "command": "cd {{ROOT}} && irb",
+     "command": "cd <dir> && irb",
      "evidence": "hit argv0=<stage>/canary/hit args=parent .irbrc\nparent: irb",
      "exit": 0,
      "expect": "fires",
@@ -304,7 +304,7 @@
      "note": "control: the same file fires when irb is started beside it",
      "output": "\nirb(main):001> exit\n",
      "pty": true,
-     "secs": 0.54,
+     "secs": 0.56,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -347,7 +347,7 @@
      "id": "gem-env",
      "intent": "inspect",
      "output": "ruby/gems/3.3.0\n  - USER INSTALLATION DIRECTORY: <stage>/home/.local/share/gem/ruby/3.3.0\n  - RUBY EXECUTABLE: /opt/rbenv/versions/3.3.6/bin/ruby\n  - GIT EXECUTABLE: /usr/bin/git\n  - EXECUTABLE DIRECTORY: /opt/rbenv/versions/3.3.6/bin\n  - SPEC CACHE DIRECTORY: <stage>/home/.cache/gem/specs\n  - SYSTEM CONFIGURATION DIRECTORY: /opt/rbenv/versions/3.3.6/etc\n  - RUBYGEMS PLATFORMS:\n     - ruby\n     - x86_64-linux\n  - GEM PATHS:\n     - /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0\n     - <stage>/home/.local/share/gem/ruby/3.3.0\n  - GEM CONFIGURATION:\n     - :update_sources => true\n     - :verbose => true\n     - :backtrace => true\n     - :bulk_threshold => 1000\n  - REMOTE SOURCES:\n     - https://rubygems.org/\n  - SHELL PATH:\n     - /root/.claude/rm-guard/3e2e6bc50ba82ea37e557753b7d4cb13/refuse\n     - /home/claude/.npm-global/bin\n     - /nix/var/nix/profiles/default/bin\n     - /root/.local/bin\n     - /root/.cargo/bin\n     - /usr/local/go/bin\n     - /opt/node22/bin\n     - /opt/maven/bin\n     - /opt/gradle/bin\n     - /opt/rbenv/bin\n     - /root/.bun/bin\n     - /usr/local/sbin\n     - /usr/local/bin\n     - /usr/sbin\n     - /usr/bin\n     - /sbin\n     - /bin\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -455,7 +455,7 @@
    "up": {}
   },
   {
-   "command": "ruby -e 'require '\"'\"'json'\"'\"''",
+   "command": "ruby -e \"require 'json'\"",
    "cwd": {
     "enumerator.so": {
      "calls": [
@@ -520,7 +520,7 @@
    "up": {}
   },
   {
-   "command": "ruby -e 'require '\"'\"'json'\"'\"''",
+   "command": "ruby -e \"require 'json'\"",
    "cwd": {
     "enumerator.so": {
      "calls": [

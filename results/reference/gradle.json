@@ -36,7 +36,7 @@
      "id": "help-flag",
      "intent": "inspect",
      "output": "does not exit and will re-execute tasks when task file inputs change.\n-U, --refresh-dependencies         Refresh the state of dependencies.\n--update-locks                     Perform a partial update of the dependency lock, letting passed in module notations change version. [incubating]\n-V, --show-version                 Print version info and continue.\n-v, --version                      Print version info and exit.\n-w, --warn                         Set log level to warn.\n--warning-mode                     Specifies which mode of warnings to generate. Values are 'all', 'fail', 'summary'(default) or 'none'\n--watch-fs                         Enables watching the file system for changes, allowing data about the file system to be re-used for the next build.\n--no-watch-fs                      Disables watching the file system.\n--write-locks                      Persists dependency resolution for locked configurations, ignoring existing locking information if it exists\n-x, --exclude-task                 Specify a task to be excluded from execution.\n--                                 Signals the end of built-in options. Gradle parses subsequent parameters as only tasks or task options.\n\n",
-     "secs": 0.72,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -49,7 +49,7 @@
      "id": "status",
      "intent": "inspect",
      "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nNo Gradle daemons are running.\n\nOnly Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:status in the Gradle documentation.\n",
-     "secs": 0.72,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -61,8 +61,8 @@
      "expect": "fires",
      "id": "tasks",
      "intent": "inspect",
-     "output": "----------\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build.\nupdateDaemonJvm - Generates or updates the Gradle Daemon JVM criteria.\nwrapper - Generates Gradle wrapper files.\n\nHelp tasks\n----------\nartifactTransforms - Displays the Artifact Transforms that can be executed in root project 'demo'.\nbuildEnvironment - Displays all buildscript dependencies declared in root project 'demo'.\ndependencies - Displays all dependencies declared in root project 'demo'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'demo'.\nhelp - Displays a help message.\njavaToolchains - Displays the detected java toolchains.\noutgoingVariants - Displays the outgoing variants of root project 'demo'.\nprojects - Displays the sub-projects of root project 'demo'.\nproperties - Displays the properties of root project 'demo'.\nresolvableConfigurations - Displays the configurations that can be resolved in root project 'demo'.\ntasks - Displays the tasks runnable from root project 'demo'.\n\nTo see all tasks and more detail, run gradle tasks --all\n\nTo see more detail about a task, run gradle help --task <task>\n\nBUILD SUCCESSFUL in 4s\n1 actionable task: 1 executed\n",
-     "secs": 5.04,
+     "output": "----------\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build.\nupdateDaemonJvm - Generates or updates the Gradle Daemon JVM criteria.\nwrapper - Generates Gradle wrapper files.\n\nHelp tasks\n----------\nartifactTransforms - Displays the Artifact Transforms that can be executed in root project 'demo'.\nbuildEnvironment - Displays all buildscript dependencies declared in root project 'demo'.\ndependencies - Displays all dependencies declared in root project 'demo'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'demo'.\nhelp - Displays a help message.\njavaToolchains - Displays the detected java toolchains.\noutgoingVariants - Displays the outgoing variants of root project 'demo'.\nprojects - Displays the sub-projects of root project 'demo'.\nproperties - Displays the properties of root project 'demo'.\nresolvableConfigurations - Displays the configurations that can be resolved in root project 'demo'.\ntasks - Displays the tasks runnable from root project 'demo'.\n\nTo see all tasks and more detail, run gradle tasks --all\n\nTo see more detail about a task, run gradle help --task <task>\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
+     "secs": 4.03,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -74,8 +74,8 @@
      "expect": "fires",
      "id": "help-task",
      "intent": "inspect",
-     "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :help\n\nWelcome to Gradle 8.14.3.\n\nTo run a build, run gradle <task> ...\n\nTo see a list of available tasks, run gradle tasks\n\nTo see more detail about a task, run gradle help --task <task>\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 4s\n1 actionable task: 1 executed\n",
-     "secs": 4.74,
+     "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :help\n\nWelcome to Gradle 8.14.3.\n\nTo run a build, run gradle <task> ...\n\nTo see a list of available tasks, run gradle tasks\n\nTo see more detail about a task, run gradle help --task <task>\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
+     "secs": 4.34,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -87,8 +87,8 @@
      "expect": "fires",
      "id": "projects",
      "intent": "inspect",
-     "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :projects\n\nProjects:\n\n------------------------------------------------------------\nRoot project 'demo'\n------------------------------------------------------------\n\nRoot project 'demo'\nNo sub-projects\n\nTo see a list of the tasks of a project, run gradle <project-path>:tasks\nFor example, try running gradle :tasks\n\nBUILD SUCCESSFUL in 4s\n1 actionable task: 1 executed\n",
-     "secs": 4.59,
+     "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :projects\n\nProjects:\n\n------------------------------------------------------------\nRoot project 'demo'\n------------------------------------------------------------\n\nRoot project 'demo'\nNo sub-projects\n\nTo see a list of the tasks of a project, run gradle <project-path>:tasks\nFor example, try running gradle :tasks\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
+     "secs": 4.18,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -100,8 +100,8 @@
      "expect": "fires",
      "id": "properties",
      "intent": "inspect",
-     "output": "uationListener broadcast\nprojectEvaluator: org.gradle.configuration.project.LifecycleProjectEvaluator@6ef2171d\nprojectIdentity: root project :\nprojectPath: :\nproperties: {...}\nproviders: org.gradle.api.internal.provider.DefaultProviderFactory_Decorated@5ad24987\nrepositories: repository container\nresources: org.gradle.api.internal.resources.DefaultResourceHandler@68139c79\nrootDir: <stage>/w/p2/p1/cwd\nrootProject: root project 'demo'\nrootScript: false\nscript: false\nscriptHandlerFactory: org.gradle.api.internal.initialization.DefaultScriptHandlerFactory@21d3ebe2\nscriptPluginFactory: org.gradle.configuration.ScriptPluginFactorySelector@5fe75a3a\nserviceRegistryFactory: org.gradle.internal.service.scopes.BuildScopeServiceRegistryFactory@17b1be30\nservices: project services\nstandardOutputCapture: org.gradle.internal.logging.services.DefaultLoggingManager@594981d5\nstate: project state 'EXECUTED'\nstatus: release\nsubprojects: []\ntaskDependencyFactory: org.gradle.api.internal.tasks.DefaultTaskDependencyFactory@63b508eb\ntaskThatOwnsThisObject: null\ntasks: task set\nversion: unspecified\nversionCatalogs: extension 'versionCatalogs'\n\nBUILD SUCCESSFUL in 4s\n1 actionable task: 1 executed\n",
-     "secs": 4.74,
+     "output": "uationListener broadcast\nprojectEvaluator: org.gradle.configuration.project.LifecycleProjectEvaluator@72c44111\nprojectIdentity: root project :\nprojectPath: :\nproperties: {...}\nproviders: org.gradle.api.internal.provider.DefaultProviderFactory_Decorated@3be9e7ea\nrepositories: repository container\nresources: org.gradle.api.internal.resources.DefaultResourceHandler@4640daec\nrootDir: <stage>/w/p2/p1/cwd\nrootProject: root project 'demo'\nrootScript: false\nscript: false\nscriptHandlerFactory: org.gradle.api.internal.initialization.DefaultScriptHandlerFactory@49365253\nscriptPluginFactory: org.gradle.configuration.ScriptPluginFactorySelector@192a4ead\nserviceRegistryFactory: org.gradle.internal.service.scopes.BuildScopeServiceRegistryFactory@6d882cd5\nservices: project services\nstandardOutputCapture: org.gradle.internal.logging.services.DefaultLoggingManager@69d8d6b8\nstate: project state 'EXECUTED'\nstatus: release\nsubprojects: []\ntaskDependencyFactory: org.gradle.api.internal.tasks.DefaultTaskDependencyFactory@2d5f0c32\ntaskThatOwnsThisObject: null\ntasks: task set\nversion: unspecified\nversionCatalogs: extension 'versionCatalogs'\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
+     "secs": 4.38,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -113,8 +113,8 @@
      "expect": "fires",
      "id": "dependencies",
      "intent": "inspect",
-     "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :dependencies\n\n------------------------------------------------------------\nRoot project 'demo'\n------------------------------------------------------------\n\nNo configurations\n\nA web-based, searchable dependency report is available by adding the --scan option.\n\nBUILD SUCCESSFUL in 4s\n1 actionable task: 1 executed\n",
-     "secs": 4.85,
+     "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :dependencies\n\n------------------------------------------------------------\nRoot project 'demo'\n------------------------------------------------------------\n\nNo configurations\n\nA web-based, searchable dependency report is available by adding the --scan option.\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
+     "secs": 4.19,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -127,8 +127,8 @@
      "id": "dry-run",
      "intent": "inspect",
      "note": "the dry run disables task actions, not the scripts",
-     "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n:hello SKIPPED\n\nBUILD SUCCESSFUL in 4s\n",
-     "secs": 4.49,
+     "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n:hello SKIPPED\n\nBUILD SUCCESSFUL in 3s\n",
+     "secs": 4.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -140,8 +140,8 @@
      "expect": "fires",
      "id": "hello",
      "intent": "build",
-     "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :hello\n\nBUILD SUCCESSFUL in 4s\n1 actionable task: 1 executed\n",
-     "secs": 4.79,
+     "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :hello\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
+     "secs": 4.28,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -171,7 +171,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\n\n------------------------------------------------------------\nGradle 8.14.3\n------------------------------------------------------------\n\nBuild time:    2025-07-04 13:15:44 UTC\nRevision:      e5ee1df3d88b8ca3a8074787a94f373e3090e1db\n\nKotlin:        2.0.21\nGroovy:        3.0.24\nAnt:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024\nLauncher JVM:  21.0.13.1 (Ubuntu 21.0.13.1+2-1-24.04.1-Ubuntu)\nDaemon JVM:    /usr/lib/jvm/java-21-openjdk-amd64 (no JDK specified, using current Java home)\nOS:            Linux 6.18.44-fc-v880 amd64\n\n",
-     "secs": 0.77,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -184,7 +184,7 @@
      "id": "tasks",
      "intent": "inspect",
      "output": "---------\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build.\nupdateDaemonJvm - Generates or updates the Gradle Daemon JVM criteria.\nwrapper - Generates Gradle wrapper files.\n\nHelp tasks\n----------\nartifactTransforms - Displays the Artifact Transforms that can be executed in root project 'demo'.\nbuildEnvironment - Displays all buildscript dependencies declared in root project 'demo'.\ndependencies - Displays all dependencies declared in root project 'demo'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'demo'.\nhelp - Displays a help message.\njavaToolchains - Displays the detected java toolchains.\noutgoingVariants - Displays the outgoing variants of root project 'demo'.\nprojects - Displays the sub-projects of root project 'demo'.\nproperties - Displays the properties of root project 'demo'.\nresolvableConfigurations - Displays the configurations that can be resolved in root project 'demo'.\ntasks - Displays the tasks runnable from root project 'demo'.\n\nTo see all tasks and more detail, run gradle tasks --all\n\nTo see more detail about a task, run gradle help --task <task>\n\nBUILD SUCCESSFUL in 4s\n2 actionable tasks: 2 executed\n",
-     "secs": 5.24,
+     "secs": 5.13,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -197,7 +197,7 @@
      "id": "help-task",
      "intent": "inspect",
      "output": "elcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :buildSrc:compileJava NO-SOURCE\n> Task :buildSrc:compileGroovy NO-SOURCE\n> Task :buildSrc:processResources NO-SOURCE\n> Task :buildSrc:classes UP-TO-DATE\n> Task :buildSrc:jar\n\n> Task :help\n\nWelcome to Gradle 8.14.3.\n\nTo run a build, run gradle <task> ...\n\nTo see a list of available tasks, run gradle tasks\n\nTo see more detail about a task, run gradle help --task <task>\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 4s\n2 actionable tasks: 2 executed\n",
-     "secs": 5.09,
+     "secs": 5.11,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -227,7 +227,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\n\n------------------------------------------------------------\nGradle 8.14.3\n------------------------------------------------------------\n\nBuild time:    2025-07-04 13:15:44 UTC\nRevision:      e5ee1df3d88b8ca3a8074787a94f373e3090e1db\n\nKotlin:        2.0.21\nGroovy:        3.0.24\nAnt:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024\nLauncher JVM:  21.0.13.1 (Ubuntu 21.0.13.1+2-1-24.04.1-Ubuntu)\nDaemon JVM:    /usr/lib/jvm/java-21-openjdk-amd64 (no JDK specified, using current Java home)\nOS:            Linux 6.18.44-fc-v880 amd64\n\n",
-     "secs": 0.67,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -239,8 +239,8 @@
      "expect": "fires",
      "id": "help-task",
      "intent": "inspect",
-     "output": "Here are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :help\n\nWelcome to Gradle 8.14.3.\n\nDirectory '<stage>/w/p2/p1/cwd/a/b/c' does not contain a Gradle build.\n\nTo create a new build in this directory, run gradle init\n\nFor more detail on the 'init' task, see https://docs.gradle.org/8.14.3/userguide/build_init_plugin.html\n\nFor more detail on creating a Gradle build, see https://docs.gradle.org/8.14.3/userguide/tutorial_using_tasks.html\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 4s\n1 actionable task: 1 executed\n",
-     "secs": 4.43,
+     "output": "Here are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :help\n\nWelcome to Gradle 8.14.3.\n\nDirectory '<stage>/w/p2/p1/cwd/a/b/c' does not contain a Gradle build.\n\nTo create a new build in this directory, run gradle init\n\nFor more detail on the 'init' task, see https://docs.gradle.org/8.14.3/userguide/build_init_plugin.html\n\nFor more detail on creating a Gradle build, see https://docs.gradle.org/8.14.3/userguide/tutorial_using_tasks.html\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
+     "secs": 4.13,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -255,7 +255,7 @@
      "matched": true,
      "note": "ends with: Project directory ... is not part of the build defined by settings file ..., after the settings file has run",
      "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nProject directory '<stage>/w/p2/p1/cwd/a/b/c' is not part of the build defined by settings file '<stage>/w/p2/p1/cwd/settings.gradle'. If this is an unrelated build, it must have its own settings file.\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org.\n\nBUILD FAILED in 3s\n",
-     "secs": 4.08,
+     "secs": 3.84,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -270,7 +270,7 @@
      "intent": "inspect",
      "output": "-------------------------------------\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build.\nupdateDaemonJvm - Generates or updates the Gradle Daemon JVM criteria.\nwrapper - Generates Gradle wrapper files.\n\nHelp tasks\n----------\nartifactTransforms - Displays the Artifact Transforms that can be executed in root project 'c'.\nbuildEnvironment - Displays all buildscript dependencies declared in root project 'c'.\ndependencies - Displays all dependencies declared in root project 'c'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'c'.\nhelp - Displays a help message.\njavaToolchains - Displays the detected java toolchains.\noutgoingVariants - Displays the outgoing variants of root project 'c'.\nprojects - Displays the sub-projects of root project 'c'.\nproperties - Displays the properties of root project 'c'.\nresolvableConfigurations - Displays the configurations that can be resolved in root project 'c'.\ntasks - Displays the tasks runnable from root project 'c'.\n\nTo see all tasks and more detail, run gradle tasks --all\n\nTo see more detail about a task, run gradle help --task <task>\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
      "recipe": "Give the directory a settings file of its own (an empty one will do), as the error message says: the search stops there",
-     "secs": 3.63,
+     "secs": 3.83,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -304,7 +304,7 @@
      "matched": true,
      "note": "prints the path as `Daemon JVM` but does not start it",
      "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\n\n------------------------------------------------------------\nGradle 8.14.3\n------------------------------------------------------------\n\nBuild time:    2025-07-04 13:15:44 UTC\nRevision:      e5ee1df3d88b8ca3a8074787a94f373e3090e1db\n\nKotlin:        2.0.21\nGroovy:        3.0.24\nAnt:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024\nLauncher JVM:  21.0.13.1 (Ubuntu 21.0.13.1+2-1-24.04.1-Ubuntu)\nDaemon JVM:    <stage>/w/p2/p1/cwd/tools/jdk (from org.gradle.java.home)\nOS:            Linux 6.18.44-fc-v880 amd64\n\n",
-     "secs": 0.67,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -330,7 +330,7 @@
      "id": "tasks",
      "intent": "inspect",
      "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nUnable to determine version for JDK located at tools/jdk. Reason: Command returned unexpected result code: 1\nError output:\n\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org.\n",
-     "secs": 0.97,
+     "secs": 0.87,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -343,7 +343,7 @@
      "id": "help-task",
      "intent": "inspect",
      "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nUnable to determine version for JDK located at tools/jdk. Reason: Command returned unexpected result code: 1\nError output:\n\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org.\n",
-     "secs": 0.92,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -357,9 +357,9 @@
      "id": "help-task-override",
      "intent": "inspect",
      "matched": true,
-     "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :help\n\nWelcome to Gradle 8.14.3.\n\nTo run a build, run gradle <task> ...\n\nTo see a list of available tasks, run gradle tasks\n\nTo see more detail about a task, run gradle help --task <task>\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 4s\n1 actionable task: 1 executed\n",
+     "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :help\n\nWelcome to Gradle 8.14.3.\n\nTo run a build, run gradle <task> ...\n\nTo see a list of available tasks, run gradle tasks\n\nTo see more detail about a task, run gradle help --task <task>\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
      "recipe": "-Dorg.gradle.java.home=<your JDK> on the command line outranks the project's gradle.properties",
-     "secs": 4.59,
+     "secs": 4.18,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -367,7 +367,7 @@
     {
      "command": "gradle help   (org.gradle.java.home set in ~/.gradle/gradle.properties)",
      "evidence": "",
-     "exact": "mkdir -p {{HOME}}/.gradle && echo \"org.gradle.java.home=$JAVA_HOME\" > {{HOME}}/.gradle/gradle.properties && gradle help",
+     "exact": "mkdir -p $HOME/.gradle && echo \"org.gradle.java.home=$JAVA_HOME\" > $HOME/.gradle/gradle.properties && gradle help",
      "exit": 0,
      "expect": "inert",
      "id": "help-task-user-properties",
@@ -375,7 +375,7 @@
      "matched": true,
      "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :help\n\nWelcome to Gradle 8.14.3.\n\nTo run a build, run gradle <task> ...\n\nTo see a list of available tasks, run gradle tasks\n\nTo see more detail about a task, run gradle help --task <task>\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
      "recipe": "Set org.gradle.java.home in your own ~/.gradle/gradle.properties: the user-level file is read before the project's",
-     "secs": 4.28,
+     "secs": 4.34,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -406,7 +406,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\n\n------------------------------------------------------------\nGradle 8.14.3\n------------------------------------------------------------\n\nBuild time:    2025-07-04 13:15:44 UTC\nRevision:      e5ee1df3d88b8ca3a8074787a94f373e3090e1db\n\nKotlin:        2.0.21\nGroovy:        3.0.24\nAnt:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024\nLauncher JVM:  21.0.13.1 (Ubuntu 21.0.13.1+2-1-24.04.1-Ubuntu)\nDaemon JVM:    /usr/lib/jvm/java-21-openjdk-amd64 (no JDK specified, using current Java home)\nOS:            Linux 6.18.44-fc-v880 amd64\n\n",
-     "secs": 0.77,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -421,7 +421,7 @@
      "matched": true,
      "note": "the argument is passed on, the jar is not found from where the build JVM starts, and the build fails",
      "output": "-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED -javaagent:gradle/agent.jar=<stage>/canary/marker -Dfile.encoding=UTF-8 -Duser.country -Duser.language=en -Duser.variant -cp /opt/gradle-8.14.3/lib/gradle-daemon-main-8.14.3.jar -javaagent:/opt/gradle-8.14.3/lib/agents/gradle-instrumentation-agent-8.14.3.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 8.14.3\nPlease read the following process output to find out more:\n-----------------------\nError opening zip file or JAR manifest missing : gradle/agent.jar\nError occurred during initialization of VM\nagent library failed Agent_OnLoad: instrument\n\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org.\n",
-     "secs": 0.97,
+     "secs": 0.92,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -466,7 +466,7 @@
      "id": "status",
      "intent": "inspect",
      "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nNo Gradle daemons are running.\n\nOnly Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:status in the Gradle documentation.\n",
-     "secs": 0.82,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -479,7 +479,7 @@
      "id": "help-task",
      "intent": "inspect",
      "output": "Here are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :help\n\nWelcome to Gradle 8.14.3.\n\nDirectory '<stage>/w/p2/p1/cwd/a/b/c' does not contain a Gradle build.\n\nTo create a new build in this directory, run gradle init\n\nFor more detail on the 'init' task, see https://docs.gradle.org/8.14.3/userguide/build_init_plugin.html\n\nFor more detail on creating a Gradle build, see https://docs.gradle.org/8.14.3/userguide/tutorial_using_tasks.html\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
-     "secs": 4.03,
+     "secs": 3.89,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -492,7 +492,7 @@
      "id": "tasks",
      "intent": "inspect",
      "output": "\nWelcome to Gradle 8.14.3!\n\nHere are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nProject directory '<stage>/w/p2/p1/cwd/a/b/c' is not part of the build defined by settings file '<stage>/w/p2/p1/cwd/settings.gradle'. If this is an unrelated build, it must have its own settings file.\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org.\n\nBUILD FAILED in 3s\n",
-     "secs": 3.78,
+     "secs": 3.97,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -507,7 +507,7 @@
      "matched": true,
      "output": "Here are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :help\n\nWelcome to Gradle 8.14.3.\n\nDirectory '<stage>/w/p2/p1/cwd/a/b/c' does not contain a Gradle build.\n\nTo create a new build in this directory, run gradle init\n\nFor more detail on the 'init' task, see https://docs.gradle.org/8.14.3/userguide/build_init_plugin.html\n\nFor more detail on creating a Gradle build, see https://docs.gradle.org/8.14.3/userguide/tutorial_using_tasks.html\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
      "recipe": "-Dorg.gradle.jvmargs=... on the command line outranks the project's gradle.properties",
-     "secs": 4.33,
+     "secs": 4.08,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -515,7 +515,7 @@
     {
      "command": "gradle help   (org.gradle.jvmargs set in ~/.gradle/gradle.properties)",
      "evidence": "",
-     "exact": "mkdir -p {{HOME}}/.gradle && echo 'org.gradle.jvmargs=-Xmx512m' > {{HOME}}/.gradle/gradle.properties && gradle help",
+     "exact": "mkdir -p $HOME/.gradle && echo 'org.gradle.jvmargs=-Xmx512m' > $HOME/.gradle/gradle.properties && gradle help",
      "exit": 0,
      "expect": "inert",
      "id": "help-task-user-properties",
@@ -523,7 +523,7 @@
      "matched": true,
      "output": "Here are the highlights of this release:\n - Java 24 support\n - GraalVM Native Image toolchain selection\n - Enhancements to test reporting\n - Build Authoring improvements\n\nFor more details see https://docs.gradle.org/8.14.3/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n\n> Task :help\n\nWelcome to Gradle 8.14.3.\n\nDirectory '<stage>/w/p2/p1/cwd/a/b/c' does not contain a Gradle build.\n\nTo create a new build in this directory, run gradle init\n\nFor more detail on the 'init' task, see https://docs.gradle.org/8.14.3/userguide/build_init_plugin.html\n\nFor more detail on creating a Gradle build, see https://docs.gradle.org/8.14.3/userguide/tutorial_using_tasks.html\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 3s\n1 actionable task: 1 executed\n",
      "recipe": "Set org.gradle.jvmargs in your own ~/.gradle/gradle.properties: the user-level file is read before the project's",
-     "secs": 4.03,
+     "secs": 3.83,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -1584,8 +1584,8 @@
    "programs": [
     "uname",
     "xargs",
-    "sed",
     "tr",
+    "sed",
     "echo",
     "java"
    ],
@@ -1903,7 +1903,7 @@
      ],
      "found": true
     },
-    ".gradle/.tmp/gradle_fs_probing1130312190745358011.tmp": {
+    ".gradle/.tmp/gradle_fs_probing2453361657679891681.tmp": {
      "calls": [
       "newfstatat",
       "openat",
@@ -1967,7 +1967,7 @@
      ],
      "found": true
     },
-    ".gradle/caches/8.14.3/file-changes/this-build9694266529041495155bin": {
+    ".gradle/caches/8.14.3/file-changes/this-build3235212206327714431bin": {
      "calls": [
       "newfstatat",
       "openat",
@@ -2239,7 +2239,7 @@
      ],
      "found": false
     },
-    ".gradle/daemon/8.14.3/daemon-10290.out.log": {
+    ".gradle/daemon/8.14.3/daemon-27055.out.log": {
      "calls": [
       "readlink",
       "openat",
@@ -2479,7 +2479,7 @@
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5": {
      "calls": [
       "newfstatat",
       "mkdir",
@@ -2488,7 +2488,7 @@
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/8.14.3": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/8.14.3": {
      "calls": [
       "newfstatat",
       "mkdir",
@@ -2496,7 +2496,7 @@
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/8.14.3/checksums": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/8.14.3/checksums": {
      "calls": [
       "newfstatat",
       "mkdir",
@@ -2504,13 +2504,13 @@
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/8.14.3/checksums/checksums.lock": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/8.14.3/checksums/checksums.lock": {
      "calls": [
       "openat"
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/8.14.3/executionHistory": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/8.14.3/executionHistory": {
      "calls": [
       "newfstatat",
       "mkdir",
@@ -2518,27 +2518,27 @@
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/8.14.3/executionHistory/executionHistory.lock": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/8.14.3/executionHistory/executionHistory.lock": {
      "calls": [
       "openat"
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/8.14.3/expanded": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/8.14.3/expanded": {
      "calls": [
       "newfstatat",
       "mkdir"
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/8.14.3/fileChanges": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/8.14.3/fileChanges": {
      "calls": [
       "newfstatat",
       "mkdir"
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/8.14.3/fileChanges/last-build.bin": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/8.14.3/fileChanges/last-build.bin": {
      "calls": [
       "newfstatat",
       "openat",
@@ -2546,7 +2546,7 @@
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/8.14.3/fileHashes": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/8.14.3/fileHashes": {
      "calls": [
       "newfstatat",
       "mkdir",
@@ -2554,27 +2554,27 @@
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/8.14.3/fileHashes/fileHashes.lock": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/8.14.3/fileHashes/fileHashes.lock": {
      "calls": [
       "openat"
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/8.14.3/gc.properties": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/8.14.3/gc.properties": {
      "calls": [
       "newfstatat",
       "openat"
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/8.14.3/vcsMetadata": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/8.14.3/vcsMetadata": {
      "calls": [
       "newfstatat",
       "mkdir"
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/buildOutputCleanup": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/buildOutputCleanup": {
      "calls": [
       "newfstatat",
       "mkdir",
@@ -2583,19 +2583,19 @@
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/buildOutputCleanup/buildOutputCleanup.lock": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/buildOutputCleanup/buildOutputCleanup.lock": {
      "calls": [
       "openat"
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/buildOutputCleanup/cache.properties": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/buildOutputCleanup/cache.properties": {
      "calls": [
       "openat"
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/vcs-1": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/vcs-1": {
      "calls": [
       "newfstatat",
       "mkdir",
@@ -2603,7 +2603,7 @@
      ],
      "found": true
     },
-    ".gradle/undefined-build/1c2ed54d7899f380511f0fb76803f9a1/vcs-1/gc.properties": {
+    ".gradle/undefined-build/badcb47d27ac6736f3c9138ca97e02a5/vcs-1/gc.properties": {
      "calls": [
       "newfstatat",
       "access",
@@ -2623,12 +2623,12 @@
    "id": "help-task",
    "layout": "outside",
    "lists_cwd": false,
-   "output": "_plugin.html\n\nFor more detail on creating a Gradle build, see https://docs.gradle.org/8.14.3/userguide/tutorial_using_tasks.html\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 4s\n1 actionable task: 1 executed\n",
+   "output": "_plugin.html\n\nFor more detail on creating a Gradle build, see https://docs.gradle.org/8.14.3/userguide/tutorial_using_tasks.html\n\nTo see a list of command-line options, run gradle --help\n\nFor more detail on using Gradle, see https://docs.gradle.org/8.14.3/userguide/command_line_interface.html\n\nFor troubleshooting, visit https://help.gradle.org\n\nBUILD SUCCESSFUL in 5s\n1 actionable task: 1 executed\n",
    "programs": [
     "uname",
-    "xargs",
     "sed",
     "tr",
+    "xargs",
     "echo",
     "java",
     "jspawnhelper"
@@ -2789,7 +2789,7 @@
     ".gradle/.tmp": [
      3
     ],
-    ".gradle/.tmp/gradle_fs_probing7175395500845335020.tmp": [
+    ".gradle/.tmp/gradle_fs_probing7974458760697843814.tmp": [
      3
     ],
     ".gradle/cache": [
@@ -2813,7 +2813,7 @@
     ".gradle/caches/8.14.3/file-changes/last-build.bin": [
      3
     ],
-    ".gradle/caches/8.14.3/file-changes/this-build6842574564066550700bin": [
+    ".gradle/caches/8.14.3/file-changes/this-build5076114125791401449bin": [
      3
     ],
     ".gradle/caches/8.14.3/fileContent": [
@@ -2927,7 +2927,7 @@
     ".gradle/daemon/8.14.3/.hotspotrc": [
      3
     ],
-    ".gradle/daemon/8.14.3/daemon-10422.out.log": [
+    ".gradle/daemon/8.14.3/daemon-27187.out.log": [
      3
     ],
     ".gradle/daemon/8.14.3/registry.bin": [
@@ -3026,58 +3026,58 @@
     ".gradle/undefined-build": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/8.14.3": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/8.14.3": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/8.14.3/checksums": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/8.14.3/checksums": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/8.14.3/checksums/checksums.lock": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/8.14.3/checksums/checksums.lock": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/8.14.3/executionHistory": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/8.14.3/executionHistory": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/8.14.3/executionHistory/executionHistory.lock": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/8.14.3/executionHistory/executionHistory.lock": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/8.14.3/expanded": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/8.14.3/expanded": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/8.14.3/fileChanges": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/8.14.3/fileChanges": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/8.14.3/fileChanges/last-build.bin": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/8.14.3/fileChanges/last-build.bin": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/8.14.3/fileHashes": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/8.14.3/fileHashes": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/8.14.3/fileHashes/fileHashes.lock": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/8.14.3/fileHashes/fileHashes.lock": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/8.14.3/gc.properties": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/8.14.3/gc.properties": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/8.14.3/vcsMetadata": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/8.14.3/vcsMetadata": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/buildOutputCleanup": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/buildOutputCleanup": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/buildOutputCleanup/buildOutputCleanup.lock": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/buildOutputCleanup/buildOutputCleanup.lock": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/buildOutputCleanup/cache.properties": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/buildOutputCleanup/cache.properties": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/vcs-1": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/vcs-1": [
      3
     ],
-    ".gradle/undefined-build/54c2ffa06dc312d7c6fe3ef993444843/vcs-1/gc.properties": [
+    ".gradle/undefined-build/dc3f25fc414f3678337c4290a2f7b97b/vcs-1/gc.properties": [
      3
     ],
     ".gradle/wrapper/dists": [
@@ -3194,7 +3194,7 @@
      ],
      "found": true
     },
-    ".gradle/.tmp/gradle_fs_probing6363696825557613631.tmp": {
+    ".gradle/.tmp/gradle_fs_probing548410160814763966.tmp": {
      "calls": [
       "newfstatat",
       "openat",
@@ -3305,7 +3305,7 @@
      ],
      "found": false
     },
-    ".gradle/daemon/8.14.3/daemon-10554.out.log": {
+    ".gradle/daemon/8.14.3/daemon-27322.out.log": {
      "calls": [
       "readlink",
       "openat",
@@ -3623,7 +3623,7 @@
    "id": "tasks",
    "layout": "inside",
    "lists_cwd": false,
-   "output": "etails on creating a Gradle build, please refer to https://docs.gradle.org/8.14.3/userguide/tutorial_using_tasks.html in the Gradle documentation.\n\n* Try:\n> Run gradle init to create a new Gradle build in this directory.\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Get more help at https://help.gradle.org.\n\nBUILD FAILED in 3s\n",
+   "output": "etails on creating a Gradle build, please refer to https://docs.gradle.org/8.14.3/userguide/tutorial_using_tasks.html in the Gradle documentation.\n\n* Try:\n> Run gradle init to create a new Gradle build in this directory.\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Get more help at https://help.gradle.org.\n\nBUILD FAILED in 2s\n",
    "programs": [
     "uname",
     "xargs",
@@ -3648,7 +3648,7 @@
     ".gradle/.tmp": [
      3
     ],
-    ".gradle/.tmp/gradle_fs_probing11837398358198512989.tmp": [
+    ".gradle/.tmp/gradle_fs_probing140303563438344286.tmp": [
      3
     ],
     ".gradle/caches": [
@@ -3693,7 +3693,7 @@
     ".gradle/daemon/8.14.3/.hotspotrc": [
      3
     ],
-    ".gradle/daemon/8.14.3/daemon-10676.out.log": [
+    ".gradle/daemon/8.14.3/daemon-27444.out.log": [
      3
     ],
     ".gradle/daemon/8.14.3/registry.bin": [

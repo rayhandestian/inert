@@ -125,4 +125,4 @@ Documented: <https://docs.ansible.com/ansible/latest/reference_appendices/config
 | command | intent | verdict |  |
 |---|---|---|---|
 | `ansible-inventory --list` | inspect | inert |  |
-| `cd {{ROOT}} && ansible-inventory --list` | inspect | **fires** | control: fires where the file lives |
+| `cd <dir> && ansible-inventory --list` | inspect | **fires** | control: fires where the file lives |

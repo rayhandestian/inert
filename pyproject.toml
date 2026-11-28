@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inert"
+version = "0.1.0"
+description = "Measure which everyday commands a directory can make run code."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "CC0-1.0" }
+dependencies = []
+
+[project.scripts]
+inert = "inert.cli:main"
+
+[tool.setuptools]
+packages = ["inert"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -110,3 +110,27 @@ def test_tool_writable_paths_are_created_and_left_writable(tmp_path, outside):
     r = run_lab(doc, doc["lab"][0])
     assert r["runs"][0]["exit"] == 0
     assert os.listdir(target) == ["entry"]
+
+
+def test_with_the_real_home_the_home_directory_stays_writable_but_the_system_does_not(tmp_path, outside):
+    # `outside` lives under the real HOME; /usr does not.
+    p = tmp_path / "t.toml"
+    p.write_text(textwrap.dedent("""
+        [tool]
+        id = "sh"
+        name = "sh"
+        version = ["sh", "-c", "echo 1"]
+        [[lab]]
+        id = "realhome"
+        title = "auditing with your own HOME"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "write"
+        intent = "build"
+        sh = "echo ok > '%s/cache-entry'; touch /usr/inert-probe 2>&1; true"
+    """ % outside))
+    doc = load_tool(str(p))
+    r = run_lab(doc, doc["lab"][0], real_home=True)
+    assert os.listdir(outside) == ["cache-entry"]
+    assert "Read-only file system" in r["runs"][0]["output"]
+    assert not os.path.exists("/usr/inert-probe")

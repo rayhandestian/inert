@@ -35,7 +35,7 @@
      "id": "help",
      "intent": "inspect",
      "output": " use\n                        disable=duplicate-code instead. (default: 4)\n  --ignore-comments <y or n>\n                        Comments are removed from the similarity computation\n                        (default: True)\n  --ignore-docstrings <y or n>\n                        Docstrings are removed from the similarity computation\n                        (default: True)\n  --ignore-imports <y or n>\n                        Imports are removed from the similarity computation\n                        (default: True)\n  --ignore-signatures <y or n>\n                        Signatures are removed from the similarity computation\n                        (default: True)\n\nLogging:\n  Checks use of the logging module.\n\n  --logging-modules <comma separated list>\n                        Logging modules to check that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
-     "secs": 0.41,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -61,7 +61,7 @@
      "id": "lint",
      "intent": "check",
      "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
-     "secs": 0.57,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -75,7 +75,8 @@
      "intent": "check",
      "note": "switching every check off does not stop the hook",
      "output": "No files to lint: exiting.\n",
-     "secs": 0.42,
+     "recipe": "--disable=all",
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -107,7 +108,7 @@
      "verdict": "inert"
     },
     {
-     "command": "pylint --rcfile '{{HOME}}/empty.pylintrc' --help",
+     "command": "pylint --rcfile '$HOME/empty.pylintrc' --help",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -121,7 +122,7 @@
      "verdict": "inert"
     },
     {
-     "command": "pylint --rcfile '{{HOME}}/empty.pylintrc' x.py",
+     "command": "pylint --rcfile '$HOME/empty.pylintrc' x.py",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -283,7 +284,7 @@
      "verdict": "inert"
     },
     {
-     "command": "cd {{ROOT}} && pylint a/b/c/x.py",
+     "command": "cd <dir> && pylint a/b/c/x.py",
      "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
      "exit": 0,
      "expect": "fires",
@@ -291,7 +292,7 @@
      "intent": "check",
      "note": "control: fires where the file lives",
      "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
-     "secs": 0.57,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -325,7 +326,7 @@
      "id": "lint",
      "intent": "check",
      "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
-     "secs": 0.57,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -338,7 +339,7 @@
      "id": "help",
      "intent": "inspect",
      "output": " use\n                        disable=duplicate-code instead. (default: 4)\n  --ignore-comments <y or n>\n                        Comments are removed from the similarity computation\n                        (default: True)\n  --ignore-docstrings <y or n>\n                        Docstrings are removed from the similarity computation\n                        (default: True)\n  --ignore-imports <y or n>\n                        Imports are removed from the similarity computation\n                        (default: True)\n  --ignore-signatures <y or n>\n                        Signatures are removed from the similarity computation\n                        (default: True)\n\nLogging:\n  Checks use of the logging module.\n\n  --logging-modules <comma separated list>\n                        Logging modules to check that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -387,7 +388,7 @@
      "verdict": "fires"
     },
     {
-     "command": "pylint --rcfile '{{HOME}}/empty.pylintrc' x.py",
+     "command": "pylint --rcfile '$HOME/empty.pylintrc' x.py",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -395,7 +396,7 @@
      "intent": "check",
      "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
      "recipe": "--rcfile <an empty file>",
-     "secs": 0.62,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"

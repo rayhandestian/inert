@@ -63,7 +63,7 @@
      "id": "support-info",
      "intent": "inspect",
      "output": "of spaces per indentation level.\",\n      \"name\": \"tabWidth\",\n      \"pluginDefaults\": {},\n      \"range\": { \"end\": null, \"start\": 0, \"step\": 1 },\n      \"type\": \"int\"\n    },\n    {\n      \"category\": \"JavaScript\",\n      \"choices\": [\n        {\n          \"description\": \"Trailing commas wherever possible (including function arguments).\",\n          \"value\": \"all\"\n        },\n        {\n          \"description\": \"Trailing commas where valid in ES5 (objects, arrays, etc.)\",\n          \"value\": \"es5\"\n        },\n        { \"description\": \"No trailing commas.\", \"value\": \"none\" }\n      ],\n      \"default\": \"all\",\n      \"description\": \"Print trailing commas wherever possible when multi-line.\",\n      \"name\": \"trailingComma\",\n      \"pluginDefaults\": {},\n      \"type\": \"choice\"\n    },\n    {\n      \"category\": \"Global\",\n      \"default\": false,\n      \"description\": \"Indent with tabs instead of spaces.\",\n      \"name\": \"useTabs\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    },\n    {\n      \"category\": \"HTML\",\n      \"default\": false,\n      \"description\": \"Indent script and style tags in Vue files.\",\n      \"name\": \"vueIndentScriptAndStyle\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    }\n  ]\n}\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -89,7 +89,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -116,7 +116,7 @@
      "intent": "check",
      "note": "prints the formatted file to stdout; nothing is written",
      "output": "const a = 1;\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -144,7 +144,7 @@
      "intent": "check",
      "note": "used by editor integrations to ask whether a file is ignored and which parser applies",
      "output": "{ \"ignored\": false, \"inferredParser\": \"babel\" }\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -156,8 +156,8 @@
      "expect": "fires",
      "id": "write",
      "intent": "edit",
-     "output": "a.js 16ms (unchanged)\n",
-     "secs": 0.37,
+     "output": "a.js 17ms (unchanged)\n",
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -171,7 +171,7 @@
      "intent": "check",
      "output": "Checking formatting...\n[warn] prettier.config.js\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
      "recipe": "--no-config (formats with Prettier's defaults, so project options are lost)",
-     "secs": 0.32,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -186,7 +186,7 @@
      "matched": true,
      "output": "a = 1;\n",
      "recipe": "--no-config",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -233,7 +233,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "3.8.1\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -273,7 +273,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -300,7 +300,7 @@
      "intent": "check",
      "output": "Checking formatting...\n[warn] tools/prettier-plugin.cjs\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
      "recipe": "--no-config",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -332,7 +332,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "3.8.1\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -345,7 +345,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -389,7 +389,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "3.8.1\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -404,7 +404,7 @@
      "matched": true,
      "note": "prints the parent's file: a quick way to see which configuration would be loaded",
      "output": "../../../.prettierrc\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -418,7 +418,7 @@
      "intent": "check",
      "note": "b.js is the user's own file; the configuration comes from three levels up",
      "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

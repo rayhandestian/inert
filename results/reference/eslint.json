@@ -23,7 +23,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "v10.1.0\n",
-     "secs": 0.32,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -50,7 +50,7 @@
      "intent": "inspect",
      "note": "this one starts npm (to report versions), so npm's read-only verbs see the directory too",
      "output": "Environment Info:\n\nNode version: v22.23.5\nnpm version: v10.9.9\nLocal ESLint version: Not found\nGlobal ESLint version: Not found\nOperating System: linux 6.18.44-fc-v880\n",
-     "secs": 1.27,
+     "secs": 1.02,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -63,7 +63,7 @@
      "id": "lint-dot",
      "intent": "check",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -76,7 +76,7 @@
      "id": "lint-file",
      "intent": "check",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -90,7 +90,7 @@
      "intent": "check",
      "note": "what editor integrations do with an unsaved buffer",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -104,7 +104,7 @@
      "intent": "check",
      "note": "prints the configuration for one file; nothing is linted",
      "output": "{\n  \"linterOptions\": {\n    \"reportUnusedDisableDirectives\": 1\n  },\n  \"rules\": {},\n  \"plugins\": [\n    \"@\"\n  ],\n  \"language\": \"@/js\",\n  \"languageOptions\": {\n    \"sourceType\": \"module\",\n    \"ecmaVersion\": 2026,\n    \"parser\": \"espree@11.2.0\",\n    \"parserOptions\": {\n      \"sourceType\": \"module\"\n    }\n  }\n}\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -162,7 +162,7 @@
      "matched": true,
      "output": "\n<stage>/w/p2/p1/cwd/a.js\n  1:1  error  Unexpected var, use let or const instead  no-var\n\n\u2716 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option.\n\n",
      "recipe": "--config <a configuration of your own> replaces the lookup (here a one-rule file in HOME)",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -274,7 +274,7 @@
      "id": "print-config",
      "intent": "check",
      "output": "{\n  \"linterOptions\": {\n    \"reportUnusedDisableDirectives\": 1\n  },\n  \"rules\": {},\n  \"plugins\": [\n    \"@\"\n  ],\n  \"language\": \"@/js\",\n  \"languageOptions\": {\n    \"sourceType\": \"module\",\n    \"ecmaVersion\": 2026,\n    \"parser\": \"espree@11.2.0\",\n    \"parserOptions\": {\n      \"sourceType\": \"module\"\n    }\n  }\n}\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -304,7 +304,7 @@
      "intent": "check",
      "output": "",
      "recipe": "--no-config-lookup",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -335,7 +335,7 @@
      "intent": "check",
      "matched": true,
      "output": "\nOops! Something went wrong! :(\n\nESLint: 10.1.0\n\nESLint couldn't find an eslint.config.(js|mjs|cjs) file.\n\nFrom ESLint v9.0.0, the default configuration file is now eslint.config.js.\nIf you are using a .eslintrc.* file, please follow the migration guide\nto update your configuration file to the new format:\n\nhttps://eslint.org/docs/latest/use/configure/migration-guide\n\nIf you still have problems after following the migration guide, please stop by\nhttps://eslint.org/chat/help to chat with the team.\n\n",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -350,7 +350,7 @@
      "matched": true,
      "note": "the ESLint 9 switch back to eslintrc no longer has any effect",
      "output": "\nOops! Something went wrong! :(\n\nESLint: 10.1.0\n\nESLint couldn't find an eslint.config.(js|mjs|cjs) file.\n\nFrom ESLint v9.0.0, the default configuration file is now eslint.config.js.\nIf you are using a .eslintrc.* file, please follow the migration guide\nto update your configuration file to the new format:\n\nhttps://eslint.org/docs/latest/use/configure/migration-guide\n\nIf you still have problems after following the migration guide, please stop by\nhttps://eslint.org/chat/help to chat with the team.\n\n",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -514,13 +514,13 @@
      ],
      "found": true
     },
-    ".npm/_logs/2026-11-28T05_55_29_856Z-debug-0.log": {
+    ".npm/_logs/2026-11-28T06_16_34_768Z-debug-0.log": {
      "calls": [
       "openat"
      ],
      "found": true
     },
-    ".npm/_logs/2026-11-28T05_55_30_961Z-debug-0.log": {
+    ".npm/_logs/2026-11-28T06_16_35_576Z-debug-0.log": {
      "calls": [
       "openat"
      ],
@@ -645,10 +645,10 @@
     ".npm/_logs": [
      3
     ],
-    ".npm/_logs/2026-11-28T05_55_34_701Z-debug-0.log": [
+    ".npm/_logs/2026-11-28T06_16_39_163Z-debug-0.log": [
      3
     ],
-    ".npm/_logs/2026-11-28T05_55_35_698Z-debug-0.log": [
+    ".npm/_logs/2026-11-28T06_16_40_219Z-debug-0.log": [
      3
     ],
     ".npmrc": [

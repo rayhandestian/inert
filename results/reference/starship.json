@@ -29,14 +29,14 @@
     },
     {
      "command": "git status",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795846083135533804\nparent: git status",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795847326581144095\nparent: git status",
      "exit": 0,
      "expect": "fires",
      "id": "control-git-status",
      "intent": "inspect",
      "note": "control: the plant is live for Git itself",
      "output": "warning: Empty last update token.\nOn branch main\nnothing to commit, working tree clean\n",
-     "secs": 0.26,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -73,7 +73,7 @@
     },
     {
      "command": "git status",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795846084371639439\nparent: git status",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795847327682236553\nparent: git status",
      "exit": 0,
      "expect": "fires",
      "id": "control-git-status",

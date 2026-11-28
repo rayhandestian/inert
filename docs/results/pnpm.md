@@ -17,8 +17,8 @@ Traced with `strace`: `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root`, `
 | `.pnpmfile.cjs.js` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
 | `.pnpmfile.cjs.json` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
 | `.pnpmfile.cjs.node` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
-| `_tmp_3628_d885699424450eb0ee4df037cb3ac2d3` | this directory only | `pnpm store path` |
-| `_tmp_3687_5265c8e4ff9c49499089f8926deb24c5` | this directory only | `pnpm store path` |
+| `_tmp_20391_58555a718a3c3913de38b8b3d23b3f44` | this directory only | `pnpm store path` |
+| `_tmp_20450_b8765aea2d424add5c7b864bd28be587` | this directory only | `pnpm store path` |
 | `node_modules` | this directory only | `pnpm ls`, `pnpm why semver` |
 | `node_modules/.modules.yaml` | this directory only | `pnpm ls`, `pnpm why semver` |
 | `node_modules/.pnpm/lock.yaml` | this directory only | `pnpm ls`, `pnpm why semver` |
@@ -58,7 +58,7 @@ Documented: <https://pnpm.io/10.x/pnpmfile> · <https://pnpm.io/10.x/pnpmfile#ig
 | `pnpm install` | sync | **fires** |  |
 | `pnpm install --ignore-scripts` | sync | **fires** | documented: ignoreScripts does not prevent the execution of .pnpmfile.cjs |
 | `pnpm install --ignore-pnpmfile` | sync | inert | mitigation: pnpm install --ignore-pnpmfile (the ignorePnpmfile setting, as an install flag) |
-| `pnpm --ignore-pnpmfile --version` | inspect | **fires** | the install flag is accepted here and has no effect |
+| `pnpm --ignore-pnpmfile --version` | inspect | **fires** | mitigation: --ignore-pnpmfile on a command other than install; the install flag is accepted here and has no effect |
 | `pnpm ls --config.ignore-pnpmfile=true` | inspect | inert | mitigation: --config.ignore-pnpmfile=true works for commands that have no --ignore-pnpmfile flag (not for --version) |
 | `pnpm --version` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment: the one form that covers every command; tool printed its refusal |
 | `pnpm ls` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment |

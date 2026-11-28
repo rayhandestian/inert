@@ -44,4 +44,4 @@ Documented: <https://www.mkdocs.org/user-guide/cli/>
 | command | intent | verdict |  |
 |---|---|---|---|
 | `mkdocs build -q` | build | inert | tool printed its refusal |
-| `cd {{ROOT}} && mkdocs build -q` | build | **fires** | control: fires where the file lives |
+| `cd <dir> && mkdocs build -q` | build | **fires** | control: fires where the file lives |
