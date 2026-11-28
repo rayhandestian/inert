@@ -182,6 +182,47 @@ def cmd_run(a):
     return 1 if bad else 0
 
 
+def cmd_audit(a):
+    """Run the labs against this machine and say what matters: which looking and
+    checking commands ran the canary here, and where this machine differs from
+    the verdicts recorded in the lab files."""
+    real = a.home == "real"
+    fired, differs, skipped, total = [], [], set(), 0
+    for doc in _tools(a.paths):
+        name = doc["tool"]["name"]
+        for lab in doc["lab"]:
+            lr = run_lab(doc, lab, real_home=real)
+            for r in lr["runs"]:
+                if r["status"] == "skipped":
+                    skipped.add(name)
+                    continue
+                if r["status"] == "error":
+                    differs.append((name, r["command"], lab["title"], "could not be set up: " + r["error"][:120]))
+                    continue
+                total += 1
+                is_control = r.get("note", "").lower().startswith("control")
+                if r["verdict"] == "fires" and r["intent"] in ("inspect", "check") and "recipe" not in r and not is_control:
+                    fired.append((name, r["command"], lab["title"], lab["arrives"]))
+                if r["status"] == "CHANGED":
+                    differs.append((name, r["command"], lab["title"],
+                                    "reference: %s, here: %s" % (r["expect"], r["verdict"])))
+        print("  measured %s" % name, file=sys.stderr, flush=True)
+    print("%d runs measured with %s." % (total, "your environment and HOME" if real else "an empty HOME and a minimal environment"))
+    if skipped:
+        print("Not installed, skipped: %s." % ", ".join(sorted(skipped)))
+    print()
+    print("Commands for looking or checking that ran the canary here (%d):" % len(fired))
+    for name, cmd, title, arrives in fired:
+        print("  %-18s %-52s <- %s [%s]" % (name[:18], cmd[:52], title[:70], arrives))
+    print()
+    print("Where this machine differs from the reference verdicts (%d):" % len(differs))
+    for name, cmd, title, what in differs:
+        print("  %-18s %-52s %s  (%s)" % (name[:18], cmd[:52], what, title[:60]))
+    if not differs:
+        print("  nothing: every verdict matches the lab files.")
+    return 1 if differs else 0
+
+
 def cmd_report(a):
     from .report import write_report
     write_report(a.results, a.out)
@@ -225,6 +266,12 @@ def main(argv=None):
     s.add_argument("--home", choices=("isolated", "real"), default="isolated")
     s.add_argument("--no-probes", action="store_true")
     s.set_defaults(fn=cmd_run)
+
+    s = sub.add_parser("audit", help="measure this machine and summarise what fires and what differs")
+    s.add_argument("paths", nargs="+")
+    s.add_argument("--home", choices=("isolated", "real"), default="real",
+                   help="real (default): your environment and HOME; isolated: empty HOME, minimal environment")
+    s.set_defaults(fn=cmd_audit)
 
     s = sub.add_parser("report", help="turn a results directory into Markdown tables")
     s.add_argument("results")
