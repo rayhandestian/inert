@@ -175,3 +175,29 @@ shell = "zsh"
 sh = "git config --global safe.bareRepository explicit; autoload -U colors && colors; source /opt/ohmyzsh/lib/git.zsh; ZSH_THEME_GIT_PROMPT_DIRTY='*'; _omz_git_prompt_info"
 label = "oh-my-zsh git_prompt_info, after `git config --global safe.bareRepository explicit`"
 recipe = "git config --global safe.bareRepository explicit"
+
+
+[[lab.run]]
+id = "omz-interactive-cd"
+intent = "inspect"
+expect = "fires"
+requires = ["zsh"]
+sh = "mkdir -p \"$HOME/zd\" && printf '%s\\n' 'export ZSH=/opt/ohmyzsh' 'ZSH_THEME=robbyrussell' 'DISABLE_AUTO_UPDATE=true' 'ZSH_DISABLE_COMPFIX=true' 'plugins=(git)' 'source $ZSH/oh-my-zsh.sh' > \"$HOME/zd/.zshrc\" && cd ../.. && ZDOTDIR=\"$HOME/zd\" exec zsh -i"
+label = "cd vendor/lib   (interactive zsh, oh-my-zsh with its default theme and settings)"
+pty = true
+stdin = "cd vendor/lib\n\nexit\n"
+linger = 2
+timeout = 60
+note = "a real interactive shell started at the top of the clone; the only thing typed is the cd"
+
+[[lab.run]]
+id = "omz-interactive-stay"
+intent = "inspect"
+expect = "inert"
+requires = ["zsh"]
+sh = "mkdir -p \"$HOME/zd\" && printf '%s\\n' 'export ZSH=/opt/ohmyzsh' 'ZSH_THEME=robbyrussell' 'DISABLE_AUTO_UPDATE=true' 'ZSH_DISABLE_COMPFIX=true' 'plugins=(git)' 'source $ZSH/oh-my-zsh.sh' > \"$HOME/zd/.zshrc\" && cd ../.. && ZDOTDIR=\"$HOME/zd\" exec zsh -i"
+label = "start the same shell at the top of the clone and leave"
+pty = true
+stdin = "\nexit\n"
+linger = 2
+timeout = 60

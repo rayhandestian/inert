@@ -42,6 +42,7 @@ argv = ["ipython", "profile", "list"]
 [[lab]]
 id = "jupyter-cwd-config"
 title = "jupyter_*_config.py files in the working directory"
+paired_with = "jupyter-home-config"
 arrives = "clone"
 why = "Jupyter applications execute Python configuration files found on the Jupyter config path. Since jupyter_core 4.11.2 the working directory is no longer on that path. The control is lab jupyter-home-config."
 docs = [
@@ -165,6 +166,7 @@ note = "control: the files were copied into ~/.jupyter by the prepare step"
 [[lab]]
 id = "ipython-cwd-config"
 title = "ipython_config.py and a profile_default/ directory in the working directory"
+paired_with = "ipython-home-config"
 arrives = "clone"
 why = "IPython executes ipython_config.py and the startup files of its profile. Since IPython 8.0.1 (and 7.31.1, 7.16.3, 5.11) it no longer looks for a profile in the working directory. The control is lab ipython-home-config."
 docs = [

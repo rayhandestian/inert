@@ -36,7 +36,7 @@ EXPECT = ("fires", "inert")
 _TOOL_KEYS = {"id", "name", "version", "requires", "docs", "env", "notes", "writable"}
 _PROBE_KEYS = {"id", "argv", "sh", "shell", "note", "label", "env", "stdin", "timeout", "requires"}
 _LAB_KEYS = {"id", "title", "arrives", "docs", "why", "setup", "prepare", "files", "cwd", "env", "run",
-             "requires", "notes"}
+             "requires", "notes", "paired_with"}
 _RUN_KEYS = {"id", "argv", "sh", "shell", "label", "intent", "expect", "note", "recipe", "match", "env",
              "stdin", "pty", "timeout", "linger", "requires"}
 _FILE_KEYS = {"content", "append", "symlink", "mode"}
@@ -140,6 +140,19 @@ def load_tool(path: str) -> dict:
                     raise LabError("%s: match is not a valid regex: %s" % (rw, e))
     doc.setdefault("probe", [])
     doc.setdefault("lab", [])
+    ids = {lab["id"] for lab in doc["lab"]}
+    for lab in doc["lab"]:
+        w = "%s lab %r" % (path, lab["id"])
+        if "paired_with" in lab and (lab["paired_with"] not in ids or lab["paired_with"] == lab["id"]):
+            raise LabError("%s: paired_with names no other lab in this file: %r" % (w, lab["paired_with"]))
+        # Once every run has a recorded verdict, an all-inert lab must show that
+        # its plant is live some other way; otherwise it may just be broken.
+        runs = lab["run"]
+        if all("expect" in r for r in runs) and not (
+                any(r["expect"] == "fires" for r in runs) or any("match" in r for r in runs)
+                or "paired_with" in lab):
+            raise LabError("%s: no positive control: no run fires, none asserts a message with match, "
+                           "and the lab is not paired_with one that does" % w)
     doc["path"] = path
     return doc
 
@@ -250,7 +263,17 @@ def _run_plain(cmd, cwd, env, stdin, timeout, linger=0.0):
     return (None if timed_out else proc.returncode), b"".join(chunks).decode("utf-8", "replace"), timed_out
 
 
-def _run_pty(cmd, cwd, env, stdin, timeout):
+def _take_terminal():
+    """In the child: make the pseudo-terminal on stdin the controlling terminal."""
+    import fcntl
+    import termios
+    try:
+        fcntl.ioctl(0, termios.TIOCSCTTY, 0)
+    except OSError:
+        pass
+
+
+def _run_pty(cmd, cwd, env, stdin, timeout, linger=LINGER):
     """Run on a pseudo-terminal and type ``stdin`` into it.
 
     ``stdin`` is typed one line at a time. Each line is sent only once the
@@ -263,7 +286,7 @@ def _run_pty(cmd, cwd, env, stdin, timeout):
     master, slave = pty.openpty()
     try:
         proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdin=slave, stdout=slave, stderr=slave,
-                                start_new_session=True, close_fds=True)
+                                start_new_session=True, close_fds=True, preexec_fn=_take_terminal)
     except (FileNotFoundError, PermissionError) as e:
         os.close(master)
         os.close(slave)
@@ -307,6 +330,8 @@ def _run_pty(cmd, cwd, env, stdin, timeout):
             except OSError:
                 chunks = []
             last_output = waiting_since = time.time()
+    if not timed_out:
+        time.sleep(linger)       # the same grace period for leftovers as a run on pipes
     _reap(proc.pid)
     try:
         proc.wait(timeout=3)
@@ -506,7 +531,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
             t0 = time.time()
             typed = stage.expand(run["stdin"], cwd, fixture) if "stdin" in run else None
             if run.get("pty"):
-                code, out, timed_out = _run_pty(cmd, cwd, env, typed, timeout)
+                code, out, timed_out = _run_pty(cmd, cwd, env, typed, timeout, run.get("linger", LINGER))
             else:
                 code, out, timed_out = _run_plain(cmd, cwd, env, typed, timeout, run.get("linger", LINGER))
             secs = round(time.time() - t0, 2)
@@ -522,6 +547,12 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
                 result["runs"].append(rr)
                 continue
             verdict = "fires" if stage.fired() else "inert"
+            if verdict == "inert" and (timed_out or code in (126, 127)):
+                why = ("timed out after %ss before the canary ran" % timeout if timed_out
+                       else "the command could not be started (exit %s)" % code)
+                rr.update(status="error", error="%s; no verdict. Output: %s" % (why, stage.scrub(out)[-300:]))
+                result["runs"].append(rr)
+                continue
             expect = run.get("expect")
             rr.update(verdict=verdict, exit=code, secs=secs, timed_out=timed_out,
                       status="new" if expect is None else ("ok" if expect == verdict else "CHANGED"),

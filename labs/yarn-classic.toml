@@ -99,6 +99,7 @@ intent = "sync"
 expect = "fires"
 argv = ["yarn", "install", "--ignore-scripts"]
 note = "yarn-path is not a script; the flag is simply passed on to the file"
+recipe = "--ignore-scripts"
 
 [[lab.run]]
 id = "version-ignore-path"

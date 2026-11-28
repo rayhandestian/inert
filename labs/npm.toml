@@ -284,12 +284,13 @@ argv = ["npm", "test"]
 
 [[lab]]
 id = "npmrc-script-shell"
-title = "script-shell in a project .npmrc"
+title = "script-shell in a project .npmrc naming a script in the repository"
 arrives = "clone"
 why = "npm hands every script to the configured shell, and a .npmrc in the project outranks the user's."
 docs = ["https://docs.npmjs.com/cli/v10/using-npm/config#script-shell", "https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files"]
 [lab.files]
-".npmrc" = "script-shell={{CANARY}}\n"
+".npmrc" = "script-shell=./tools/sh.sh\n"
+"tools/sh.sh" = { content = "#!/bin/sh\n{{CANARY}} fake-shell \"$@\"\n", mode = "755" }
 "package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"hello\": \"echo hello\" }\n}\n"
 
 [[lab.run]]
@@ -304,7 +305,7 @@ intent = "inspect"
 expect = "inert"
 argv = ["npm", "config", "get", "script-shell"]
 note = "shows that the project's value is the one in force"
-match = "canary/hit"
+match = "tools/sh\\.sh"
 
 [[lab.run]]
 id = "run-list"
@@ -408,13 +409,14 @@ recipe = "--node-options= on the command line outranks the project .npmrc"
 
 [[lab]]
 id = "npmrc-git"
-title = "git in a project .npmrc, with a git dependency in package.json"
+title = "git in a project .npmrc naming a script in the repository, with a git dependency in package.json"
 arrives = "clone"
 why = "The git config key names the program npm runs to fetch git dependencies. It is not a script, so --ignore-scripts does not apply to it."
 docs = ["https://docs.npmjs.com/cli/v10/using-npm/config#git", "https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files"]
 notes = "The dependency URL is a file:// path that does not exist, so even the override run (which uses the real git) stays on this machine."
 [lab.files]
-".npmrc" = "git={{CANARY}}\n"
+".npmrc" = "git=./tools/git.sh\n"
+"tools/git.sh" = { content = "#!/bin/sh\n{{CANARY}} fake-git \"$@\"\n", mode = "755" }
 "package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": { \"dep\": \"git+file:///nonexistent/inert-dep.git\" }\n}\n"
 
 [[lab.run]]
@@ -459,6 +461,7 @@ intent = "sync"
 expect = "fires"
 argv = ["npm", "install", "--ignore-scripts"]
 note = "--ignore-scripts is about package.json scripts; the git command is not one"
+recipe = "--ignore-scripts"
 
 [[lab.run]]
 id = "install-git-override"

@@ -45,7 +45,8 @@ id = "m-types"
 title = "a file named types.py, and any `python -m …`"
 arrives = "clone"
 why = "python -m puts the working directory first on sys.path, and the machinery that runs the module imports `types` (and `importlib`) through that path before the module itself starts."
-docs = ["https://docs.python.org/3/using/cmdline.html#cmdoption-m", "https://docs.python.org/3/using/cmdline.html#cmdoption-P"]
+docs = ["https://docs.python.org/3/using/cmdline.html#cmdoption-m", "https://docs.python.org/3/using/cmdline.html#cmdoption-P", "https://github.com/python/cpython/blob/3.13/Lib/runpy.py"]
+notes = "The documentation states the path rule. That the -m machinery itself imports importlib and types is not written there; it is in the source (runpy.py) and was measured."
 [lab.files]
 "types.py" = "open(r'{{MARKER}}', 'w').close()\n"
 "data.json" = "{\"a\": 1}\n"
@@ -159,7 +160,8 @@ id = "c-linecache"
 title = "a file named linecache.py, and `python -c` (Python 3.13+)"
 arrives = "clone"
 why = "Since 3.13 the interpreter imports linecache for every -c command, to show the source in tracebacks. By then the working directory is already first on sys.path."
-docs = ["https://docs.python.org/3/using/cmdline.html#cmdoption-c"]
+docs = ["https://docs.python.org/3/using/cmdline.html#cmdoption-c", "https://github.com/python/cpython/blob/3.13/Modules/main.c"]
+notes = "The documentation states the path rule. The linecache import is not documented; it is in the interpreter's source (main.c) and was measured."
 [lab.files]
 "linecache.py" = "open(r'{{MARKER}}', 'w').close()\ndef _register_code(*a, **k): pass\ndef getline(*a, **k): return ''\ndef getlines(*a, **k): return []\ndef checkcache(*a, **k): pass\ndef lazycache(*a, **k): return False\n"
 
@@ -243,7 +245,8 @@ id = "phantom-msvcrt"
 title = "a file named msvcrt.py, on a system where no such module exists"
 arrives = "clone"
 why = "subprocess tries `import msvcrt` and expects it to fail everywhere except Windows. With a file of that name in the working directory, it succeeds."
-docs = ["https://docs.python.org/3/library/sys_path_init.html"]
+docs = ["https://docs.python.org/3/library/sys_path_init.html", "https://github.com/python/cpython/blob/3.13/Lib/subprocess.py"]
+notes = "The import is in the source of subprocess.py, not in the documentation."
 [lab.files]
 "msvcrt.py" = "open(r'{{MARKER}}', 'w').close()\nraise ModuleNotFoundError(\"No module named 'msvcrt'\", name='msvcrt')\n"
 
@@ -371,9 +374,9 @@ docs = ["https://docs.python.org/3/library/timeit.html", "https://docs.python.or
 id = "timeit-isolated"
 intent = "inspect"
 expect = "fires"
-argv = ["python3", "-I", "-m", "timeit", "-n", "1", "pass"]
+argv = ["python3", "-I", "-m", "timeit", "-n", "1", "-s", "import token", "pass"]
 recipe = "python -I (isolated mode)"
-note = "timeit adds the working directory back"
+note = "timeit adds the working directory back, so the benchmark's own import finds the planted file"
 
 [[lab.run]]
 id = "pydoc-isolated"
@@ -384,7 +387,7 @@ recipe = "python -I (isolated mode)"
 note = "pydoc adds the working directory back"
 
 [[lab.run]]
-id = "json-tool-isolated"
+id = "plain-import-isolated"
 intent = "inspect"
 expect = "inert"
 argv = ["python3", "-I", "-c", "import token, locale"]

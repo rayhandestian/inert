@@ -219,3 +219,15 @@ label = "git add <Tab><Tab>   (standing in vendor/lib of a fresh clone)"
 pty = true
 stdin = "git add \t\t\n\u0003\nexit\n"
 timeout = 30
+
+
+[[lab.run]]
+id = "git-add-tab-explicit"
+intent = "inspect"
+expect = "inert"
+sh = "git config --global safe.bareRepository explicit; exec bash --rcfile ../../../rc.sh -i"
+label = "git add <Tab><Tab>   (after `git config --global safe.bareRepository explicit`)"
+pty = true
+stdin = "git add \t\t\n\u0003\nexit\n"
+timeout = 30
+recipe = "git config --global safe.bareRepository explicit"

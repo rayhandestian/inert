@@ -78,6 +78,14 @@ expect = "fires"
 argv = ["bundle", "list"]
 
 [[lab.run]]
+id = "list-own-gemfile"
+intent = "inspect"
+expect = "inert"
+label = "BUNDLE_GEMFILE=~/Gemfile bundle list"
+sh = "touch {{HOME}}/Gemfile && BUNDLE_GEMFILE={{HOME}}/Gemfile bundle list"
+recipe = "BUNDLE_GEMFILE pointing at a Gemfile of your own: the one in the directory is not read"
+
+[[lab.run]]
 id = "show"
 intent = "inspect"
 expect = "fires"

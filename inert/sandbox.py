@@ -58,6 +58,7 @@ done < /proc/self/mounts
 # The working directory was opened before the mounts changed and still points
 # at the old, now read-only, view. Enter it again through the new one.
 here=$(pwd -P) && cd "$here" 2>/dev/null || fail "cannot re-enter the working directory"
+unset OLDPWD
 exec "$@"
 '''
 

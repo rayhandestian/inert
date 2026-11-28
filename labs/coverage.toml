@@ -85,7 +85,7 @@ argv = ["coverage", "debug", "data"]
 
 [[lab.run]]
 id = "json"
-intent = "inspect"
+intent = "edit"
 expect = "fires"
 argv = ["coverage", "json", "-o", "{{HOME}}/coverage.json"]
 

@@ -21,7 +21,7 @@ argv = ["direnv", "status"]
 id = "envrc"
 title = "an .envrc file"
 arrives = "clone"
-why = ".envrc is a bash script that direnv runs to compute the environment. It runs only after `direnv allow`, and the approval is tied to the file's exact content."
+why = ".envrc is a bash script that direnv runs to compute the environment. It runs only after `direnv allow`. Measured here: the approval does not survive an edit to the file."
 docs = ["https://direnv.net/man/direnv.1.html"]
 [lab.files]
 ".envrc" = "{{CANARY}} envrc-loaded\nexport FOO=bar\n"

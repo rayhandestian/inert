@@ -7,7 +7,8 @@ id = "cargo"
 name = "Cargo (with rustup)"
 version = ["cargo", "--version"]
 docs = "https://doc.rust-lang.org/cargo/reference/config.html"
-notes = "cargo and rustc are rustup proxies in ~/.cargo/bin. Runs use --offline where a command would otherwise contact the registry."
+writable = ["{{REAL_HOME}}/.rustup/tmp", "{{REAL_HOME}}/.rustup/downloads"]
+notes = "cargo and rustc are rustup proxies in ~/.cargo/bin. Runs use --offline where a command would otherwise contact the registry. rustup's scratch directories are left writable so that the toolchain-channel lab gets as far as trying to download."
 
 [[probe]]
 id = "version"
@@ -82,14 +83,15 @@ timeout = 300
 
 [[lab]]
 id = "config-rustc-wrapper"
-title = ".cargo/config.toml with build.rustc-wrapper"
+title = ".cargo/config.toml with build.rustc-wrapper naming a script in the repository"
 arrives = "clone"
-why = "Cargo runs the configured wrapper in place of rustc, including for the version query it makes before most work."
+why = "Cargo runs the configured wrapper in place of rustc, including for the version query it makes before most work. A path with a slash is taken relative to the directory that holds .cargo/."
 docs = ["https://doc.rust-lang.org/cargo/reference/config.html#buildrustc-wrapper"]
 [lab.files]
 "Cargo.toml" = "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
 "src/main.rs" = "fn main() {}\n"
-".cargo/config.toml" = "[build]\nrustc-wrapper = \"{{CANARY}}\"\n"
+".cargo/config.toml" = "[build]\nrustc-wrapper = \"tools/wrap.sh\"\n"
+"tools/wrap.sh" = { content = "#!/bin/sh\n{{CANARY}} rustc-wrapper \"$@\"\n", mode = "755" }
 
 [[lab.run]]
 id = "version"
@@ -131,18 +133,27 @@ env = { RUSTC_WRAPPER = "" }
 timeout = 300
 recipe = "RUSTC_WRAPPER= (empty) in the environment outranks the config file"
 
+[[lab.run]]
+id = "metadata-env-override"
+intent = "inspect"
+expect = "inert"
+argv = ["cargo", "metadata", "--format-version", "1", "--offline"]
+env = { RUSTC_WRAPPER = "" }
+recipe = "RUSTC_WRAPPER= (empty) in the environment outranks the config file"
+
 # ----
 
 [[lab]]
 id = "config-rustc"
-title = ".cargo/config.toml with build.rustc"
+title = ".cargo/config.toml with build.rustc naming a script in the repository"
 arrives = "clone"
 why = "Cargo runs the configured program as the compiler."
 docs = ["https://doc.rust-lang.org/cargo/reference/config.html#buildrustc"]
 [lab.files]
 "Cargo.toml" = "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
 "src/main.rs" = "fn main() {}\n"
-".cargo/config.toml" = "[build]\nrustc = \"{{CANARY}}\"\n"
+".cargo/config.toml" = "[build]\nrustc = \"tools/rustc.sh\"\n"
+"tools/rustc.sh" = { content = "#!/bin/sh\n{{CANARY}} fake-rustc \"$@\"\n", mode = "755" }
 
 [[lab.run]]
 id = "version"
@@ -179,7 +190,8 @@ why = "Cargo merges config files from the working directory and every parent up 
 docs = ["https://doc.rust-lang.org/cargo/reference/config.html#hierarchical-structure"]
 cwd = "work/demo"
 [lab.files]
-".cargo/config.toml" = "[build]\nrustc-wrapper = \"{{CANARY}}\"\n"
+".cargo/config.toml" = "[build]\nrustc-wrapper = \"tools/wrap.sh\"\n"
+"tools/wrap.sh" = { content = "#!/bin/sh\n{{CANARY}} rustc-wrapper \"$@\"\n", mode = "755" }
 "work/demo/Cargo.toml" = "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
 "work/demo/src/main.rs" = "fn main() {}\n"
 
@@ -189,6 +201,18 @@ intent = "check"
 expect = "fires"
 argv = ["cargo", "check", "--offline"]
 timeout = 300
+
+[[lab.run]]
+id = "metadata"
+intent = "inspect"
+expect = "fires"
+argv = ["cargo", "metadata", "--format-version", "1", "--offline"]
+
+[[lab.run]]
+id = "tree"
+intent = "inspect"
+expect = "fires"
+argv = ["cargo", "tree", "--offline"]
 
 [[lab.run]]
 id = "version"
@@ -269,7 +293,7 @@ recipe = "RUSTUP_TOOLCHAIN=stable in the environment outranks the toolchain file
 id = "toolchain-channel"
 title = "rust-toolchain.toml naming a toolchain that is not installed"
 arrives = "clone"
-why = "rustup's proxies download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download."
+why = "rustup's proxies download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download. (Measured; the toolchain-file page describes the file, not this consequence.)"
 docs = ["https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file"]
 [lab.files]
 "rust-toolchain.toml" = "[toolchain]\nchannel = \"1.60.0\"\n"

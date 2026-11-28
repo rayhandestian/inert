@@ -98,7 +98,7 @@ timeout = 300
 
 [[lab.run]]
 id = "effective-pom"
-intent = "inspect"
+intent = "check"
 expect = "fires"
 argv = ["mvn", "-o", "help:effective-pom"]
 timeout = 300
@@ -130,6 +130,7 @@ label = "mvn -f ~/pom.xml --version"
 sh = "printf '<project><modelVersion>4.0.0</modelVersion><groupId>me</groupId><artifactId>mine</artifactId><version>1</version><packaging>pom</packaging></project>' > {{HOME}}/pom.xml && mvn -f {{HOME}}/pom.xml --version"
 timeout = 300
 note = "with -f the search for .mvn starts at that POM's directory instead of the working directory"
+recipe = "-f <a POM somewhere else>: Maven then looks for .mvn/ beside that file, and no longer sees this project"
 
 # ----
 
@@ -243,7 +244,7 @@ timeout = 300
 
 [[lab.run]]
 id = "effective-pom"
-intent = "inspect"
+intent = "check"
 expect = "fires"
 argv = ["mvn", "-o", "help:effective-pom"]
 timeout = 300

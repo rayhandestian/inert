@@ -24,7 +24,7 @@ id = "shell-function"
 title = "a Makefile with a $(shell …) in a variable assignment"
 arrives = "clone"
 why = "`:=` assignments and $(shell …) are evaluated while Make reads the Makefile. -n only stops recipes from running."
-docs = ["https://www.gnu.org/software/make/manual/html_node/Shell-Function.html", "https://www.gnu.org/software/make/manual/html_node/Instead-of-Execution.html"]
+docs = ["https://www.gnu.org/software/make/manual/html_node/Reading-Makefiles.html", "https://www.gnu.org/software/make/manual/html_node/Shell-Function.html", "https://www.gnu.org/software/make/manual/html_node/Instead-of-Execution.html"]
 [lab.files]
 "Makefile" = "STAMP := $(shell {{CANARY}} makefile-read)\n\nall:\n\t@echo building\n"
 

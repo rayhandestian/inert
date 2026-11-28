@@ -32,10 +32,12 @@ exit 0
 # Variables an isolated run may inherit: where things are, how to reach the
 # network, and nothing that configures a tool's behaviour.
 _KEEP_EXACT = {"PATH", "LANG", "LANGUAGE", "TZ", "TMPDIR", "USER", "LOGNAME", "SHELL", "HOSTNAME",
-               "JAVA_HOME", "RUSTUP_HOME", "CARGO_HOME", "GOROOT", "RBENV_ROOT", "PYENV_ROOT", "NVM_DIR",
-               "BUN_INSTALL"}
-_KEEP_RE = re.compile(r"^LC_|PROXY$|CA_BUNDLE|CAINFO|CACERTS|CA_CERTS|CERT_FILE$|CERT_DIR$|_CERT$|_CERTS$",
-                      re.I)
+               "JAVA_HOME", "RUSTUP_HOME", "GOROOT", "RBENV_ROOT", "PYENV_ROOT", "NVM_DIR", "BUN_INSTALL"}
+# Locale, then "how to reach the network": http_proxy, HTTPS_PROXY, no_proxy,
+# npm_config_https_proxy and the like (but not GOPROXY, which is a setting of
+# the tool), and the certificate bundle variables.
+_KEEP_RE = re.compile(r"^LC_|(^|_)(https?|ftp|all|no)_?proxy$|CA_BUNDLE|CAINFO|CACERTS|CA_CERTS"
+                      r"|CERT_FILE$|CERT_DIR$|_CERT$|_CERTS$", re.I)
 
 
 def keep_var(name: str) -> bool:
@@ -92,10 +94,10 @@ class Stage:
             env["TERM"] = "xterm-256color"
             env.setdefault("LANG", "C.UTF-8")
             real = os.path.expanduser("~")
-            # Toolchains that live under the real HOME still have to be found.
-            for var, sub in (("CARGO_HOME", ".cargo"), ("RUSTUP_HOME", ".rustup")):
-                if var not in env and os.path.isdir(os.path.join(real, sub)):
-                    env[var] = os.path.join(real, sub)
+            # rustup's toolchains live under the real HOME and still have to be
+            # found. CARGO_HOME is not passed: it holds user-level Cargo config.
+            if "RUSTUP_HOME" not in env and os.path.isdir(os.path.join(real, ".rustup")):
+                env["RUSTUP_HOME"] = os.path.join(real, ".rustup")
         env["PWD"] = cwd or self.cwd
         env.pop("OLDPWD", None)
         for k, v in (extra or {}).items():

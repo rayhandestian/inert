@@ -330,6 +330,13 @@ argv = ["composer", "show", "--no-scripts"]
 recipe = "--no-scripts (a global option): skips execution of scripts defined in composer.json"
 
 [[lab.run]]
+id = "show-no-scripts-no-plugins"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "show", "--no-scripts", "--no-plugins"]
+recipe = "--no-scripts --no-plugins together"
+
+[[lab.run]]
 id = "validate-no-scripts"
 intent = "check"
 expect = "inert"
@@ -460,7 +467,7 @@ match = "Continue as root/super user"
 
 [[lab.run]]
 id = "show-root-tty-yes"
-intent = "inspect"
+intent = "build"
 expect = "fires"
 argv = ["composer", "show"]
 pty = true
@@ -573,6 +580,25 @@ env = { COMPOSER_ALLOW_SUPERUSER = "1" }
 recipe = "--no-plugins (a global option): disables all installed plugins"
 
 [[lab.run]]
+id = "show-no-scripts-no-plugins"
+intent = "inspect"
+expect = "inert"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer show --no-scripts --no-plugins"
+argv = ["composer", "show", "--no-scripts", "--no-plugins"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+recipe = "--no-scripts --no-plugins together"
+
+[[lab.run]]
+id = "show-no-scripts-only"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer show --no-scripts"
+argv = ["composer", "show", "--no-scripts"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+recipe = "--no-scripts"
+note = "--no-scripts is about scripts; an allowed plugin still loads"
+
+[[lab.run]]
 id = "list-no-plugins"
 intent = "inspect"
 expect = "inert"
@@ -677,7 +703,7 @@ match = "Do you trust"
 
 [[lab.run]]
 id = "show-tty-yes"
-intent = "inspect"
+intent = "build"
 expect = "fires"
 argv = ["composer", "show"]
 pty = true
@@ -717,7 +743,7 @@ match = "run interactively or set config.use-parent-dir"
 
 [[lab.run]]
 id = "show-tty-enter"
-intent = "inspect"
+intent = "build"
 expect = "fires"
 label = "COMPOSER_ALLOW_SUPERUSER=1 composer show   (Enter at the prompt)"
 argv = ["composer", "show"]
@@ -725,6 +751,7 @@ env = { COMPOSER_ALLOW_SUPERUSER = "1" }
 pty = true
 stdin = "\n"
 match = "do you want to use the one at"
+note = "the prompt was answered with its default; counted as consent, like the other opened gates"
 
 [[lab.run]]
 id = "show-tty-no"

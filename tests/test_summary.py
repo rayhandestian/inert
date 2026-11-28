@@ -80,3 +80,12 @@ def test_when_home_is_an_ancestor_its_level_is_reported():
     s = summarize([ev(home + "/src/p1/.x"), ev(home + "/.x")], cwd=cwd, stage_root=STAGE, home=home)
     assert s["up"] == {".x": [1, 3]}
     assert s["home_level"] == 3
+
+
+def test_listing_a_parent_directory_is_recorded_by_level():
+    s = summ([ev(STAGE + "/w/p2/p1", ok=True, syscall="getdents64"), ev(STAGE + "/w", ok=True, syscall="getdents64")])
+    assert s["lists_up"] == [1, 3]
+
+
+def test_the_number_of_levels_above_is_recorded():
+    assert summ([])["levels"] == 6

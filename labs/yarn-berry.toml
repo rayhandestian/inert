@@ -171,6 +171,7 @@ expect = "fires"
 argv = ["yarn-berry", "--version"]
 env = { YARN_IGNORE_PATH = "1" }
 note = "YARN_IGNORE_PATH is about yarnPath only; plugins still load"
+recipe = "YARN_IGNORE_PATH=1 in the environment"
 
 [[lab.run]]
 id = "version-enable-scripts-off"
@@ -179,6 +180,7 @@ expect = "fires"
 argv = ["yarn-berry", "--version"]
 env = { YARN_ENABLE_SCRIPTS = "0" }
 note = "enableScripts is about dependency build scripts; plugins still load"
+recipe = "YARN_ENABLE_SCRIPTS=0 in the environment"
 
 [[lab.run]]
 id = "version-rc-filename"

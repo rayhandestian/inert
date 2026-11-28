@@ -130,4 +130,4 @@ intent = "inspect"
 expect = "inert"
 argv = ["go", "version"]
 env = { GOTOOLCHAIN = "local" }
-recipe = "GOTOOLCHAIN=local: never download a toolchain"
+note = "with GOTOOLCHAIN=local there is no download attempt (the canary is not involved either way)"

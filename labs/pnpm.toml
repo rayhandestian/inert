@@ -129,6 +129,7 @@ intent = "sync"
 expect = "fires"
 argv = ["pnpm", "install", "--ignore-scripts"]
 note = "documented: ignoreScripts does not prevent the execution of .pnpmfile.cjs"
+recipe = "--ignore-scripts"
 
 [[lab.run]]
 id = "install-ignore-pnpmfile"

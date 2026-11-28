@@ -140,3 +140,13 @@ def test_truncated_string_is_marked():
     text = '7 access("abc"..., F_OK) = -1 ENOENT (No such file or directory)\n'
     (e,) = parse_trace(text, start_cwd="/w")
     assert e.truncated and e.path == "/w/abc"
+
+
+def test_a_child_seen_before_its_fork_returns_inherits_the_parents_directory():
+    text = (
+        '7 chdir("/p")                     = 0\n'
+        '7 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|SIGCHLD <unfinished ...>\n'
+        '8 access("f", R_OK) = -1 ENOENT (No such file or directory)\n'
+        '7 <... clone resumed>, child_tidptr=0x7f) = 8\n'
+    )
+    assert paths(parse_trace(text, start_cwd="/w"), "access") == ["/p/f"]

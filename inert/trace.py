@@ -35,6 +35,7 @@ _UNFINISHED = "<unfinished ...>"
 _RESUMED = re.compile(r"^<\.\.\. (\w+) resumed>\s?(.*)$", re.S)
 _CLOSE = re.compile(r"\)\s+=\s")
 _PID = re.compile(r"^(\d+)\s+(.*)$", re.S)
+_FORK_RET = re.compile(r"^(\d+)\s+(?:<\.\.\. )?(?:clone3?|v?fork)\b.*\)\s+=\s+(\d+)\s*$", re.M)
 _FD = re.compile(r"^(AT_FDCWD|\d+)<(.*)>$", re.S)
 _STR = re.compile(r'^"((?:[^"\\]|\\.)*)"(\.\.\.)?$', re.S)
 _STR_ANY = re.compile(r'"((?:[^"\\]|\\.)*)"')
@@ -110,6 +111,17 @@ def parse_trace(text: str, start_cwd: str) -> list:
     pending: dict = {}    # pid -> text of an unfinished call
     events: list = []
 
+    # A child's first calls can be logged before the parent's fork is logged as
+    # finished. Find every parent first, so such a child can inherit in time.
+    parent: dict = {}
+    for m in _FORK_RET.finditer(text):
+        parent[int(m.group(2))] = int(m.group(1))
+
+    def current(pid):
+        if pid not in cwd and pid in parent:
+            cwd[pid] = current(parent[pid])
+        return cwd.get(pid, start_cwd)
+
     for line in text.splitlines():
         m = _PID.match(line)
         pid, rest = (int(m.group(1)), m.group(2)) if m else (0, line)
@@ -139,12 +151,12 @@ def parse_trace(text: str, start_cwd: str) -> list:
         if name in _FORKS:
             if ok and not val.startswith("0x") and int(val) > 0:
                 child = int(val)
-                if child not in explicit:
-                    cwd[child] = cwd.get(pid, start_cwd)
+                if child not in explicit and child not in cwd:
+                    cwd[child] = current(pid)
             continue
 
         tokens = _split_args(args)
-        base = cwd.get(pid, start_cwd)
+        base = current(pid)
         cands = []           # (decoded string, directory to resolve against, truncated)
         prev_fd = None
         first_fd = None
@@ -225,8 +237,9 @@ def summarize(events: Iterable, cwd: str, stage_root: str, home: Optional[str] =
     level_of = {a: i + 1 for i, a in enumerate(ancestors)}
     home_is_ancestor = home in level_of if home else False
 
-    out = {"cwd": {}, "up": {}, "home": {}, "lists_cwd": False, "reaches_root": [],
-           "exec_in_tree": [], "home_level": level_of.get(home) if home else None}
+    out = {"cwd": {}, "up": {}, "home": {}, "lists_cwd": False, "lists_up": [], "reaches_root": [],
+           "exec_in_tree": [], "home_level": level_of.get(home) if home else None, "levels": len(ancestors)}
+    listed_up: set = set()
     above = []   # (rel, level, inside_stage, event)
 
     def under(path, d):
@@ -246,6 +259,8 @@ def summarize(events: Iterable, cwd: str, stage_root: str, home: Optional[str] =
             if e.syscall in ("execve", "execveat"):
                 out["exec_in_tree"].append({"path": rel, "level": 0, "ok": e.ok})
             continue
+        if path in level_of and e.syscall in _LISTS:
+            listed_up.add(level_of[path])
         if path in level_of or e.syscall in _LISTS:
             continue
         if home and not home_is_ancestor and (path == home or under(path, home)):
@@ -267,6 +282,7 @@ def summarize(events: Iterable, cwd: str, stage_root: str, home: Optional[str] =
             if e.syscall in ("execve", "execveat"):
                 out["exec_in_tree"].append({"path": rel, "level": level, "ok": e.ok})
     out["up"] = {k: sorted(v) for k, v in sorted(up.items())}
+    out["lists_up"] = sorted(listed_up)
     top = len(ancestors)
     out["reaches_root"] = sorted(k for k, v in out["up"].items() if top in v)
     out["cwd"] = dict(sorted(out["cwd"].items()))

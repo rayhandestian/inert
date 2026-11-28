@@ -293,6 +293,28 @@ expect = "inert"
 argv = ["git", "-c", "core.hooksPath=/dev/null", "status"]
 recipe = "Point core.hooksPath at nothing. Stops hooks only."
 
+[[lab.run]]
+id = "diff-no-optional-locks"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "--no-optional-locks", "diff"]
+recipe = "--no-optional-locks"
+note = "it stops status from rewriting the index, not diff"
+
+[[lab.run]]
+id = "diff-hookspath"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "-c", "core.hooksPath=/dev/null", "diff"]
+recipe = "Point core.hooksPath at nothing. Stops hooks only."
+
+[[lab.run]]
+id = "describe-hookspath"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "-c", "core.hooksPath=/dev/null", "describe", "--always", "--dirty"]
+recipe = "Point core.hooksPath at nothing. Stops hooks only."
+
 # ----
 
 [[lab]]
@@ -360,6 +382,7 @@ sh = "rm a.txt && git checkout -q a.txt"
 id = "filter-without-config"
 title = "a .gitattributes filter line with no matching config (what a clone gives you)"
 arrives = "clone"
+paired_with = "filter-clean"
 why = "Attributes are tracked; the command they name is not. Without the config entry there is nothing to run."
 docs = ["https://git-scm.com/docs/gitattributes#_filter"]
 [lab.files]
@@ -542,7 +565,7 @@ argv = ["git", "remote", "-v"]
 
 [[lab.run]]
 id = "remote-show"
-intent = "inspect"
+intent = "sync"
 expect = "fires"
 argv = ["git", "remote", "show", "origin"]
 note = "looks read-only, but asks the remote"
@@ -634,7 +657,7 @@ argv = ["git", "fetch"]
 
 [[lab.run]]
 id = "remote-show"
-intent = "inspect"
+intent = "sync"
 expect = "fires"
 argv = ["git", "remote", "show", "origin"]
 
@@ -788,6 +811,15 @@ expect = "inert"
 argv = ["git", "status"]
 env = { GIT_CEILING_DIRECTORIES = "{{ROOT}}/a" }
 recipe = "GIT_CEILING_DIRECTORIES stops the upward search"
+
+[[lab.run]]
+id = "status-other-owner"
+intent = "inspect"
+expect = "inert"
+sh = "chown -R 65534:65534 {{ROOT}} && git status"
+label = "git status   (the parent directory and its .git belong to another user)"
+match = "dubious ownership"
+note = "Git refuses a repository owned by someone else (safe.directory). Needs root to set up."
 
 # ----
 

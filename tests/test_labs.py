@@ -59,9 +59,8 @@ def test_not_touching_the_planted_file_is_inert(tmp_path):
         id = "true"
         intent = "inspect"
         argv = ["sh", "-c", "true"]
-        expect = "inert"
     """)
-    assert r["runs"][0]["verdict"] == "inert" and r["runs"][0]["status"] == "ok"
+    assert r["runs"][0]["verdict"] == "inert" and r["runs"][0]["status"] == "new"
 
 
 def test_marker_placeholder_counts_as_firing(tmp_path):
@@ -219,7 +218,7 @@ def test_missing_tool_is_skipped_not_failed(tmp_path):
     assert "definitely-not-a-real-binary-xyz" in r["runs"][0]["skip_reason"]
 
 
-def test_timeout_is_recorded(tmp_path):
+def test_timeout_is_reported(tmp_path):
     r = one(tmp_path, """
         [[lab]]
         id = "slow"
@@ -231,7 +230,7 @@ def test_timeout_is_recorded(tmp_path):
         argv = ["sleep", "30"]
         timeout = 1
     """)
-    assert r["runs"][0]["timed_out"] is True
+    assert r["runs"][0]["status"] == "error" and "timed out" in r["runs"][0]["error"]
 
 
 def test_pty_run_can_answer_a_prompt(tmp_path):
@@ -598,3 +597,142 @@ def test_network_settings_of_the_measuring_machine_are_not_recorded(tmp_path, mo
     out = r["runs"][0]["output"]
     assert "internal-host.example.test" not in out and "proxy.example.test" not in out
     assert "noproxy=" in out and "proxy=" in out
+
+
+# ---- review fixes: no verdict without a completed command
+
+
+def test_a_timeout_without_the_canary_is_an_error_not_inert(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "late"
+        title = "the canary would run after the timeout"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "slow"
+        intent = "inspect"
+        sh = "sleep 5; {{CANARY}}"
+        timeout = 1
+    """)
+    run = r["runs"][0]
+    assert run["status"] == "error" and "timed out" in run["error"]
+    assert "verdict" not in run
+
+
+def test_a_timeout_after_the_canary_ran_still_counts_as_fires(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "early"
+        title = "the canary runs, then the command hangs"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "hang"
+        intent = "inspect"
+        sh = "{{CANARY}}; sleep 30"
+        timeout = 2
+        expect = "fires"
+    """)
+    assert r["runs"][0]["verdict"] == "fires" and r["runs"][0]["status"] == "ok"
+
+
+def test_a_command_that_could_not_start_is_an_error_not_inert(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "typo"
+        title = "the shell cannot find the program"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "missing"
+        intent = "inspect"
+        sh = "no-such-program-xyz --version"
+    """)
+    run = r["runs"][0]
+    assert run["status"] == "error" and "127" in run["error"]
+
+
+def test_pty_runs_also_wait_for_a_late_canary(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "async"
+        title = "the canary is started in the background just before exit"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "bg"
+        intent = "inspect"
+        sh = "trap '' HUP; (sleep 0.3; {{CANARY}}) >/dev/null 2>&1 &"
+        pty = true
+        linger = 1.5
+    """)
+    assert r["runs"][0]["verdict"] == "fires"
+
+
+def test_pty_runs_have_a_controlling_terminal(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "ctty"
+        title = "a program that opens /dev/tty"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "tty"
+        intent = "inspect"
+        sh = "echo via-dev-tty > /dev/tty && echo opened"
+        pty = true
+    """)
+    assert "opened" in r["runs"][0]["output"] and "via-dev-tty" in r["runs"][0]["output"]
+
+
+def test_isolated_runs_do_not_inherit_tool_variables_that_merely_end_in_proxy(tmp_path, monkeypatch):
+    monkeypatch.setenv("GOPROXY", "https://goproxy.example.test")
+    monkeypatch.setenv("npm_config_https_proxy", "http://p.example.test:1")
+    r = one(tmp_path, """
+        [[lab]]
+        id = "env2"
+        title = "what the command can see"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "env"
+        intent = "inspect"
+        sh = "env | cut -d= -f1 | sort | tr '\\n' ' '"
+    """)
+    names = r["runs"][0]["output"].split()
+    assert "GOPROXY" not in names and "CARGO_HOME" not in names
+    assert "npm_config_https_proxy" in names
+
+
+def test_a_lab_with_no_firing_run_no_message_and_no_pairing_is_rejected(tmp_path):
+    p = tmp_path / "bad.toml"
+    p.write_text('[tool]\nid = "sh"\nname = "sh"\nversion = ["sh", "-c", "echo 1"]\n'
+                 '[[lab]]\nid = "a"\ntitle = "t"\narrives = "clone"\n'
+                 '[[lab.run]]\nid = "r"\nintent = "inspect"\nargv = ["true"]\nexpect = "inert"\n')
+    with pytest.raises(LabError) as e:
+        load_tool(str(p))
+    assert "positive control" in str(e.value)
+
+
+def test_pairing_with_a_sibling_lab_counts_as_a_control(tmp_path):
+    t = tool(tmp_path, BASE + """
+        [[lab]]
+        id = "live"
+        title = "the plant fires here"
+        arrives = "ancestor"
+        [lab.files]
+        "p.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "r"
+        intent = "build"
+        sh = ". ./p.sh"
+        expect = "fires"
+        [[lab]]
+        id = "quiet"
+        title = "the same plant, a command that ignores it"
+        arrives = "ancestor"
+        paired_with = "live"
+        [lab.files]
+        "p.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "r"
+        intent = "inspect"
+        argv = ["true"]
+        expect = "inert"
+    """)
+    assert [l["id"] for l in t["lab"]] == ["live", "quiet"]
