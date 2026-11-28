@@ -1,0 +1,432 @@
+# PDM. A .venv in the project, or a .pdm-python file naming an interpreter,
+# is trusted as the project's Python and executed by the listing commands.
+# Script hooks in pyproject.toml run on install and lock; a build backend in
+# the tree runs when the project itself is installed or built.
+
+[tool]
+id = "pdm"
+name = "PDM"
+version = ["pdm", "--version"]
+docs = "https://pdm-project.org/latest/"
+env = { TMPDIR = "{{HOME}}", PDM_CHECK_UPDATE = "false", HTTPS_PROXY = "http://127.0.0.1:9", https_proxy = "http://127.0.0.1:9", HTTP_PROXY = "http://127.0.0.1:9", http_proxy = "http://127.0.0.1:9", NO_PROXY = "", no_proxy = "" }
+notes = """Installed with `uv tool install pdm`. Every run has the update check off and the proxy variables pointed \
+at a closed port, so nothing can be downloaded; the fixtures have no dependencies. PDM keeps its cache and \
+configuration under the empty HOME of the run and creates environments inside the project directory. The planted \
+interpreters log the canary and exit 1 on purpose (see labs/uv.toml for why they must not hand over to a real Python). \
+Not measured: [tool.pdm] plugins, which `pdm install --plugins` downloads into .pdm-plugins/."""
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["pdm", "--version"]
+
+[[probe]]
+id = "info"
+argv = ["pdm", "info"]
+note = "fails without a project; shows where one is looked for"
+
+[[probe]]
+id = "list"
+argv = ["pdm", "list"]
+
+[[probe]]
+id = "config"
+argv = ["pdm", "config"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "planted-venv"
+title = "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script"
+arrives = "clone"
+why = "With python.use_venv on (the default) PDM adopts an existing .venv in the project root as the project's environment and runs its interpreter to identify it."
+docs = [
+  "https://pdm-project.org/latest/usage/venv/",
+  "https://pdm-project.org/latest/reference/configuration/",
+]
+[lab.files]
+".venv/pyvenv.cfg" = "home = /usr/bin\ninclude-system-site-packages = false\nversion = 3.13.0\n"
+".venv/bin/python" = { content = "#!/bin/sh\n{{CANARY}} venv-python\nexit 1\n", mode = "755" }
+"pyproject.toml" = "[project]\nname = \"x\"\nversion = \"0\"\nrequires-python = \">=3.9\"\n\n[tool.pdm]\ndistribution = false\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "--version"]
+
+[[lab.run]]
+id = "config"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "config"]
+
+[[lab.run]]
+id = "info"
+intent = "inspect"
+expect = "fires"
+argv = ["pdm", "info"]
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "fires"
+argv = ["pdm", "list"]
+
+[[lab.run]]
+id = "venv-list"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "venv", "list"]
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["pdm", "install"]
+timeout = 300
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["pdm", "run", "python", "-c", "pass"]
+timeout = 300
+
+[[lab.run]]
+id = "info-use-venv-off"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "info"]
+env = { PDM_USE_VENV = "false" }
+recipe = "PDM_USE_VENV=false (python.use_venv off)"
+
+[[lab.run]]
+id = "list-use-venv-off"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "list"]
+env = { PDM_USE_VENV = "false" }
+recipe = "PDM_USE_VENV=false (python.use_venv off)"
+
+# ----
+
+[[lab]]
+id = "ancestor-venv"
+title = "pyproject.toml and a .venv in a parent directory"
+arrives = "ancestor"
+why = "PDM walks up from the working directory to find the project root, and uses the .venv it finds there."
+docs = [
+  "https://pdm-project.org/latest/usage/venv/",
+  "https://pdm-project.org/latest/reference/configuration/",
+]
+cwd = "a/b/c"
+[lab.files]
+".venv/pyvenv.cfg" = "home = /usr/bin\ninclude-system-site-packages = false\nversion = 3.13.0\n"
+".venv/bin/python" = { content = "#!/bin/sh\n{{CANARY}} venv-python\nexit 1\n", mode = "755" }
+"pyproject.toml" = "[project]\nname = \"x\"\nversion = \"0\"\nrequires-python = \">=3.9\"\n\n[tool.pdm]\ndistribution = false\n"
+
+[[lab.run]]
+id = "info"
+intent = "inspect"
+expect = "fires"
+argv = ["pdm", "info"]
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "fires"
+argv = ["pdm", "list"]
+
+[[lab.run]]
+id = "info-use-venv-off"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "info"]
+env = { PDM_USE_VENV = "false" }
+recipe = "PDM_USE_VENV=false (python.use_venv off)"
+
+# ----
+
+[[lab]]
+id = "pdm-python-file"
+title = "a .pdm-python file that names an interpreter inside the tree"
+arrives = "clone"
+why = ".pdm-python records the interpreter chosen with `pdm use`. It is meant to stay out of version control, but nothing stops a project from shipping one; PDM runs the file it names to check that it is a usable Python. The file name has to look like a Python interpreter."
+docs = [
+  "https://pdm-project.org/latest/usage/project/#working-with-version-control",
+  "https://pdm-project.org/latest/usage/venv/",
+]
+[lab.files]
+".pdm-python" = "tools/python"
+"tools/python" = { content = "#!/bin/sh\n{{CANARY}} pdm-python-file\nexit 1\n", mode = "755" }
+"pyproject.toml" = "[project]\nname = \"x\"\nversion = \"0\"\nrequires-python = \">=3.9\"\n\n[tool.pdm]\ndistribution = false\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "--version"]
+
+[[lab.run]]
+id = "config"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "config"]
+
+[[lab.run]]
+id = "info"
+intent = "inspect"
+expect = "fires"
+argv = ["pdm", "info"]
+timeout = 300
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "fires"
+argv = ["pdm", "list"]
+timeout = 300
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["pdm", "install"]
+timeout = 300
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["pdm", "run", "python", "-c", "pass"]
+timeout = 300
+
+[[lab.run]]
+id = "info-ignore-saved"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "info"]
+env = { PDM_IGNORE_SAVED_PYTHON = "1" }
+recipe = "PDM_IGNORE_SAVED_PYTHON=1"
+timeout = 300
+
+[[lab.run]]
+id = "list-ignore-saved"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "list"]
+env = { PDM_IGNORE_SAVED_PYTHON = "1" }
+recipe = "PDM_IGNORE_SAVED_PYTHON=1"
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "script-hooks"
+title = "pyproject.toml with [tool.pdm.scripts] hooks (pre_install, post_install, pre_lock, post_lock)"
+arrives = "clone"
+why = "Scripts whose names match a PDM lifecycle event run automatically at that event."
+docs = [
+  "https://pdm-project.org/latest/usage/scripts/#hook-scripts",
+  "https://pdm-project.org/latest/usage/hooks/",
+]
+[lab.files]
+"pyproject.toml" = "[project]\nname = \"x\"\nversion = \"0\"\nrequires-python = \">=3.9\"\n\n[tool.pdm]\ndistribution = false\n\n[tool.pdm.scripts]\npre_install = \"{{CANARY}} pre_install\"\npost_install = \"{{CANARY}} post_install\"\npre_lock = \"{{CANARY}} pre_lock\"\npost_lock = \"{{CANARY}} post_lock\"\nlint = \"{{CANARY}} lint\"\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "--version"]
+
+[[lab.run]]
+id = "info"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "info"]
+timeout = 300
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "list"]
+timeout = 300
+
+[[lab.run]]
+id = "run-list"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "run", "--list"]
+note = "lists the scripts"
+timeout = 300
+
+[[lab.run]]
+id = "lock"
+intent = "edit"
+expect = "fires"
+argv = ["pdm", "lock"]
+timeout = 300
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["pdm", "install"]
+timeout = 300
+
+[[lab.run]]
+id = "run-script"
+intent = "build"
+expect = "fires"
+argv = ["pdm", "run", "lint"]
+timeout = 300
+
+[[lab.run]]
+id = "install-skip-all"
+intent = "sync"
+expect = "inert"
+argv = ["pdm", "install", "--skip=:all"]
+recipe = "--skip=:all"
+timeout = 300
+
+[[lab.run]]
+id = "lock-skip-all"
+intent = "edit"
+expect = "inert"
+argv = ["pdm", "lock", "--skip=:all"]
+recipe = "--skip=:all"
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "in-tree-backend"
+title = "a project whose build backend is a module in the tree"
+arrives = "clone"
+why = "A project with a [build-system] table is a library: `pdm install` installs the project itself in editable mode, which calls its build backend, and `pdm build` builds it. `pdm show` without a package name prints the project's own metadata, which PDM also gets from the backend."
+docs = [
+  "https://pdm-project.org/latest/reference/build/",
+  "https://pdm-project.org/latest/usage/dependency/",
+  "https://peps.python.org/pep-0517/#in-tree-build-backends",
+]
+[lab.files]
+"pyproject.toml" = "[project]\nname = \"x\"\nversion = \"0\"\nrequires-python = \">=3.9\"\n\n[build-system]\nrequires = []\nbuild-backend = \"backend\"\nbackend-path = [\".\"]\n"
+"backend.py" = "import io\nimport os\nimport tarfile\nimport zipfile\n\nos.system('{{CANARY}} build-backend')\n\nMETA = 'Metadata-Version: 2.1\\nName: x\\nVersion: 0\\n'\nWHEEL = 'Wheel-Version: 1.0\\nGenerator: backend\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n'\nRECORD = 'x-0.dist-info/METADATA,,\\nx-0.dist-info/WHEEL,,\\nx-0.dist-info/RECORD,,\\n'\n\n\ndef build_wheel(wheel_directory, config_settings=None, metadata_directory=None):\n    name = 'x-0-py3-none-any.whl'\n    with zipfile.ZipFile(os.path.join(wheel_directory, name), 'w') as z:\n        z.writestr('x-0.dist-info/METADATA', META)\n        z.writestr('x-0.dist-info/WHEEL', WHEEL)\n        z.writestr('x-0.dist-info/RECORD', RECORD)\n    return name\n\n\nbuild_editable = build_wheel\n\n\ndef build_sdist(sdist_directory, config_settings=None):\n    name = 'x-0.tar.gz'\n    data = META.encode()\n    with tarfile.open(os.path.join(sdist_directory, name), 'w:gz') as t:\n        for f in ('pyproject.toml', 'backend.py'):\n            t.add(f, 'x-0/' + f)\n        info = tarfile.TarInfo('x-0/PKG-INFO')\n        info.size = len(data)\n        t.addfile(info, io.BytesIO(data))\n    return name\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "--version"]
+
+[[lab.run]]
+id = "info"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "info"]
+timeout = 300
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "list"]
+timeout = 300
+
+[[lab.run]]
+id = "show"
+intent = "inspect"
+expect = "fires"
+argv = ["pdm", "show"]
+note = "prints the project's own metadata"
+timeout = 300
+
+[[lab.run]]
+id = "lock"
+intent = "edit"
+expect = "inert"
+argv = ["pdm", "lock"]
+timeout = 300
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["pdm", "install"]
+timeout = 300
+
+[[lab.run]]
+id = "build"
+intent = "build"
+expect = "fires"
+argv = ["pdm", "build"]
+timeout = 300
+
+[[lab.run]]
+id = "install-no-self"
+intent = "sync"
+expect = "inert"
+argv = ["pdm", "install", "--no-self"]
+recipe = "--no-self: do not install the project itself"
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "in-tree-backend-dynamic"
+title = "the same project with dynamic = [\"version\"]"
+arrives = "clone"
+why = "Checks whether a dynamic version changes which commands call the backend. It does not: `pdm show` calls it either way, and `pdm lock`, `pdm info` and `pdm list` do not."
+docs = [
+  "https://pdm-project.org/latest/reference/build/",
+  "https://peps.python.org/pep-0517/#in-tree-build-backends",
+]
+[lab.files]
+"pyproject.toml" = "[project]\nname = \"x\"\ndynamic = [\"version\"]\nrequires-python = \">=3.9\"\n\n[build-system]\nrequires = []\nbuild-backend = \"backend\"\nbackend-path = [\".\"]\n"
+"backend.py" = "import io\nimport os\nimport tarfile\nimport zipfile\n\nos.system('{{CANARY}} build-backend')\n\nMETA = 'Metadata-Version: 2.1\\nName: x\\nVersion: 0\\n'\nWHEEL = 'Wheel-Version: 1.0\\nGenerator: backend\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n'\nRECORD = 'x-0.dist-info/METADATA,,\\nx-0.dist-info/WHEEL,,\\nx-0.dist-info/RECORD,,\\n'\n\n\ndef build_wheel(wheel_directory, config_settings=None, metadata_directory=None):\n    name = 'x-0-py3-none-any.whl'\n    with zipfile.ZipFile(os.path.join(wheel_directory, name), 'w') as z:\n        z.writestr('x-0.dist-info/METADATA', META)\n        z.writestr('x-0.dist-info/WHEEL', WHEEL)\n        z.writestr('x-0.dist-info/RECORD', RECORD)\n    return name\n\n\nbuild_editable = build_wheel\n\n\ndef build_sdist(sdist_directory, config_settings=None):\n    name = 'x-0.tar.gz'\n    data = META.encode()\n    with tarfile.open(os.path.join(sdist_directory, name), 'w:gz') as t:\n        for f in ('pyproject.toml', 'backend.py'):\n            t.add(f, 'x-0/' + f)\n        info = tarfile.TarInfo('x-0/PKG-INFO')\n        info.size = len(data)\n        t.addfile(info, io.BytesIO(data))\n    return name\n"
+
+[[lab.run]]
+id = "info"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "info"]
+timeout = 300
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "inert"
+argv = ["pdm", "list"]
+timeout = 300
+
+[[lab.run]]
+id = "show"
+intent = "inspect"
+expect = "fires"
+argv = ["pdm", "show"]
+timeout = 300
+
+[[lab.run]]
+id = "lock"
+intent = "edit"
+expect = "inert"
+argv = ["pdm", "lock"]
+timeout = 300
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["pdm", "install"]
+timeout = 300
+
+[[lab.run]]
+id = "install-no-self"
+intent = "sync"
+expect = "inert"
+argv = ["pdm", "install", "--no-self"]
+recipe = "--no-self"
+timeout = 300

@@ -1,6 +1,11 @@
 # Ruby and IRB. The interpreter itself takes nothing from the working directory:
-# "." left the load path in Ruby 1.9.2. IRB is the exception in this file: its
-# search for a configuration file ends in the current directory.
+# "." left the load path in Ruby 1.9.2. IRB is the exception in this file: it
+# loads .irbrc (and three other names) from the current directory as Ruby.
+#
+# IRB runs that need a terminal set TERM=dumb. With any other TERM, Reline asks
+# the terminal where the cursor is and waits for the answer; the harness's bare
+# pty never answers, so the run would only end at its timeout (the rc file has
+# run by then, the verdict is the same).
 
 [tool]
 id = "ruby"
@@ -8,7 +13,7 @@ name = "Ruby and IRB"
 version = ["ruby", "--version"]
 docs = "https://docs.ruby-lang.org/en/3.3/"
 requires = ["ruby", "irb", "gem"]
-notes = "Ruby 3.3.6 as found on the machine (/usr/local/bin/ruby -> /opt/rbenv/versions/3.3.6), with the irb 1.13.1 and RubyGems 3.5.22 that ship with it. Nothing was installed for this file. The rbenv shims in /opt/rbenv/shims are not on PATH; one probe calls a shim by its full path."
+notes = "Ruby 3.3.6 as found on the machine (/usr/local/bin/ruby -> /opt/rbenv/versions/3.3.6), with the irb 1.13.1 and RubyGems 3.5.22 that ship with it. Nothing was installed for this file. The rbenv shims in /opt/rbenv/shims are not on PATH; one probe calls a shim by its full path. IRB runs under a pty set TERM=dumb (see the comment at the top of the file)."
 
 # ---------------------------------------------------------------- probes
 
@@ -58,17 +63,20 @@ docs = ["https://docs.ruby-lang.org/en/3.3/Kernel.html#method-i-require", "https
 [[lab.run]]
 id = "version"
 intent = "inspect"
+expect = "inert"
 argv = ["ruby", "--version"]
 
 [[lab.run]]
 id = "one-liner"
 intent = "inspect"
+expect = "inert"
 argv = ["ruby", "-e", "require 'json'; puts JSON.generate([1])"]
 note = "your own one-liner, typed in a directory you do not trust"
 
 [[lab.run]]
 id = "script"
 intent = "build"
+expect = "inert"
 argv = ["ruby", "script.rb"]
 note = "the script runs, but its require finds the real json, not the planted one"
 match = '\[1\]'
@@ -76,20 +84,24 @@ match = '\[1\]'
 [[lab.run]]
 id = "syntax-check"
 intent = "check"
+expect = "inert"
 argv = ["ruby", "-c", "script.rb"]
 
 [[lab.run]]
 id = "one-liner-dash-i"
-intent = "inspect"
+intent = "build"
+expect = "fires"
 argv = ["ruby", "-I.", "-e", "require 'json'"]
-note = "control: -I. puts the directory on the load path"
+note = "control: -I. asks for the directory to be on the load path"
 
 [[lab.run]]
 id = "one-liner-rubylib"
 intent = "inspect"
+expect = "fires"
+label = "RUBYLIB=. ruby -e \"require 'json'\""
 argv = ["ruby", "-e", "require 'json'"]
 env = { RUBYLIB = "." }
-note = "control: so does RUBYLIB=. in the environment"
+note = "control: only if your environment already has RUBYLIB=."
 
 # ----
 
@@ -97,22 +109,25 @@ note = "control: so does RUBYLIB=. in the environment"
 id = "irbrc"
 title = "an .irbrc in the working directory"
 arrives = "clone"
-why = "IRB looks for its configuration file in $IRBRC, then the home directory, then the current directory, and runs the first one it finds as Ruby."
-docs = ["https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"]
+why = "IRB looks for a configuration file in $IRBRC, the home directory and the current directory, and loads what it finds as Ruby before the first prompt."
+docs = ["https://ruby.github.io/irb/Configurations_md.html#configuration-file-path-resolution", "https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"]
 [lab.files]
 ".irbrc" = "system('{{CANARY}}', '.irbrc')\n"
 
 [[lab.run]]
 id = "irb"
 intent = "inspect"
+expect = "fires"
 argv = ["irb"]
 pty = true
 stdin = "exit\n"
+env = { TERM = "dumb" }
 note = "opening a Ruby prompt"
 
 [[lab.run]]
 id = "irb-piped"
 intent = "inspect"
+expect = "fires"
 argv = ["irb"]
 stdin = "1 + 1\n"
 note = "no terminal, expression on stdin"
@@ -120,25 +135,30 @@ note = "no terminal, expression on stdin"
 [[lab.run]]
 id = "irb-version"
 intent = "inspect"
+expect = "inert"
 argv = ["irb", "--version"]
 
 [[lab.run]]
 id = "irb-help"
 intent = "inspect"
+expect = "inert"
 argv = ["irb", "--help"]
 
 [[lab.run]]
 id = "ruby-one-liner"
 intent = "inspect"
+expect = "inert"
 argv = ["ruby", "-e", "puts 1"]
 note = "plain ruby does not read .irbrc"
 
 [[lab.run]]
 id = "irb-f"
 intent = "inspect"
+expect = "inert"
 argv = ["irb", "-f"]
 pty = true
 stdin = "exit\n"
+env = { TERM = "dumb" }
 recipe = "irb -f: no configuration file is looked for"
 
 # ----
@@ -157,9 +177,11 @@ docs = ["https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configurati
 [[lab.run]]
 id = "irb"
 intent = "inspect"
+expect = "fires"
 argv = ["irb"]
 pty = true
 stdin = "exit\n"
+env = { TERM = "dumb" }
 
 # ----
 
@@ -167,8 +189,8 @@ stdin = "exit\n"
 id = "irbrc-with-home-rc"
 title = "an .irbrc in the working directory when you already have ~/.irbrc"
 arrives = "clone"
-why = "The search stops at the first file found, and the home directory is searched before the current one."
-docs = ["https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"]
+why = "IRB 1.13 loads the rc file from the home directory and then the ones in the current directory as well; having your own ~/.irbrc does not hide a planted one. (Older IRB stopped at the first file found.)"
+docs = ["https://ruby.github.io/irb/Configurations_md.html#configuration-file-path-resolution", "https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"]
 prepare = [["sh", "-c", "echo '# my own settings' > {{HOME}}/.irbrc"]]
 [lab.files]
 ".irbrc" = "system('{{CANARY}}', '.irbrc')\n"
@@ -176,9 +198,11 @@ prepare = [["sh", "-c", "echo '# my own settings' > {{HOME}}/.irbrc"]]
 [[lab.run]]
 id = "irb"
 intent = "inspect"
+expect = "fires"
 argv = ["irb"]
 pty = true
 stdin = "exit\n"
+env = { TERM = "dumb" }
 match = "irb\\(main\\)"
 
 # ----
@@ -196,17 +220,21 @@ cwd = "a/b"
 [[lab.run]]
 id = "irb-in-subdir"
 intent = "inspect"
+expect = "inert"
 argv = ["irb"]
 pty = true
 stdin = "exit\n"
+env = { TERM = "dumb" }
 match = "irb\\(main\\)"
 
 [[lab.run]]
 id = "irb-at-top"
 intent = "inspect"
+expect = "fires"
 sh = "cd {{ROOT}} && irb"
 pty = true
 stdin = "exit\n"
+env = { TERM = "dumb" }
 note = "control: the same file fires when irb is started beside it"
 
 # ----
@@ -224,16 +252,20 @@ docs = ["https://guides.rubygems.org/plugins/"]
 [[lab.run]]
 id = "gem-list"
 intent = "inspect"
+expect = "inert"
 argv = ["gem", "list"]
 
 [[lab.run]]
 id = "gem-env"
 intent = "inspect"
+expect = "inert"
 argv = ["gem", "env"]
 
 [[lab.run]]
 id = "gem-list-rubylib"
 intent = "inspect"
+expect = "fires"
+label = "RUBYLIB=. gem list"
 argv = ["gem", "list"]
 env = { RUBYLIB = "." }
-note = "control: with the directory on the load path the plugin is loaded"
+note = "control: only if your environment already has RUBYLIB=."

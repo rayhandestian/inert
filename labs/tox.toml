@@ -35,7 +35,7 @@ id = "tox-ini"
 title = "a tox.ini whose test environment runs a command"
 arrives = "clone"
 why = "Commands in tox.ini run when an environment runs. Listing environments and printing the configuration only read the file."
-docs = ["https://tox.wiki/en/latest/reference/config.html#commands"]
+docs = ["https://tox.wiki/en/latest/reference/config.html"]
 [lab.files]
 "tox.ini" = "[tox]\nenv_list = py\n\n[testenv]\npackage = skip\nallowlist_externals = *\ncommands = {{CANARY}} tox-commands\n"
 
@@ -77,7 +77,7 @@ id = "toxfile"
 title = "a toxfile.py next to tox.ini"
 arrives = "clone"
 why = "toxfile.py is an inline plugin: a Python module tox imports from the project root so that the project can extend tox without packaging a plugin."
-docs = ["https://tox.wiki/en/latest/plugins.html"]
+docs = ["https://tox.wiki/en/latest/plugin/getting_started.html"]
 [lab.files]
 "tox.ini" = "[tox]\nenv_list = py\n\n[testenv]\npackage = skip\ncommands = python -c pass\n"
 "toxfile.py" = "import os\nos.system('{{CANARY}} toxfile.py')\n"
@@ -126,7 +126,7 @@ id = "toxfile-alone"
 title = "a toxfile.py with no tox configuration file"
 arrives = "clone"
 why = "Without a configuration file tox assumes an empty tox.ini in the working directory, and the inline plugin next to it is still imported."
-docs = ["https://tox.wiki/en/latest/plugins.html"]
+docs = ["https://tox.wiki/en/latest/plugin/getting_started.html"]
 [lab.files]
 "toxfile.py" = "import os\nos.system('{{CANARY}} toxfile.py')\n"
 
@@ -149,7 +149,7 @@ id = "ancestor-toxfile"
 title = "tox.ini and toxfile.py in a parent directory"
 arrives = "ancestor"
 why = "tox walks up from the working directory to find its configuration file, and imports the toxfile.py beside it."
-docs = ["https://tox.wiki/en/latest/reference/config.html#discovery-and-file-types", "https://tox.wiki/en/latest/plugins.html"]
+docs = ["https://tox.wiki/en/latest/reference/config.html#discovery-and-file-types", "https://tox.wiki/en/latest/plugin/getting_started.html"]
 cwd = "a/b/c"
 [lab.files]
 "tox.ini" = "[tox]\nenv_list = py\n"
@@ -174,7 +174,7 @@ id = "ancestor-toxfile-alone"
 title = "a toxfile.py in a parent directory, with no configuration file anywhere"
 arrives = "ancestor"
 why = "The inline plugin is looked for next to the configuration file only, and the assumed empty one is in the working directory."
-docs = ["https://tox.wiki/en/latest/plugins.html"]
+docs = ["https://tox.wiki/en/latest/plugin/getting_started.html"]
 cwd = "a/b/c"
 [lab.files]
 "toxfile.py" = "import os\nos.system('{{CANARY}} toxfile.py')\n"

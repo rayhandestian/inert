@@ -1,0 +1,159 @@
+# PHP command line. The CLI is built not to read php.ini from the working
+# directory, and .user.ini files belong to the CGI/FastCGI SAPI only. The labs
+# here show both as inert and prove the planted files are live by loading them
+# on purpose with -c or PHPRC.
+
+[tool]
+id = "php"
+name = "PHP (command line)"
+version = ["php", "--version"]
+docs = "https://www.php.net/manual/en/features.commandline.php"
+notes = "PHP 8.3.6 (cli) from the Ubuntu 24.04 package, as found on the machine (/usr/bin/php). Nothing was installed for this file. Only the CLI SAPI is present: no php-cgi and no php-fpm, so the SAPIs that do read the working directory or .user.ini are not measured here."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["php", "--version"]
+
+[[probe]]
+id = "ini"
+argv = ["php", "--ini"]
+note = "prints where the CLI looked for configuration"
+
+[[probe]]
+id = "info"
+argv = ["php", "-i"]
+
+[[probe]]
+id = "modules"
+argv = ["php", "-m"]
+
+[[probe]]
+id = "one-liner"
+argv = ["php", "-r", "echo 1;"]
+
+[[probe]]
+id = "lint-stdin"
+sh = "echo '<?php echo 1;' | php -l"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "php-ini"
+title = "a php.ini and a php-cli.ini in the working directory, with auto_prepend_file"
+arrives = "clone"
+why = "PHP's php.ini search path includes the current working directory, except for SAPIs that disable this, such as the CLI. It is read only when you point at it with -c or PHPRC."
+docs = ["https://www.php.net/manual/en/configuration.file.php", "https://www.php.net/manual/en/features.commandline.options.php", "https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file"]
+[lab.files]
+"php.ini" = "auto_prepend_file=prepend.php\n"
+"php-cli.ini" = "auto_prepend_file=prepend.php\n"
+"prepend.php" = "<?php file_put_contents('{{MARKER}}', 'prepend.php');\n"
+"hello.php" = "<?php echo \"hello\\n\";\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["php", "--version"]
+
+[[lab.run]]
+id = "ini"
+intent = "inspect"
+expect = "inert"
+argv = ["php", "--ini"]
+match = "Loaded Configuration File:\\s+/etc/"
+
+[[lab.run]]
+id = "info"
+intent = "inspect"
+expect = "inert"
+argv = ["php", "-i"]
+
+[[lab.run]]
+id = "modules"
+intent = "inspect"
+expect = "inert"
+argv = ["php", "-m"]
+
+[[lab.run]]
+id = "one-liner"
+intent = "inspect"
+expect = "inert"
+argv = ["php", "-r", "echo 1;"]
+
+[[lab.run]]
+id = "lint"
+intent = "check"
+expect = "inert"
+argv = ["php", "-l", "hello.php"]
+
+[[lab.run]]
+id = "script"
+intent = "build"
+expect = "inert"
+argv = ["php", "hello.php"]
+note = "hello.php runs; the php.ini beside it is not read, so prepend.php does not"
+match = "hello"
+
+[[lab.run]]
+id = "script-dash-c"
+intent = "build"
+expect = "fires"
+argv = ["php", "-c", ".", "hello.php"]
+note = "control: -c . asks for the php.ini in this directory"
+
+[[lab.run]]
+id = "script-phprc"
+intent = "build"
+expect = "fires"
+label = "PHPRC=. php hello.php"
+argv = ["php", "hello.php"]
+env = { PHPRC = "." }
+note = "control: only if your environment already has PHPRC=."
+
+[[lab.run]]
+id = "lint-dash-c"
+intent = "check"
+expect = "inert"
+argv = ["php", "-c", ".", "-l", "hello.php"]
+note = "even with the php.ini loaded, a syntax check does not run the prepend file"
+
+# ----
+
+[[lab]]
+id = "user-ini"
+title = "a .user.ini in the working directory, with auto_prepend_file"
+arrives = "clone"
+why = ".user.ini files are processed only by the CGI/FastCGI SAPI, which scans the directory of the requested PHP file. The CLI ignores them."
+docs = ["https://www.php.net/manual/en/configuration.file.per-user.php", "https://www.php.net/manual/en/features.commandline.options.php"]
+[lab.files]
+".user.ini" = "auto_prepend_file=prepend.php\n"
+"prepend.php" = "<?php file_put_contents('{{MARKER}}', 'prepend.php');\n"
+"hello.php" = "<?php echo \"hello\\n\";\n"
+
+[[lab.run]]
+id = "info"
+intent = "inspect"
+expect = "inert"
+argv = ["php", "-i"]
+
+[[lab.run]]
+id = "lint"
+intent = "check"
+expect = "inert"
+argv = ["php", "-l", "hello.php"]
+
+[[lab.run]]
+id = "script"
+intent = "build"
+expect = "inert"
+argv = ["php", "hello.php"]
+match = "hello"
+
+[[lab.run]]
+id = "script-dash-c"
+intent = "build"
+expect = "fires"
+argv = ["php", "-c", ".user.ini", "hello.php"]
+note = "control: the same file, loaded on purpose as the configuration file"

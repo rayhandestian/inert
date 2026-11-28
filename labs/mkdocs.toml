@@ -6,7 +6,7 @@ id = "mkdocs"
 name = "MkDocs"
 version = ["mkdocs", "--version"]
 docs = "https://www.mkdocs.org/user-guide/configuration/"
-notes = "mkdocs 1.6 as found on the machine (pip install mkdocs into the system Python 3.13). `mkdocs serve` and `mkdocs gh-deploy` load the configuration the same way as `build`; they are not run here because one starts a server and the other pushes."
+notes = "Installed with `uv tool install mkdocs`. `mkdocs serve` and `mkdocs gh-deploy` load the configuration the same way as `build`; they are not run here because one starts a server and the other pushes."
 
 # ---------------------------------------------------------------- probes
 
@@ -43,27 +43,32 @@ docs = ["https://www.mkdocs.org/user-guide/configuration/#hooks"]
 [[lab.run]]
 id = "version"
 intent = "inspect"
+expect = "inert"
 argv = ["mkdocs", "--version"]
 
 [[lab.run]]
 id = "help"
 intent = "inspect"
+expect = "inert"
 argv = ["mkdocs", "--help"]
 
 [[lab.run]]
 id = "build-help"
 intent = "inspect"
+expect = "inert"
 argv = ["mkdocs", "build", "--help"]
 
 [[lab.run]]
 id = "get-deps"
 intent = "inspect"
+expect = "inert"
 argv = ["mkdocs", "get-deps"]
 note = "reads mkdocs.yml with its own loader and does not validate it"
 
 [[lab.run]]
 id = "build"
 intent = "build"
+expect = "fires"
 argv = ["mkdocs", "build", "-q"]
 
 # ----
@@ -83,11 +88,13 @@ cwd = "a/b/c"
 [[lab.run]]
 id = "build"
 intent = "build"
+expect = "inert"
 argv = ["mkdocs", "build", "-q"]
 match = "Config file 'mkdocs.yml' does not exist"
 
 [[lab.run]]
 id = "build-from-top"
 intent = "build"
+expect = "fires"
 sh = "cd {{ROOT}} && mkdocs build -q"
 note = "control: fires where the file lives"

@@ -1,0 +1,664 @@
+# uv. Three things in a directory make uv run something from it: a .venv
+# (uv asks its interpreter what it is), a .python-version that holds a path,
+# and a build backend that lives in the tree.
+
+[tool]
+id = "uv"
+name = "uv"
+version = ["uv", "--version"]
+docs = "https://docs.astral.sh/uv/"
+env = { UV_OFFLINE = "1", UV_PYTHON_DOWNLOADS = "never" }
+notes = """uv 0.11 as found on the machine (standalone binary in ~/.local/bin). Every run has UV_OFFLINE=1 and \
+UV_PYTHON_DOWNLOADS=never so that nothing is downloaded; the interpreters uv finds are the ones on PATH. \
+The build-backend labs use a backend with no requirements, so no package index is needed. \
+uvx / `uv tool run` is probed only (it would have to download the tool). The planted interpreters log the canary and then exit 1 on purpose. Do not make them hand over to a real Python: uv would then take that Python's own installation for the project environment, and `uv sync` would uninstall whatever is not in the lock file from it."""
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["uv", "--version"]
+
+[[probe]]
+id = "python-list"
+argv = ["uv", "python", "list"]
+
+[[probe]]
+id = "python-find"
+argv = ["uv", "python", "find"]
+
+[[probe]]
+id = "tool-list"
+argv = ["uv", "tool", "list"]
+
+[[probe]]
+id = "pip-list"
+argv = ["uv", "pip", "list"]
+note = "fails without an environment; shows where one is looked for"
+
+[[probe]]
+id = "tree"
+argv = ["uv", "tree"]
+note = "fails without a project; shows where one is looked for"
+
+[[probe]]
+id = "uvx"
+argv = ["uvx", "ruff", "--version"]
+note = "offline with an empty cache, so it stops before running anything; shows which project files a tool run reads"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "planted-venv"
+title = "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script"
+arrives = "clone"
+why = "uv treats ./.venv as the environment to use and runs its bin/python to ask for its version and paths. A script with the executable bit survives a clone."
+docs = [
+  "https://docs.astral.sh/uv/pip/environments/#discovery-of-python-environments",
+  "https://docs.astral.sh/uv/concepts/projects/config/#project-environment-path",
+]
+[lab.files]
+".venv/pyvenv.cfg" = "home = /usr/bin\ninclude-system-site-packages = false\nversion = 3.13.0\n"
+".venv/bin/python" = { content = "#!/bin/sh\n{{CANARY}} venv-python\nexit 1\n", mode = "755" }
+"pyproject.toml" = "[project]\nname = \"x\"\nversion = \"0\"\nrequires-python = \">=3.8\"\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "--version"]
+
+[[lab.run]]
+id = "python-list"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "python", "list"]
+
+[[lab.run]]
+id = "tool-list"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "tool", "list"]
+
+[[lab.run]]
+id = "python-find"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "python", "find"]
+
+[[lab.run]]
+id = "pip-list"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "pip", "list"]
+
+[[lab.run]]
+id = "pip-freeze"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "pip", "freeze"]
+
+[[lab.run]]
+id = "pip-check"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "pip", "check"]
+
+[[lab.run]]
+id = "tree"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "tree"]
+
+[[lab.run]]
+id = "lock"
+intent = "edit"
+expect = "fires"
+argv = ["uv", "lock"]
+
+[[lab.run]]
+id = "sync"
+intent = "sync"
+expect = "fires"
+argv = ["uv", "sync"]
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["uv", "run", "python", "-c", "pass"]
+
+[[lab.run]]
+id = "pip-list-system"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "pip", "list", "--system"]
+recipe = "--system (uv pip only): use the system interpreter"
+
+[[lab.run]]
+id = "pip-list-python"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "pip", "list", "--python", "/usr/local/bin/python3"]
+recipe = "--python <path> (uv pip only)"
+
+[[lab.run]]
+id = "python-find-system"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "python", "find", "--system"]
+recipe = "--system"
+
+[[lab.run]]
+id = "tree-python"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "tree", "--python", "/usr/local/bin/python3"]
+recipe = "--python <path>"
+
+[[lab.run]]
+id = "tree-project-environment"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "tree"]
+env = { UV_PROJECT_ENVIRONMENT = "{{HOME}}/env" }
+recipe = "UV_PROJECT_ENVIRONMENT=<a path outside the project>"
+
+[[lab.run]]
+id = "sync-project-environment"
+intent = "sync"
+expect = "inert"
+argv = ["uv", "sync"]
+env = { UV_PROJECT_ENVIRONMENT = "{{HOME}}/env" }
+recipe = "UV_PROJECT_ENVIRONMENT=<a path outside the project>"
+
+[[lab.run]]
+id = "run-project-environment"
+intent = "build"
+expect = "inert"
+argv = ["uv", "run", "python", "-c", "pass"]
+env = { UV_PROJECT_ENVIRONMENT = "{{HOME}}/env" }
+recipe = "UV_PROJECT_ENVIRONMENT=<a path outside the project>"
+
+[[lab.run]]
+id = "run-no-project"
+intent = "build"
+expect = "fires"
+argv = ["uv", "run", "--no-project", "python", "-c", "pass"]
+note = "ignores pyproject.toml, still uses ./.venv"
+recipe = "--no-project"
+
+[[lab.run]]
+id = "run-isolated"
+intent = "build"
+expect = "fires"
+argv = ["uv", "run", "--isolated", "python", "-c", "pass"]
+recipe = "--isolated"
+
+[[lab.run]]
+id = "run-no-sync"
+intent = "build"
+expect = "fires"
+argv = ["uv", "run", "--no-sync", "python", "-c", "pass"]
+recipe = "--no-sync"
+
+# ----
+
+[[lab]]
+id = "planted-venv-no-project"
+title = "the same .venv with no pyproject.toml beside it"
+arrives = "clone"
+why = "The pip interface and `uv run` use ./.venv whether or not the directory is a project."
+docs = ["https://docs.astral.sh/uv/pip/environments/#discovery-of-python-environments"]
+[lab.files]
+".venv/pyvenv.cfg" = "home = /usr/bin\ninclude-system-site-packages = false\nversion = 3.13.0\n"
+".venv/bin/python" = { content = "#!/bin/sh\n{{CANARY}} venv-python\nexit 1\n", mode = "755" }
+"README.md" = "hello\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "--version"]
+
+[[lab.run]]
+id = "python-find"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "python", "find"]
+
+[[lab.run]]
+id = "pip-list"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "pip", "list"]
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["uv", "run", "python", "-c", "pass"]
+
+[[lab.run]]
+id = "tree"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "tree"]
+match = "No `pyproject.toml` found"
+
+# ----
+
+[[lab]]
+id = "ancestor-venv"
+title = "a .venv in a parent directory"
+arrives = "ancestor"
+why = "uv looks for .venv in the working directory and then in each parent."
+docs = ["https://docs.astral.sh/uv/pip/environments/#discovery-of-python-environments"]
+cwd = "a/b/c"
+[lab.files]
+".venv/pyvenv.cfg" = "home = /usr/bin\ninclude-system-site-packages = false\nversion = 3.13.0\n"
+".venv/bin/python" = { content = "#!/bin/sh\n{{CANARY}} venv-python\nexit 1\n", mode = "755" }
+
+[[lab.run]]
+id = "python-find"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "python", "find"]
+
+[[lab.run]]
+id = "pip-list"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "pip", "list"]
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["uv", "run", "python", "-c", "pass"]
+
+[[lab.run]]
+id = "pip-list-system"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "pip", "list", "--system"]
+recipe = "--system"
+
+# ----
+
+[[lab]]
+id = "python-version-path"
+title = "a .python-version file that holds a path to a script in the tree"
+arrives = "clone"
+why = "A .python-version file holds a Python request, and a request may be a path to an executable. `uv python pin ./py` writes exactly this file. uv runs the executable to ask what it is."
+docs = [
+  "https://docs.astral.sh/uv/concepts/python-versions/#requesting-a-version",
+  "https://docs.astral.sh/uv/concepts/python-versions/#python-version-files",
+]
+[lab.files]
+".python-version" = "./py\n"
+"py" = { content = "#!/bin/sh\n{{CANARY}} pinned-python\nexit 1\n", mode = "755" }
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "--version"]
+
+[[lab.run]]
+id = "python-list"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "python", "list"]
+
+[[lab.run]]
+id = "tool-list"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "tool", "list"]
+
+[[lab.run]]
+id = "python-find"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "python", "find"]
+
+[[lab.run]]
+id = "python-pin-show"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "python", "pin"]
+note = "prints the current pin"
+
+[[lab.run]]
+id = "venv"
+intent = "edit"
+expect = "fires"
+argv = ["uv", "venv", "{{HOME}}/venv"]
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["uv", "run", "python", "-c", "pass"]
+
+[[lab.run]]
+id = "python-find-explicit"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "python", "find", "3.13"]
+recipe = "name the interpreter yourself: an explicit request outranks the file"
+
+[[lab.run]]
+id = "python-find-no-config"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "python", "find", "--no-config"]
+recipe = "--no-config"
+
+[[lab.run]]
+id = "run-explicit"
+intent = "build"
+expect = "inert"
+argv = ["uv", "run", "--python", "/usr/local/bin/python3", "python", "-c", "pass"]
+recipe = "--python <path>"
+
+[[lab.run]]
+id = "run-no-config"
+intent = "build"
+expect = "inert"
+argv = ["uv", "run", "--no-config", "python", "-c", "pass"]
+recipe = "--no-config"
+
+# ----
+
+[[lab]]
+id = "ancestor-python-version"
+title = "a .python-version with a path, in a parent directory"
+arrives = "ancestor"
+why = "uv searches the parent directories for a .python-version file."
+docs = ["https://docs.astral.sh/uv/concepts/python-versions/#python-version-files"]
+cwd = "a/b/c"
+[lab.files]
+".python-version" = "{{ROOT}}/py\n"
+"py" = { content = "#!/bin/sh\n{{CANARY}} pinned-python\nexit 1\n", mode = "755" }
+
+[[lab.run]]
+id = "python-find"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "python", "find"]
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["uv", "run", "python", "-c", "pass"]
+
+# ----
+
+[[lab]]
+id = "in-tree-backend"
+title = "a project whose build backend is a module in the tree, with static metadata"
+arrives = "clone"
+why = "A project with a [build-system] table is installed into its environment, which means building it with its backend. Name and version are written in pyproject.toml, so locking does not need the backend."
+docs = [
+  "https://docs.astral.sh/uv/concepts/projects/config/#build-systems",
+  "https://docs.astral.sh/uv/concepts/projects/sync/",
+  "https://peps.python.org/pep-0517/#in-tree-build-backends",
+]
+[lab.files]
+"pyproject.toml" = "[project]\nname = \"x\"\nversion = \"0\"\nrequires-python = \">=3.8\"\n\n[build-system]\nrequires = []\nbuild-backend = \"backend\"\nbackend-path = [\".\"]\n"
+"backend.py" = "import io\nimport os\nimport tarfile\nimport zipfile\n\nos.system('{{CANARY}} build-backend')\n\nMETA = 'Metadata-Version: 2.1\\nName: x\\nVersion: 0\\n'\nWHEEL = 'Wheel-Version: 1.0\\nGenerator: backend\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n'\nRECORD = 'x-0.dist-info/METADATA,,\\nx-0.dist-info/WHEEL,,\\nx-0.dist-info/RECORD,,\\n'\n\n\ndef build_wheel(wheel_directory, config_settings=None, metadata_directory=None):\n    name = 'x-0-py3-none-any.whl'\n    with zipfile.ZipFile(os.path.join(wheel_directory, name), 'w') as z:\n        z.writestr('x-0.dist-info/METADATA', META)\n        z.writestr('x-0.dist-info/WHEEL', WHEEL)\n        z.writestr('x-0.dist-info/RECORD', RECORD)\n    return name\n\n\nbuild_editable = build_wheel\n\n\ndef build_sdist(sdist_directory, config_settings=None):\n    name = 'x-0.tar.gz'\n    data = META.encode()\n    with tarfile.open(os.path.join(sdist_directory, name), 'w:gz') as t:\n        for f in ('pyproject.toml', 'backend.py'):\n            t.add(f, 'x-0/' + f)\n        info = tarfile.TarInfo('x-0/PKG-INFO')\n        info.size = len(data)\n        t.addfile(info, io.BytesIO(data))\n    return name\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "--version"]
+
+[[lab.run]]
+id = "python-list"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "python", "list"]
+
+[[lab.run]]
+id = "tool-list"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "tool", "list"]
+
+[[lab.run]]
+id = "tree"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "tree"]
+
+[[lab.run]]
+id = "export"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "export"]
+
+[[lab.run]]
+id = "lock"
+intent = "edit"
+expect = "inert"
+argv = ["uv", "lock"]
+
+[[lab.run]]
+id = "sync"
+intent = "sync"
+expect = "fires"
+argv = ["uv", "sync"]
+
+[[lab.run]]
+id = "pip-install"
+intent = "sync"
+expect = "fires"
+label = "uv pip install .   (after uv venv)"
+sh = "uv venv -q && uv pip install ."
+
+[[lab.run]]
+id = "pip-install-dry-run"
+intent = "sync"
+expect = "inert"
+label = "uv pip install --dry-run .   (after uv venv)"
+sh = "uv venv -q && uv pip install --dry-run ."
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["uv", "run", "python", "-c", "pass"]
+note = "uv run syncs the project first"
+
+[[lab.run]]
+id = "build"
+intent = "build"
+expect = "fires"
+argv = ["uv", "build"]
+
+[[lab.run]]
+id = "sync-no-install-project"
+intent = "sync"
+expect = "inert"
+argv = ["uv", "sync", "--no-install-project"]
+recipe = "--no-install-project"
+
+[[lab.run]]
+id = "sync-no-build"
+intent = "sync"
+expect = "inert"
+argv = ["uv", "sync", "--no-build"]
+recipe = "--no-build: uv refuses instead of building"
+match = "marked as `--no-build`"
+
+[[lab.run]]
+id = "pip-install-no-build"
+intent = "sync"
+expect = "inert"
+label = "uv pip install --no-build .   (after uv venv)"
+sh = "uv venv -q && uv pip install --no-build ."
+recipe = "--no-build"
+match = "Building source distributions is disabled"
+
+[[lab.run]]
+id = "run-no-sync"
+intent = "build"
+expect = "inert"
+argv = ["uv", "run", "--no-sync", "python", "-c", "pass"]
+recipe = "--no-sync"
+
+[[lab.run]]
+id = "run-no-project"
+intent = "build"
+expect = "inert"
+argv = ["uv", "run", "--no-project", "python", "-c", "pass"]
+recipe = "--no-project"
+
+# ----
+
+[[lab]]
+id = "in-tree-backend-dynamic"
+title = "the same project with dynamic = [\"version\"] and no uv.lock"
+arrives = "clone"
+why = "When part of the metadata is dynamic, only the build backend can say what it is. Without a lock file in the tree, every command that needs one has to call the backend to make it, listing the dependency tree included."
+docs = [
+  "https://docs.astral.sh/uv/concepts/projects/config/#build-systems",
+  "https://docs.astral.sh/uv/concepts/projects/sync/",
+  "https://peps.python.org/pep-0517/#in-tree-build-backends",
+]
+[lab.files]
+"pyproject.toml" = "[project]\nname = \"x\"\ndynamic = [\"version\"]\nrequires-python = \">=3.8\"\n\n[build-system]\nrequires = []\nbuild-backend = \"backend\"\nbackend-path = [\".\"]\n"
+"backend.py" = "import io\nimport os\nimport tarfile\nimport zipfile\n\nos.system('{{CANARY}} build-backend')\n\nMETA = 'Metadata-Version: 2.1\\nName: x\\nVersion: 0\\n'\nWHEEL = 'Wheel-Version: 1.0\\nGenerator: backend\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n'\nRECORD = 'x-0.dist-info/METADATA,,\\nx-0.dist-info/WHEEL,,\\nx-0.dist-info/RECORD,,\\n'\n\n\ndef build_wheel(wheel_directory, config_settings=None, metadata_directory=None):\n    name = 'x-0-py3-none-any.whl'\n    with zipfile.ZipFile(os.path.join(wheel_directory, name), 'w') as z:\n        z.writestr('x-0.dist-info/METADATA', META)\n        z.writestr('x-0.dist-info/WHEEL', WHEEL)\n        z.writestr('x-0.dist-info/RECORD', RECORD)\n    return name\n\n\nbuild_editable = build_wheel\n\n\ndef build_sdist(sdist_directory, config_settings=None):\n    name = 'x-0.tar.gz'\n    data = META.encode()\n    with tarfile.open(os.path.join(sdist_directory, name), 'w:gz') as t:\n        for f in ('pyproject.toml', 'backend.py'):\n            t.add(f, 'x-0/' + f)\n        info = tarfile.TarInfo('x-0/PKG-INFO')\n        info.size = len(data)\n        t.addfile(info, io.BytesIO(data))\n    return name\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "--version"]
+
+[[lab.run]]
+id = "tree"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "tree"]
+
+[[lab.run]]
+id = "export"
+intent = "inspect"
+expect = "fires"
+argv = ["uv", "export"]
+
+[[lab.run]]
+id = "lock"
+intent = "edit"
+expect = "fires"
+argv = ["uv", "lock"]
+
+[[lab.run]]
+id = "sync"
+intent = "sync"
+expect = "fires"
+argv = ["uv", "sync"]
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["uv", "run", "python", "-c", "pass"]
+
+[[lab.run]]
+id = "sync-no-install-project"
+intent = "sync"
+expect = "fires"
+argv = ["uv", "sync", "--no-install-project"]
+note = "the project is not installed, but it still has to be locked"
+recipe = "--no-install-project"
+
+[[lab.run]]
+id = "tree-no-build"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "tree", "--no-build"]
+recipe = "--no-build"
+
+[[lab.run]]
+id = "run-no-project"
+intent = "build"
+expect = "inert"
+argv = ["uv", "run", "--no-project", "python", "-c", "pass"]
+recipe = "--no-project"
+
+# ----
+
+[[lab]]
+id = "in-tree-backend-dynamic-locked"
+title = "the same dynamic project with its uv.lock checked in"
+arrives = "clone"
+why = "With an up-to-date lock file in the tree, listing, exporting and checking do not call the backend. Installing the project still does, and --frozen does not change that."
+docs = [
+  "https://docs.astral.sh/uv/concepts/projects/config/#build-systems",
+  "https://docs.astral.sh/uv/concepts/projects/sync/",
+  "https://peps.python.org/pep-0517/#in-tree-build-backends",
+  "https://docs.astral.sh/uv/concepts/projects/sync/#automatic-lock-and-sync",
+]
+[lab.files]
+"pyproject.toml" = "[project]\nname = \"x\"\ndynamic = [\"version\"]\nrequires-python = \">=3.8\"\n\n[build-system]\nrequires = []\nbuild-backend = \"backend\"\nbackend-path = [\".\"]\n"
+"backend.py" = "import io\nimport os\nimport tarfile\nimport zipfile\n\nos.system('{{CANARY}} build-backend')\n\nMETA = 'Metadata-Version: 2.1\\nName: x\\nVersion: 0\\n'\nWHEEL = 'Wheel-Version: 1.0\\nGenerator: backend\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n'\nRECORD = 'x-0.dist-info/METADATA,,\\nx-0.dist-info/WHEEL,,\\nx-0.dist-info/RECORD,,\\n'\n\n\ndef build_wheel(wheel_directory, config_settings=None, metadata_directory=None):\n    name = 'x-0-py3-none-any.whl'\n    with zipfile.ZipFile(os.path.join(wheel_directory, name), 'w') as z:\n        z.writestr('x-0.dist-info/METADATA', META)\n        z.writestr('x-0.dist-info/WHEEL', WHEEL)\n        z.writestr('x-0.dist-info/RECORD', RECORD)\n    return name\n\n\nbuild_editable = build_wheel\n\n\ndef build_sdist(sdist_directory, config_settings=None):\n    name = 'x-0.tar.gz'\n    data = META.encode()\n    with tarfile.open(os.path.join(sdist_directory, name), 'w:gz') as t:\n        for f in ('pyproject.toml', 'backend.py'):\n            t.add(f, 'x-0/' + f)\n        info = tarfile.TarInfo('x-0/PKG-INFO')\n        info.size = len(data)\n        t.addfile(info, io.BytesIO(data))\n    return name\n"
+"uv.lock" = "version = 1\nrevision = 3\nrequires-python = \">=3.8\"\n\n[[package]]\nname = \"x\"\nsource = { editable = \".\" }\n"
+
+[[lab.run]]
+id = "tree"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "tree"]
+
+[[lab.run]]
+id = "export"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "export"]
+
+[[lab.run]]
+id = "lock-check"
+intent = "check"
+expect = "inert"
+argv = ["uv", "lock", "--check"]
+
+[[lab.run]]
+id = "sync"
+intent = "sync"
+expect = "fires"
+argv = ["uv", "sync"]
+
+[[lab.run]]
+id = "tree-frozen"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "tree", "--frozen"]
+recipe = "--frozen"
+
+[[lab.run]]
+id = "export-frozen"
+intent = "inspect"
+expect = "inert"
+argv = ["uv", "export", "--frozen"]
+recipe = "--frozen"
+
+[[lab.run]]
+id = "sync-frozen-no-install-project"
+intent = "sync"
+expect = "inert"
+argv = ["uv", "sync", "--frozen", "--no-install-project"]
+recipe = "--frozen --no-install-project"
+
+[[lab.run]]
+id = "sync-frozen"
+intent = "sync"
+expect = "fires"
+argv = ["uv", "sync", "--frozen"]
+note = "the lock file is not checked, but the project is still built to install it"
+recipe = "--frozen"

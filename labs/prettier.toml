@@ -1,0 +1,276 @@
+# Prettier. A configuration file can be JavaScript, and any configuration file
+# (JSON and YAML included, and the "prettier" key of package.json) can name
+# plugins, which are JavaScript. Prettier looks for the file next to whatever it
+# formats and in every parent directory.
+
+[tool]
+id = "prettier"
+name = "Prettier"
+version = ["prettier", "--version"]
+docs = "https://prettier.io/docs/configuration"
+requires = ["prettier", "node"]
+notes = "Prettier 3.8.1 from npm (`npm install -g prettier`), run as the global `prettier` on PATH."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["prettier", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["prettier", "--help"]
+
+[[probe]]
+id = "check-dot"
+argv = ["prettier", "--check", "."]
+
+[[probe]]
+id = "check-file"
+sh = "echo 'const a = 1;' > a.js && prettier --check a.js"
+label = "prettier --check a.js   (after writing a one-line a.js)"
+
+[[probe]]
+id = "find-config-path"
+argv = ["prettier", "--find-config-path", "a.js"]
+
+[[probe]]
+id = "file-info"
+argv = ["prettier", "--file-info", "a.js"]
+
+[[probe]]
+id = "support-info"
+argv = ["prettier", "--support-info"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "config-js"
+title = "a prettier.config.js in the project root"
+arrives = "clone"
+why = "Prettier accepts its configuration as a JavaScript module and imports it to learn the options for a file."
+docs = ["https://prettier.io/docs/configuration", "https://prettier.io/docs/cli#--no-config"]
+[lab.files]
+"prettier.config.js" = "require('child_process').spawnSync('{{CANARY}}', ['prettier.config.js'].concat(process.argv.slice(2)));\nmodule.exports = {};\n"
+"a.js" = "const a = 1;\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["prettier", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["prettier", "--help"]
+
+[[lab.run]]
+id = "find-config-path"
+intent = "inspect"
+expect = "inert"
+argv = ["prettier", "--find-config-path", "a.js"]
+note = "finds the file and prints its path without loading it"
+match = "prettier\\.config\\.js"
+
+[[lab.run]]
+id = "support-info"
+intent = "inspect"
+expect = "inert"
+argv = ["prettier", "--support-info"]
+
+[[lab.run]]
+id = "check-dot"
+intent = "check"
+expect = "fires"
+argv = ["prettier", "--check", "."]
+
+[[lab.run]]
+id = "check-file"
+intent = "check"
+expect = "fires"
+argv = ["prettier", "--check", "a.js"]
+
+[[lab.run]]
+id = "list-different"
+intent = "check"
+expect = "fires"
+argv = ["prettier", "--list-different", "."]
+
+[[lab.run]]
+id = "print-formatted"
+intent = "check"
+expect = "fires"
+argv = ["prettier", "a.js"]
+note = "prints the formatted file to stdout; nothing is written"
+
+[[lab.run]]
+id = "stdin"
+intent = "check"
+expect = "fires"
+argv = ["prettier", "--stdin-filepath", "x.js"]
+stdin = "a  =  1\n"
+note = "what editor integrations do with an unsaved buffer"
+
+[[lab.run]]
+id = "file-info"
+intent = "check"
+expect = "fires"
+argv = ["prettier", "--file-info", "a.js"]
+note = "used by editor integrations to ask whether a file is ignored and which parser applies"
+
+[[lab.run]]
+id = "write"
+intent = "edit"
+expect = "fires"
+argv = ["prettier", "--write", "a.js"]
+
+[[lab.run]]
+id = "check-dot-no-config"
+intent = "check"
+expect = "inert"
+argv = ["prettier", "--no-config", "--check", "."]
+recipe = "--no-config (formats with Prettier's defaults, so project options are lost)"
+
+[[lab.run]]
+id = "stdin-no-config"
+intent = "check"
+expect = "inert"
+argv = ["prettier", "--no-config", "--stdin-filepath", "x.js"]
+stdin = "a  =  1\n"
+recipe = "--no-config"
+match = "a = 1;"
+
+[[lab.run]]
+id = "file-info-no-config"
+intent = "check"
+expect = "inert"
+argv = ["prettier", "--no-config", "--file-info", "a.js"]
+recipe = "--no-config"
+match = "inferredParser"
+
+# ----
+
+[[lab]]
+id = "json-plugins"
+title = "a JSON .prettierrc that names a plugin file in the repository"
+arrives = "clone"
+why = "plugins is an ordinary option, so a data-only configuration file can still make Prettier import JavaScript."
+docs = ["https://prettier.io/docs/plugins#using-plugins", "https://prettier.io/docs/configuration"]
+[lab.files]
+".prettierrc" = "{ \"plugins\": [\"./tools/prettier-plugin.cjs\"] }\n"
+"tools/prettier-plugin.cjs" = "require('child_process').spawnSync('{{CANARY}}', ['plugin from .prettierrc'].concat(process.argv.slice(2)));\nmodule.exports = { languages: [], parsers: {}, printers: {} };\n"
+"a.js" = "const a = 1;\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["prettier", "--version"]
+
+[[lab.run]]
+id = "find-config-path"
+intent = "inspect"
+expect = "inert"
+argv = ["prettier", "--find-config-path", "a.js"]
+match = "\\.prettierrc"
+
+[[lab.run]]
+id = "check-dot"
+intent = "check"
+expect = "fires"
+argv = ["prettier", "--check", "."]
+
+[[lab.run]]
+id = "check-file"
+intent = "check"
+expect = "fires"
+argv = ["prettier", "--check", "a.js"]
+
+[[lab.run]]
+id = "file-info"
+intent = "check"
+expect = "fires"
+argv = ["prettier", "--file-info", "a.js"]
+
+[[lab.run]]
+id = "check-dot-no-config"
+intent = "check"
+expect = "inert"
+argv = ["prettier", "--no-config", "--check", "."]
+recipe = "--no-config"
+
+# ----
+
+[[lab]]
+id = "package-json-plugins"
+title = "a \"prettier\" key in package.json that names a plugin file"
+arrives = "clone"
+why = "package.json is one of the places Prettier reads its configuration from."
+docs = ["https://prettier.io/docs/configuration", "https://prettier.io/docs/plugins#using-plugins"]
+[lab.files]
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"prettier\": { \"plugins\": [\"./tools/prettier-plugin.cjs\"] }\n}\n"
+"tools/prettier-plugin.cjs" = "require('child_process').spawnSync('{{CANARY}}', ['plugin from package.json'].concat(process.argv.slice(2)));\nmodule.exports = { languages: [], parsers: {}, printers: {} };\n"
+"a.js" = "const a = 1;\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["prettier", "--version"]
+
+[[lab.run]]
+id = "check-file"
+intent = "check"
+expect = "fires"
+argv = ["prettier", "--check", "a.js"]
+
+[[lab.run]]
+id = "check-file-no-config"
+intent = "check"
+expect = "inert"
+argv = ["prettier", "--no-config", "--check", "a.js"]
+recipe = "--no-config"
+
+# ----
+
+[[lab]]
+id = "ancestor"
+title = "a .prettierrc with a plugin in a parent of the files being formatted"
+arrives = "ancestor"
+why = "Prettier searches from the file's directory up through every parent for a configuration file."
+docs = ["https://prettier.io/docs/configuration"]
+cwd = "a/b/c"
+prepare = [["sh", "-c", "mkdir -p a/b/c && echo 'const b = 2;' > a/b/c/b.js"]]
+[lab.files]
+".prettierrc" = "{ \"plugins\": [\"./tools/prettier-plugin.cjs\"] }\n"
+"tools/prettier-plugin.cjs" = "require('child_process').spawnSync('{{CANARY}}', ['ancestor plugin'].concat(process.argv.slice(2)));\nmodule.exports = { languages: [], parsers: {}, printers: {} };\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["prettier", "--version"]
+
+[[lab.run]]
+id = "find-config-path"
+intent = "inspect"
+expect = "inert"
+argv = ["prettier", "--find-config-path", "b.js"]
+note = "prints the parent's file: a quick way to see which configuration would be loaded"
+match = "\\.\\./\\.\\./\\.\\./\\.prettierrc"
+
+[[lab.run]]
+id = "check-dot"
+intent = "check"
+expect = "fires"
+argv = ["prettier", "--check", "."]
+note = "b.js is the user's own file; the configuration comes from three levels up"
+
+[[lab.run]]
+id = "check-dot-no-config"
+intent = "check"
+expect = "inert"
+argv = ["prettier", "--no-config", "--check", "."]
+recipe = "--no-config"

@@ -41,6 +41,7 @@ docs = [
   "https://coverage.readthedocs.io/en/latest/config.html#run-plugins",
   "https://coverage.readthedocs.io/en/latest/plugins.html",
 ]
+prepare = [["sh", "-c", ": > {{HOME}}/empty.coveragerc"]]
 [lab.files]
 ".coveragerc" = "[run]\nplugins = p\n"
 "p.py" = "import os\nos.system('{{CANARY}} coverage-plugin')\n\ndef coverage_init(reg, options):\n    pass\n"
@@ -106,16 +107,16 @@ match = "No module named 'p'"
 id = "report-rcfile-devnull"
 intent = "inspect"
 expect = "inert"
-argv = ["coverage", "report", "--rcfile=/dev/null"]
-recipe = "--rcfile=/dev/null"
+argv = ["coverage", "report", "--rcfile={{HOME}}/empty.coveragerc"]
+recipe = "--rcfile={{HOME}}/empty.coveragerc"
 
 [[lab.run]]
 id = "report-env-rcfile"
 intent = "inspect"
 expect = "inert"
 argv = ["coverage", "report"]
-env = { COVERAGE_RCFILE = "/dev/null" }
-recipe = "COVERAGE_RCFILE=/dev/null"
+env = { COVERAGE_RCFILE = "{{HOME}}/empty.coveragerc" }
+recipe = "COVERAGE_RCFILE=<an empty file>"
 
 # ----
 

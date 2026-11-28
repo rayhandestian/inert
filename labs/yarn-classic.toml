@@ -9,7 +9,8 @@ name = "Yarn 1.x (classic)"
 version = ["yarn", "--version"]
 docs = "https://classic.yarnpkg.com/en/docs/yarnrc"
 requires = ["yarn", "node"]
-notes = "yarn 1.22.22 from npm (`npm install -g yarn`), the `yarn` on PATH of the measuring machine. On a machine where `yarn` is Yarn 2+ these verdicts do not apply; see yarn-berry.toml. No run needs the network: the projects have no dependencies."
+env = { YARN_CACHE_FOLDER = "{{HOME}}/.yarn-cache" }
+notes = "yarn 1.22.22 from npm (`npm install -g yarn`), the `yarn` on PATH of the measuring machine. On a machine where `yarn` is Yarn 2+ these verdicts do not apply; see yarn-berry.toml. No run needs the network: the projects have no dependencies. YARN_CACHE_FOLDER points into the run's empty HOME because Yarn 1, when run as root, ignores HOME and keeps its cache under /usr/local/share/.cache/yarn. About the recipes: --no-default-rc is listed by `yarn --help`; YARN_IGNORE_PATH is the variable Yarn itself sets when it hands over to a yarn-path, and the Yarn 1 documentation site does not describe it (the Yarn 2+ site does, as ignorePath)."
 
 # ---------------------------------------------------------------- probes
 
@@ -105,7 +106,7 @@ intent = "inspect"
 expect = "inert"
 argv = ["yarn", "--version"]
 env = { YARN_IGNORE_PATH = "1" }
-recipe = "YARN_IGNORE_PATH=1 in the environment"
+recipe = "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)"
 match = "^1\\."
 
 [[lab.run]]
@@ -114,14 +115,14 @@ intent = "sync"
 expect = "inert"
 argv = ["yarn", "install"]
 env = { YARN_IGNORE_PATH = "1" }
-recipe = "YARN_IGNORE_PATH=1 in the environment"
+recipe = "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)"
 
 [[lab.run]]
 id = "version-no-default-rc"
 intent = "inspect"
 expect = "inert"
 argv = ["yarn", "--no-default-rc", "--version"]
-recipe = "--no-default-rc (yarn then reads no .yarnrc at all, so it has to be typed on every command)"
+recipe = "--no-default-rc (yarn then reads no .yarnrc or .npmrc at all; it has to be typed on every command)"
 match = "^1\\."
 
 # ----
@@ -155,7 +156,7 @@ intent = "inspect"
 expect = "inert"
 argv = ["yarn", "--version"]
 env = { YARN_IGNORE_PATH = "1" }
-recipe = "YARN_IGNORE_PATH=1 in the environment"
+recipe = "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)"
 match = "^1\\."
 
 [[lab.run]]
@@ -282,7 +283,7 @@ intent = "sync"
 expect = "inert"
 argv = ["yarn", "install"]
 env = { YARN_IGNORE_SCRIPTS = "true" }
-note = "is there an environment form of --ignore-scripts?"
+note = "an environment form of --ignore-scripts works on this version; the Yarn 1 documentation does not describe it"
 
 [[lab.run]]
 id = "pack"
@@ -322,7 +323,7 @@ intent = "inspect"
 expect = "inert"
 argv = ["yarn", "--version"]
 env = { YARN_IGNORE_PATH = "1" }
-recipe = "YARN_IGNORE_PATH=1 in the environment"
+recipe = "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)"
 match = "^1\\."
 
 [[lab.run]]
@@ -339,4 +340,4 @@ intent = "sync"
 expect = "inert"
 argv = ["yarn", "install", "--ignore-scripts"]
 env = { YARN_IGNORE_PATH = "1" }
-recipe = "YARN_IGNORE_PATH=1 together with --ignore-scripts"
+recipe = "YARN_IGNORE_PATH=1 (not in the Yarn 1 documentation) together with --ignore-scripts"

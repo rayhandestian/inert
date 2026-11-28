@@ -1,0 +1,172 @@
+# The JDK's own commands. `java` takes nothing from the working directory
+# unless it is asked to run a class from it. `javac` does: with no class path
+# given, the class path is the current directory, and the class path is where
+# javac looks for annotation processors, which it loads and runs while
+# compiling.
+#
+# Not a lab, but visible in every JVM probe (here and in maven.toml and
+# gradle.toml): the HotSpot VM checks the working directory for .hotspotrc and
+# .hotspot_compiler on every start. In JDK 21 it only prints a warning that the
+# file "is present but has been ignored" and names the option that would load
+# it (-XX:Flags=.hotspotrc, -XX:CompileCommandFile=.hotspot_compiler).
+# -XX:Flags is not described in the java command reference, so there is no lab
+# for it.
+
+[tool]
+id = "java"
+name = "Java (JDK: java, javac)"
+version = ["sh", "-c", "java -version 2>&1 | grep -m1 ' version '"]
+docs = "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html"
+requires = ["java", "javac"]
+notes = "OpenJDK 21.0.13.1 from the Ubuntu 24.04 packages, as found on the machine (/usr/bin/java, /usr/bin/javac). Nothing was installed for this file. JDK 21 still runs annotation processors found on the class path by default and prints a note that a future release may not; JDK 23 and later need -proc:full or an explicit processor option, so the firing run in this file is a statement about JDK 21 and earlier."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "java-version"
+argv = ["java", "-version"]
+timeout = 300
+
+[[probe]]
+id = "java-help"
+argv = ["java", "--help"]
+timeout = 300
+
+[[probe]]
+id = "java-settings"
+argv = ["java", "-XshowSettings:properties", "-version"]
+timeout = 300
+
+[[probe]]
+id = "javac-version"
+argv = ["javac", "-version"]
+timeout = 300
+
+[[probe]]
+id = "javac-compile"
+sh = "printf 'public class Hello { }\\n' > Hello.java && javac Hello.java"
+timeout = 300
+note = "compiling one file: shows the lookups on the default class path, the current directory"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "annotation-processor"
+title = "a compiled annotation processor and its META-INF/services entry beside the sources"
+arrives = "clone"
+why = "Unless annotation processing is disabled, javac searches for processors named in META-INF/services/javax.annotation.processing.Processor on the processor path. If no path is given the user class path is used, and if no class path is given that is the current directory. The processors it finds are loaded and run inside the compiler."
+docs = ["https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html#annotation-processing", "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html#option-proc", "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html#option-class-path"]
+notes = "setup compiles a processor class, Proc.class, into the top of the tree. All it does, in init(), is create the file whose path it reads from marker-path.txt."
+setup = [
+  ["sh", "-c", '''
+mkdir -p ../proc-build
+cat > ../proc-build/Proc.java <<'JAVA'
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Set;
+import javax.annotation.processing.AbstractProcessor;
+import javax.annotation.processing.ProcessingEnvironment;
+import javax.annotation.processing.RoundEnvironment;
+import javax.annotation.processing.SupportedAnnotationTypes;
+import javax.lang.model.SourceVersion;
+import javax.lang.model.element.TypeElement;
+
+@SupportedAnnotationTypes("*")
+public class Proc extends AbstractProcessor {
+    @Override
+    public synchronized void init(ProcessingEnvironment env) {
+        super.init(env);
+        try {
+            String marker = Files.readString(Path.of("marker-path.txt")).trim();
+            Files.writeString(Path.of(marker), "annotation processor\n");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public SourceVersion getSupportedSourceVersion() {
+        return SourceVersion.latestSupported();
+    }
+
+    @Override
+    public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment round) {
+        return false;
+    }
+}
+JAVA
+javac -proc:none -d . ../proc-build/Proc.java
+'''],
+]
+[lab.files]
+"META-INF/services/javax.annotation.processing.Processor" = "Proc\n"
+"marker-path.txt" = "{{MARKER}}\n"
+"Hello.java" = """
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("hello");
+    }
+}
+"""
+
+[[lab.run]]
+id = "java-version"
+intent = "inspect"
+expect = "inert"
+argv = ["java", "-version"]
+timeout = 300
+
+[[lab.run]]
+id = "javac-version"
+intent = "inspect"
+expect = "inert"
+argv = ["javac", "-version"]
+timeout = 300
+
+[[lab.run]]
+id = "javac-help"
+intent = "inspect"
+expect = "inert"
+argv = ["javac", "--help"]
+timeout = 300
+
+[[lab.run]]
+id = "compile"
+intent = "build"
+expect = "fires"
+argv = ["javac", "Hello.java"]
+timeout = 300
+note = "compiling is not running: Hello is never started, the processor is"
+
+[[lab.run]]
+id = "compile-out-of-tree"
+intent = "build"
+expect = "fires"
+argv = ["javac", "-d", "{{HOME}}/classes", "Hello.java"]
+timeout = 300
+
+[[lab.run]]
+id = "source-launcher"
+intent = "build"
+expect = "inert"
+argv = ["java", "Hello.java"]
+timeout = 300
+note = "source-file mode compiles in memory and runs Hello; it does not run annotation processors"
+match = "hello"
+
+[[lab.run]]
+id = "compile-proc-none"
+intent = "build"
+expect = "inert"
+argv = ["javac", "-proc:none", "Hello.java"]
+timeout = 300
+recipe = "-proc:none: compilation takes place without annotation processing"
+
+[[lab.run]]
+id = "compile-empty-processor-path"
+intent = "build"
+expect = "inert"
+label = "javac --processor-path ~/empty Hello.java"
+sh = "mkdir -p {{HOME}}/empty && javac --processor-path {{HOME}}/empty Hello.java"
+timeout = 300
+recipe = "--processor-path pointing at a directory of your own: the class path is no longer searched for processors"

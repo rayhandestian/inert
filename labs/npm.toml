@@ -55,7 +55,7 @@ id = "lifecycle"
 title = "lifecycle scripts in the project's own package.json (no dependencies)"
 arrives = "clone"
 why = "npm install and npm ci run the root project's preinstall, install, postinstall and prepare scripts; pack and publish run prepack, prepare and postpack."
-docs = ["https://docs.npmjs.com/cli/v10/using-npm/scripts#life-cycle-operation-order", "https://docs.npmjs.com/cli/v10/commands/npm-install#ignore-scripts"]
+docs = ["https://docs.npmjs.com/cli/v10/using-npm/scripts#life-cycle-operation-order", "https://docs.npmjs.com/cli/v10/commands/npm-install#ignore-scripts", "https://docs.npmjs.com/cli/v10/commands/npm-install#dry-run"]
 [lab.files]
 "package.json" = """
 {
@@ -179,13 +179,8 @@ intent = "inspect"
 expect = "inert"
 argv = ["npm", "fund"]
 
-[[lab.run]]
-id = "doctor"
-intent = "inspect"
-expect = "inert"
-argv = ["npm", "doctor"]
-note = "the registry checks fail here because runs are offline; the local checks still run"
-timeout = 300
+# npm doctor is not measured: it fetches https://nodejs.org/dist/index.json
+# even with offline=true, and runs must stay off the network.
 
 [[lab.run]]
 id = "install"
@@ -227,6 +222,13 @@ intent = "sync"
 expect = "fires"
 argv = ["npm", "install", "--dry-run"]
 note = "--dry-run is documented as: make no changes, only report what would have been done"
+
+[[lab.run]]
+id = "install-dry-run-ignore-scripts"
+intent = "sync"
+expect = "inert"
+argv = ["npm", "install", "--dry-run", "--ignore-scripts"]
+recipe = "--ignore-scripts (it is this flag, not --dry-run, that keeps the scripts from running)"
 
 [[lab.run]]
 id = "ci-dry-run"

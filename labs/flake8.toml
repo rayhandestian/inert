@@ -34,6 +34,7 @@ title = ".flake8 with [flake8:local-plugins] and paths = ."
 arrives = "clone"
 why = "Local plugins let a project ship its own checks without packaging them. flake8 adds `paths` to sys.path and imports the named class before it parses the command line, because plugins may add options."
 docs = ["https://flake8.pycqa.org/en/latest/user/configuration.html#using-local-plugins"]
+prepare = [["sh", "-c", ": > {{HOME}}/empty.cfg"]]
 [lab.files]
 ".flake8" = "[flake8:local-plugins]\nextension =\n    XX1 = p:Checker\npaths = .\n"
 "p.py" = "import os\nos.system('{{CANARY}} flake8-plugin')\n\n\nclass Checker:\n    name = 'p'\n    version = '0'\n\n    def __init__(self, tree):\n        pass\n\n    def run(self):\n        return iter(())\n"
@@ -95,8 +96,8 @@ recipe = "--isolated"
 id = "lint-config-devnull"
 intent = "check"
 expect = "inert"
-argv = ["flake8", "--config", "/dev/null", "x.py"]
-recipe = "--config /dev/null"
+argv = ["flake8", "--config", "{{HOME}}/empty.cfg", "x.py"]
+recipe = "--config <an empty file>"
 
 # ----
 

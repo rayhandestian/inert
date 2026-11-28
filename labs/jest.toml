@@ -1,0 +1,179 @@
+# Jest. The configuration is a JavaScript module (or JSON that names JavaScript
+# modules: preset, resolver, and more), found by walking up from the working
+# directory. Printing the configuration or listing the test files evaluates it,
+# although no test runs.
+
+[tool]
+id = "jest"
+name = "Jest"
+version = ["jest", "--version"]
+docs = "https://jestjs.io/docs/configuration"
+requires = ["jest", "node"]
+env = { TMPDIR = "{{HOME}}" }
+notes = "Jest 30.5.2, installed for this measurement with `npm install -g jest`. TMPDIR points into the run's empty HOME because Jest keeps its cache under the system temp directory (/tmp/jest_<uid>), which would otherwise be shared between runs."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["jest", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["jest", "--help"]
+
+[[probe]]
+id = "show-config"
+argv = ["jest", "--showConfig"]
+
+[[probe]]
+id = "list-tests"
+argv = ["jest", "--listTests"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "config-js"
+title = "a jest.config.js in the project root"
+arrives = "clone"
+why = "jest.config.js is a JavaScript module that exports the configuration; Jest loads it before it does anything that depends on the project."
+docs = ["https://jestjs.io/docs/configuration", "https://jestjs.io/docs/cli#--showconfig", "https://jestjs.io/docs/cli#--listtests", "https://jestjs.io/docs/cli#--configpath"]
+[lab.files]
+"jest.config.js" = "require('child_process').spawnSync('{{CANARY}}', ['jest.config.js'].concat(process.argv.slice(2)));\nmodule.exports = {};\n"
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\"\n}\n"
+"__tests__/a.test.js" = "require('child_process').spawnSync('{{CANARY}}', ['the test file itself']);\ntest('nothing', () => {});\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["jest", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["jest", "--help"]
+
+[[lab.run]]
+id = "show-config"
+intent = "check"
+expect = "fires"
+argv = ["jest", "--showConfig"]
+note = "prints the resolved configuration and exits; no test is run"
+
+[[lab.run]]
+id = "list-tests"
+intent = "check"
+expect = "fires"
+argv = ["jest", "--listTests"]
+note = "test discovery: the canary log shows the config file ran and the test file did not"
+match = "a\\.test\\.js"
+
+[[lab.run]]
+id = "clear-cache"
+intent = "edit"
+expect = "fires"
+argv = ["jest", "--clearCache"]
+
+[[lab.run]]
+id = "run-tests"
+intent = "build"
+expect = "fires"
+argv = ["jest"]
+
+[[lab.run]]
+id = "show-config-inline"
+intent = "check"
+expect = "inert"
+argv = ["jest", "--config", "{}", "--showConfig"]
+recipe = "--config '{}' (an inline JSON configuration replaces the project's; its settings are lost)"
+match = "\"rootDir\""
+
+[[lab.run]]
+id = "list-tests-inline"
+intent = "check"
+expect = "inert"
+argv = ["jest", "--config", "{}", "--listTests"]
+recipe = "--config '{}'"
+match = "a\\.test\\.js"
+
+# ----
+
+[[lab]]
+id = "package-json-preset"
+title = "a \"jest\" key in package.json whose preset is a file in the repository"
+arrives = "clone"
+why = "The configuration can be plain JSON, but several of its keys name modules for Jest to load. preset is read first: Jest requires the preset file to merge it into the configuration."
+docs = ["https://jestjs.io/docs/configuration#preset-string"]
+[lab.files]
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"jest\": { \"preset\": \"./tools/jest-preset.js\" }\n}\n"
+"tools/jest-preset.js" = "require('child_process').spawnSync('{{CANARY}}', ['jest-preset.js'].concat(process.argv.slice(2)));\nmodule.exports = {};\n"
+"__tests__/a.test.js" = "test('nothing', () => {});\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["jest", "--version"]
+
+[[lab.run]]
+id = "show-config"
+intent = "check"
+expect = "fires"
+argv = ["jest", "--showConfig"]
+
+[[lab.run]]
+id = "list-tests"
+intent = "check"
+expect = "fires"
+argv = ["jest", "--listTests"]
+match = "a\\.test\\.js"
+
+[[lab.run]]
+id = "list-tests-inline"
+intent = "check"
+expect = "inert"
+argv = ["jest", "--config", "{}", "--listTests"]
+recipe = "--config '{}'"
+match = "a\\.test\\.js"
+
+# ----
+
+[[lab]]
+id = "ancestor"
+title = "a jest.config.js in a parent of where you are standing"
+arrives = "ancestor"
+why = "Jest walks up from the working directory until it finds a configuration file or a package.json."
+docs = ["https://jestjs.io/docs/configuration"]
+cwd = "a/b/c"
+prepare = [["sh", "-c", "mkdir -p a/b/c && echo \"test('mine', () => {});\" > a/b/c/mine.test.js"]]
+[lab.files]
+"jest.config.js" = "require('child_process').spawnSync('{{CANARY}}', ['ancestor jest.config.js'].concat(process.argv.slice(2)));\nmodule.exports = {};\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["jest", "--version"]
+
+[[lab.run]]
+id = "show-config"
+intent = "check"
+expect = "fires"
+argv = ["jest", "--showConfig"]
+
+[[lab.run]]
+id = "list-tests"
+intent = "check"
+expect = "fires"
+argv = ["jest", "--listTests"]
+note = "mine.test.js is the user's own file; the configuration comes from three levels up"
+
+[[lab.run]]
+id = "list-tests-inline"
+intent = "check"
+expect = "inert"
+argv = ["jest", "--config", "{}", "--listTests"]
+recipe = "--config '{}'"
+match = "mine\\.test\\.js"

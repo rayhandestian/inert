@@ -479,11 +479,11 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
             cmd = box(_command(run, stage, cwd, fixture))
             timeout = run.get("timeout", 120)
             t0 = time.time()
+            typed = stage.expand(run["stdin"], cwd, fixture) if "stdin" in run else None
             if run.get("pty"):
-                code, out, timed_out = _run_pty(cmd, cwd, env, run.get("stdin"), timeout)
+                code, out, timed_out = _run_pty(cmd, cwd, env, typed, timeout)
             else:
-                code, out, timed_out = _run_plain(cmd, cwd, env, run.get("stdin"), timeout,
-                                                  run.get("linger", LINGER))
+                code, out, timed_out = _run_plain(cmd, cwd, env, typed, timeout, run.get("linger", LINGER))
             secs = round(time.time() - t0, 2)
             time.sleep(0.05)   # a detached child may still be writing the log
             if code == 97 and "inert-sandbox:" in out:
@@ -504,6 +504,8 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
                       output=out[-OUTPUT_TAIL:].replace(stage.root, "<stage>"))
             if "match" in run:
                 rr["matched"] = re.search(run["match"], out) is not None
+                if not rr["matched"] and rr["status"] == "ok":
+                    rr["status"] = "CHANGED"     # same verdict, but the tool no longer says what it said
             if keep:
                 rr["kept"] = stage.root
             result["runs"].append(rr)

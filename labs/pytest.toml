@@ -7,7 +7,7 @@ id = "pytest"
 name = "pytest"
 version = ["pytest", "--version"]
 docs = "https://docs.pytest.org/en/stable/"
-notes = "pytest 9 as found on the machine (pip install pytest into the system Python 3.13). `python3 -m pytest` is the same installation."
+notes = "Installed with `uv tool install pytest --with argcomplete`, so `pytest` is a console script in its own environment. The `python -m pytest` runs use the interpreter named in that script's first line."
 
 # ---------------------------------------------------------------- probes
 
@@ -286,13 +286,17 @@ match = "No module named 'plugin'"
 id = "m-collect-only"
 intent = "check"
 expect = "fires"
-argv = ["python3", "-m", "pytest", "--collect-only", "-q"]
+label = "python -m pytest --collect-only -q"
+sh = "exec \"$(head -1 \"$(command -v pytest)\" | cut -c3-)\" -m pytest --collect-only -q"
+note = "run with the interpreter pytest is installed in"
 
 [[lab.run]]
 id = "m-help"
 intent = "inspect"
 expect = "fires"
-argv = ["python3", "-m", "pytest", "--help"]
+label = "python -m pytest --help"
+sh = "exec \"$(head -1 \"$(command -v pytest)\" | cut -c3-)\" -m pytest --help"
+note = "run with the interpreter pytest is installed in"
 
 # ----
 
@@ -405,8 +409,8 @@ title = "conftest.py, and tab completion of pytest's options"
 arrives = "clone"
 why = "With argcomplete installed and registered for pytest, pressing TAB makes the shell run pytest itself, and pytest imports conftest.py before it reaches the completion code."
 docs = ["https://docs.pytest.org/en/stable/how-to/bash-completion.html"]
-notes = "Needs the argcomplete package in pytest's Python (the setup step checks). The copy on the measuring machine is older than its Python 3.13 and crashes inside the completion code; conftest.py has been imported by then."
-setup = [["python3", "-c", "import argcomplete"]]
+notes = "Needs the argcomplete package in pytest's Python (the setup step checks)."
+setup = [["sh", "-c", "\"$(head -1 \"$(command -v pytest)\" | cut -c3-)\" -c 'import argcomplete'"]]
 [lab.files]
 "conftest.py" = "import os\nos.system('{{CANARY}} conftest.py')\n"
 

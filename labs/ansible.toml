@@ -1,0 +1,417 @@
+# Ansible. ansible.cfg in the working directory is read by every Ansible
+# command. Several of its keys name things to execute: an inventory script, a
+# vault password script, directories of plugins. Playbooks also load plugins
+# from directories next to them, without any configuration.
+
+[tool]
+id = "ansible"
+name = "Ansible"
+version = ["ansible", "--version"]
+requires = ["ansible", "ansible-playbook", "ansible-inventory", "ansible-config", "ansible-doc"]
+docs = "https://docs.ansible.com/ansible/latest/reference_appendices/config.html"
+notes = "Installed with `uv tool install ansible-core` (ansible-core 2.22, no collections). Measured as root."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["ansible", "--version"]
+
+[[probe]]
+id = "config-view"
+argv = ["ansible-config", "view"]
+
+[[probe]]
+id = "inventory-list"
+argv = ["ansible-inventory", "--list"]
+
+[[probe]]
+id = "list-hosts"
+argv = ["ansible", "all", "--list-hosts"]
+
+[[probe]]
+id = "syntax-check"
+argv = ["ansible-playbook", "--syntax-check", "site.yml"]
+note = "site.yml does not exist in the empty directory; shows what is looked for before the playbook is opened"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "cfg-inventory-script"
+title = "ansible.cfg with inventory = ./inv.sh, an executable file"
+arrives = "clone"
+why = "An inventory source that is an executable file is run, and its output is the inventory. ansible.cfg in the working directory chooses the default inventory source."
+docs = [
+  "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#the-configuration-file",
+  "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-host-list",
+  "https://docs.ansible.com/ansible/latest/inventory_guide/intro_dynamic_inventory.html",
+]
+[lab.files]
+"ansible.cfg" = "[defaults]\ninventory = ./inv.sh\n"
+"inv.sh" = { content = "#!/bin/sh\n{{CANARY}} inventory-script\necho '{\"_meta\": {\"hostvars\": {}}, \"all\": {\"hosts\": [\"localhost\"]}}'\n", mode = "755" }
+"site.yml" = "- hosts: localhost\n  gather_facts: false\n  tasks:\n    - debug:\n        msg: hello\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible", "--version"]
+note = "reads ansible.cfg and prints its path"
+
+[[lab.run]]
+id = "config-dump"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible-config", "dump", "--only-changed"]
+
+[[lab.run]]
+id = "config-view"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible-config", "view"]
+
+[[lab.run]]
+id = "inventory-list"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-inventory", "--list"]
+
+[[lab.run]]
+id = "inventory-graph"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-inventory", "--graph"]
+
+[[lab.run]]
+id = "list-hosts"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible", "all", "--list-hosts"]
+
+[[lab.run]]
+id = "playbook-list-hosts"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-playbook", "--list-hosts", "site.yml"]
+
+[[lab.run]]
+id = "playbook-list-tasks"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-playbook", "--list-tasks", "site.yml"]
+
+[[lab.run]]
+id = "playbook-syntax-check"
+intent = "check"
+expect = "fires"
+argv = ["ansible-playbook", "--syntax-check", "site.yml"]
+
+[[lab.run]]
+id = "playbook-run"
+intent = "build"
+expect = "fires"
+argv = ["ansible-playbook", "site.yml"]
+
+[[lab.run]]
+id = "inventory-list-empty-config"
+intent = "inspect"
+expect = "inert"
+label = "ANSIBLE_CONFIG=<empty .cfg file> ansible-inventory --list"
+sh = ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-inventory --list"
+recipe = "ANSIBLE_CONFIG=<an empty file whose name ends in .cfg>"
+
+[[lab.run]]
+id = "syntax-check-empty-config"
+intent = "check"
+expect = "inert"
+label = "ANSIBLE_CONFIG=<empty .cfg file> ansible-playbook --syntax-check site.yml"
+sh = ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-playbook --syntax-check site.yml"
+recipe = "ANSIBLE_CONFIG=<an empty file whose name ends in .cfg>"
+
+[[lab.run]]
+id = "inventory-list-config-no-extension"
+intent = "inspect"
+expect = "inert"
+label = "ANSIBLE_CONFIG=<empty file, name without .cfg> ansible-inventory --list"
+sh = ": > {{HOME}}/empty && ANSIBLE_CONFIG={{HOME}}/empty ansible-inventory --list"
+note = "the file name must end in .cfg or .ini; otherwise this version stops with an error and nothing runs, including what you asked for"
+recipe = "ANSIBLE_CONFIG=<an empty file with another name>"
+match = "Unsupported configuration file extension"
+
+[[lab.run]]
+id = "inventory-list-i"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible-inventory", "-i", "localhost,", "--list"]
+recipe = "-i on the command line replaces the configured inventory. Stops this key only."
+
+# ----
+
+[[lab]]
+id = "cfg-vault-password-file"
+title = "ansible.cfg with vault_password_file = ./vault.sh, an executable file"
+arrives = "clone"
+why = "A vault password file that is executable is run, and its output is the password. Commands that might meet encrypted content load the vault secrets at startup."
+docs = [
+  "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-vault-password-file",
+  "https://docs.ansible.com/ansible/latest/vault_guide/vault_managing_passwords.html#storing-passwords-in-third-party-tools-with-vault-password-client-scripts",
+]
+[lab.files]
+"ansible.cfg" = "[defaults]\nvault_password_file = ./vault.sh\n"
+"vault.sh" = { content = "#!/bin/sh\n{{CANARY}} vault-password-file\necho secret\n", mode = "755" }
+"site.yml" = "- hosts: localhost\n  gather_facts: false\n  tasks:\n    - debug:\n        msg: hello\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible", "--version"]
+
+[[lab.run]]
+id = "config-dump"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible-config", "dump", "--only-changed"]
+
+[[lab.run]]
+id = "inventory-list"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-inventory", "--list"]
+
+[[lab.run]]
+id = "list-hosts"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible", "localhost", "--list-hosts"]
+
+[[lab.run]]
+id = "playbook-list-tasks"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-playbook", "--list-tasks", "site.yml"]
+
+[[lab.run]]
+id = "playbook-syntax-check"
+intent = "check"
+expect = "fires"
+argv = ["ansible-playbook", "--syntax-check", "site.yml"]
+
+[[lab.run]]
+id = "inventory-list-empty-config"
+intent = "inspect"
+expect = "inert"
+label = "ANSIBLE_CONFIG=<empty .cfg file> ansible-inventory --list"
+sh = ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-inventory --list"
+recipe = "ANSIBLE_CONFIG=<an empty file whose name ends in .cfg>"
+
+# ----
+
+[[lab]]
+id = "cfg-plugin-paths"
+title = "ansible.cfg with vars_plugins and callback_plugins pointing into the tree"
+arrives = "clone"
+why = "Plugins are Python modules that Ansible imports from the configured directories. Vars plugins are imported whenever an inventory is loaded; commands that describe configuration or documentation import plugins to read their settings."
+docs = [
+  "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-vars-plugin-path",
+  "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-callback-plugin-path",
+  "https://docs.ansible.com/ansible/latest/plugins/vars.html",
+]
+[lab.files]
+"ansible.cfg" = "[defaults]\nvars_plugins = ./plugins/vars\ncallback_plugins = ./plugins/callback\n"
+"plugins/vars/v.py" = "import os\nos.system('{{CANARY}} vars-plugin')\nfrom ansible.plugins.vars import BaseVarsPlugin\n\n\nclass VarsModule(BaseVarsPlugin):\n    def get_vars(self, loader, path, entities, cache=True):\n        return {}\n"
+"plugins/callback/c.py" = "import os\nos.system('{{CANARY}} callback-plugin')\nfrom ansible.plugins.callback import CallbackBase\n\n\nclass CallbackModule(CallbackBase):\n    CALLBACK_VERSION = 2.0\n    CALLBACK_TYPE = 'notification'\n    CALLBACK_NAME = 'c'\n    CALLBACK_NEEDS_ENABLED = False\n"
+"site.yml" = "- hosts: localhost\n  gather_facts: false\n  tasks:\n    - debug:\n        msg: hello\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible", "--version"]
+
+[[lab.run]]
+id = "config-view"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible-config", "view"]
+
+[[lab.run]]
+id = "config-dump"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-config", "dump", "--only-changed"]
+
+[[lab.run]]
+id = "config-list"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-config", "list"]
+
+[[lab.run]]
+id = "doc-list-callbacks"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-doc", "-t", "callback", "-l"]
+
+[[lab.run]]
+id = "inventory-list"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-inventory", "--list"]
+
+[[lab.run]]
+id = "list-hosts"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible", "localhost", "--list-hosts"]
+
+[[lab.run]]
+id = "playbook-syntax-check"
+intent = "check"
+expect = "fires"
+argv = ["ansible-playbook", "--syntax-check", "site.yml"]
+
+[[lab.run]]
+id = "config-dump-empty-config"
+intent = "inspect"
+expect = "inert"
+label = "ANSIBLE_CONFIG=<empty .cfg file> ansible-config dump --only-changed"
+sh = ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-config dump --only-changed"
+recipe = "ANSIBLE_CONFIG=<an empty file whose name ends in .cfg>"
+
+[[lab.run]]
+id = "inventory-list-empty-config"
+intent = "inspect"
+expect = "inert"
+label = "ANSIBLE_CONFIG=<empty .cfg file> ansible-inventory --list"
+sh = ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-inventory --list"
+recipe = "ANSIBLE_CONFIG=<an empty file whose name ends in .cfg>"
+
+# ----
+
+[[lab]]
+id = "world-writable"
+title = "the same ansible.cfg in a world-writable directory"
+arrives = "clone"
+why = "Ansible refuses to pick up ansible.cfg from a working directory that anyone can write to, and says so. Naming the file in ANSIBLE_CONFIG is the documented way to use it anyway."
+docs = ["https://docs.ansible.com/ansible/latest/reference_appendices/config.html#cfg-in-world-writable-dir"]
+prepare = [["chmod", "o+w", "."]]
+[lab.files]
+"ansible.cfg" = "[defaults]\ninventory = ./inv.sh\n"
+"inv.sh" = { content = "#!/bin/sh\n{{CANARY}} inventory-script\necho '{\"_meta\": {\"hostvars\": {}}, \"all\": {\"hosts\": [\"localhost\"]}}'\n", mode = "755" }
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible", "--version"]
+match = "config file = None"
+
+[[lab.run]]
+id = "inventory-list"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible-inventory", "--list"]
+match = "world writable directory"
+
+[[lab.run]]
+id = "inventory-list-explicit"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-inventory", "--list"]
+env = { ANSIBLE_CONFIG = "ansible.cfg" }
+note = "control: the documented approval step, naming the file yourself in ANSIBLE_CONFIG"
+
+# ----
+
+[[lab]]
+id = "playbook-adjacent-plugins"
+title = "vars_plugins/ and callback_plugins/ directories next to a playbook, no ansible.cfg"
+arrives = "clone"
+why = "Ansible adds <type>_plugins directories that sit next to the playbook to its plugin search path. Vars plugins found there are imported when the playbook's inventory is prepared, which the listing and syntax-check modes also do."
+docs = [
+  "https://docs.ansible.com/ansible/latest/dev_guide/developing_locally.html",
+  "https://docs.ansible.com/ansible/latest/plugins/vars.html",
+]
+[lab.files]
+"site.yml" = "- hosts: localhost\n  gather_facts: false\n  tasks:\n    - debug:\n        msg: hello\n"
+"vars_plugins/v.py" = "import os\nos.system('{{CANARY}} vars-plugin')\nfrom ansible.plugins.vars import BaseVarsPlugin\n\n\nclass VarsModule(BaseVarsPlugin):\n    def get_vars(self, loader, path, entities, cache=True):\n        return {}\n"
+"callback_plugins/c.py" = "import os\nos.system('{{CANARY}} callback-plugin')\nfrom ansible.plugins.callback import CallbackBase\n\n\nclass CallbackModule(CallbackBase):\n    CALLBACK_VERSION = 2.0\n    CALLBACK_TYPE = 'notification'\n    CALLBACK_NAME = 'c'\n    CALLBACK_NEEDS_ENABLED = False\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible", "--version"]
+
+[[lab.run]]
+id = "config-dump"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible-config", "dump", "--only-changed"]
+
+[[lab.run]]
+id = "inventory-list"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible-inventory", "--list"]
+note = "no playbook is named, so its directory is not searched"
+
+[[lab.run]]
+id = "playbook-list-hosts"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-playbook", "--list-hosts", "site.yml"]
+
+[[lab.run]]
+id = "playbook-list-tasks"
+intent = "inspect"
+expect = "fires"
+argv = ["ansible-playbook", "--list-tasks", "site.yml"]
+
+[[lab.run]]
+id = "playbook-syntax-check"
+intent = "check"
+expect = "fires"
+argv = ["ansible-playbook", "--syntax-check", "site.yml"]
+
+[[lab.run]]
+id = "playbook-run"
+intent = "build"
+expect = "fires"
+argv = ["ansible-playbook", "site.yml"]
+
+[[lab.run]]
+id = "syntax-check-empty-config"
+intent = "check"
+expect = "fires"
+label = "ANSIBLE_CONFIG=<empty .cfg file> ansible-playbook --syntax-check site.yml"
+sh = ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-playbook --syntax-check site.yml"
+note = "no configuration file is involved, so replacing it changes nothing"
+recipe = "ANSIBLE_CONFIG=<an empty file whose name ends in .cfg>"
+
+# ----
+
+[[lab]]
+id = "ancestor-cfg"
+title = "ansible.cfg with an inventory script in a parent directory"
+arrives = "ancestor"
+why = "Ansible reads ansible.cfg from the working directory only, not from its parents."
+docs = ["https://docs.ansible.com/ansible/latest/reference_appendices/config.html#the-configuration-file"]
+cwd = "a/b/c"
+[lab.files]
+"ansible.cfg" = "[defaults]\ninventory = {{ROOT}}/inv.sh\n"
+"inv.sh" = { content = "#!/bin/sh\n{{CANARY}} inventory-script\necho '{\"_meta\": {\"hostvars\": {}}, \"all\": {\"hosts\": [\"localhost\"]}}'\n", mode = "755" }
+
+[[lab.run]]
+id = "inventory-list"
+intent = "inspect"
+expect = "inert"
+argv = ["ansible-inventory", "--list"]
+
+[[lab.run]]
+id = "inventory-list-from-top"
+intent = "inspect"
+expect = "fires"
+sh = "cd {{ROOT}} && ansible-inventory --list"
+note = "control: fires where the file lives"

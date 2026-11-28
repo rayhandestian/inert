@@ -1,0 +1,44 @@
+# Corepack. Probes only: Corepack's job is to read "packageManager" from the
+# nearest package.json and then download and run that package manager, so every
+# interesting run would need the network. The probes show which files it reads
+# before it gets that far.
+
+[tool]
+id = "corepack"
+name = "Corepack"
+version = ["corepack", "--version"]
+docs = "https://github.com/nodejs/corepack#readme"
+requires = ["corepack", "node"]
+env = { COREPACK_ENABLE_NETWORK = "0", COREPACK_ENABLE_DOWNLOAD_PROMPT = "0" }
+notes = "Corepack 0.36.0 as bundled with Node 22. Runs have an empty HOME, so Corepack's cache is empty; COREPACK_ENABLE_NETWORK=0 makes it stop with an error at the point where it would download a package manager, which is after it has read the project files. No labs: once Corepack has chosen a version it hands over to yarn or pnpm, and what those read is measured in their own files."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["corepack", "--version"]
+
+[[probe]]
+id = "yarn-version"
+argv = ["corepack", "yarn", "--version"]
+
+[[probe]]
+id = "pnpm-version"
+argv = ["corepack", "pnpm", "--version"]
+
+[[probe]]
+id = "yarn-shim"
+sh = "node \"$(dirname \"$(readlink -f \"$(command -v corepack)\")\")/yarn.js\" --version"
+label = "yarn --version   (through the shim that `corepack enable` installs)"
+note = "the shim is corepack/dist/yarn.js; started directly here so that the machine's own yarn is not involved"
+
+[[probe]]
+id = "yarn-version-pinned"
+sh = "printf '{\"name\": \"x\", \"packageManager\": \"yarn@4.19.0\"}\\n' > package.json && corepack yarn --version"
+label = "corepack yarn --version   (after writing a package.json with packageManager: yarn@4.19.0)"
+note = "shows what else is read once a package.json is found"
+
+[[probe]]
+id = "pnpm-in-yarn-project"
+sh = "printf '{\"name\": \"x\", \"packageManager\": \"yarn@4.19.0\"}\\n' > package.json && corepack pnpm --version"
+label = "corepack pnpm --version   (in a project whose packageManager is yarn)"

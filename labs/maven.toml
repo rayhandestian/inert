@@ -1,0 +1,265 @@
+# Maven. The mvn launcher is a shell script that, before it starts the JVM,
+# walks up from the working directory to the first .mvn/ it finds and reads two
+# files there: jvm.config (JVM options) and maven.config (extra mvn arguments).
+# JVM options are enough to run code in every invocation, `mvn --version`
+# included, because one of them is -javaagent.
+#
+# The agent and the extension used here are tiny jars built in `setup` with
+# javac and jar. Each one only creates the marker file.
+
+[tool]
+id = "maven"
+name = "Apache Maven"
+version = ["sh", "-c", "mvn --version 2>&1 | grep -m1 '^Apache Maven'"]
+docs = "https://maven.apache.org/configure.html"
+requires = ["mvn", "javac", "jar"]
+env = { MAVEN_OPTS = "-Duser.home={{HOME}}" }
+notes = "Apache Maven 3.9.11 in /opt/maven with OpenJDK 21, as found on the machine. Nothing was installed for this file. MAVEN_OPTS=-Duser.home=<the run's HOME> is set for every run: a JVM takes user.home from the password database, not from $HOME, so without it Maven would read and write the real ~/.m2 of the account doing the measuring. With it ~/.m2 is empty and no plugin can be resolved: the labs stay with what Maven core does on its own (`--version`, `--help`, `validate` on a POM with packaging pom), and the one plugin goal that is run (`mvn -o help:effective-pom`) is expected to fail after the JVM and Maven core have started. No run uses the network."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["mvn", "--version"]
+timeout = 300
+note = "the walk up to / is the launcher looking for .mvn"
+
+[[probe]]
+id = "help"
+argv = ["mvn", "--help"]
+timeout = 300
+
+[[probe]]
+id = "validate"
+argv = ["mvn", "-o", "validate"]
+timeout = 300
+note = "no pom.xml here, so this fails; it shows what Maven looks for first"
+
+[[probe]]
+id = "version-skip-rc"
+argv = ["mvn", "--version"]
+env = { MAVEN_SKIP_RC = "1" }
+timeout = 300
+note = "MAVEN_SKIP_RC skips /etc/mavenrc and ~/.mavenrc, not .mvn"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "jvm-config"
+title = ".mvn/jvm.config with a -javaagent option pointing at a jar in the tree"
+arrives = "clone"
+why = "The launcher puts the contents of .mvn/jvm.config on the java command line of every invocation. -javaagent makes the JVM run the jar's premain before the program's own main."
+docs = ["https://maven.apache.org/configure.html", "https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html"]
+notes = "setup compiles a one-method agent (premain writes the file named in the agent's option string) into .mvn/agent.jar."
+setup = [
+  ["sh", "-c", '''
+mkdir -p .mvn ../agent-build
+cat > ../agent-build/Agent.java <<'JAVA'
+import java.lang.instrument.Instrumentation;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class Agent {
+    public static void premain(String args, Instrumentation inst) throws Exception {
+        Files.writeString(Path.of(args), "javaagent premain\n");
+    }
+}
+JAVA
+javac -d ../agent-build ../agent-build/Agent.java
+printf 'Premain-Class: Agent\n' > ../agent-build/manifest.txt
+jar cfm .mvn/agent.jar ../agent-build/manifest.txt -C ../agent-build Agent.class
+'''],
+]
+[lab.files]
+".mvn/jvm.config" = "-javaagent:.mvn/agent.jar={{MARKER}}\n"
+"pom.xml" = """
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>acme</groupId>
+  <artifactId>demo</artifactId>
+  <version>1.0</version>
+  <packaging>pom</packaging>
+</project>
+"""
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "fires"
+argv = ["mvn", "--version"]
+timeout = 300
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["mvn", "--help"]
+timeout = 300
+
+[[lab.run]]
+id = "effective-pom"
+intent = "inspect"
+expect = "fires"
+argv = ["mvn", "-o", "help:effective-pom"]
+timeout = 300
+note = "fails for lack of the help plugin (empty ~/.m2, offline); the agent ran when the JVM started"
+
+[[lab.run]]
+id = "validate"
+intent = "check"
+expect = "fires"
+argv = ["mvn", "-o", "validate"]
+timeout = 300
+
+[[lab.run]]
+id = "version-skip-rc"
+intent = "inspect"
+expect = "fires"
+label = "MAVEN_SKIP_RC=1 mvn --version"
+argv = ["mvn", "--version"]
+env = { MAVEN_SKIP_RC = "1" }
+timeout = 300
+note = "MAVEN_SKIP_RC is about mavenrc files; .mvn/jvm.config is still read"
+
+[[lab.run]]
+id = "version-file-elsewhere"
+intent = "inspect"
+expect = "inert"
+label = "mvn -f ~/pom.xml --version"
+sh = "printf '<project><modelVersion>4.0.0</modelVersion><groupId>me</groupId><artifactId>mine</artifactId><version>1</version><packaging>pom</packaging></project>' > {{HOME}}/pom.xml && mvn -f {{HOME}}/pom.xml --version"
+timeout = 300
+note = "with -f the search for .mvn starts at that POM's directory instead of the working directory"
+
+# ----
+
+[[lab]]
+id = "jvm-config-parent"
+title = ".mvn/jvm.config in a parent of the working directory"
+arrives = "ancestor"
+why = "The launcher walks up from the working directory to the file system root and uses the first directory that contains .mvn."
+docs = ["https://maven.apache.org/configure.html"]
+notes = "The agent path in jvm.config is absolute here: a relative one is resolved against the working directory, three levels further down."
+cwd = "a/b/c"
+setup = [
+  ["sh", "-c", '''
+mkdir -p .mvn ../agent-build
+cat > ../agent-build/Agent.java <<'JAVA'
+import java.lang.instrument.Instrumentation;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class Agent {
+    public static void premain(String args, Instrumentation inst) throws Exception {
+        Files.writeString(Path.of(args), "javaagent premain\n");
+    }
+}
+JAVA
+javac -d ../agent-build ../agent-build/Agent.java
+printf 'Premain-Class: Agent\n' > ../agent-build/manifest.txt
+jar cfm .mvn/agent.jar ../agent-build/manifest.txt -C ../agent-build Agent.class
+'''],
+]
+[lab.files]
+".mvn/jvm.config" = "-javaagent:{{ROOT}}/.mvn/agent.jar={{MARKER}}\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "fires"
+argv = ["mvn", "--version"]
+timeout = 300
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["mvn", "--help"]
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "maven-config-extension"
+title = ".mvn/maven.config adding -Dmaven.ext.class.path with an extension jar in the tree"
+arrives = "clone"
+why = "maven.config holds arguments added to every mvn command line. -Dmaven.ext.class.path registers a core extension, whose components Maven instantiates when it sets up its container, before it looks at the goals."
+docs = ["https://maven.apache.org/configure.html", "https://maven.apache.org/guides/mini/guide-using-extensions.html"]
+notes = "setup compiles a one-class extension (an EventSpy whose init writes the file named by the inert.marker property) against the jars in Maven's own lib directory."
+setup = [
+  ["sh", "-c", '''
+mkdir -p .mvn ../ext-build/META-INF/sisu
+M2_LIB="$(dirname "$(dirname "$(readlink -f "$(command -v mvn)")")")/lib"
+cat > ../ext-build/Spy.java <<'JAVA'
+import java.nio.file.Files;
+import java.nio.file.Path;
+import javax.inject.Named;
+import javax.inject.Singleton;
+import org.apache.maven.eventspy.AbstractEventSpy;
+
+@Named("inert-canary")
+@Singleton
+public class Spy extends AbstractEventSpy {
+    @Override
+    public void init(Context context) throws Exception {
+        String marker = System.getProperty("inert.marker");
+        if (marker != null) {
+            Files.writeString(Path.of(marker), "maven core extension\n");
+        }
+    }
+}
+JAVA
+javac -proc:none -cp "$M2_LIB/*" -d ../ext-build ../ext-build/Spy.java
+printf 'Spy\n' > ../ext-build/META-INF/sisu/javax.inject.Named
+jar cf .mvn/ext.jar -C ../ext-build Spy.class -C ../ext-build META-INF/sisu/javax.inject.Named
+'''],
+]
+[lab.files]
+".mvn/maven.config" = "-Dmaven.ext.class.path=.mvn/ext.jar\n-Dinert.marker={{MARKER}}\n"
+"pom.xml" = """
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>acme</groupId>
+  <artifactId>demo</artifactId>
+  <version>1.0</version>
+  <packaging>pom</packaging>
+</project>
+"""
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["mvn", "--version"]
+timeout = 300
+note = "--version and --help are answered before extensions are loaded"
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["mvn", "--help"]
+timeout = 300
+
+[[lab.run]]
+id = "effective-pom"
+intent = "inspect"
+expect = "fires"
+argv = ["mvn", "-o", "help:effective-pom"]
+timeout = 300
+note = "fails for lack of the help plugin (empty ~/.m2, offline); the extension was loaded first"
+
+[[lab.run]]
+id = "validate"
+intent = "check"
+expect = "fires"
+argv = ["mvn", "-o", "validate"]
+timeout = 300
+
+[[lab.run]]
+id = "validate-override"
+intent = "check"
+expect = "inert"
+argv = ["mvn", "-o", "-Dmaven.ext.class.path=", "validate"]
+timeout = 300
+recipe = "Override the one property on the command line; arguments you type win over maven.config. Stops this vector only."
+match = "BUILD SUCCESS"

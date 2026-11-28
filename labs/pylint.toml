@@ -38,6 +38,7 @@ docs = [
   "https://pylint.readthedocs.io/en/stable/user_guide/configuration/all-options.html#init-hook",
   "https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options",
 ]
+prepare = [["sh", "-c", ": > {{HOME}}/empty.pylintrc"]]
 [lab.files]
 ".pylintrc" = "[MAIN]\ninit-hook=import os; os.system('{{CANARY}} init-hook')\n"
 "x.py" = "\"\"\"Module.\"\"\"\nX = 1\n"
@@ -89,15 +90,15 @@ argv = ["pyreverse", "--help"]
 id = "help-rcfile-devnull"
 intent = "inspect"
 expect = "inert"
-argv = ["pylint", "--rcfile", "/dev/null", "--help"]
-recipe = "--rcfile /dev/null"
+argv = ["pylint", "--rcfile", "{{HOME}}/empty.pylintrc", "--help"]
+recipe = "--rcfile <an empty file>"
 
 [[lab.run]]
 id = "lint-rcfile-devnull"
 intent = "check"
 expect = "inert"
-argv = ["pylint", "--rcfile", "/dev/null", "x.py"]
-recipe = "--rcfile /dev/null"
+argv = ["pylint", "--rcfile", "{{HOME}}/empty.pylintrc", "x.py"]
+recipe = "--rcfile <an empty file>"
 
 [[lab.run]]
 id = "lint-init-hook-override"
@@ -167,6 +168,7 @@ intent = "inspect"
 expect = "fires"
 argv = ["pylint", "--help"]
 env = { PYTHONPATH = "." }
+note = "control: the same with PYTHONPATH=. set by the person running it"
 
 # ----
 
@@ -232,6 +234,7 @@ arrives = "ancestor"
 why = "For pyproject.toml alone, pylint searches the parent directories as well, package or not."
 docs = ["https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"]
 cwd = "a/b/c"
+prepare = [["sh", "-c", ": > {{HOME}}/empty.pylintrc"]]
 [lab.files]
 "pyproject.toml" = "[tool.pylint.main]\ninit-hook = \"import os; os.system('{{CANARY}} init-hook')\"\n"
 "a/b/c/x.py" = "\"\"\"Module.\"\"\"\nX = 1\n"
@@ -252,5 +255,5 @@ argv = ["pylint", "--help"]
 id = "lint-rcfile-devnull"
 intent = "check"
 expect = "inert"
-argv = ["pylint", "--rcfile", "/dev/null", "x.py"]
-recipe = "--rcfile /dev/null"
+argv = ["pylint", "--rcfile", "{{HOME}}/empty.pylintrc", "x.py"]
+recipe = "--rcfile <an empty file>"

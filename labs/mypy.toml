@@ -7,7 +7,7 @@ id = "mypy"
 name = "mypy"
 version = ["mypy", "--version"]
 docs = "https://mypy.readthedocs.io/en/stable/config_file.html"
-notes = "mypy 2 as found on the machine (pip install mypy into the system Python 3.13)."
+notes = "Installed with `uv tool install mypy`."
 
 # ---------------------------------------------------------------- probes
 

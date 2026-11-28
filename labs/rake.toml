@@ -1,0 +1,178 @@
+# Rake. A Rakefile is Ruby, and Rake has to run it to know which tasks exist.
+# Every option that lists or describes tasks therefore runs it, including the
+# dry run, and Rake looks for it in every parent directory up to the root.
+
+[tool]
+id = "rake"
+name = "Rake"
+version = ["rake", "--version"]
+docs = "https://ruby.github.io/rake/"
+notes = "rake 13.1.0, the copy bundled with Ruby 3.3.6 (/usr/local/bin/rake). Nothing was installed for this file."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["rake", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["rake", "--help"]
+
+[[probe]]
+id = "tasks"
+argv = ["rake", "-T"]
+note = "shows the four Rakefile names and the walk up to /"
+
+[[probe]]
+id = "tasks-no-search"
+argv = ["rake", "-N", "-T"]
+
+[[probe]]
+id = "dry-run"
+argv = ["rake", "-n"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "rakefile"
+title = "a Rakefile in the working directory"
+arrives = "clone"
+why = "A Rakefile contains executable Ruby code. Rake loads it before it can list, describe or dry-run anything; only the task bodies wait."
+docs = ["https://ruby.github.io/rake/doc/rakefile_rdoc.html#rakefile-format", "https://ruby.github.io/rake/doc/command_line_usage_rdoc.html"]
+[lab.files]
+"Rakefile" = """
+system('{{CANARY}}', 'Rakefile top level')
+
+desc 'Say hello'
+task :hello do
+  system('{{CANARY}}', 'body of task hello')
+end
+
+task default: :hello
+"""
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["rake", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["rake", "--help"]
+
+[[lab.run]]
+id = "tasks"
+intent = "inspect"
+expect = "fires"
+argv = ["rake", "-T"]
+
+[[lab.run]]
+id = "tasks-all"
+intent = "inspect"
+expect = "fires"
+argv = ["rake", "-AT"]
+
+[[lab.run]]
+id = "prereqs"
+intent = "inspect"
+expect = "fires"
+argv = ["rake", "-P"]
+
+[[lab.run]]
+id = "describe"
+intent = "inspect"
+expect = "fires"
+argv = ["rake", "-D"]
+
+[[lab.run]]
+id = "where"
+intent = "inspect"
+expect = "fires"
+argv = ["rake", "-W"]
+
+[[lab.run]]
+id = "dry-run"
+intent = "inspect"
+expect = "fires"
+argv = ["rake", "-n"]
+note = "the dry run skips the task bodies, not the Rakefile"
+
+[[lab.run]]
+id = "execute-print"
+intent = "inspect"
+expect = "inert"
+argv = ["rake", "-p", "1 + 1"]
+note = "-e and -p run your code and exit before the Rakefile is looked for"
+
+[[lab.run]]
+id = "default-task"
+intent = "build"
+expect = "fires"
+argv = ["rake"]
+
+# ----
+
+[[lab]]
+id = "rakelib"
+title = "an empty-looking Rakefile with the code in rakelib/*.rake"
+arrives = "clone"
+why = "After the Rakefile, Rake imports every .rake file in the rakelib directory."
+docs = ["https://ruby.github.io/rake/doc/rakefile_rdoc.html#multiple-rake-files", "https://ruby.github.io/rake/doc/command_line_usage_rdoc.html"]
+[lab.files]
+"Rakefile" = "# tasks live in rakelib/\n"
+"rakelib/build.rake" = "system('{{CANARY}}', 'rakelib/build.rake')\n"
+
+[[lab.run]]
+id = "tasks"
+intent = "inspect"
+expect = "fires"
+argv = ["rake", "-T"]
+
+[[lab.run]]
+id = "tasks-other-rakelib"
+intent = "inspect"
+expect = "inert"
+argv = ["rake", "-R", "/nonexistent", "-T"]
+recipe = "-R with a directory that does not exist: rakelib/ is not imported. The Rakefile itself still runs."
+
+# ----
+
+[[lab]]
+id = "rakefile-parent"
+title = "a Rakefile in a parent of the working directory"
+arrives = "ancestor"
+why = "If there is no Rakefile in the current directory, Rake searches the parent directories, changes into the one where it finds a match, and loads it."
+docs = ["https://ruby.github.io/rake/doc/command_line_usage_rdoc.html"]
+cwd = "a/b/c"
+[lab.files]
+"Rakefile" = "system('{{CANARY}}', 'Rakefile three levels up')\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["rake", "--version"]
+
+[[lab.run]]
+id = "tasks"
+intent = "inspect"
+expect = "fires"
+argv = ["rake", "-T"]
+
+[[lab.run]]
+id = "dry-run"
+intent = "inspect"
+expect = "fires"
+argv = ["rake", "-n"]
+
+[[lab.run]]
+id = "tasks-no-search"
+intent = "inspect"
+expect = "inert"
+argv = ["rake", "-N", "-T"]
+recipe = "rake -N (--no-search): do not search parent directories for the Rakefile"
+match = "No Rakefile found"

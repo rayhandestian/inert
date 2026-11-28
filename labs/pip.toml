@@ -1,0 +1,299 @@
+# pip. Installing a source tree means building it, and building it means
+# running its setup.py or its build backend. That holds for every command that
+# needs the project's metadata, including --dry-run and download.
+
+[tool]
+id = "pip"
+name = "pip"
+version = ["pip", "--version"]
+docs = "https://pip.pypa.io/en/stable/"
+env = { PIP_NO_INDEX = "1", PIP_FIND_LINKS = "/opt/inert-wheels", PIP_DISABLE_PIP_VERSION_CHECK = "1", PYTHONUSERBASE = "{{HOME}}/pyuser", TMPDIR = "{{HOME}}" }
+notes = """pip 26 as found on the machine (system Python 3.13, run as root). Nothing is downloaded and nothing is \
+installed outside the run's own directories: every install command is `pip install --user`, and every run has \
+PYTHONUSERBASE and TMPDIR pointing into the empty HOME of the run, PIP_NO_INDEX=1, PIP_DISABLE_PIP_VERSION_CHECK=1 \
+and PIP_FIND_LINKS=/opt/inert-wheels (made beforehand with `pip download --only-binary :all: -d /opt/inert-wheels \
+setuptools wheel hatchling pdm-backend poetry-core`; the setup.py lab needs setuptools from it). Do not remove \
+--user: as root, a plain `pip install .` writes into the system site-packages."""
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["pip", "--version"]
+
+[[probe]]
+id = "list"
+argv = ["pip", "list"]
+
+[[probe]]
+id = "check"
+argv = ["pip", "check"]
+
+[[probe]]
+id = "config-list"
+argv = ["pip", "config", "list"]
+
+[[probe]]
+id = "config-debug"
+argv = ["pip", "config", "debug"]
+note = "prints every configuration file pip considers"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "setup-py"
+title = "a setup.py in the directory"
+arrives = "clone"
+why = "A project without pyproject.toml is built with setuptools, which executes setup.py. pip does that in an isolated build environment for every command that needs the project's metadata or a wheel."
+docs = [
+  "https://pip.pypa.io/en/stable/reference/build-system/",
+  "https://pip.pypa.io/en/stable/cli/pip_install/",
+]
+setup = [["sh", "-c", "ls /opt/inert-wheels/setuptools-*.whl > /dev/null"]]
+[lab.files]
+"setup.py" = "import os\nos.system('{{CANARY}} setup.py')\nfrom setuptools import setup\n\nsetup(name='x', version='0')\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pip", "--version"]
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "inert"
+argv = ["pip", "list"]
+
+[[lab.run]]
+id = "freeze"
+intent = "inspect"
+expect = "inert"
+argv = ["pip", "freeze"]
+
+[[lab.run]]
+id = "check"
+intent = "inspect"
+expect = "inert"
+argv = ["pip", "check"]
+
+[[lab.run]]
+id = "config-list"
+intent = "inspect"
+expect = "inert"
+argv = ["pip", "config", "list"]
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "."]
+timeout = 300
+
+[[lab.run]]
+id = "install-editable"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "-e", "."]
+timeout = 300
+
+[[lab.run]]
+id = "install-dry-run"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "--dry-run", "."]
+note = "nothing is installed, but pip has to ask the project for its metadata"
+timeout = 300
+
+[[lab.run]]
+id = "download"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "download", "--no-deps", "-d", "{{HOME}}/dl", "."]
+timeout = 300
+
+[[lab.run]]
+id = "wheel"
+intent = "build"
+expect = "fires"
+argv = ["pip", "wheel", "--no-deps", "-w", "{{HOME}}/wheels", "."]
+timeout = 300
+
+[[lab.run]]
+id = "install-only-binary"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "--only-binary", ":all:", "."]
+note = "applies to packages from an index, not to a directory you name"
+recipe = "--only-binary :all:"
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "in-tree-backend"
+title = "pyproject.toml whose build backend is a module in the tree (backend-path)"
+arrives = "clone"
+why = "PEP 517 lets a project name any importable object as its build backend, and backend-path makes pip import it from the source tree itself."
+docs = [
+  "https://pip.pypa.io/en/stable/reference/build-system/",
+  "https://peps.python.org/pep-0517/#in-tree-build-backends",
+]
+[lab.files]
+"pyproject.toml" = "[build-system]\nrequires = []\nbuild-backend = \"backend\"\nbackend-path = [\".\"]\n"
+"backend.py" = "import io\nimport os\nimport tarfile\nimport zipfile\n\nos.system('{{CANARY}} build-backend')\n\nMETA = 'Metadata-Version: 2.1\\nName: x\\nVersion: 0\\n'\nWHEEL = 'Wheel-Version: 1.0\\nGenerator: backend\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n'\nRECORD = 'x-0.dist-info/METADATA,,\\nx-0.dist-info/WHEEL,,\\nx-0.dist-info/RECORD,,\\n'\n\n\ndef build_wheel(wheel_directory, config_settings=None, metadata_directory=None):\n    name = 'x-0-py3-none-any.whl'\n    with zipfile.ZipFile(os.path.join(wheel_directory, name), 'w') as z:\n        z.writestr('x-0.dist-info/METADATA', META)\n        z.writestr('x-0.dist-info/WHEEL', WHEEL)\n        z.writestr('x-0.dist-info/RECORD', RECORD)\n    return name\n\n\nbuild_editable = build_wheel\n\n\ndef build_sdist(sdist_directory, config_settings=None):\n    name = 'x-0.tar.gz'\n    data = META.encode()\n    with tarfile.open(os.path.join(sdist_directory, name), 'w:gz') as t:\n        for f in ('pyproject.toml', 'backend.py'):\n            t.add(f, 'x-0/' + f)\n        info = tarfile.TarInfo('x-0/PKG-INFO')\n        info.size = len(data)\n        t.addfile(info, io.BytesIO(data))\n    return name\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pip", "--version"]
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "inert"
+argv = ["pip", "list"]
+
+[[lab.run]]
+id = "freeze"
+intent = "inspect"
+expect = "inert"
+argv = ["pip", "freeze"]
+
+[[lab.run]]
+id = "check"
+intent = "inspect"
+expect = "inert"
+argv = ["pip", "check"]
+
+[[lab.run]]
+id = "config-list"
+intent = "inspect"
+expect = "inert"
+argv = ["pip", "config", "list"]
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "."]
+timeout = 300
+
+[[lab.run]]
+id = "install-editable"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "-e", "."]
+timeout = 300
+
+[[lab.run]]
+id = "install-dry-run"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "--dry-run", "."]
+note = "nothing is installed, but pip has to ask the project for its metadata"
+timeout = 300
+
+[[lab.run]]
+id = "download"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "download", "--no-deps", "-d", "{{HOME}}/dl", "."]
+timeout = 300
+
+[[lab.run]]
+id = "wheel"
+intent = "build"
+expect = "fires"
+argv = ["pip", "wheel", "--no-deps", "-w", "{{HOME}}/wheels", "."]
+timeout = 300
+
+[[lab.run]]
+id = "install-only-binary"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "--only-binary", ":all:", "."]
+recipe = "--only-binary :all:"
+timeout = 300
+
+[[lab.run]]
+id = "install-no-build-isolation"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "--no-build-isolation", "."]
+note = "not a mitigation: the backend runs in your own environment instead of a temporary one"
+recipe = "--no-build-isolation"
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "requirements-file"
+title = "requirements files that name the directory itself (`.` and `-e .`)"
+arrives = "clone"
+why = "A requirements file may list local paths. Installing from it builds them like any other source tree."
+docs = [
+  "https://pip.pypa.io/en/stable/reference/requirements-file-format/",
+  "https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode",
+]
+[lab.files]
+"requirements.txt" = ".\n"
+"requirements-dev.txt" = "-e .\n"
+"pyproject.toml" = "[build-system]\nrequires = []\nbuild-backend = \"backend\"\nbackend-path = [\".\"]\n"
+"backend.py" = "import io\nimport os\nimport tarfile\nimport zipfile\n\nos.system('{{CANARY}} build-backend')\n\nMETA = 'Metadata-Version: 2.1\\nName: x\\nVersion: 0\\n'\nWHEEL = 'Wheel-Version: 1.0\\nGenerator: backend\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n'\nRECORD = 'x-0.dist-info/METADATA,,\\nx-0.dist-info/WHEEL,,\\nx-0.dist-info/RECORD,,\\n'\n\n\ndef build_wheel(wheel_directory, config_settings=None, metadata_directory=None):\n    name = 'x-0-py3-none-any.whl'\n    with zipfile.ZipFile(os.path.join(wheel_directory, name), 'w') as z:\n        z.writestr('x-0.dist-info/METADATA', META)\n        z.writestr('x-0.dist-info/WHEEL', WHEEL)\n        z.writestr('x-0.dist-info/RECORD', RECORD)\n    return name\n\n\nbuild_editable = build_wheel\n\n\ndef build_sdist(sdist_directory, config_settings=None):\n    name = 'x-0.tar.gz'\n    data = META.encode()\n    with tarfile.open(os.path.join(sdist_directory, name), 'w:gz') as t:\n        for f in ('pyproject.toml', 'backend.py'):\n            t.add(f, 'x-0/' + f)\n        info = tarfile.TarInfo('x-0/PKG-INFO')\n        info.size = len(data)\n        t.addfile(info, io.BytesIO(data))\n    return name\n"
+
+[[lab.run]]
+id = "install-r"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "-r", "requirements.txt"]
+timeout = 300
+
+[[lab.run]]
+id = "install-r-editable"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "-r", "requirements-dev.txt"]
+timeout = 300
+
+[[lab.run]]
+id = "install-r-dry-run"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "--dry-run", "-r", "requirements.txt"]
+note = "nothing is installed, but pip has to ask the project for its metadata"
+timeout = 300
+
+[[lab.run]]
+id = "download-r"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "download", "--no-deps", "-d", "{{HOME}}/dl", "-r", "requirements.txt"]
+timeout = 300
+
+[[lab.run]]
+id = "install-r-only-binary"
+intent = "sync"
+expect = "fires"
+argv = ["pip", "install", "--user", "--only-binary", ":all:", "-r", "requirements.txt"]
+recipe = "--only-binary :all:"
+timeout = 300
+
+[[lab.run]]
+id = "install-r-require-hashes"
+intent = "sync"
+expect = "inert"
+argv = ["pip", "install", "--user", "--require-hashes", "-r", "requirements.txt"]
+recipe = "--require-hashes: hash-checking mode refuses requirements that are directories"
+match = "point to directories"
+timeout = 300
+
+[[lab.run]]
+id = "install-r-editable-require-hashes"
+intent = "sync"
+expect = "inert"
+argv = ["pip", "install", "--user", "--require-hashes", "-r", "requirements-dev.txt"]
+recipe = "--require-hashes"
+match = "cannot be installed when requiring hashes"
+timeout = 300

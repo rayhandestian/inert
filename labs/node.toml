@@ -45,7 +45,7 @@ id = "eval-node-modules"
 title = "a node_modules/ directory answering require() from a one-liner"
 arrives = "clone"
 why = "Code passed with -e or -p resolves bare module names from ./node_modules, exactly as a script in the working directory would."
-docs = ["https://nodejs.org/api/modules.html#loading-from-node_modules-folders", "https://nodejs.org/api/cli.html#-e---eval-script"]
+docs = ["https://nodejs.org/api/modules.html#loading-from-node_modules-folders", "https://nodejs.org/api/cli.html"]
 notes = "node_modules is usually untracked, but nothing stops a repository from committing it, so this arrives by clone."
 [lab.files]
 "node_modules/semver/package.json" = "{\"name\": \"semver\", \"version\": \"7.0.0\", \"main\": \"index.js\"}\n"
@@ -123,6 +123,8 @@ intent = "inspect"
 expect = "inert"
 argv = ["node", "-p", "require('./package.json').version"]
 note = "the usual way to read a version in scripts and CI: only JSON is parsed"
+recipe = "spell out the extension: require('./package.json')"
+match = "1\\.0\\.0"
 
 [[lab.run]]
 id = "print-version-no-ext"

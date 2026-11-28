@@ -229,7 +229,9 @@ def _tool_page(tool: dict, rows: list) -> str:
                 notes.append(cell(r["note"]))
             if r.get("matched") is True:
                 notes.append("tool printed its refusal")
-            if r.get("status") == "CHANGED":
+            if r.get("status") == "CHANGED" and r.get("matched") is False and r.get("expect") == r.get("verdict"):
+                notes.append("the tool did not print the recorded message")
+            elif r.get("status") == "CHANGED":
                 notes.append("differs from the recorded expectation (%s)" % r.get("expect"))
             body.append([code(r["command"]), r["intent"], verdict, "; ".join(notes)])
         out += _table(["command", "intent", "verdict", ""], body)

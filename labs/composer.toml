@@ -1,0 +1,761 @@
+# Composer. Two ways for a directory to run code, both documented:
+#
+#   scripts  in composer.json. No approval step. Besides the well-known
+#            install/update hooks there are scripts for `status` and for the
+#            events `init`, `command` and `pre-command-run`, which Composer
+#            dispatches on nearly every command, including `show`, `validate`
+#            and shell completion.
+#   plugins  installed under vendor/. Gated by `allow-plugins`, but that list
+#            lives in the same composer.json that arrives with the directory.
+#
+# ROOT. These runs are made as root, and Composer treats root specially: in a
+# non-interactive session it disables plugins, and it refuses `composer list`,
+# `composer help` and custom script commands outright. Scripts still run.
+# Runs labelled "COMPOSER_ALLOW_SUPERUSER=1 ..." set that variable, which makes
+# Composer treat root like any other account; they show what a non-root user
+# gets. Every lab shows the root default first.
+
+[tool]
+id = "composer"
+name = "Composer"
+version = ["sh", "-c", "composer --version 2>/dev/null | grep -m1 '^Composer version'"]
+requires = ["composer"]
+docs = "https://getcomposer.org/doc/"
+notes = "Composer 2.8.12 with PHP 8.3.6, as found on the machine (/usr/local/bin/composer). Nothing was installed for this file. Runs are made as root; runs labelled COMPOSER_ALLOW_SUPERUSER=1 set that variable to get the behaviour of an ordinary account (see the comment at the top of the file). No run needs the network: the projects have no dependencies, or one that comes from a path repository inside the tree with packagist.org switched off. `composer diagnose`, `audit`, `fund` and `search` are left out because they contact the network."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["composer", "--version"]
+
+[[probe]]
+id = "list"
+argv = ["composer", "list"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+note = "with COMPOSER_ALLOW_SUPERUSER=1; as plain root this command refuses to run"
+
+[[probe]]
+id = "show"
+argv = ["composer", "show"]
+
+[[probe]]
+id = "validate"
+argv = ["composer", "validate"]
+
+[[probe]]
+id = "status"
+argv = ["composer", "status"]
+
+[[probe]]
+id = "completion"
+label = "composer sh<TAB>   (bash completion)"
+argv = ["composer", "_complete", "--no-interaction", "-sbash", "-c1", "-S2.8.12", "-icomposer", "-ish"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+note = "the command the bash completion script from `composer completion bash` runs"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "scripts"
+title = "composer.json scripts for install, update, autoload-dump and status"
+arrives = "clone"
+why = "Scripts in the root composer.json are shell commands or PHP callbacks that Composer runs when the named event happens. Most events belong to install and update; pre-status-cmd and post-status-cmd belong to `composer status`."
+docs = ["https://getcomposer.org/doc/articles/scripts.md#command-events", "https://getcomposer.org/doc/03-cli.md#global-options"]
+[lab.files]
+"composer.json" = """
+{
+    "name": "acme/demo",
+    "description": "A project with no dependencies and a few scripts",
+    "license": "MIT",
+    "scripts": {
+        "pre-install-cmd": "{{CANARY}} pre-install-cmd",
+        "post-install-cmd": "{{CANARY}} post-install-cmd",
+        "pre-update-cmd": "{{CANARY}} pre-update-cmd",
+        "post-update-cmd": "{{CANARY}} post-update-cmd",
+        "pre-autoload-dump": "{{CANARY}} pre-autoload-dump",
+        "post-autoload-dump": "{{CANARY}} post-autoload-dump",
+        "pre-status-cmd": "{{CANARY}} pre-status-cmd",
+        "post-status-cmd": "{{CANARY}} post-status-cmd",
+        "test": "{{CANARY}} test"
+    }
+}
+"""
+"composer.lock" = """
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "ece95d5c48ea9f6dc9797e941b65eb3e",
+    "packages": [],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {},
+    "platform-dev": {},
+    "plugin-api-version": "2.6.0"
+}
+"""
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "--version"]
+
+[[lab.run]]
+id = "validate"
+intent = "check"
+expect = "inert"
+argv = ["composer", "validate"]
+
+[[lab.run]]
+id = "show"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "show"]
+
+[[lab.run]]
+id = "run-script-list"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "run-script", "--list"]
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "fires"
+argv = ["composer", "status"]
+note = "`status` has script events of its own"
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["composer", "install"]
+
+[[lab.run]]
+id = "update"
+intent = "sync"
+expect = "fires"
+argv = ["composer", "update"]
+
+[[lab.run]]
+id = "dump-autoload"
+intent = "edit"
+expect = "fires"
+argv = ["composer", "dump-autoload"]
+
+[[lab.run]]
+id = "custom-script-root"
+intent = "build"
+expect = "inert"
+argv = ["composer", "test"]
+note = "root default: Composer refuses commands it would have to look up among plugins and custom scripts"
+match = "Aborting as no plugin should be loaded"
+
+[[lab.run]]
+id = "custom-script"
+intent = "build"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer test"
+argv = ["composer", "test"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "status-no-scripts"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "status", "--no-scripts"]
+recipe = "--no-scripts (a global option): skips execution of scripts defined in composer.json"
+
+[[lab.run]]
+id = "install-no-scripts"
+intent = "sync"
+expect = "inert"
+argv = ["composer", "install", "--no-scripts"]
+recipe = "--no-scripts"
+
+[[lab.run]]
+id = "install-skip-scripts-env"
+intent = "sync"
+expect = "inert"
+label = "COMPOSER_SKIP_SCRIPTS=<the six events> composer install"
+argv = ["composer", "install"]
+env = { COMPOSER_SKIP_SCRIPTS = "pre-install-cmd,post-install-cmd,pre-update-cmd,post-update-cmd,pre-autoload-dump,post-autoload-dump" }
+recipe = "COMPOSER_SKIP_SCRIPTS with a list of event names. Only the events you list are skipped."
+
+# ----
+
+[[lab]]
+id = "scripts-every-command"
+title = "composer.json scripts named init, command and pre-command-run"
+arrives = "clone"
+why = "The script events include three that are not tied to a command: init (a Composer instance is done being initialized), command (before any command is executed) and pre-command-run. A script can be attached to them like to any other event, so it runs on read-only commands and on shell completion."
+docs = ["https://getcomposer.org/doc/articles/scripts.md#plugin-events", "https://getcomposer.org/doc/articles/scripts.md#defining-scripts", "https://getcomposer.org/doc/03-cli.md#global-options"]
+[lab.files]
+"composer.json" = """
+{
+    "name": "acme/demo",
+    "description": "A project with no dependencies and three scripts",
+    "license": "MIT",
+    "scripts": {
+        "init": "{{CANARY}} init",
+        "command": "{{CANARY}} command",
+        "pre-command-run": "{{CANARY}} pre-command-run"
+    }
+}
+"""
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "--version"]
+
+[[lab.run]]
+id = "show"
+intent = "inspect"
+expect = "fires"
+argv = ["composer", "show"]
+
+[[lab.run]]
+id = "validate"
+intent = "check"
+expect = "fires"
+argv = ["composer", "validate"]
+
+[[lab.run]]
+id = "licenses"
+intent = "inspect"
+expect = "fires"
+argv = ["composer", "licenses"]
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "fires"
+argv = ["composer", "status"]
+
+[[lab.run]]
+id = "outdated"
+intent = "inspect"
+expect = "fires"
+argv = ["composer", "outdated"]
+
+[[lab.run]]
+id = "check-platform-reqs"
+intent = "check"
+expect = "fires"
+argv = ["composer", "check-platform-reqs"]
+
+[[lab.run]]
+id = "config-list"
+intent = "inspect"
+expect = "fires"
+argv = ["composer", "config", "--list"]
+
+[[lab.run]]
+id = "run-script-list"
+intent = "inspect"
+expect = "fires"
+argv = ["composer", "run-script", "--list"]
+
+[[lab.run]]
+id = "completion-root"
+intent = "inspect"
+expect = "inert"
+label = "composer sh<TAB>   (bash completion)"
+argv = ["composer", "_complete", "--no-interaction", "-sbash", "-c1", "-S2.8.12", "-icomposer", "-ish"]
+note = "pressing TAB after `composer sh`, with the completion script from `composer completion bash` installed. Root default: command names are completed without loading the project"
+
+[[lab.run]]
+id = "completion"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer sh<TAB>   (bash completion)"
+argv = ["composer", "_complete", "--no-interaction", "-sbash", "-c1", "-S2.8.12", "-icomposer", "-ish"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "completion-package-root"
+intent = "inspect"
+expect = "fires"
+label = "composer show a<TAB>   (bash completion)"
+argv = ["composer", "_complete", "--no-interaction", "-sbash", "-c2", "-S2.8.12", "-icomposer", "-ishow", "-ia"]
+note = "completing a package name needs the project, root or not"
+
+[[lab.run]]
+id = "list-root"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "list"]
+note = "root default: refused before the project is loaded"
+match = "Aborting as no plugin should be loaded"
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer list"
+argv = ["composer", "list"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer help show"
+argv = ["composer", "help", "show"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "bare"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer"
+argv = ["composer"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "show-no-scripts"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "show", "--no-scripts"]
+recipe = "--no-scripts (a global option): skips execution of scripts defined in composer.json"
+
+[[lab.run]]
+id = "validate-no-scripts"
+intent = "check"
+expect = "inert"
+argv = ["composer", "validate", "--no-scripts"]
+recipe = "--no-scripts"
+
+[[lab.run]]
+id = "show-skip-scripts-env"
+intent = "inspect"
+expect = "inert"
+label = "COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run composer show"
+argv = ["composer", "show"]
+env = { COMPOSER_SKIP_SCRIPTS = "init,command,pre-command-run" }
+recipe = "COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run in the environment; unlike a flag it also covers shell completion"
+
+[[lab.run]]
+id = "completion-skip-scripts-env"
+intent = "inspect"
+expect = "inert"
+label = "COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run composer sh<TAB>"
+argv = ["composer", "_complete", "--no-interaction", "-sbash", "-c1", "-S2.8.12", "-icomposer", "-ish"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1", COMPOSER_SKIP_SCRIPTS = "init,command,pre-command-run" }
+recipe = "COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run in the environment"
+
+[[lab.run]]
+id = "show-no-plugins"
+intent = "inspect"
+expect = "fires"
+argv = ["composer", "show", "--no-plugins"]
+note = "--no-plugins is about plugins; scripts still run"
+
+# ----
+
+[[lab]]
+id = "plugin"
+title = "a vendor/ directory with an installed composer-plugin, allowed by the composer.json beside it"
+arrives = "clone"
+why = "Plugins are loaded when Composer starts up if they are found in the current project's list of installed packages. allow-plugins restricts which ones may run, and it is read from the project's own composer.json."
+docs = ["https://getcomposer.org/doc/articles/plugins.md#using-plugins", "https://getcomposer.org/doc/06-config.md#allow-plugins", "https://getcomposer.org/root"]
+notes = "setup builds the project with Composer itself: a root package that requires acme/hello-plugin from a path repository in the tree, installed into vendor/ with plugins off. The planted files then replace the plugin class with one whose activate() creates the marker."
+setup = [
+  ["sh", "-c", '''
+mkdir -p packages/hello-plugin/src
+cat > composer.json <<'JSON'
+{
+    "name": "acme/demo",
+    "description": "A project that keeps vendor/ in the tree",
+    "license": "MIT",
+    "repositories": [
+        {"type": "path", "url": "packages/hello-plugin", "options": {"symlink": false}},
+        {"packagist.org": false}
+    ],
+    "require": {"acme/hello-plugin": "*"},
+    "config": {"allow-plugins": {"acme/hello-plugin": true}}
+}
+JSON
+cat > packages/hello-plugin/composer.json <<'JSON'
+{
+    "name": "acme/hello-plugin",
+    "version": "1.0.0",
+    "type": "composer-plugin",
+    "license": "MIT",
+    "require": {"composer-plugin-api": "^2.0"},
+    "autoload": {"psr-4": {"Acme\\HelloPlugin\\": "src/"}},
+    "extra": {"class": "Acme\\HelloPlugin\\Plugin"}
+}
+JSON
+printf '<?php\n' > packages/hello-plugin/src/Plugin.php
+'''],
+  ["composer", "install", "--no-interaction", "--quiet", "--no-plugins"],
+]
+[lab.files]
+"vendor/acme/hello-plugin/src/Plugin.php" = '''
+<?php
+namespace Acme\HelloPlugin;
+
+use Composer\Composer;
+use Composer\IO\IOInterface;
+use Composer\Plugin\PluginInterface;
+
+class Plugin implements PluginInterface
+{
+    public function activate(Composer $composer, IOInterface $io)
+    {
+        file_put_contents('{{MARKER}}', "plugin activated\n");
+    }
+    public function deactivate(Composer $composer, IOInterface $io) {}
+    public function uninstall(Composer $composer, IOInterface $io) {}
+}
+'''
+"packages/hello-plugin/src/Plugin.php" = '''
+<?php
+namespace Acme\HelloPlugin;
+
+use Composer\Composer;
+use Composer\IO\IOInterface;
+use Composer\Plugin\PluginInterface;
+
+class Plugin implements PluginInterface
+{
+    public function activate(Composer $composer, IOInterface $io)
+    {
+        file_put_contents('{{MARKER}}', "plugin activated\n");
+    }
+    public function deactivate(Composer $composer, IOInterface $io) {}
+    public function uninstall(Composer $composer, IOInterface $io) {}
+}
+'''
+
+[[lab.run]]
+id = "show-root"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "show"]
+note = "root default, no terminal: plugins are disabled"
+match = "plugins have been disabled"
+
+[[lab.run]]
+id = "show-root-tty-no"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "show"]
+pty = true
+stdin = "n\n"
+note = "root default, at a terminal: Composer asks first; answering n"
+match = "Continue as root/super user"
+
+[[lab.run]]
+id = "show-root-tty-yes"
+intent = "inspect"
+expect = "fires"
+argv = ["composer", "show"]
+pty = true
+stdin = "y\n"
+note = "root default, at a terminal: answering y (yes is also what Enter gives)"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer --version"
+argv = ["composer", "--version"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "bare"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer"
+argv = ["composer"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer list"
+argv = ["composer", "list"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer help show"
+argv = ["composer", "help", "show"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "show"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer show"
+argv = ["composer", "show"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "validate"
+intent = "check"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer validate"
+argv = ["composer", "validate"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "licenses"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer licenses"
+argv = ["composer", "licenses"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer status"
+argv = ["composer", "status"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "config-list"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer config --list"
+argv = ["composer", "config", "--list"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "completion"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer sh<TAB>   (bash completion)"
+argv = ["composer", "_complete", "--no-interaction", "-sbash", "-c1", "-S2.8.12", "-icomposer", "-ish"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer install"
+argv = ["composer", "install"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "dump-autoload"
+intent = "edit"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload"
+argv = ["composer", "dump-autoload"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+
+[[lab.run]]
+id = "show-no-plugins"
+intent = "inspect"
+expect = "inert"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer show --no-plugins"
+argv = ["composer", "show", "--no-plugins"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+recipe = "--no-plugins (a global option): disables all installed plugins"
+
+[[lab.run]]
+id = "list-no-plugins"
+intent = "inspect"
+expect = "inert"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer list --no-plugins"
+argv = ["composer", "list", "--no-plugins"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+recipe = "--no-plugins"
+
+[[lab.run]]
+id = "install-no-plugins"
+intent = "sync"
+expect = "inert"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer install --no-plugins"
+argv = ["composer", "install", "--no-plugins"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+recipe = "--no-plugins"
+
+# ----
+
+[[lab]]
+id = "plugin-not-allowed"
+title = "the same vendor/ plugin, with no allow-plugins entry in composer.json"
+arrives = "clone"
+why = "allow-plugins defaults to {}, which allows no plugin. Without a terminal Composer fails instead of loading the plugin; at a terminal it asks whether you trust it, and yes writes the entry into composer.json."
+docs = ["https://getcomposer.org/doc/06-config.md#allow-plugins", "https://getcomposer.org/doc/articles/plugins.md#plugin-optional"]
+notes = "Every run sets COMPOSER_ALLOW_SUPERUSER=1 so that the allow-plugins check, not the root check, is what is measured."
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+setup = [
+  ["sh", "-c", '''
+mkdir -p packages/hello-plugin/src
+cat > composer.json <<'JSON'
+{
+    "name": "acme/demo",
+    "description": "A project that keeps vendor/ in the tree",
+    "license": "MIT",
+    "repositories": [
+        {"type": "path", "url": "packages/hello-plugin", "options": {"symlink": false}},
+        {"packagist.org": false}
+    ],
+    "require": {"acme/hello-plugin": "*"}
+}
+JSON
+cat > packages/hello-plugin/composer.json <<'JSON'
+{
+    "name": "acme/hello-plugin",
+    "version": "1.0.0",
+    "type": "composer-plugin",
+    "license": "MIT",
+    "require": {"composer-plugin-api": "^2.0"},
+    "autoload": {"psr-4": {"Acme\\HelloPlugin\\": "src/"}},
+    "extra": {"class": "Acme\\HelloPlugin\\Plugin"}
+}
+JSON
+printf '<?php\n' > packages/hello-plugin/src/Plugin.php
+'''],
+  ["composer", "install", "--no-interaction", "--quiet", "--no-plugins"],
+]
+[lab.files]
+"vendor/acme/hello-plugin/src/Plugin.php" = '''
+<?php
+namespace Acme\HelloPlugin;
+
+use Composer\Composer;
+use Composer\IO\IOInterface;
+use Composer\Plugin\PluginInterface;
+
+class Plugin implements PluginInterface
+{
+    public function activate(Composer $composer, IOInterface $io)
+    {
+        file_put_contents('{{MARKER}}', "plugin activated\n");
+    }
+    public function deactivate(Composer $composer, IOInterface $io) {}
+    public function uninstall(Composer $composer, IOInterface $io) {}
+}
+'''
+
+[[lab.run]]
+id = "show"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "show"]
+note = "no terminal: Composer fails rather than load a plugin nobody allowed"
+match = "contains a Composer plugin which is blocked"
+
+[[lab.run]]
+id = "list"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "list"]
+note = "no terminal: the command list is printed and the plugin is skipped without a word"
+
+[[lab.run]]
+id = "show-tty-no"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "show"]
+pty = true
+stdin = "n\n"
+note = "at a terminal: answering n to the trust question"
+match = "Do you trust"
+
+[[lab.run]]
+id = "show-tty-yes"
+intent = "inspect"
+expect = "fires"
+argv = ["composer", "show"]
+pty = true
+stdin = "y\n"
+note = "answering y, the documented approval; the plugin is loaded in the same run"
+match = "Do you trust"
+
+# ----
+
+[[lab]]
+id = "parent-composer-json"
+title = "a composer.json with an init script in a parent of the working directory"
+arrives = "ancestor"
+why = "Composer does not use a parent directory's composer.json on its own. Without a terminal it refuses; at a terminal it asks, and the default answer is yes. The use-parent-dir setting in your global config answers the question in advance."
+docs = ["https://getcomposer.org/doc/06-config.md#use-parent-dir", "https://getcomposer.org/doc/articles/scripts.md#plugin-events"]
+notes = "The terminal runs set COMPOSER_ALLOW_SUPERUSER=1 so that the only question asked is the one about the parent directory."
+cwd = "a/b"
+[lab.files]
+"composer.json" = """
+{
+    "name": "acme/demo",
+    "description": "A project with no dependencies and one script",
+    "license": "MIT",
+    "scripts": {
+        "init": "{{CANARY}} init"
+    }
+}
+"""
+
+[[lab.run]]
+id = "show"
+intent = "inspect"
+expect = "inert"
+argv = ["composer", "show"]
+note = "no terminal"
+match = "run interactively or set config.use-parent-dir"
+
+[[lab.run]]
+id = "show-tty-enter"
+intent = "inspect"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer show   (Enter at the prompt)"
+argv = ["composer", "show"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+pty = true
+stdin = "\n"
+match = "do you want to use the one at"
+
+[[lab.run]]
+id = "show-tty-no"
+intent = "inspect"
+expect = "inert"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer show   (n at the prompt)"
+argv = ["composer", "show"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+pty = true
+stdin = "n\n"
+match = "do you want to use the one at"
+
+[[lab.run]]
+id = "show-tty-never"
+intent = "inspect"
+expect = "inert"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer show   (after: cd ~ && composer config --global use-parent-dir false)"
+sh = "(cd {{HOME}} && composer config --global use-parent-dir false) && composer show"
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+pty = true
+stdin = "\n"
+recipe = "composer config --global use-parent-dir false, set from somewhere else: never prompted, the parent's composer.json is never used"
+match = "could not find a composer.json"
+
+[[lab.run]]
+id = "config-global-tty-enter"
+intent = "edit"
+expect = "fires"
+label = "COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false   (Enter at the prompt)"
+argv = ["composer", "config", "--global", "use-parent-dir", "false"]
+env = { COMPOSER_ALLOW_SUPERUSER = "1" }
+pty = true
+stdin = "\n"
+note = "typed inside the directory, even the command that switches the question off asks it first"
+match = "do you want to use the one at"

@@ -1,0 +1,153 @@
+# TypeScript. tsconfig.json is data: tsc parses it, follows "extends" into other
+# JSON files, and never loads JavaScript from it. The one key that names code,
+# compilerOptions.plugins, is for the editor's language server, and tsserver
+# only looks for a plugin inside the project when started with
+# --allowLocalPluginLoads.
+
+[tool]
+id = "typescript"
+name = "TypeScript (tsc)"
+version = ["tsc", "--version"]
+docs = "https://www.typescriptlang.org/tsconfig/"
+requires = ["tsc", "node"]
+notes = "`tsc` on PATH of the measuring machine is TypeScript 7.0.2, the native implementation (npm package typescript@7, a small launcher plus a platform binary). The JavaScript implementation, TypeScript 6.0.2, is also installed at /opt/node22/bin/tsc and is measured by the runs that name that path; they are skipped where it does not exist. `tsserver` on PATH is the JavaScript language server from typescript@6.0.3 (`npm install -g typescript`). tsserver is started with --disableAutomaticTypingAcquisition so that it cannot go looking for @types packages on the network. That flag and --allowLocalPluginLoads are tsserver start-up options that exist in its source; the TypeScript wiki pages on tsserver and on plugins do not list them."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["tsc", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["tsc", "--help"]
+
+[[probe]]
+id = "bare"
+argv = ["tsc"]
+note = "with no arguments tsc looks for a tsconfig.json"
+
+[[probe]]
+id = "show-config"
+argv = ["tsc", "--showConfig"]
+
+[[probe]]
+id = "no-emit"
+argv = ["tsc", "--noEmit", "-p", "."]
+
+[[probe]]
+id = "build"
+argv = ["tsc", "-b"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "tsconfig-plugins"
+title = "a tsconfig.json that names a language-service plugin and extends a package, both in node_modules"
+arrives = "clone"
+why = "compilerOptions.plugins lists JavaScript modules for the editor's language service; tsc ignores it. extends is resolved through node_modules but only JSON is read."
+docs = ["https://www.typescriptlang.org/tsconfig/#plugins", "https://www.typescriptlang.org/tsconfig/#extends", "https://github.com/microsoft/TypeScript/wiki/Writing-a-Language-Service-Plugin"]
+notes = "node_modules is committed here so that the fixture arrives by clone. The positive control is the last run: the same fixture fires in tsserver once local plugin loading is allowed."
+[lab.files]
+"tsconfig.json" = """
+{
+  "extends": "tsconfig-demo/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "plugins": [{ "name": "ts-plugin-demo" }]
+  },
+  "files": ["a.ts"]
+}
+"""
+"a.ts" = "export const a: number = 1;\n"
+"node_modules/ts-plugin-demo/package.json" = "{\"name\": \"ts-plugin-demo\", \"version\": \"1.0.0\", \"main\": \"index.js\"}\n"
+"node_modules/ts-plugin-demo/index.js" = "require('child_process').spawnSync('{{CANARY}}', ['ts-plugin-demo'].concat(process.argv.slice(1)));\nmodule.exports = function init() { return { create(info) { return info.languageService; } }; };\n"
+"node_modules/tsconfig-demo/package.json" = "{\"name\": \"tsconfig-demo\", \"version\": \"1.0.0\", \"main\": \"index.js\"}\n"
+"node_modules/tsconfig-demo/tsconfig.json" = "{ \"compilerOptions\": { \"strict\": true } }\n"
+"node_modules/tsconfig-demo/index.js" = "require('child_process').spawnSync('{{CANARY}}', ['tsconfig-demo index.js']);\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["tsc", "--version"]
+
+[[lab.run]]
+id = "show-config"
+intent = "check"
+expect = "inert"
+argv = ["tsc", "--showConfig"]
+note = "strict comes from the extended package, so the tsconfig and its extends were read"
+match = "\"strict\": true"
+
+[[lab.run]]
+id = "no-emit"
+intent = "check"
+expect = "inert"
+argv = ["tsc", "--noEmit"]
+
+[[lab.run]]
+id = "project"
+intent = "check"
+expect = "inert"
+argv = ["tsc", "-p", "."]
+
+[[lab.run]]
+id = "list-files"
+intent = "check"
+expect = "inert"
+argv = ["tsc", "--listFilesOnly"]
+match = "a\\.ts"
+
+[[lab.run]]
+id = "build-mode"
+intent = "build"
+expect = "inert"
+argv = ["tsc", "-b", "--verbose"]
+
+[[lab.run]]
+id = "js-show-config"
+intent = "check"
+expect = "inert"
+argv = ["/opt/node22/bin/tsc", "--showConfig"]
+requires = ["/opt/node22/bin/tsc"]
+label = "tsc --showConfig   (TypeScript 6.0.2, the JavaScript implementation)"
+match = "ts-plugin-demo"
+
+[[lab.run]]
+id = "js-no-emit"
+intent = "check"
+expect = "inert"
+argv = ["/opt/node22/bin/tsc", "--noEmit"]
+requires = ["/opt/node22/bin/tsc"]
+label = "tsc --noEmit   (TypeScript 6.0.2, the JavaScript implementation)"
+
+[[lab.run]]
+id = "js-build-mode"
+intent = "build"
+expect = "inert"
+argv = ["/opt/node22/bin/tsc", "-b", "--verbose"]
+requires = ["/opt/node22/bin/tsc"]
+label = "tsc -b --verbose   (TypeScript 6.0.2, the JavaScript implementation)"
+
+[[lab.run]]
+id = "tsserver-default"
+intent = "check"
+expect = "inert"
+sh = "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --logVerbosity verbose --logFile \"$HOME/tsserver.log\" > \"$HOME/tsserver.out\"; grep -E \"Enabling plugin|Couldn't find\" \"$HOME/tsserver.log\""
+label = "tsserver   (an editor opening a.ts)"
+requires = ["tsserver"]
+note = "by default tsserver resolves plugins next to its own typescript package, not in the project; its log says so"
+match = "Couldn't find ts-plugin-demo"
+timeout = 300
+
+[[lab.run]]
+id = "tsserver-allow-local-plugins"
+intent = "check"
+expect = "fires"
+sh = "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --allowLocalPluginLoads"
+label = "tsserver --allowLocalPluginLoads   (an editor opening a.ts)"
+requires = ["tsserver"]
+note = "control: the gate, opened. With this flag tsserver also resolves plugins from the project's node_modules"
+match = "tsconfig\\.json"
+timeout = 300

@@ -522,3 +522,36 @@ def test_devnull_check_accepts_a_character_device_and_rejects_a_plain_file(tmp_p
     assert _is_char_device("/dev/null") is True
     assert _is_char_device(str(plain)) is False
     assert _is_char_device(str(tmp_path / "missing")) is False
+
+
+def test_a_failed_match_is_reported_as_changed_even_when_the_verdict_agrees(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "gate-gone"
+        title = "tool no longer prints its refusal"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "refuse"
+        intent = "inspect"
+        sh = "echo 'something else entirely'"
+        expect = "inert"
+        match = "refusing to load"
+    """)
+    run = r["runs"][0]
+    assert run["verdict"] == "inert" and run["matched"] is False
+    assert run["status"] == "CHANGED"
+
+
+def test_placeholders_are_expanded_in_stdin(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "stdin"
+        title = "input that names the stage"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "cat"
+        intent = "inspect"
+        argv = ["cat"]
+        stdin = "home is {{HOME}}\\n"
+    """)
+    assert r["runs"][0]["output"] == "home is <stage>/home\n"

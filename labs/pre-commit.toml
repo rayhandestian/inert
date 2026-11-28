@@ -1,0 +1,150 @@
+# pre-commit. The configuration names programs to run on commit. Nothing runs
+# until someone runs `pre-commit run` or installs the Git hook; installing the
+# hook is the trust decision.
+
+[tool]
+id = "pre-commit"
+name = "pre-commit"
+version = ["pre-commit", "--version"]
+requires = ["pre-commit", "git"]
+docs = "https://pre-commit.com/"
+notes = "Installed with `uv tool install pre-commit`. Only `repo: local` hooks with `language: system` are used, so nothing is downloaded. Hooks from remote repositories are cloned and installed on first use, which needs the network and is not measured."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["pre-commit", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["pre-commit", "--help"]
+
+[[probe]]
+id = "validate-config"
+argv = ["pre-commit", "validate-config", ".pre-commit-config.yaml"]
+note = "the file does not exist in the empty directory"
+
+[[probe]]
+id = "run"
+argv = ["pre-commit", "run", "--all-files"]
+note = "fails outside a Git repository; shows what is looked for first"
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "local-hook"
+title = ".pre-commit-config.yaml with a repo: local, language: system hook"
+arrives = "clone"
+why = "A local system hook is a command line that pre-commit runs as it is. `pre-commit run` runs it now; `pre-commit install` writes a Git hook that runs it on every commit."
+docs = [
+  "https://pre-commit.com/#repository-local-hooks",
+  "https://pre-commit.com/#pre-commit-run",
+  "https://pre-commit.com/#pre-commit-install",
+]
+[lab.files]
+".pre-commit-config.yaml" = "repos:\n  - repo: local\n    hooks:\n      - id: canary\n        name: canary\n        entry: {{CANARY}} pre-commit-hook\n        language: system\n        always_run: true\n        pass_filenames: false\n"
+"a.txt" = "hello\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pre-commit", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["pre-commit", "--help"]
+
+[[lab.run]]
+id = "validate-config"
+intent = "inspect"
+expect = "inert"
+argv = ["pre-commit", "validate-config", ".pre-commit-config.yaml"]
+
+[[lab.run]]
+id = "run-all"
+intent = "check"
+expect = "fires"
+argv = ["pre-commit", "run", "--all-files"]
+
+[[lab.run]]
+id = "run-all-skip"
+intent = "check"
+expect = "inert"
+argv = ["pre-commit", "run", "--all-files"]
+env = { SKIP = "canary" }
+recipe = "SKIP=<hook id> (you must already know the ids; there is no switch that runs no hooks)"
+match = "Skipped"
+
+[[lab.run]]
+id = "run"
+intent = "check"
+expect = "fires"
+argv = ["pre-commit", "run"]
+note = "nothing staged; the hook has always_run"
+
+[[lab.run]]
+id = "commit-not-installed"
+intent = "edit"
+expect = "inert"
+sh = "echo more >> a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -a -m x"
+label = "git commit   (pre-commit install never run)"
+note = "a clone has no Git hooks; the configuration file alone does nothing on commit"
+
+[[lab.run]]
+id = "install"
+intent = "edit"
+expect = "inert"
+argv = ["pre-commit", "install"]
+note = "writes .git/hooks/pre-commit and runs nothing yet"
+
+[[lab.run]]
+id = "commit-installed"
+intent = "edit"
+expect = "fires"
+sh = "pre-commit install >/dev/null && echo more >> a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -a -m x"
+label = "git commit   (after pre-commit install)"
+
+[[lab.run]]
+id = "commit-installed-no-verify"
+intent = "edit"
+expect = "inert"
+sh = "pre-commit install >/dev/null && echo more >> a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -a --no-verify -m x"
+label = "git commit --no-verify   (after pre-commit install)"
+recipe = "git commit --no-verify"
+
+[[lab.run]]
+id = "commit-installed-env"
+intent = "edit"
+expect = "inert"
+sh = "pre-commit install >/dev/null && echo more >> a.txt && SKIP=canary git -c user.name=t -c user.email=t@example.invalid commit -q -a -m x"
+label = "SKIP=canary git commit   (after pre-commit install)"
+recipe = "SKIP=<hook id> (you must already know the ids)"
+
+# ----
+
+[[lab]]
+id = "ancestor-config"
+title = "a subdirectory of a repository with .pre-commit-config.yaml at its top"
+arrives = "clone"
+why = "pre-commit always works from the top of the Git repository, so it finds the configuration from any subdirectory."
+docs = ["https://pre-commit.com/#pre-commit-run"]
+cwd = "a/b/c"
+[lab.files]
+".pre-commit-config.yaml" = "repos:\n  - repo: local\n    hooks:\n      - id: canary\n        name: canary\n        entry: {{CANARY}} pre-commit-hook\n        language: system\n        always_run: true\n        pass_filenames: false\n"
+"a/b/c/a.txt" = "hello\n"
+
+[[lab.run]]
+id = "validate-config"
+intent = "inspect"
+expect = "inert"
+argv = ["pre-commit", "validate-config", "../../../.pre-commit-config.yaml"]
+
+[[lab.run]]
+id = "run-all"
+intent = "check"
+expect = "fires"
+argv = ["pre-commit", "run", "--all-files"]

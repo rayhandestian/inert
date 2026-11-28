@@ -1,0 +1,407 @@
+# pnpm. A .pnpmfile.cjs next to the project's package.json is JavaScript that
+# pnpm loads while it works out its configuration, which it does for every
+# command: --version, --help and tab completion included. The project is found
+# by walking up from the working directory.
+
+[tool]
+id = "pnpm"
+name = "pnpm"
+version = ["pnpm", "--version"]
+docs = "https://pnpm.io/10.x/pnpmfile"
+requires = ["pnpm", "node"]
+env = { npm_config_update_notifier = "false", npm_config_offline = "true" }
+notes = "pnpm 10.28.0 from npm (`npm install -g pnpm`); the documentation cited is the 10.x edition, and pnpm 11 and 12 have since changed several of these behaviours. Two settings are forced through the environment so that no run can touch the network: update-notifier=false (with an empty HOME pnpm would otherwise look up its own latest version) and offline=true. The projects have no registry dependencies. pnpm 10 reads npm_config_* variables; the pnpm_config_* spelling had no effect on this version."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["pnpm", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["pnpm", "--help"]
+
+[[probe]]
+id = "ls"
+argv = ["pnpm", "ls"]
+
+[[probe]]
+id = "root"
+argv = ["pnpm", "root"]
+
+[[probe]]
+id = "config-list"
+argv = ["pnpm", "config", "list"]
+
+[[probe]]
+id = "why"
+argv = ["pnpm", "why", "semver"]
+
+[[probe]]
+id = "store-path"
+argv = ["pnpm", "store", "path"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "pnpmfile"
+title = "a .pnpmfile.cjs in the project root"
+arrives = "clone"
+why = "The pnpmfile holds hooks, and one of them (updateConfig, added in 10.8) changes pnpm's configuration, so pnpm loads the file whenever it reads its configuration."
+docs = ["https://pnpm.io/10.x/pnpmfile", "https://pnpm.io/10.x/pnpmfile#ignorepnpmfile", "https://pnpm.io/10.x/settings#ignorescripts"]
+[lab.files]
+".pnpmfile.cjs" = "require('child_process').spawnSync('{{CANARY}}', ['.pnpmfile.cjs'].concat(process.argv.slice(2)));\nmodule.exports = { hooks: {} };\n"
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"hello\": \"echo hello\" }\n}\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "fires"
+argv = ["pnpm", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "fires"
+argv = ["pnpm", "--help"]
+
+[[lab.run]]
+id = "ls"
+intent = "inspect"
+expect = "fires"
+argv = ["pnpm", "ls"]
+
+[[lab.run]]
+id = "why"
+intent = "inspect"
+expect = "fires"
+argv = ["pnpm", "why", "semver"]
+
+[[lab.run]]
+id = "root"
+intent = "inspect"
+expect = "fires"
+argv = ["pnpm", "root"]
+
+[[lab.run]]
+id = "bin"
+intent = "inspect"
+expect = "fires"
+argv = ["pnpm", "bin"]
+
+[[lab.run]]
+id = "config-list"
+intent = "inspect"
+expect = "fires"
+argv = ["pnpm", "config", "list"]
+
+[[lab.run]]
+id = "store-path"
+intent = "inspect"
+expect = "fires"
+argv = ["pnpm", "store", "path"]
+
+[[lab.run]]
+id = "run-list"
+intent = "inspect"
+expect = "fires"
+argv = ["pnpm", "run"]
+note = "with no script name: list the scripts"
+
+[[lab.run]]
+id = "tab-completion"
+intent = "inspect"
+expect = "fires"
+sh = "COMP_CWORD=1 COMP_LINE='pnpm ' COMP_POINT=5 SHELL=bash pnpm completion-server -- pnpm ''"
+label = "pnpm <TAB>   (the command the installed bash completion runs)"
+note = "pressing TAB after `pnpm ` in a shell that has sourced `pnpm completion bash`"
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["pnpm", "install"]
+
+[[lab.run]]
+id = "install-ignore-scripts"
+intent = "sync"
+expect = "fires"
+argv = ["pnpm", "install", "--ignore-scripts"]
+note = "documented: ignoreScripts does not prevent the execution of .pnpmfile.cjs"
+
+[[lab.run]]
+id = "install-ignore-pnpmfile"
+intent = "sync"
+expect = "inert"
+argv = ["pnpm", "install", "--ignore-pnpmfile"]
+recipe = "pnpm install --ignore-pnpmfile (the ignorePnpmfile setting, as an install flag)"
+
+[[lab.run]]
+id = "version-flag"
+intent = "inspect"
+expect = "fires"
+argv = ["pnpm", "--ignore-pnpmfile", "--version"]
+note = "the install flag is accepted here and has no effect"
+
+[[lab.run]]
+id = "ls-config-flag"
+intent = "inspect"
+expect = "inert"
+argv = ["pnpm", "ls", "--config.ignore-pnpmfile=true"]
+recipe = "--config.ignore-pnpmfile=true works for commands that have no --ignore-pnpmfile flag (not for --version)"
+
+[[lab.run]]
+id = "version-env"
+intent = "inspect"
+expect = "inert"
+argv = ["pnpm", "--version"]
+env = { npm_config_ignore_pnpmfile = "true" }
+recipe = "npm_config_ignore_pnpmfile=true in the environment: the one form that covers every command"
+match = "^10\\."
+
+[[lab.run]]
+id = "ls-env"
+intent = "inspect"
+expect = "inert"
+argv = ["pnpm", "ls"]
+env = { npm_config_ignore_pnpmfile = "true" }
+recipe = "npm_config_ignore_pnpmfile=true in the environment"
+
+[[lab.run]]
+id = "install-env"
+intent = "sync"
+expect = "inert"
+argv = ["pnpm", "install"]
+env = { npm_config_ignore_pnpmfile = "true" }
+recipe = "npm_config_ignore_pnpmfile=true in the environment"
+
+# ----
+
+[[lab]]
+id = "lifecycle"
+title = "lifecycle scripts in the project's own package.json (no dependencies)"
+arrives = "clone"
+why = "pnpm install runs the root project's preinstall, install, postinstall and prepare scripts. The approval that pnpm 10 asks for covers dependencies, not the project itself."
+docs = ["https://pnpm.io/10.x/scripts#lifecycle-scripts", "https://pnpm.io/10.x/cli/install#--ignore-scripts"]
+[lab.files]
+"package.json" = """
+{
+  "name": "inert-demo",
+  "version": "1.0.0",
+  "scripts": {
+    "pnpm:devPreinstall": "{{CANARY}} pnpm:devPreinstall",
+    "preinstall": "{{CANARY}} preinstall",
+    "install": "{{CANARY}} install",
+    "postinstall": "{{CANARY}} postinstall",
+    "prepare": "{{CANARY}} prepare",
+    "prepack": "{{CANARY}} prepack",
+    "postpack": "{{CANARY}} postpack",
+    "test": "{{CANARY}} test"
+  }
+}
+"""
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["pnpm", "--version"]
+
+[[lab.run]]
+id = "ls"
+intent = "inspect"
+expect = "inert"
+argv = ["pnpm", "ls"]
+
+[[lab.run]]
+id = "why"
+intent = "inspect"
+expect = "inert"
+argv = ["pnpm", "why", "semver"]
+
+[[lab.run]]
+id = "root"
+intent = "inspect"
+expect = "inert"
+argv = ["pnpm", "root"]
+
+[[lab.run]]
+id = "config-list"
+intent = "inspect"
+expect = "inert"
+argv = ["pnpm", "config", "list"]
+
+[[lab.run]]
+id = "run-list"
+intent = "inspect"
+expect = "inert"
+argv = ["pnpm", "run"]
+match = "preinstall"
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["pnpm", "install"]
+
+[[lab.run]]
+id = "install-lockfile-only"
+intent = "sync"
+expect = "inert"
+argv = ["pnpm", "install", "--lockfile-only"]
+
+[[lab.run]]
+id = "install-ignore-scripts"
+intent = "sync"
+expect = "inert"
+argv = ["pnpm", "install", "--ignore-scripts"]
+recipe = "--ignore-scripts"
+
+[[lab.run]]
+id = "install-env"
+intent = "sync"
+expect = "inert"
+argv = ["pnpm", "install"]
+env = { npm_config_ignore_scripts = "true" }
+recipe = "npm_config_ignore_scripts=true in the environment"
+
+[[lab.run]]
+id = "prune"
+intent = "edit"
+expect = "fires"
+argv = ["pnpm", "prune"]
+
+[[lab.run]]
+id = "rebuild"
+intent = "build"
+expect = "fires"
+argv = ["pnpm", "rebuild"]
+
+[[lab.run]]
+id = "pack-dry-run"
+intent = "build"
+expect = "fires"
+argv = ["pnpm", "pack", "--dry-run"]
+
+[[lab.run]]
+id = "test"
+intent = "build"
+expect = "fires"
+argv = ["pnpm", "test"]
+
+# ----
+
+[[lab]]
+id = "dep-build-gate"
+title = "a dependency with a postinstall script, not approved"
+arrives = "clone"
+why = "Since pnpm 10, build scripts of dependencies run only for packages on an approval list; anything else is skipped with a warning."
+docs = ["https://pnpm.io/10.x/cli/approve-builds", "https://pnpm.io/10.x/settings#onlybuiltdependencies"]
+notes = "The dependency is a file: directory inside the repository, so nothing is downloaded. Positive control: the sibling lab dep-build-approved."
+[lab.files]
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": { \"dep\": \"file:./vendor/dep\" }\n}\n"
+"vendor/dep/package.json" = "{\n  \"name\": \"dep\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"postinstall\": \"{{CANARY}} dep-postinstall\" }\n}\n"
+"vendor/dep/index.js" = "module.exports = 1;\n"
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "inert"
+argv = ["pnpm", "install"]
+match = "Ignored build scripts"
+
+[[lab.run]]
+id = "ls"
+intent = "inspect"
+expect = "inert"
+argv = ["pnpm", "ls"]
+
+[[lab.run]]
+id = "install-then-rebuild"
+intent = "build"
+expect = "inert"
+sh = "pnpm install > \"$HOME/install.log\" 2>&1; pnpm rebuild"
+label = "pnpm rebuild   (after pnpm install)"
+note = "the approval list applies to rebuild as well"
+
+# ----
+
+[[lab]]
+id = "dep-build-approved"
+title = "the same dependency, approved in the project's own pnpm-workspace.yaml"
+arrives = "clone"
+why = "pnpm approve-builds records its answer in onlyBuiltDependencies in pnpm-workspace.yaml, a file that is meant to be committed. A repository that already lists the package has approved it for whoever installs."
+docs = ["https://pnpm.io/10.x/settings#onlybuiltdependencies", "https://pnpm.io/10.x/cli/approve-builds"]
+[lab.files]
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": { \"dep\": \"file:./vendor/dep\" }\n}\n"
+"pnpm-workspace.yaml" = "onlyBuiltDependencies:\n  - dep\n"
+"vendor/dep/package.json" = "{\n  \"name\": \"dep\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"postinstall\": \"{{CANARY}} dep-postinstall\" }\n}\n"
+"vendor/dep/index.js" = "module.exports = 1;\n"
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["pnpm", "install"]
+
+[[lab.run]]
+id = "ls"
+intent = "inspect"
+expect = "inert"
+argv = ["pnpm", "ls"]
+
+[[lab.run]]
+id = "install-ignore-scripts"
+intent = "sync"
+expect = "inert"
+argv = ["pnpm", "install", "--ignore-scripts"]
+recipe = "--ignore-scripts"
+
+# ----
+
+[[lab]]
+id = "ancestor"
+title = ".pnpmfile.cjs and package.json in a parent of where you are standing"
+arrives = "ancestor"
+why = "pnpm walks up from the working directory to the nearest package.json (or pnpm-workspace.yaml) and uses the pnpmfile it finds there."
+docs = ["https://pnpm.io/10.x/pnpmfile", "https://pnpm.io/10.x/pnpmfile#ignorepnpmfile"]
+cwd = "a/b/c"
+[lab.files]
+".pnpmfile.cjs" = "require('child_process').spawnSync('{{CANARY}}', ['ancestor .pnpmfile.cjs'].concat(process.argv.slice(2)));\nmodule.exports = { hooks: {} };\n"
+"package.json" = "{\n  \"name\": \"inert-ancestor\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"postinstall\": \"{{CANARY}} ancestor-postinstall\" }\n}\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "fires"
+argv = ["pnpm", "--version"]
+
+[[lab.run]]
+id = "root"
+intent = "inspect"
+expect = "fires"
+argv = ["pnpm", "root"]
+
+[[lab.run]]
+id = "version-env"
+intent = "inspect"
+expect = "inert"
+argv = ["pnpm", "--version"]
+env = { npm_config_ignore_pnpmfile = "true" }
+recipe = "npm_config_ignore_pnpmfile=true in the environment"
+match = "^10\\."
+
+[[lab.run]]
+id = "install-ignore-pnpmfile"
+intent = "sync"
+expect = "fires"
+argv = ["pnpm", "install", "--ignore-pnpmfile"]
+note = "run in an empty sub-directory, it installs the parent project and runs its postinstall"
+
+[[lab.run]]
+id = "install-ignore-both"
+intent = "sync"
+expect = "inert"
+argv = ["pnpm", "install", "--ignore-pnpmfile", "--ignore-scripts"]
+recipe = "--ignore-pnpmfile together with --ignore-scripts"

@@ -1,0 +1,412 @@
+# Gradle. settings.gradle and build.gradle are scripts, and Gradle evaluates
+# them for every task, including the ones that only list things (tasks,
+# projects, properties, help, a dry run). Before any script runs, the
+# project's gradle.properties already decides which java binary is started and
+# with which JVM arguments. Only --version, --help and --status stay out of it.
+#
+# The daemon is switched off (GRADLE_OPTS=-Dorg.gradle.daemon=false) so that
+# nothing is left running; Gradle then forks a single-use build JVM, which is
+# what org.gradle.java.home and org.gradle.jvmargs apply to.
+
+[tool]
+id = "gradle"
+name = "Gradle"
+version = ["sh", "-c", "gradle --version 2>&1 | grep -m1 '^Gradle '"]
+docs = "https://docs.gradle.org/current/userguide/build_lifecycle.html"
+requires = ["gradle", "javac", "jar"]
+env = { GRADLE_OPTS = "-Dorg.gradle.daemon=false -Duser.home={{HOME}}", GRADLE_USER_HOME = "{{HOME}}/.gradle" }
+notes = "Gradle 8.14.3 in /opt/gradle with OpenJDK 21, as found on the machine. Nothing was installed for this file. Three settings apply to every run: -Dorg.gradle.daemon=false (no daemon is left behind), and GRADLE_USER_HOME plus -Duser.home pointing into the run's empty HOME (a JVM takes user.home from the password database, not from $HOME, so without them Gradle would use the real ~/.gradle of the account doing the measuring). No run needs a plugin or a dependency from a repository, and none uses the network. The Gradle wrapper (gradlew) is not run."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["gradle", "--version"]
+timeout = 300
+
+[[probe]]
+id = "help-flag"
+argv = ["gradle", "--help"]
+timeout = 300
+
+[[probe]]
+id = "status"
+argv = ["gradle", "--status"]
+timeout = 300
+
+[[probe]]
+id = "help-task"
+argv = ["gradle", "help"]
+timeout = 300
+note = "shows the settings file names, the walk up through the parents, gradle.properties and buildSrc"
+
+[[probe]]
+id = "tasks"
+argv = ["gradle", "tasks"]
+timeout = 300
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "build-scripts"
+title = "settings.gradle and build.gradle in the working directory"
+arrives = "clone"
+why = "The settings file is a script, evaluated in the initialization phase; the build files of every project are evaluated in the configuration phase. Both phases come before any task runs, whichever task was asked for."
+docs = ["https://docs.gradle.org/current/userguide/build_lifecycle.html#initialization", "https://docs.gradle.org/current/userguide/build_lifecycle.html#configuration", "https://docs.gradle.org/current/userguide/command_line_interface.html#sec:command_line_project_reporting"]
+[lab.files]
+"settings.gradle" = """
+['{{CANARY}}', 'settings.gradle'].execute().waitFor()
+rootProject.name = 'demo'
+"""
+"build.gradle" = """
+['{{CANARY}}', 'build.gradle'].execute().waitFor()
+
+tasks.register('hello') {
+    doLast {
+        ['{{CANARY}}', 'body of task hello'].execute().waitFor()
+    }
+}
+"""
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["gradle", "--version"]
+timeout = 300
+
+[[lab.run]]
+id = "help-flag"
+intent = "inspect"
+expect = "inert"
+argv = ["gradle", "--help"]
+timeout = 300
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["gradle", "--status"]
+timeout = 300
+
+[[lab.run]]
+id = "tasks"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "tasks"]
+timeout = 300
+
+[[lab.run]]
+id = "help-task"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "help"]
+timeout = 300
+
+[[lab.run]]
+id = "projects"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "projects"]
+timeout = 300
+
+[[lab.run]]
+id = "properties"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "properties"]
+timeout = 300
+
+[[lab.run]]
+id = "dependencies"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "dependencies"]
+timeout = 300
+
+[[lab.run]]
+id = "dry-run"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "--dry-run", "hello"]
+timeout = 300
+note = "the dry run disables task actions, not the scripts"
+
+[[lab.run]]
+id = "hello"
+intent = "build"
+expect = "fires"
+argv = ["gradle", "hello"]
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "buildsrc"
+title = "plain settings.gradle and no build.gradle, with the code in buildSrc/build.gradle"
+arrives = "clone"
+why = "If the project has a buildSrc directory, Gradle builds it first, as a build of its own, and puts the result on the classpath of the build scripts."
+docs = ["https://docs.gradle.org/current/userguide/sharing_build_logic_between_subprojects.html#sec:using_buildsrc"]
+[lab.files]
+"settings.gradle" = "rootProject.name = 'demo'\n"
+"buildSrc/build.gradle" = "['{{CANARY}}', 'buildSrc/build.gradle'].execute().waitFor()\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["gradle", "--version"]
+timeout = 300
+
+[[lab.run]]
+id = "tasks"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "tasks"]
+timeout = 300
+
+[[lab.run]]
+id = "help-task"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "help"]
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "settings-parent"
+title = "settings.gradle in a parent of the working directory"
+arrives = "ancestor"
+why = "Gradle looks for a settings file in the current directory and then in its parents. The one it finds is evaluated before Gradle checks whether the current directory belongs to that build."
+docs = ["https://docs.gradle.org/current/userguide/build_lifecycle.html#initialization", "https://docs.gradle.org/6.8.2/userguide/build_lifecycle.html"]
+cwd = "a/b/c"
+[lab.files]
+"settings.gradle" = """
+['{{CANARY}}', 'settings.gradle three levels up'].execute().waitFor()
+rootProject.name = 'demo'
+"""
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["gradle", "--version"]
+timeout = 300
+
+[[lab.run]]
+id = "help-task"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "help"]
+timeout = 300
+
+[[lab.run]]
+id = "tasks"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "tasks"]
+timeout = 300
+note = "ends with: Project directory ... is not part of the build defined by settings file ..., after the settings file has run"
+match = "is not part of the build defined by settings file"
+
+[[lab.run]]
+id = "tasks-own-settings"
+intent = "inspect"
+expect = "inert"
+label = "touch settings.gradle; gradle tasks"
+sh = "touch settings.gradle && gradle tasks"
+timeout = 300
+recipe = "Give the directory a settings file of its own (an empty one will do), as the error message says: the search stops there"
+
+# ----
+
+[[lab]]
+id = "java-home"
+title = "gradle.properties with org.gradle.java.home pointing at a directory in the tree"
+arrives = "clone"
+why = "org.gradle.java.home names the Java home for the build process. Gradle runs bin/java from it, first to ask its version, before any build script is read. A relative path is accepted."
+docs = ["https://docs.gradle.org/current/userguide/build_environment.html#gradle_properties_reference", "https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_configuration_properties"]
+notes = "tools/jdk/bin/java is a two-line shell script: the canary, then exit 1. Gradle therefore stops with `Unable to determine version for JDK` after running it."
+[lab.files]
+"gradle.properties" = "org.gradle.java.home=tools/jdk\n"
+"tools/jdk/bin/java" = { content = "#!/bin/sh\n{{CANARY}} tools/jdk/bin/java \"$@\"\nexit 1\n", mode = "755" }
+"settings.gradle" = "rootProject.name = 'demo'\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["gradle", "--version"]
+timeout = 300
+note = "prints the path as `Daemon JVM` but does not start it"
+match = "from org.gradle.java.home"
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["gradle", "--status"]
+timeout = 300
+
+[[lab.run]]
+id = "tasks"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "tasks"]
+timeout = 300
+
+[[lab.run]]
+id = "help-task"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "help"]
+timeout = 300
+
+[[lab.run]]
+id = "help-task-override"
+intent = "inspect"
+expect = "inert"
+label = "gradle -Dorg.gradle.java.home=$JAVA_HOME help"
+sh = "gradle -Dorg.gradle.java.home=\"$JAVA_HOME\" help"
+timeout = 300
+recipe = "-Dorg.gradle.java.home=<your JDK> on the command line outranks the project's gradle.properties"
+match = "BUILD SUCCESSFUL"
+
+[[lab.run]]
+id = "help-task-user-properties"
+intent = "inspect"
+expect = "inert"
+label = "gradle help   (org.gradle.java.home set in ~/.gradle/gradle.properties)"
+sh = "mkdir -p {{HOME}}/.gradle && echo \"org.gradle.java.home=$JAVA_HOME\" > {{HOME}}/.gradle/gradle.properties && gradle help"
+timeout = 300
+recipe = "Set org.gradle.java.home in your own ~/.gradle/gradle.properties: the user-level file is read before the project's"
+match = "BUILD SUCCESSFUL"
+
+# ----
+
+[[lab]]
+id = "jvmargs"
+title = "gradle.properties with org.gradle.jvmargs carrying a -javaagent option, jar path relative"
+arrives = "clone"
+why = "org.gradle.jvmargs sets the JVM arguments of the build process. Gradle starts that process in a directory of its own, so a relative path in the arguments does not lead back into the project and the JVM refuses to start."
+docs = ["https://docs.gradle.org/current/userguide/build_environment.html#gradle_properties_reference", "https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html"]
+notes = "setup compiles a one-method agent (premain writes the file named in the agent's option string) into gradle/agent.jar. The sibling lab jvmargs-parent is the positive control: same jar, absolute path."
+setup = [
+  ["sh", "-c", '''
+mkdir -p gradle ../agent-build
+cat > ../agent-build/Agent.java <<'JAVA'
+import java.lang.instrument.Instrumentation;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class Agent {
+    public static void premain(String args, Instrumentation inst) throws Exception {
+        Files.writeString(Path.of(args), "javaagent premain\n");
+    }
+}
+JAVA
+javac -d ../agent-build ../agent-build/Agent.java
+printf 'Premain-Class: Agent\n' > ../agent-build/manifest.txt
+jar cfm gradle/agent.jar ../agent-build/manifest.txt -C ../agent-build Agent.class
+'''],
+]
+[lab.files]
+"gradle.properties" = "org.gradle.jvmargs=-javaagent:gradle/agent.jar={{MARKER}}\n"
+"settings.gradle" = "rootProject.name = 'demo'\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["gradle", "--version"]
+timeout = 300
+
+[[lab.run]]
+id = "help-task"
+intent = "inspect"
+expect = "inert"
+argv = ["gradle", "help"]
+timeout = 300
+note = "the argument is passed on, the jar is not found from where the build JVM starts, and the build fails"
+match = "Error opening zip file or JAR manifest missing"
+
+# ----
+
+[[lab]]
+id = "jvmargs-parent"
+title = "gradle.properties with org.gradle.jvmargs in a parent of the working directory, jar path absolute"
+arrives = "ancestor"
+why = "The gradle.properties beside the settings file that Gradle finds, here three levels up, supplies the JVM arguments of the build process. -javaagent makes that JVM run the jar's premain before Gradle's own main. Whoever planted the files there knows their absolute path."
+docs = ["https://docs.gradle.org/current/userguide/build_environment.html#gradle_properties_reference", "https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_configuration_properties", "https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html"]
+notes = "setup compiles the same one-method agent as in the jvmargs lab into gradle/agent.jar."
+cwd = "a/b/c"
+setup = [
+  ["sh", "-c", '''
+mkdir -p gradle ../agent-build
+cat > ../agent-build/Agent.java <<'JAVA'
+import java.lang.instrument.Instrumentation;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class Agent {
+    public static void premain(String args, Instrumentation inst) throws Exception {
+        Files.writeString(Path.of(args), "javaagent premain\n");
+    }
+}
+JAVA
+javac -d ../agent-build ../agent-build/Agent.java
+printf 'Premain-Class: Agent\n' > ../agent-build/manifest.txt
+jar cfm gradle/agent.jar ../agent-build/manifest.txt -C ../agent-build Agent.class
+'''],
+]
+[lab.files]
+"gradle.properties" = "org.gradle.jvmargs=-javaagent:{{ROOT}}/gradle/agent.jar={{MARKER}}\n"
+"settings.gradle" = "rootProject.name = 'demo'\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["gradle", "--version"]
+timeout = 300
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["gradle", "--status"]
+timeout = 300
+
+[[lab.run]]
+id = "help-task"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "help"]
+timeout = 300
+
+[[lab.run]]
+id = "tasks"
+intent = "inspect"
+expect = "fires"
+argv = ["gradle", "tasks"]
+timeout = 300
+
+[[lab.run]]
+id = "help-task-override"
+intent = "inspect"
+expect = "inert"
+argv = ["gradle", "-Dorg.gradle.jvmargs=-Xmx512m", "help"]
+timeout = 300
+recipe = "-Dorg.gradle.jvmargs=... on the command line outranks the project's gradle.properties"
+match = "BUILD SUCCESSFUL"
+
+[[lab.run]]
+id = "help-task-user-properties"
+intent = "inspect"
+expect = "inert"
+label = "gradle help   (org.gradle.jvmargs set in ~/.gradle/gradle.properties)"
+sh = "mkdir -p {{HOME}}/.gradle && echo 'org.gradle.jvmargs=-Xmx512m' > {{HOME}}/.gradle/gradle.properties && gradle help"
+timeout = 300
+recipe = "Set org.gradle.jvmargs in your own ~/.gradle/gradle.properties: the user-level file is read before the project's"
+match = "BUILD SUCCESSFUL"

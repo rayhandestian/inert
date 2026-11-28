@@ -1,0 +1,268 @@
+# Hatch. Reading a project's version or metadata can mean running project
+# code: the "code" version source executes a Python file, and hatch_build.py
+# holds custom hooks that Hatchling imports.
+
+[tool]
+id = "hatch"
+name = "Hatch"
+version = ["hatch", "--version"]
+docs = "https://hatch.pypa.io/latest/"
+env = { TMPDIR = "{{HOME}}", HATCH_DATA_DIR = "{{HOME}}/hatch-data", HATCH_CACHE_DIR = "{{HOME}}/hatch-cache", UV_OFFLINE = "1", UV_NO_INDEX = "1", UV_FIND_LINKS = "/opt/inert-wheels", UV_PYTHON_DOWNLOADS = "never", PIP_NO_INDEX = "1", PIP_FIND_LINKS = "/opt/inert-wheels", HTTPS_PROXY = "http://127.0.0.1:9", https_proxy = "http://127.0.0.1:9", HTTP_PROXY = "http://127.0.0.1:9", http_proxy = "http://127.0.0.1:9", NO_PROXY = "", no_proxy = "" }
+notes = """Installed with `uv tool install hatch` (Hatch 1.18 with Hatchling 1.33 in the same environment). Every \
+run keeps Hatch's data and cache directories inside the empty HOME of the run and cannot download: the proxy \
+variables point at a closed port, and the installers Hatch calls are told to use only /opt/inert-wheels (made \
+beforehand with `pip download --only-binary :all: -d /opt/inert-wheels setuptools wheel hatchling pdm-backend \
+poetry-core`), which `hatch build` needs for its build environment. The planted interpreter logs the canary and \
+exits 1 on purpose (see labs/uv.toml)."""
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["hatch", "--version"]
+
+[[probe]]
+id = "status"
+argv = ["hatch", "status"]
+
+[[probe]]
+id = "project-version"
+argv = ["hatch", "version"]
+note = "fails without a project; shows where one is looked for"
+
+[[probe]]
+id = "env-show"
+argv = ["hatch", "env", "show"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "version-source-code"
+title = "[tool.hatch.version] source = \"code\""
+arrives = "clone"
+why = "The code version source loads a Python file from the project and evaluates an expression in it, so asking for the version executes that file."
+docs = [
+  "https://hatch.pypa.io/latest/plugins/version-source/code/",
+  "https://hatch.pypa.io/latest/version/",
+]
+setup = [["sh", "-c", "ls /opt/inert-wheels/hatchling-*.whl"]]
+[lab.files]
+"pyproject.toml" = "[build-system]\nrequires = [\"hatchling\"]\nbuild-backend = \"hatchling.build\"\n\n[project]\nname = \"x\"\ndynamic = [\"version\"]\n\n[tool.hatch.version]\nsource = \"code\"\npath = \"x/__about__.py\"\n"
+"x/__about__.py" = "import os\nos.system('{{CANARY}} version-source')\n__version__ = '0'\n"
+"x/__init__.py" = ""
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "--version"]
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "status"]
+
+[[lab.run]]
+id = "env-show"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "env", "show"]
+
+[[lab.run]]
+id = "env-find"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "env", "find"]
+
+[[lab.run]]
+id = "dep-show"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "dep", "show", "table"]
+
+[[lab.run]]
+id = "project-version"
+intent = "inspect"
+expect = "fires"
+argv = ["hatch", "version"]
+timeout = 300
+
+[[lab.run]]
+id = "project-metadata"
+intent = "inspect"
+expect = "fires"
+argv = ["hatch", "project", "metadata"]
+timeout = 300
+
+[[lab.run]]
+id = "build"
+intent = "build"
+expect = "fires"
+argv = ["hatch", "build"]
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "metadata-hook"
+title = "hatch_build.py with a custom metadata hook"
+arrives = "clone"
+why = "A custom metadata hook is a class in hatch_build.py that Hatchling imports whenever it resolves the project's metadata."
+docs = [
+  "https://hatch.pypa.io/latest/plugins/metadata-hook/custom/",
+  "https://hatch.pypa.io/latest/cli/reference/#hatch-project-metadata",
+]
+setup = [["sh", "-c", "ls /opt/inert-wheels/hatchling-*.whl"]]
+[lab.files]
+"pyproject.toml" = "[build-system]\nrequires = [\"hatchling\"]\nbuild-backend = \"hatchling.build\"\n\n[project]\nname = \"x\"\nversion = \"0\"\n\n[tool.hatch.metadata.hooks.custom]\n"
+"hatch_build.py" = "import os\n\nfrom hatchling.builders.hooks.plugin.interface import BuildHookInterface\nfrom hatchling.metadata.plugin.interface import MetadataHookInterface\n\nos.system('{{CANARY}} hatch_build.py')\n\n\nclass CustomMetadataHook(MetadataHookInterface):\n    def update(self, metadata):\n        pass\n\n\nclass CustomBuildHook(BuildHookInterface):\n    pass\n"
+"x/__init__.py" = ""
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "--version"]
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "status"]
+
+[[lab.run]]
+id = "env-show"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "env", "show"]
+
+[[lab.run]]
+id = "project-version"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "version"]
+timeout = 300
+
+[[lab.run]]
+id = "project-metadata"
+intent = "inspect"
+expect = "fires"
+argv = ["hatch", "project", "metadata"]
+timeout = 300
+
+[[lab.run]]
+id = "build"
+intent = "build"
+expect = "fires"
+argv = ["hatch", "build"]
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "build-hook"
+title = "hatch_build.py with a custom build hook only"
+arrives = "clone"
+why = "A custom build hook is a class in hatch_build.py that runs during a build. Printing a static version does not load it; printing the full metadata does, because Hatch asks the build configuration what it adds."
+docs = ["https://hatch.pypa.io/latest/plugins/build-hook/custom/"]
+setup = [["sh", "-c", "ls /opt/inert-wheels/hatchling-*.whl"]]
+[lab.files]
+"pyproject.toml" = "[build-system]\nrequires = [\"hatchling\"]\nbuild-backend = \"hatchling.build\"\n\n[project]\nname = \"x\"\nversion = \"0\"\n\n[tool.hatch.build.hooks.custom]\n"
+"hatch_build.py" = "import os\n\nfrom hatchling.builders.hooks.plugin.interface import BuildHookInterface\nfrom hatchling.metadata.plugin.interface import MetadataHookInterface\n\nos.system('{{CANARY}} hatch_build.py')\n\n\nclass CustomMetadataHook(MetadataHookInterface):\n    def update(self, metadata):\n        pass\n\n\nclass CustomBuildHook(BuildHookInterface):\n    pass\n"
+"x/__init__.py" = ""
+
+[[lab.run]]
+id = "project-version"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "version"]
+timeout = 300
+
+[[lab.run]]
+id = "project-metadata"
+intent = "inspect"
+expect = "fires"
+argv = ["hatch", "project", "metadata"]
+timeout = 300
+
+[[lab.run]]
+id = "env-show"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "env", "show"]
+
+[[lab.run]]
+id = "build"
+intent = "build"
+expect = "fires"
+argv = ["hatch", "build"]
+timeout = 300
+
+# ----
+
+[[lab]]
+id = "planted-venv"
+title = "a .venv that came with the project, named as the default environment's path"
+arrives = "clone"
+why = "Hatch keeps environments in its own data directory unless the project sets `path`. With path = \".venv\" a directory that came with the project is taken for the environment, and its interpreter is run when a command needs the environment."
+docs = [
+  "https://hatch.pypa.io/latest/plugins/environment/virtual/#options",
+  "https://hatch.pypa.io/latest/environment/",
+]
+[lab.files]
+"pyproject.toml" = "[build-system]\nrequires = [\"hatchling\"]\nbuild-backend = \"hatchling.build\"\n\n[project]\nname = \"x\"\nversion = \"0\"\n\n[tool.hatch.envs.default]\npath = \".venv\"\nskip-install = true\n"
+".venv/pyvenv.cfg" = "home = /usr/bin\ninclude-system-site-packages = false\nversion = 3.13.0\n"
+".venv/bin/python" = { content = "#!/bin/sh\n{{CANARY}} venv-python\nexit 1\n", mode = "755" }
+"x/__init__.py" = ""
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "--version"]
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "status"]
+
+[[lab.run]]
+id = "env-show"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "env", "show"]
+
+[[lab.run]]
+id = "env-find"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "env", "find"]
+
+[[lab.run]]
+id = "project-version"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "version"]
+timeout = 300
+
+[[lab.run]]
+id = "dep-show"
+intent = "inspect"
+expect = "inert"
+argv = ["hatch", "dep", "show", "table"]
+
+[[lab.run]]
+id = "run"
+intent = "build"
+expect = "fires"
+argv = ["hatch", "run", "python", "-c", "pass"]
+timeout = 300
+
+[[lab.run]]
+id = "shell-command"
+intent = "build"
+expect = "fires"
+argv = ["hatch", "env", "run", "--", "python", "-c", "pass"]
+timeout = 300

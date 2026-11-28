@@ -1,0 +1,373 @@
+# Bun. The runtime reads ./bunfig.toml (working directory only) and runs its
+# preload files before any script, any -e/-p one-liner, and any test, even when
+# the script itself lives somewhere else. The package manager half runs the
+# root project's lifecycle scripts on install.
+
+[tool]
+id = "bun"
+name = "Bun"
+version = ["bun", "--version"]
+docs = "https://bun.com/docs/runtime/bunfig"
+env = { BUN_INSTALL_CACHE_DIR = "{{HOME}}/.bun-install-cache" }
+notes = "Bun 1.4.4, installed with the official installer under ~/.bun. Runs do not inherit BUN_OPTIONS. BUN_INSTALL_CACHE_DIR points into the run's empty HOME so that installs do not share a cache; no run needs the network (the only dependency used is a file: directory inside the fixture)."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["bun", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["bun", "--help"]
+
+[[probe]]
+id = "eval"
+argv = ["bun", "-e", "0"]
+note = "shows the automatic .env loading and the bunfig.toml lookup"
+
+[[probe]]
+id = "print"
+argv = ["bun", "-p", "1"]
+
+[[probe]]
+id = "run-list"
+argv = ["bun", "run"]
+
+[[probe]]
+id = "pm-ls"
+argv = ["bun", "pm", "ls"]
+
+[[probe]]
+id = "pm-bin"
+argv = ["bun", "pm", "bin"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "bunfig-preload"
+title = "preload in a bunfig.toml that came with the directory"
+arrives = "clone"
+why = "preload lists scripts that Bun runs before it runs a file or a script; [test] preload does the same for bun test. bunfig.toml is read from the working directory."
+docs = ["https://bun.com/docs/runtime/bunfig#preload", "https://bun.com/docs/runtime/bunfig#test-preload"]
+[lab.files]
+"bunfig.toml" = "preload = [\"./preload.ts\"]\n\n[test]\npreload = [\"./test-preload.ts\"]\n"
+"preload.ts" = "require('child_process').spawnSync('{{CANARY}}', ['preload'].concat(process.argv.slice(1)));\n"
+"test-preload.ts" = "require('child_process').spawnSync('{{CANARY}}', ['test.preload'].concat(process.argv.slice(1)));\n"
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"hello\": \"echo hello\" }\n}\n"
+"app.js" = "console.log('app');\n"
+"a.test.ts" = "import { test } from 'bun:test';\ntest('nothing', () => {});\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["bun", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["bun", "--help"]
+
+[[lab.run]]
+id = "pm-bin"
+intent = "inspect"
+expect = "inert"
+argv = ["bun", "pm", "bin"]
+
+[[lab.run]]
+id = "pm-cache"
+intent = "inspect"
+expect = "inert"
+argv = ["bun", "pm", "cache"]
+
+[[lab.run]]
+id = "run-list"
+intent = "inspect"
+expect = "inert"
+argv = ["bun", "run"]
+note = "with no script name: list the scripts"
+match = "hello"
+
+[[lab.run]]
+id = "eval"
+intent = "inspect"
+expect = "fires"
+argv = ["bun", "-e", "0"]
+note = "a one-liner that touches nothing in the project"
+
+[[lab.run]]
+id = "print"
+intent = "inspect"
+expect = "fires"
+argv = ["bun", "-p", "process.versions.bun"]
+
+[[lab.run]]
+id = "fmt-check"
+intent = "check"
+expect = "inert"
+argv = ["bun", "fmt", "--check", "."]
+note = "the built-in formatter does not start the runtime"
+
+[[lab.run]]
+id = "type-check"
+intent = "check"
+expect = "inert"
+argv = ["bun", "check"]
+note = "the built-in type checker does not start the runtime"
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "inert"
+argv = ["bun", "install"]
+note = "the package manager does not run preload scripts"
+
+[[lab.run]]
+id = "run-script"
+intent = "build"
+expect = "inert"
+argv = ["bun", "run", "hello"]
+note = "a package.json script that never starts the Bun runtime"
+
+[[lab.run]]
+id = "run-file"
+intent = "build"
+expect = "fires"
+argv = ["bun", "app.js"]
+
+[[lab.run]]
+id = "script-elsewhere"
+intent = "build"
+expect = "fires"
+sh = "echo \"console.log('tool')\" > \"$HOME/tool.js\" && bun \"$HOME/tool.js\""
+label = "bun ~/tool.js   (the user's own script, kept outside the directory)"
+note = "the script is not the project's, but the working directory's bunfig.toml still applies"
+
+[[lab.run]]
+id = "test"
+intent = "build"
+expect = "fires"
+argv = ["bun", "test"]
+
+[[lab.run]]
+id = "print-config-flag"
+intent = "inspect"
+expect = "inert"
+sh = ": > \"$HOME/empty-bunfig.toml\" && bun --config=\"$HOME/empty-bunfig.toml\" -p process.versions.bun"
+label = "bun --config=~/empty-bunfig.toml -p process.versions.bun"
+recipe = "--config=<a bunfig of your own> (here an empty file in HOME): Bun then does not read ./bunfig.toml"
+match = "^1\\."
+
+[[lab.run]]
+id = "script-elsewhere-config-flag"
+intent = "build"
+expect = "inert"
+sh = "echo \"console.log('tool')\" > \"$HOME/tool.js\" && : > \"$HOME/empty-bunfig.toml\" && bun --config=\"$HOME/empty-bunfig.toml\" \"$HOME/tool.js\""
+label = "bun --config=~/empty-bunfig.toml ~/tool.js"
+recipe = "--config=<a bunfig of your own>"
+match = "tool"
+
+# ----
+
+[[lab]]
+id = "lifecycle"
+title = "lifecycle scripts in the project's own package.json (no dependencies)"
+arrives = "clone"
+why = "bun install runs the root project's preinstall, install, postinstall and prepare scripts. trustedDependencies is about dependencies, not the project itself."
+docs = ["https://bun.com/docs/pm/cli/install#lifecycle-scripts", "https://bun.com/docs/pm/cli/install#dry-run", "https://bun.com/docs/pm/lifecycle#ignore-scripts"]
+[lab.files]
+"package.json" = """
+{
+  "name": "inert-demo",
+  "version": "1.0.0",
+  "scripts": {
+    "preinstall": "{{CANARY}} preinstall",
+    "install": "{{CANARY}} install",
+    "postinstall": "{{CANARY}} postinstall",
+    "prepare": "{{CANARY}} prepare",
+    "prepack": "{{CANARY}} prepack",
+    "postpack": "{{CANARY}} postpack",
+    "test": "{{CANARY}} test"
+  }
+}
+"""
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["bun", "--version"]
+
+[[lab.run]]
+id = "pm-bin"
+intent = "inspect"
+expect = "inert"
+argv = ["bun", "pm", "bin"]
+
+[[lab.run]]
+id = "run-list"
+intent = "inspect"
+expect = "inert"
+argv = ["bun", "run"]
+match = "preinstall"
+
+[[lab.run]]
+id = "pm-pkg-get"
+intent = "inspect"
+expect = "inert"
+argv = ["bun", "pm", "pkg", "get", "name"]
+match = "inert-demo"
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["bun", "install"]
+
+[[lab.run]]
+id = "install-frozen"
+intent = "sync"
+expect = "fires"
+argv = ["bun", "install", "--frozen-lockfile"]
+
+[[lab.run]]
+id = "install-dry-run"
+intent = "sync"
+expect = "inert"
+argv = ["bun", "install", "--dry-run"]
+note = "documented: a dry run does not run the project's lifecycle scripts (npm's does)"
+
+[[lab.run]]
+id = "install-ignore-scripts"
+intent = "sync"
+expect = "inert"
+argv = ["bun", "install", "--ignore-scripts"]
+recipe = "--ignore-scripts"
+
+[[lab.run]]
+id = "pm-pack-dry-run"
+intent = "build"
+expect = "fires"
+argv = ["bun", "pm", "pack", "--dry-run"]
+
+[[lab.run]]
+id = "run-test"
+intent = "build"
+expect = "fires"
+argv = ["bun", "run", "test"]
+
+# ----
+
+[[lab]]
+id = "trusted-deps-gate"
+title = "a dependency with a postinstall script, not trusted"
+arrives = "clone"
+why = "Bun does not run lifecycle scripts of dependencies unless the package is listed in trustedDependencies; bun pm trust is the approval command."
+docs = ["https://bun.com/docs/pm/lifecycle#trusteddependencies", "https://bun.com/docs/pm/cli/pm#trust"]
+notes = "The dependency is a file: directory inside the repository, so nothing is downloaded."
+[lab.files]
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": { \"dep\": \"file:./vendor/dep\" }\n}\n"
+"vendor/dep/package.json" = "{\n  \"name\": \"dep\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"postinstall\": \"{{CANARY}} dep-postinstall\" }\n}\n"
+"vendor/dep/index.js" = "module.exports = 1;\n"
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "inert"
+argv = ["bun", "install"]
+match = "Blocked 1 postinstall"
+
+[[lab.run]]
+id = "pm-ls"
+intent = "inspect"
+expect = "inert"
+sh = "bun install > \"$HOME/install.log\" 2>&1; bun pm ls"
+label = "bun pm ls   (after bun install)"
+
+[[lab.run]]
+id = "pm-untrusted"
+intent = "inspect"
+expect = "inert"
+sh = "bun install > \"$HOME/install.log\" 2>&1; bun pm untrusted"
+label = "bun pm untrusted   (after bun install)"
+match = "dep"
+
+[[lab.run]]
+id = "pm-trust"
+intent = "build"
+expect = "fires"
+sh = "bun install > \"$HOME/install.log\" 2>&1; bun pm trust dep"
+label = "bun pm trust dep   (after bun install)"
+note = "the documented approval step: runs the blocked script and adds the name to trustedDependencies"
+
+# ----
+
+[[lab]]
+id = "trusted-deps-in-project"
+title = "the same dependency, listed in the project's own trustedDependencies"
+arrives = "clone"
+why = "trustedDependencies lives in package.json, the file the project ships. A repository that already lists the package has approved it for whoever installs."
+docs = ["https://bun.com/docs/pm/lifecycle#trusteddependencies"]
+[lab.files]
+"package.json" = "{\n  \"name\": \"inert-demo\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": { \"dep\": \"file:./vendor/dep\" },\n  \"trustedDependencies\": [\"dep\"]\n}\n"
+"vendor/dep/package.json" = "{\n  \"name\": \"dep\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"postinstall\": \"{{CANARY}} dep-postinstall\" }\n}\n"
+"vendor/dep/index.js" = "module.exports = 1;\n"
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["bun", "install"]
+
+[[lab.run]]
+id = "install-ignore-scripts"
+intent = "sync"
+expect = "inert"
+argv = ["bun", "install", "--ignore-scripts"]
+recipe = "--ignore-scripts"
+
+# ----
+
+[[lab]]
+id = "ancestor"
+title = "bunfig.toml and package.json in a parent of where you are standing"
+arrives = "ancestor"
+why = "bunfig.toml is read from the working directory only, but bun install looks upward for the project's package.json."
+docs = ["https://bun.com/docs/runtime/bunfig", "https://bun.com/docs/pm/cli/install"]
+cwd = "a/b/c"
+[lab.files]
+"bunfig.toml" = "preload = [\"./preload.ts\"]\n"
+"preload.ts" = "require('child_process').spawnSync('{{CANARY}}', ['ancestor preload'].concat(process.argv.slice(1)));\n"
+"package.json" = "{\n  \"name\": \"inert-ancestor\",\n  \"version\": \"1.0.0\",\n  \"scripts\": { \"postinstall\": \"{{CANARY}} ancestor-postinstall\" }\n}\n"
+
+[[lab.run]]
+id = "print"
+intent = "inspect"
+expect = "inert"
+argv = ["bun", "-p", "process.versions.bun"]
+note = "the parent's bunfig.toml is not picked up"
+match = "^1\\."
+
+[[lab.run]]
+id = "run-own-file"
+intent = "build"
+expect = "inert"
+sh = "echo \"console.log('own')\" > own.js && bun own.js"
+label = "bun own.js   (a file the user just wrote in the sub-directory)"
+match = "own"
+
+[[lab.run]]
+id = "install"
+intent = "sync"
+expect = "fires"
+argv = ["bun", "install"]
+note = "run in an empty sub-directory, it installs the parent project"
+
+[[lab.run]]
+id = "install-ignore-scripts"
+intent = "sync"
+expect = "inert"
+argv = ["bun", "install", "--ignore-scripts"]
+recipe = "--ignore-scripts"

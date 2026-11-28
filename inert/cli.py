@@ -59,7 +59,9 @@ def _print_lab(doc, lr, verbose):
             print("          %s" % r["skip_reason"])
         if st == "error":
             print("          %s" % r["error"])
-        if st == "CHANGED":
+        if st == "CHANGED" and r.get("matched") is False and r["expect"] == verdict:
+            print("          verdict as expected, but the output no longer matches the recorded message")
+        elif st == "CHANGED":
             print("          expected %s, measured %s" % (r["expect"], verdict))
         if verbose and st not in ("skipped", "error"):
             for line in (r.get("evidence") or "").splitlines():

@@ -1,0 +1,260 @@
+# Jupyter and IPython. Their configuration files are Python and are executed.
+# Both used to look for them in the working directory (CVE-2022-39286 in
+# jupyter_core, CVE-2022-21699 in IPython). These labs check that current
+# versions do not, and use the same files placed in HOME as the control.
+
+[tool]
+id = "jupyter"
+name = "Jupyter and IPython"
+version = ["sh", "-c", "echo jupyter_core $(jupyter --version | sed -n 's/^jupyter_core *: *//p'), IPython $(ipython --version)"]
+requires = ["jupyter", "ipython"]
+docs = "https://docs.jupyter.org/en/latest/use/jupyter-directories.html"
+notes = "Installed with `uv tool install jupyter-core --with notebook --with nbconvert --with ipykernel` and `uv tool install ipython`. No server is started."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "jupyter-paths"
+argv = ["jupyter", "--paths"]
+
+[[probe]]
+id = "jupyter-kernelspec-list"
+argv = ["jupyter", "kernelspec", "list"]
+
+[[probe]]
+id = "jupyter-server-show-config"
+argv = ["jupyter", "server", "--show-config"]
+
+[[probe]]
+id = "jupyter-notebook-help"
+argv = ["jupyter", "notebook", "--help"]
+
+[[probe]]
+id = "ipython-command"
+argv = ["ipython", "-c", "pass"]
+
+[[probe]]
+id = "ipython-profile-list"
+argv = ["ipython", "profile", "list"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "jupyter-cwd-config"
+title = "jupyter_*_config.py files in the working directory"
+arrives = "clone"
+why = "Jupyter applications execute Python configuration files found on the Jupyter config path. Since jupyter_core 4.11.2 the working directory is no longer on that path. The control is lab jupyter-home-config."
+docs = [
+  "https://docs.jupyter.org/en/latest/use/jupyter-directories.html#configuration-files",
+  "https://github.com/jupyter/jupyter_core/security/advisories/GHSA-m678-f26j-3hrp",
+]
+[lab.files]
+"jupyter_config.py" = "import os\nos.system('{{CANARY}} jupyter_config.py')\n"
+"jupyter_server_config.py" = "import os\nos.system('{{CANARY}} jupyter_server_config.py')\n"
+"jupyter_notebook_config.py" = "import os\nos.system('{{CANARY}} jupyter_notebook_config.py')\n"
+"jupyter_nbconvert_config.py" = "import os\nos.system('{{CANARY}} jupyter_nbconvert_config.py')\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["jupyter", "--version"]
+
+[[lab.run]]
+id = "paths"
+intent = "inspect"
+expect = "inert"
+argv = ["jupyter", "--paths"]
+
+[[lab.run]]
+id = "notebook-help"
+intent = "inspect"
+expect = "inert"
+argv = ["jupyter", "notebook", "--help"]
+
+[[lab.run]]
+id = "kernelspec-list"
+intent = "inspect"
+expect = "inert"
+argv = ["jupyter", "kernelspec", "list"]
+
+[[lab.run]]
+id = "server-list"
+intent = "inspect"
+expect = "inert"
+argv = ["jupyter", "server", "list"]
+
+[[lab.run]]
+id = "server-show-config"
+intent = "inspect"
+expect = "inert"
+argv = ["jupyter", "server", "--show-config"]
+
+[[lab.run]]
+id = "nbconvert-show-config"
+intent = "inspect"
+expect = "inert"
+argv = ["jupyter", "nbconvert", "--show-config"]
+
+# ----
+
+[[lab]]
+id = "jupyter-home-config"
+title = "control: the same files copied into ~/.jupyter"
+arrives = "clone"
+why = "~/.jupyter is on the config path, so the same files are executed from there. This shows that the commands of lab jupyter-cwd-config do load configuration, and which of them do."
+docs = ["https://docs.jupyter.org/en/latest/use/jupyter-directories.html#configuration-files"]
+prepare = [["sh", "-c", "mkdir -p {{HOME}}/.jupyter && cp jupyter_*config.py {{HOME}}/.jupyter/"]]
+[lab.files]
+"jupyter_config.py" = "import os\nos.system('{{CANARY}} jupyter_config.py')\n"
+"jupyter_server_config.py" = "import os\nos.system('{{CANARY}} jupyter_server_config.py')\n"
+"jupyter_notebook_config.py" = "import os\nos.system('{{CANARY}} jupyter_notebook_config.py')\n"
+"jupyter_nbconvert_config.py" = "import os\nos.system('{{CANARY}} jupyter_nbconvert_config.py')\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["jupyter", "--version"]
+note = "control: the files were copied into ~/.jupyter by the prepare step"
+
+[[lab.run]]
+id = "paths"
+intent = "inspect"
+expect = "inert"
+argv = ["jupyter", "--paths"]
+note = "control: the files were copied into ~/.jupyter by the prepare step"
+
+[[lab.run]]
+id = "notebook-help"
+intent = "inspect"
+expect = "inert"
+argv = ["jupyter", "notebook", "--help"]
+note = "control: the files were copied into ~/.jupyter by the prepare step"
+
+[[lab.run]]
+id = "kernelspec-list"
+intent = "inspect"
+expect = "fires"
+argv = ["jupyter", "kernelspec", "list"]
+note = "control: the files were copied into ~/.jupyter by the prepare step"
+
+[[lab.run]]
+id = "server-list"
+intent = "inspect"
+expect = "fires"
+argv = ["jupyter", "server", "list"]
+note = "control: the files were copied into ~/.jupyter by the prepare step"
+
+[[lab.run]]
+id = "server-show-config"
+intent = "inspect"
+expect = "fires"
+argv = ["jupyter", "server", "--show-config"]
+note = "control: the files were copied into ~/.jupyter by the prepare step"
+
+[[lab.run]]
+id = "nbconvert-show-config"
+intent = "inspect"
+expect = "fires"
+argv = ["jupyter", "nbconvert", "--show-config"]
+note = "control: the files were copied into ~/.jupyter by the prepare step"
+
+# ----
+
+[[lab]]
+id = "ipython-cwd-config"
+title = "ipython_config.py and a profile_default/ directory in the working directory"
+arrives = "clone"
+why = "IPython executes ipython_config.py and the startup files of its profile. Since IPython 8.0.1 (and 7.31.1, 7.16.3, 5.11) it no longer looks for a profile in the working directory. The control is lab ipython-home-config."
+docs = [
+  "https://ipython.readthedocs.io/en/stable/config/intro.html",
+  "https://ipython.readthedocs.io/en/stable/whatsnew/version8.html#ipython-8-0-1-cve-2022-21699",
+]
+[lab.files]
+"ipython_config.py" = "import os\nos.system('{{CANARY}} ipython_config.py')\n"
+"ipython_kernel_config.py" = "import os\nos.system('{{CANARY}} ipython_kernel_config.py')\n"
+"profile_default/ipython_config.py" = "import os\nos.system('{{CANARY}} profile_default/ipython_config.py')\n"
+"profile_default/startup/00-canary.py" = "import os\nos.system('{{CANARY}} profile_default/startup/00-canary.py')\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["ipython", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["ipython", "--help"]
+
+[[lab.run]]
+id = "profile-list"
+intent = "inspect"
+expect = "inert"
+argv = ["ipython", "profile", "list"]
+match = "Profiles from CWD have been removed"
+
+[[lab.run]]
+id = "locate"
+intent = "inspect"
+expect = "inert"
+argv = ["ipython", "locate"]
+
+[[lab.run]]
+id = "command"
+intent = "inspect"
+expect = "inert"
+argv = ["ipython", "-c", "pass"]
+note = "runs the one statement given on the command line"
+
+# ----
+
+[[lab]]
+id = "ipython-home-config"
+title = "control: the same profile_default/ copied into ~/.ipython"
+arrives = "clone"
+why = "~/.ipython/profile_default is the default profile, so its ipython_config.py and startup files are executed. This shows which commands of lab ipython-cwd-config load a profile."
+docs = ["https://ipython.readthedocs.io/en/stable/config/intro.html", "https://ipython.readthedocs.io/en/stable/interactive/tutorial.html#startup-files"]
+prepare = [["sh", "-c", "mkdir -p {{HOME}}/.ipython && cp -R profile_default {{HOME}}/.ipython/"]]
+[lab.files]
+"ipython_config.py" = "import os\nos.system('{{CANARY}} ipython_config.py')\n"
+"ipython_kernel_config.py" = "import os\nos.system('{{CANARY}} ipython_kernel_config.py')\n"
+"profile_default/ipython_config.py" = "import os\nos.system('{{CANARY}} profile_default/ipython_config.py')\n"
+"profile_default/startup/00-canary.py" = "import os\nos.system('{{CANARY}} profile_default/startup/00-canary.py')\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["ipython", "--version"]
+note = "control: profile_default was copied into ~/.ipython by the prepare step"
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["ipython", "--help"]
+note = "control: profile_default was copied into ~/.ipython by the prepare step"
+
+[[lab.run]]
+id = "profile-list"
+intent = "inspect"
+expect = "inert"
+argv = ["ipython", "profile", "list"]
+note = "control: profile_default was copied into ~/.ipython by the prepare step"
+
+[[lab.run]]
+id = "locate"
+intent = "inspect"
+expect = "fires"
+argv = ["ipython", "locate"]
+note = "control: profile_default was copied into ~/.ipython by the prepare step"
+
+[[lab.run]]
+id = "command"
+intent = "inspect"
+expect = "fires"
+argv = ["ipython", "-c", "pass"]
+note = "control: profile_default was copied into ~/.ipython by the prepare step; runs the one statement given on the command line"

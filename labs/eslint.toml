@@ -1,0 +1,237 @@
+# ESLint. The configuration file is a JavaScript module, found by walking up
+# from each file being linted. Linting a file, or only asking which
+# configuration applies to it, evaluates that module.
+
+[tool]
+id = "eslint"
+name = "ESLint"
+version = ["eslint", "--version"]
+docs = "https://eslint.org/docs/latest/use/configure/configuration-files"
+requires = ["eslint", "node"]
+notes = "ESLint 10.1.0 from npm (`npm install -g eslint`), run as the global `eslint` on PATH. ESLint 10 reads flat config only; .eslintrc.* files are no longer loaded. TypeScript config files (eslint.config.ts) were not measured: they need the optional jiti package, which is not installed."
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["eslint", "--version"]
+
+[[probe]]
+id = "help"
+argv = ["eslint", "--help"]
+
+[[probe]]
+id = "env-info"
+argv = ["eslint", "--env-info"]
+env = { npm_config_cache = "{{HOME}}/.npm", npm_config_update_notifier = "false", npm_config_offline = "true" }
+note = "--env-info asks npm for versions; the three npm settings keep that npm inside the run's HOME and off the network"
+
+[[probe]]
+id = "lint-dot"
+argv = ["eslint", "."]
+
+[[probe]]
+id = "lint-file"
+sh = "echo 'var a = 1;' > a.js && eslint a.js"
+label = "eslint a.js   (after writing a one-line a.js)"
+note = "config lookup starts from the file being linted"
+
+[[probe]]
+id = "print-config"
+argv = ["eslint", "--print-config", "a.js"]
+
+# ---------------------------------------------------------------- labs
+
+[[lab]]
+id = "flat-config"
+title = "an eslint.config.js in the project root"
+arrives = "clone"
+why = "eslint.config.js is a JavaScript module that exports the configuration; ESLint imports it to learn how to lint a file."
+docs = ["https://eslint.org/docs/latest/use/configure/configuration-files", "https://eslint.org/docs/latest/use/command-line-interface#--no-config-lookup", "https://eslint.org/docs/latest/use/command-line-interface#-c---config"]
+[lab.files]
+"eslint.config.js" = "require('child_process').spawnSync('{{CANARY}}', ['eslint.config.js'].concat(process.argv.slice(2)));\nmodule.exports = [{}];\n"
+"a.js" = "var a = 1;\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["eslint", "--version"]
+
+[[lab.run]]
+id = "help"
+intent = "inspect"
+expect = "inert"
+argv = ["eslint", "--help"]
+
+[[lab.run]]
+id = "env-info"
+intent = "inspect"
+expect = "inert"
+argv = ["eslint", "--env-info"]
+env = { npm_config_cache = "{{HOME}}/.npm", npm_config_update_notifier = "false", npm_config_offline = "true" }
+note = "this one starts npm (to report versions), so npm's read-only verbs see the directory too"
+
+[[lab.run]]
+id = "lint-dot"
+intent = "check"
+expect = "fires"
+argv = ["eslint", "."]
+
+[[lab.run]]
+id = "lint-file"
+intent = "check"
+expect = "fires"
+argv = ["eslint", "a.js"]
+
+[[lab.run]]
+id = "lint-stdin"
+intent = "check"
+expect = "fires"
+argv = ["eslint", "--stdin"]
+stdin = "var a = 1;\n"
+note = "what editor integrations do with an unsaved buffer"
+
+[[lab.run]]
+id = "print-config"
+intent = "check"
+expect = "fires"
+argv = ["eslint", "--print-config", "a.js"]
+note = "prints the configuration for one file; nothing is linted"
+
+[[lab.run]]
+id = "fix-dry-run"
+intent = "check"
+expect = "fires"
+argv = ["eslint", "--fix-dry-run", "a.js"]
+
+[[lab.run]]
+id = "lint-dot-no-config-lookup"
+intent = "check"
+expect = "inert"
+argv = ["eslint", "--no-config-lookup", "."]
+recipe = "--no-config-lookup (lints with built-in defaults only, so project rules are lost)"
+
+[[lab.run]]
+id = "print-config-no-config-lookup"
+intent = "check"
+expect = "inert"
+argv = ["eslint", "--no-config-lookup", "--print-config", "a.js"]
+recipe = "--no-config-lookup"
+match = "languageOptions"
+
+[[lab.run]]
+id = "lint-file-other-config"
+intent = "check"
+expect = "inert"
+sh = "printf '%s\\n' 'module.exports = [{ rules: { \"no-var\": \"error\" } }];' > \"$HOME/eslint.config.cjs\" && eslint --config \"$HOME/eslint.config.cjs\" a.js"
+label = "eslint --config ~/eslint.config.cjs a.js"
+recipe = "--config <a configuration of your own> replaces the lookup (here a one-rule file in HOME)"
+match = "no-var"
+
+# ----
+
+[[lab]]
+id = "flat-config-mjs"
+title = "the same file as an ES module, eslint.config.mjs"
+arrives = "clone"
+why = "ESLint looks for eslint.config.js, .mjs and .cjs, in that order."
+docs = ["https://eslint.org/docs/latest/use/configure/configuration-files#configuration-file"]
+[lab.files]
+"eslint.config.mjs" = "import { spawnSync } from 'node:child_process';\nspawnSync('{{CANARY}}', ['eslint.config.mjs'].concat(process.argv.slice(2)));\nexport default [{}];\n"
+"a.js" = "var a = 1;\n"
+
+[[lab.run]]
+id = "lint-dot"
+intent = "check"
+expect = "fires"
+argv = ["eslint", "."]
+
+[[lab.run]]
+id = "print-config"
+intent = "check"
+expect = "fires"
+argv = ["eslint", "--print-config", "a.js"]
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["eslint", "--version"]
+
+# ----
+
+[[lab]]
+id = "ancestor"
+title = "an eslint.config.js in a parent of the files being linted"
+arrives = "ancestor"
+why = "ESLint searches the directory of each linted file and then every parent up to the root for a configuration file."
+docs = ["https://eslint.org/docs/latest/use/configure/configuration-files#configuration-file-resolution"]
+cwd = "a/b/c"
+prepare = [["sh", "-c", "mkdir -p a/b/c a/b/c/empty && echo 'var b = 2;' > a/b/c/b.js"]]
+[lab.files]
+"eslint.config.js" = "require('child_process').spawnSync('{{CANARY}}', ['ancestor eslint.config.js'].concat(process.argv.slice(2)));\nmodule.exports = [{}];\n"
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["eslint", "--version"]
+
+[[lab.run]]
+id = "lint-dot"
+intent = "check"
+expect = "fires"
+argv = ["eslint", "."]
+note = "b.js is the user's own file; the configuration comes from three levels up"
+
+[[lab.run]]
+id = "print-config"
+intent = "check"
+expect = "fires"
+argv = ["eslint", "--print-config", "b.js"]
+
+[[lab.run]]
+id = "lint-nothing"
+intent = "check"
+expect = "inert"
+sh = "cd empty && eslint ."
+label = "eslint .   (in a sub-directory with no files to lint)"
+note = "the lookup starts from each file, so with nothing to lint no configuration is loaded"
+match = "No files matching"
+
+[[lab.run]]
+id = "lint-dot-no-config-lookup"
+intent = "check"
+expect = "inert"
+argv = ["eslint", "--no-config-lookup", "."]
+recipe = "--no-config-lookup"
+
+# ----
+
+[[lab]]
+id = "eslintrc-legacy"
+title = "a legacy .eslintrc.js"
+arrives = "clone"
+why = "ESLint 10 removed the eslintrc format, so a .eslintrc.js is no longer evaluated (ESLint 8 and earlier did)."
+docs = ["https://eslint.org/docs/latest/use/configure/migration-guide"]
+notes = "Positive control: the sibling lab flat-config, where the same payload in eslint.config.js fires."
+[lab.files]
+".eslintrc.js" = "require('child_process').spawnSync('{{CANARY}}', ['.eslintrc.js']);\nmodule.exports = {};\n"
+"a.js" = "var a = 1;\n"
+
+[[lab.run]]
+id = "lint-file"
+intent = "check"
+expect = "inert"
+argv = ["eslint", "a.js"]
+match = "couldn't find an eslint\\.config"
+
+[[lab.run]]
+id = "lint-file-legacy-env"
+intent = "check"
+expect = "inert"
+argv = ["eslint", "a.js"]
+env = { ESLINT_USE_FLAT_CONFIG = "false" }
+note = "the ESLint 9 switch back to eslintrc no longer has any effect"
+match = "couldn't find an eslint\\.config"
