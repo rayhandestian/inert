@@ -49,7 +49,7 @@ running the project. Each verdict links to its lab.
 | `composer status` | `composer.json` | [yes](docs/results/composer.md#scripts) |
 | `git status`, after `cd vendor/lib` | a sub-directory holding `HEAD`, `config`, `objects/` and `refs/`, which is all Git needs to treat it as a repository | [yes](docs/results/git.md#embedded-bare) |
 | nothing: just `cd vendor/lib`, in zsh with oh-my-zsh as installed | the same sub-directory | [yes](docs/results/git-prompt.md#embedded-bare) |
-| `npm --version`, `npm ls`, `npm run`, and every other npm looking command tried | scripts and a project `.npmrc` | [no](docs/results/npm.md#lifecycle) |
+| `npm --version`, `npm ls`, `npm run`, and every other npm looking command tried in this clone | a `package.json` full of lifecycle scripts | [no](docs/results/npm.md#lifecycle) |
 | `go build ./...`, `go vet ./...`, `go list ./...` | Go code with `init`, `TestMain`, `go:generate` | [no](docs/results/go.md#package-code) |
 | `cargo --version`, `gradle --version`, `bundle --version`, `rake --version`, `pytest --version`, `uv --version` | the same files as in the rows above | no: [Cargo](docs/results/cargo.md#config-rustc-wrapper), [Gradle](docs/results/gradle.md#build-scripts), [Bundler](docs/results/bundler.md#gemfile), [Rake](docs/results/rake.md#rakefile), [pytest](docs/results/pytest.md#conftest), [uv](docs/results/uv.md#planted-venv) |
 
@@ -122,7 +122,8 @@ shows who looks for what, and how far.
 
 **Mitigations are narrower than their names.** A mitigation here is a switch,
 an environment variable or a habit, tried against a planted file. It "held"
-if the canary ran without it and did not run with it.
+if the canary did not run with it, in a lab where the same planted file made
+some command run it.
 <!--n:NUMBERS_MITIGATIONS-->226 such tests were run: 187 held, 38 did not, and in 1 nothing fired without the switch either.<!--/n--> `python -s`
 and `python -E` do not remove the working directory from the path (`-I` and
 `-P` do, except for `timeit` and `pydoc`, which put it back).
@@ -131,8 +132,9 @@ key in a project `.npmrc`. `MAVEN_SKIP_RC` does not skip `.mvn/jvm.config`.
 `pytest --rootdir` does not stop `conftest.py`, and `-p no:` does not stop a
 plugin named in `addopts`. `git --no-optional-locks` stops a hook for
 `git status` but not for `git diff`. `uv run --no-project` still uses a
-`.venv` it finds. Both tables, with exit codes, are in the
-[results](docs/results/README.md#mitigations-that-held).
+`.venv` it finds. All three tables are in the
+[results](docs/results/README.md#mitigations-that-held); the first gives exit
+codes.
 
 **Reading from a hostile `.git` was safe; standing in it was not.** A
 directory that brings its own `.git` (an archive, a copied folder) can make
@@ -158,20 +160,23 @@ python3 -m pytest                          # the harness's own tests (needs pyte
 ```
 
 Needs Python 3.11 or later and Linux. Probes need `strace`. Tools that are not
-installed are skipped. Run it from this repository's directory.
+installed are skipped, and so is one run that needs root. Run it from this
+repository's directory.
 
 `audit` runs only the runs labelled as looking or checking, lists the ones
-that ran the canary, and lists every verdict that differs from the reference
-results. That makes it a regression test for the tool versions you have. It
+that ran the canary (tests of a mitigation and controls aside), and lists
+every verdict that differs from the reference results. That makes it a regression test for the tool versions you have. It
 is not free of side effects inside its scratch directories: some of those
 commands compile or resolve on the way (`cargo check`, `go vet`,
 `hatch version`), two Bun rows run `bun install` before the command they
 measure, and a lab's set-up steps build its fixture first (two Composer labs
 install a package from a local path, the JVM labs compile a class).
 
-Each run gets an empty home directory and a short allowlist of environment
-variables. Two things are shared with your real home on purpose: Go's build
-cache and rustup's toolchain directory.
+Each run gets an empty home directory, a short allowlist of environment
+variables and the `C.UTF-8` locale. Some things of yours are still used as
+they are: the tools on your PATH, wherever they are installed; Go's build
+cache and rustup's directory; and any toolchain location you have set
+(`JAVA_HOME`, `GOROOT`, `BUN_INSTALL`, `NVM_DIR`, `PYENV_ROOT`, `RBENV_ROOT`).
 
 `python3 -m inert audit labs/git.toml --home real` gives the measured
 commands your own environment and home directory instead, to show what your
@@ -179,18 +184,24 @@ configuration changes. It covers Git only: a tool's labs have to be reviewed
 run by run before they may see a real home directory, and the first attempt
 at this mode, for all tools at once, was unsafe in ways that took two reviews
 to find ([the account](docs/MAKING-OF.md#what-the-reviewers-found)). Fixtures
-are still built with an empty home. On the machine the reference results came
+are still built with an empty home, and runs on a terminal are left out,
+because your own pager would take part and rewrite its history file. Programs
+that your own Git configuration names (a hooks path, an fsmonitor, an
+external diff) do run in the fixture directories, as they would in any
+repository you enter. On the machine the reference results came
 from, the machine's own Git configuration and environment change <!--n:AUDIT_COUNT-->2<!--/n--> of the Git
 verdicts ([the output](results/reference/audit-git.txt)).
 
 When the harness runs as root and `unshare -m` works (a privileged container,
 not a default Docker one), every lab command runs with the file system
-read-only except the temp directories (`/tmp`, `/var/tmp`), `/dev/shm`, kernel
-file systems such as `/proc`, any cache a lab file lists as writable, and,
-with `--home real`, your home directory. Otherwise there is no sandbox; the
-harness says so in one line and goes on, and the container is the protection.
-Where the sandbox works, two of the tests create and remove an empty
-directory in your home directory to prove that it stops writes there.
+read-only except the temp directories (`/tmp`, `/var/tmp`, `$TMPDIR`),
+`/dev/shm`, kernel file systems and terminal devices (`/proc`, `/sys`,
+`/dev/pts`), any cache a lab file lists as writable, and, with `--home real`,
+your home directory. Otherwise there is no sandbox; the harness says so in
+one line and goes on, and the container is the protection. Where the sandbox
+works, six of its tests create a directory `~/.inert-sandbox-test-…` in your
+home directory (three write one file into it) and remove it again, to prove
+that the sandbox stops writes there.
 
 To add a tool or a case, write a lab: [docs/LABS.md](docs/LABS.md).
 

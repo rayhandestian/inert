@@ -67,7 +67,7 @@
      "intent": "build",
      "note": "compiling is not running: Hello is never started, the processor is",
      "output": "Note: Annotation processing is enabled because one or more processors were found\n  on the class path. A future release of javac may disable annotation processing\n  unless at least one processor is specified by name (-processor), or a search\n  path is specified (--processor-path, --processor-module-path), or annotation\n  processing is enabled explicitly (-proc:only, -proc:full).\n  Use -Xlint:-options to suppress this message.\n  Use -proc:none to disable annotation processing.\n",
-     "secs": 0.62,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -98,7 +98,7 @@
      "matched": true,
      "note": "source-file mode compiles in memory and runs Hello; it does not run annotation processors",
      "output": "hello\n",
-     "secs": 0.62,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -112,7 +112,7 @@
      "intent": "build",
      "output": "",
      "recipe": "-proc:none: compilation takes place without annotation processing",
-     "secs": 0.57,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -127,7 +127,7 @@
      "intent": "build",
      "output": "",
      "recipe": "--processor-path pointing at a directory of your own: the class path is no longer searched for processors",
-     "secs": 0.62,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"

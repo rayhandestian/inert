@@ -40,21 +40,24 @@ command, and checks whether the canary ran.
 - **Each run gets a fresh fixture** and a fresh, empty `HOME`. Runs do not see
   each other's side effects there. The temp directories, Go's build cache and
   rustup's own directories are shared between runs.
-- **Isolation.** A run gets an empty `HOME` and a short allowlist of
-  environment variables (PATH, locale, proxy and CA settings, toolchain
+- **Isolation.** A run gets an empty `HOME`, the `C.UTF-8` locale and a short
+  allowlist of environment variables (PATH, proxy and CA settings, toolchain
   locations such as `JAVA_HOME` and `RUSTUP_HOME`). Variables that configure
-  a tool's behaviour are dropped. This matters: the machine the reference
+  a tool's behaviour are dropped, and so is the caller's language, because
+  labs match the messages tools print. This matters: the machine the reference
   results were measured on had `GIT_EDITOR`, `GIT_CONFIG_COUNT`,
   `PIP_CONFIG_FILE` and a dozen others set. Each tool's version command is run
   the same way.
   What isolation does not cover: system-wide configuration files
-  (`/etc/gitconfig`, a global npmrc) still apply; rustup's toolchain directory
-  and Go's build cache are the real ones.
+  (`/etc/gitconfig`, a global npmrc) still apply to the measured command,
+  though not to the lab's own Git set-up steps; rustup's directory and Go's
+  build cache are the real ones; and the tools are whatever is on PATH,
+  including ones installed under the home directory.
 - **A real home directory is treated as someone's property.**
   `inert audit --home real` gives the measured command the caller's
   environment and home directory, to show what their configuration changes
   (on the measuring machine: <!--n:AUDIT_COUNT-->2<!--/n--> of the Git verdicts,
-  `results/reference/audit-git.txt`). That mode is fenced in four ways.
+  `results/reference/audit-git.txt`). That mode is fenced in five ways.
   1. It only runs tools whose lab file is marked `real_home_ok`, which means
      someone went through its looking and checking runs asking what each
      would write with a person's settings. Today that is Git.
@@ -70,6 +73,12 @@ command, and checks whether the canary ran.
      or if the lab file marks it `empty_home_only`. This goes by how a command
      is written and misses what it cannot see, which is why it is the last
      fence and not the first.
+  5. Runs on a terminal are left out: there the caller's own pager, editor
+     or line editor takes part, and those keep history files.
+
+  What still happens by design: a program that the caller's own Git
+  configuration names (a hooks path, an fsmonitor, an external diff) runs in
+  the fixture directories, as it would in any repository they enter.
   `inert run`, which writes the result files that get published, has no such
   mode.
 - **What a command left behind.** After each run, the files that appeared in
@@ -100,8 +109,9 @@ command, and checks whether the canary ran.
 - **Sandbox.** When the harness runs as root on Linux and `unshare -m` works
   (it does not in a default Docker container), every command it starts for a
   lab runs with the file system read-only except the temp directories
-  (`/tmp`, `/var/tmp`), `/dev/shm`, kernel file systems such as `/proc` and
-  `/sys`, and paths a lab file lists as writable, if they exist. Where it
+  (`/tmp`, `/var/tmp`, `$TMPDIR`), `/dev/shm`, kernel file systems and
+  terminal devices (`/proc`, `/sys`, `/dev/pts`), and paths a lab file lists
+  as writable, if they exist. Where it
   cannot be set up the harness prints one line and runs without it. The
   sandbox protects the measuring machine. It can change what a tool prints when the tool wanted to
   write somewhere else; the labs were checked for that. Two lab files list

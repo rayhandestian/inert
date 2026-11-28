@@ -51,7 +51,7 @@
      "id": "print-plain",
      "intent": "inspect",
      "output": "12.4.254.21-node.57\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -65,7 +65,7 @@
      "intent": "build",
      "note": "a one-liner is the user's own code, but the module it names comes from the directory",
      "output": "1.2.3\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -124,7 +124,7 @@
      "matched": true,
      "note": "a script file resolves from its own location, not from the working directory",
      "output": "MODULE_NOT_FOUND\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -174,7 +174,7 @@
      "intent": "inspect",
      "note": "the same idiom without the extension",
      "output": "1.0.0\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -232,7 +232,7 @@
      "id": "eval-require",
      "intent": "build",
      "output": "",
-     "secs": 0.31,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -248,7 +248,7 @@
      "note": "an empty local node_modules does not stop the upward search",
      "output": "",
      "recipe": "an empty ./node_modules next to the script",
-     "secs": 0.32,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

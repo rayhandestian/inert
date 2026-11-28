@@ -38,7 +38,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "E4,E51,W234``.\n  --disable-noqa        Disable the effect of \"# noqa\". This will report\n                        errors on lines with \"# noqa\" at the end.\n  --show-source         Show the source generate each error or warning.\n  --no-show-source      Negate --show-source\n  --statistics          Count errors.\n  --exit-zero           Exit with status code \"0\" even if there are errors.\n  -j, --jobs JOBS       Number of subprocesses to use to run checks in\n                        parallel. This is ignored on Windows. The default,\n                        \"auto\", will auto-detect the number of processors\n                        available to use. (Default: auto)\n  --tee                 Write to stdout and output-file.\n  --benchmark           Print benchmark information about this run of Flake8\n  --bug-report          Print information necessary when preparing a bug\n                        report\n\nmccabe:\n  --max-complexity MAX_COMPLEXITY\n                        McCabe complexity threshold\n\npyflakes:\n  --builtins BUILTINS   define more built-ins, comma separated\n  --doctests            also check syntax of the doctests\n\nInstalled plugins: mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -105,7 +105,7 @@
      "intent": "inspect",
      "output": "7.4.1 (mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0) CPython 3.13.18 on\nLinux\n",
      "recipe": "--isolated",
-     "secs": 0.36,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -119,7 +119,7 @@
      "intent": "check",
      "output": "",
      "recipe": "--isolated",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -258,7 +258,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "7.4.1 (mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0) CPython 3.13.18 on\nLinux\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -271,7 +271,7 @@
      "id": "lint-file",
      "intent": "check",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -285,7 +285,7 @@
      "intent": "check",
      "note": "control: fires where the file lives",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

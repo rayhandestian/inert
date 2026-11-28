@@ -28,7 +28,7 @@
      "intent": "inspect",
      "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# make \u0007\nall    clean  \nroot@vm:<stage>/w/p2/p1/cwd# make ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
      "pty": true,
-     "secs": 1.58,
+     "secs": 1.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -131,7 +131,7 @@
     },
     {
      "command": "git add <Tab><Tab>",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857775531611937\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?* \nhit argv0=<stage>/canary/hit args=2 1795857775538734779\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?*",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795861686822772406\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?* \nhit argv0=<stage>/canary/hit args=2 1795861686829606314\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?*",
      "exact": "bash --rcfile ../rc.sh -i",
      "exit": 130,
      "expect": "fires",
@@ -154,14 +154,14 @@
      "intent": "inspect",
      "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# git diff \u0007\nHEAD   main   \nroot@vm:<stage>/w/p2/p1/cwd# git diff ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
      "pty": true,
-     "secs": 1.55,
+     "secs": 1.56,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
      "command": "git rm <Tab><Tab>",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857779092206891\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --cached -- ?* \nhit argv0=<stage>/canary/hit args=2 1795857779099163664\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --cached -- ?*",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795861690383602650\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --cached -- ?* \nhit argv0=<stage>/canary/hit args=2 1795861690390526368\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --cached -- ?*",
      "exact": "bash --rcfile ../rc.sh -i",
      "exit": 130,
      "expect": "fires",
@@ -202,7 +202,7 @@
      "intent": "inspect",
      "output": "/w/p2/p1/cwd# git \u0007\nadd               config            merge             rm \nam                describe          mergetool         scalar \napply             diff              mv                send-email \narchive           difftool          notes             shortlog \nbisect            fetch             prune             show \nblame             format-patch      pull              show-branch \nbranch            fsck              push              sparse-checkout \nbundle            gc                range-diff        stage \ncheckout          gitk              rebase            stash \ncherry            grep              reflog            status \ncherry-pick       gui               remote            submodule \ncitool            help              repack            switch \nclang-format      init              replace           tag \nclang-format-18   instaweb          request-pull      whatchanged \nclean             lfs               reset             worktree \nclone             log               restore           zz \ncommit            maintenance       revert            \nroot@vm:<stage>/w/p2/p1/cwd# git ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
      "pty": true,
-     "secs": 1.56,
+     "secs": 1.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -217,7 +217,7 @@
      "intent": "inspect",
      "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# git zz .git/\u0007^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
      "pty": true,
-     "secs": 1.56,
+     "secs": 1.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -231,7 +231,7 @@
      "intent": "build",
      "note": "control: the alias is live",
      "output": "",
-     "secs": 0.23,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -290,7 +290,7 @@
    "runs": [
     {
      "command": "git add <Tab><Tab>   (standing in vendor/lib of a fresh clone)",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857786707731788\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?* \nhit argv0=<stage>/canary/hit args=2 1795857786719725472\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?*",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795861698113711558\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?* \nhit argv0=<stage>/canary/hit args=2 1795861698121105484\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?*",
      "exact": "bash --rcfile ../../../rc.sh -i",
      "exit": 130,
      "expect": "fires",
@@ -298,7 +298,7 @@
      "intent": "inspect",
      "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd/vendor/lib# git add \u0007\nHEAD     config   objects/ refs/    \nroot@vm:<stage>/w/p2/p1/cwd/vendor/lib# git add ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd/vendor/lib# exit\n\u001b[?2004l\rexit\n",
      "pty": true,
-     "secs": 1.57,
+     "secs": 1.56,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

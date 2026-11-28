@@ -59,7 +59,7 @@
      "id": "no-emit",
      "intent": "check",
      "output": "",
-     "secs": 0.57,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -72,7 +72,7 @@
      "id": "project",
      "intent": "check",
      "output": "",
-     "secs": 0.56,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -86,7 +86,7 @@
      "intent": "check",
      "matched": true,
      "output": ".d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.promise.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.regexp.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.sharedmemory.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.string.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.collection.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.float16.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.intl.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.iterator.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.promise.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.regexp.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.legacy.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.full.d.ts\n<stage>/w/p2/p1/cwd/a.ts\n",
-     "secs": 0.37,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -98,8 +98,8 @@
      "expect": "inert",
      "id": "build-mode",
      "intent": "build",
-     "output": "09:37:43 AM - Projects in this build: \r\n    * tsconfig.json\n\n09:37:43 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n09:37:43 AM - Building project 'tsconfig.json'...\n\n",
-     "secs": 0.52,
+     "output": "10:42:48 AM - Projects in this build: \r\n    * tsconfig.json\n\n10:42:48 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n10:42:48 AM - Building project 'tsconfig.json'...\n\n",
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -114,7 +114,7 @@
      "intent": "check",
      "matched": true,
      "output": "{\n    \"compilerOptions\": {\n        \"strict\": true,\n        \"noEmit\": true,\n        \"plugins\": [\n            {\n                \"name\": \"ts-plugin-demo\"\n            }\n        ]\n    },\n    \"files\": [\n        \"./a.ts\"\n    ]\n}\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -128,7 +128,7 @@
      "id": "js-no-emit",
      "intent": "check",
      "output": "",
-     "secs": 1.43,
+     "secs": 1.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -141,8 +141,8 @@
      "expect": "inert",
      "id": "js-build-mode",
      "intent": "build",
-     "output": "9:37:46 AM - Projects in this build: \r\n    * tsconfig.json\n\n9:37:46 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n9:37:46 AM - Building project '<stage>/w/p2/p1/cwd/tsconfig.json'...\n\n",
-     "secs": 1.47,
+     "output": "10:42:51 AM - Projects in this build: \r\n    * tsconfig.json\n\n10:42:51 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n10:42:51 AM - Building project '<stage>/w/p2/p1/cwd/tsconfig.json'...\n\n",
+     "secs": 1.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -161,7 +161,7 @@
      "intent": "check",
      "matched": true,
      "note": "by default tsserver resolves plugins next to its own typescript package, not in the project; its log says so",
-     "output": "Info 15   [09:37:48.323] Enabling plugin ts-plugin-demo from candidate paths: /opt/npm-tools/node_modules/typescript/lib/typescript.js/../../..\nInfo 18   [09:37:48.332] Couldn't find ts-plugin-demo\n",
+     "output": "Info 15   [10:42:52.953] Enabling plugin ts-plugin-demo from candidate paths: /opt/npm-tools/node_modules/typescript/lib/typescript.js/../../..\nInfo 18   [10:42:52.962] Couldn't find ts-plugin-demo\n",
      "secs": 1.07,
      "status": "ok",
      "timed_out": false,

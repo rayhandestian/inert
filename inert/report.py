@@ -479,9 +479,11 @@ def write_report(results_dir: str, out_dir: str) -> None:
 
     held, failed = recipes(rows)
     out += ['## <a id="mitigations-that-held"></a>Mitigations that held (%d)' % len(held), "",
-            "A mitigation is a switch, variable or habit tried against a plant that fires without it.",
-            "\"Held\" means the canary did not run. The exit column matters: some of these hold because",
-            "the tool refuses to go on, which is a fine outcome but not the same as working normally.", ""]
+            "A mitigation is a switch, variable or habit tried in a lab whose plant made at least one command",
+            "run the canary. \"Held\" means the canary did not run with it. In a few rows the same command is",
+            "quiet without the switch as well; the lab's page shows both. The exit column matters: some of",
+            "these hold because the tool refuses to go on, which is a fine outcome but not the same as",
+            "working normally.", ""]
     out += _table(["tool", "mitigation", "tested as", "exit", "against"],
                   [[r["tool_name"], cell(r["recipe"]), code(r["command"]),
                     "" if r.get("exit") is None else str(r["exit"]), _link(r)] for r in held])

@@ -31,12 +31,13 @@ exit 0
 
 # Variables an isolated run may inherit: where things are, how to reach the
 # network, and nothing that configures a tool's behaviour.
-_KEEP_EXACT = {"PATH", "LANG", "LANGUAGE", "TZ", "TMPDIR", "USER", "LOGNAME", "SHELL", "HOSTNAME",
+_KEEP_EXACT = {"PATH", "TZ", "TMPDIR", "USER", "LOGNAME", "SHELL", "HOSTNAME",
                "JAVA_HOME", "RUSTUP_HOME", "GOROOT", "RBENV_ROOT", "PYENV_ROOT", "NVM_DIR", "BUN_INSTALL"}
-# Locale, then "how to reach the network": http_proxy, HTTPS_PROXY, no_proxy,
+# "How to reach the network": http_proxy, HTTPS_PROXY, no_proxy,
 # npm_config_https_proxy and the like (but not GOPROXY, which is a setting of
-# the tool), and the certificate bundle variables.
-_KEEP_RE = re.compile(r"^LC_|(^|_)(https?|ftp|all|no)_?proxy$|CA_BUNDLE|CAINFO|CACERTS|CA_CERTS"
+# the tool), and the certificate bundle variables. The caller's locale is not
+# passed: labs match the messages tools print, and those are the English ones.
+_KEEP_RE = re.compile(r"(^|_)(https?|ftp|all|no)_?proxy$|CA_BUNDLE|CAINFO|CACERTS|CA_CERTS"
                       r"|CERT_FILE$|CERT_DIR$|_CERT$|_CERTS$", re.I)
 
 
@@ -100,7 +101,7 @@ class Stage:
             env = {k: v for k, v in os.environ.items() if keep_var(k)}
             env["HOME"] = self.home
             env["TERM"] = "xterm-256color"
-            env.setdefault("LANG", "C.UTF-8")
+            env["LANG"] = "C.UTF-8"
             real = os.path.expanduser("~")
             # rustup's toolchains live under the real HOME and still have to be
             # found. CARGO_HOME is not passed: it holds user-level Cargo config.

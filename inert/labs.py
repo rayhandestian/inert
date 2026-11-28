@@ -39,7 +39,7 @@ _PROBE_KEYS = {"id", "argv", "sh", "shell", "note", "label", "env", "stdin", "ti
 _LAB_KEYS = {"id", "title", "arrives", "docs", "why", "setup", "prepare", "files", "cwd", "env", "run",
              "requires", "notes", "paired_with", "empty_home_only"}
 _RUN_KEYS = {"id", "argv", "sh", "shell", "label", "intent", "expect", "note", "recipe", "match", "env",
-             "stdin", "pty", "timeout", "linger", "requires", "empty_home_only"}
+             "stdin", "pty", "timeout", "linger", "requires", "empty_home_only", "requires_root"}
 _FILE_KEYS = {"content", "append", "symlink", "mode"}
 _ID = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 
@@ -229,6 +229,8 @@ _USER_STATE = re.compile(
 LOOKING = ("inspect", "check")
 NOT_REVIEWED = ("this tool's labs have not been reviewed for use with a real home directory "
                 "(real_home_ok in the lab file), so they are only run with an empty HOME")
+ON_A_TERMINAL = ("runs on a terminal, where the caller's own pager, editor or line editor would take part "
+                 "and write its history, so it is only run with an empty HOME")
 NEEDS_EMPTY_HOME = ("writes to the home directory or to user-level configuration, or needs a home "
                     "directory prepared by its lab, so it is only run with an empty HOME")
 
@@ -244,6 +246,13 @@ def _texts(spec: dict):
         yield " ".join(step)
     for value in (spec.get("env") or {}).values():
         yield value
+    # Planted files are data, so a tilde or $HOME in them means nothing here;
+    # the harness's own placeholder for the real home does.
+    for planted in (spec.get("files") or {}).values():
+        for part in ([planted] if isinstance(planted, str) else
+                     [planted.get(k, "") for k in ("content", "append", "symlink")]):
+            if "{{REAL_HOME}}" in part:
+                yield "{{REAL_HOME}}"
 
 
 def touches_user_state(*specs: dict) -> bool:
@@ -605,6 +614,14 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
             rr.update(status="skipped", skip_reason=NEEDS_EMPTY_HOME, needs_empty_home=True)
             result["runs"].append(rr)
             continue
+        if real_home and run.get("pty"):
+            rr.update(status="skipped", skip_reason=ON_A_TERMINAL, needs_empty_home=True)
+            result["runs"].append(rr)
+            continue
+        if run.get("requires_root") and os.geteuid() != 0:
+            rr.update(status="skipped", skip_reason="needs root")
+            result["runs"].append(rr)
+            continue
 
         stage = Stage("outside")
         try:
@@ -620,7 +637,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
             in_place = lab["arrives"] == "ancestor"
             build = fixture if in_place else os.path.join(stage.root, "src")
             os.makedirs(build, exist_ok=True)
-            setup_env = _merged_env(stage, build, False, tool, lab)
+            setup_env = dict(_merged_env(stage, build, False, tool, lab), GIT_CONFIG_NOSYSTEM="1")
             problem = ""
             for step in lab.get("setup", []):
                 cmd = [stage.expand(a, cwd, fixture) for a in step]
@@ -638,7 +655,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
                     problem = "canary fired during delivery (%s)" % DELIVERY[lab["arrives"]]
             if not problem:
                 os.makedirs(cwd, exist_ok=True)
-                prep_env = _merged_env(stage, fixture, False, tool, lab)
+                prep_env = dict(_merged_env(stage, fixture, False, tool, lab), GIT_CONFIG_NOSYSTEM="1")
                 for step in lab.get("prepare", []):
                     cmd = [stage.expand(a, cwd, fixture) for a in step]
                     code, out, to = _run_plain(build_box(cmd), fixture, prep_env, None, 300)
@@ -721,7 +738,7 @@ def run_probe(doc: dict, probe: dict, layout: str = "outside", real_home: bool =
         env = _merged_env(stage, stage.cwd, real_home, tool, probe)
         cmd = _command(probe, stage, stage.cwd, stage.cwd)
         trace_file = os.path.join(stage.root, "canary", "trace.txt")
-        stdin = probe.get("stdin")
+        stdin = stage.expand(probe["stdin"], stage.cwd, stage.cwd) if "stdin" in probe else None
         box, boxed = _boxer(tool, stage, real_home)
         res["sandbox"] = boxed
         r = run_traced(cmd, stage.cwd, env, trace_file, timeout=probe.get("timeout", 120),

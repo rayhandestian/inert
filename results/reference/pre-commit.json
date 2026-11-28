@@ -39,7 +39,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "out pre-commit files.\n    gc                  Clean unused cached repos.\n    hazmat              Composable tools for rare use in hook `entry`.\n    init-templatedir    Install hook script in a directory intended for use\n                        with `git config init.templateDir`.\n    install             Install the pre-commit script.\n    install-hooks       Install hook environments for all environments in the\n                        config file. You may find `pre-commit install\n                        --install-hooks` more useful.\n    migrate-config      Migrate list configuration to new map configuration.\n    run                 Run hooks.\n    sample-config       Produce a sample .pre-commit-config.yaml file\n    try-repo            Try the hooks in a repository, useful for developing\n                        new hooks.\n    uninstall           Uninstall the pre-commit script.\n    validate-config     Validate .pre-commit-config.yaml files\n    validate-manifest   Validate .pre-commit-hooks.yaml files\n    help                Show help for a specific command.\n\noptions:\n  -h, --help            show this help message and exit\n  -V, --version         show program's version number and exit\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -57,7 +57,7 @@
      "id": "validate-config",
      "intent": "inspect",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -75,7 +75,7 @@
      "id": "run-all",
      "intent": "check",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.41,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -148,7 +148,7 @@
      "intent": "edit",
      "note": "writes .git/hooks/pre-commit and runs nothing yet",
      "output": "pre-commit installed at .git/hooks/pre-commit\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -167,7 +167,7 @@
      "id": "commit-installed",
      "intent": "edit",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.47,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -207,7 +207,7 @@
      "intent": "edit",
      "output": "canary..................................................................Skipped\n",
      "recipe": "SKIP=<hook id> (you must already know the ids)",
-     "secs": 0.46,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -244,7 +244,7 @@
      "id": "validate-config",
      "intent": "inspect",
      "output": "",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -404,7 +404,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpkvwyvs9d": {
+    ".cache/pre-commit/tmpmuah02tn": {
      "calls": [
       "openat",
       "lstat",
@@ -413,7 +413,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpkvwyvs9d-journal": {
+    ".cache/pre-commit/tmpmuah02tn-journal": {
      "calls": [
       "stat",
       "openat",
@@ -421,7 +421,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpkvwyvs9d-wal": {
+    ".cache/pre-commit/tmpmuah02tn-wal": {
      "calls": [
       "stat"
      ],
@@ -483,13 +483,13 @@
     ".cache/pre-commit/db.db": [
      3
     ],
-    ".cache/pre-commit/tmpzoaissjk": [
+    ".cache/pre-commit/tmpvyer5sdn": [
      3
     ],
-    ".cache/pre-commit/tmpzoaissjk-journal": [
+    ".cache/pre-commit/tmpvyer5sdn-journal": [
      3
     ],
-    ".cache/pre-commit/tmpzoaissjk-wal": [
+    ".cache/pre-commit/tmpvyer5sdn-wal": [
      3
     ]
    }
@@ -574,7 +574,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpgyt3igit": {
+    ".cache/pre-commit/tmpw238lkdg": {
      "calls": [
       "openat",
       "lstat",
@@ -583,7 +583,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpgyt3igit-journal": {
+    ".cache/pre-commit/tmpw238lkdg-journal": {
      "calls": [
       "stat",
       "openat",
@@ -591,7 +591,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpgyt3igit-wal": {
+    ".cache/pre-commit/tmpw238lkdg-wal": {
      "calls": [
       "stat"
      ],
@@ -729,13 +729,13 @@
     ".cache/pre-commit/pre-commit.log": [
      3
     ],
-    ".cache/pre-commit/tmpujowta9n": [
+    ".cache/pre-commit/tmpn1jao38p": [
      3
     ],
-    ".cache/pre-commit/tmpujowta9n-journal": [
+    ".cache/pre-commit/tmpn1jao38p-journal": [
      3
     ],
-    ".cache/pre-commit/tmpujowta9n-wal": [
+    ".cache/pre-commit/tmpn1jao38p-wal": [
      3
     ],
     ".config/git/config": [

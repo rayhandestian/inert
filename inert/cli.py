@@ -214,7 +214,7 @@ def cmd_audit(a):
                     skipped.add(name)
                     continue
                 if r["status"] == "error":
-                    differs.append((name, r["command"], lab["title"], "could not be set up: " + r["error"][:120]))
+                    differs.append((name, r["command"], lab["title"], "error: " + r["error"][:120]))
                     continue
                 total += 1
                 is_control = r.get("note", "").lower().startswith("control")
@@ -228,8 +228,8 @@ def cmd_audit(a):
         total, "your environment and HOME" if real else "an empty HOME and a minimal environment"))
     if left_out:
         print("%d run%s left out: a command that writes to the home directory or to user-level configuration, "
-              "or that needs a home directory prepared by its lab, is only run with an empty HOME."
-              % (left_out, "" if left_out == 1 else "s"))
+              "that needs a home directory prepared by its lab, or that runs on a terminal, is only run with "
+              "an empty HOME." % (left_out, "" if left_out == 1 else "s"))
     if skipped:
         print("Not installed, skipped: %s." % ", ".join(sorted(skipped)))
     if unreviewed:
@@ -329,8 +329,10 @@ def main(argv=None):
         except RuntimeError as e:
             print("inert: %s" % e, file=sys.stderr)
             return 2
-        if not boxed and os.geteuid() == 0 and a.sandbox != "off":
-            print("inert: no sandbox available; lab commands run as root with full write access", file=sys.stderr)
+        if not boxed and a.sandbox != "off":
+            print("inert: no sandbox available (it needs root and a working `unshare -m`); lab commands run with "
+                  "%s" % ("root's full write access" if os.geteuid() == 0 else "your own write access"),
+                  file=sys.stderr)
     try:
         return a.fn(a)
     except LabError as e:

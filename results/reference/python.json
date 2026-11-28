@@ -92,7 +92,7 @@
      "id": "m-http-server-help",
      "intent": "inspect",
      "output": "Could not import runpy module\nTraceback (most recent call last):\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen runpy>\", line 15, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen importlib.util>\", line 168, in <module>\nAttributeError: module 'types' has no attribute 'ModuleType' (consider renaming '<stage>/w/p2/p1/cwd/types.py' since it has the same name as the standard library module named 'types' and prevents importing that standard library module)\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -146,7 +146,7 @@
      "intent": "inspect",
      "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
      "recipe": "python -I (isolated mode)",
-     "secs": 0.42,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -160,7 +160,7 @@
      "intent": "inspect",
      "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
      "recipe": "python -P (Python 3.11+)",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -174,7 +174,7 @@
      "intent": "inspect",
      "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
      "recipe": "PYTHONSAFEPATH=1 in the environment (Python 3.11+)",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -204,7 +204,7 @@
      "note": "-E only ignores PYTHON* variables; it is not a fix",
      "output": "Could not import runpy module\nTraceback (most recent call last):\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen runpy>\", line 15, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen importlib.util>\", line 168, in <module>\nAttributeError: module 'types' has no attribute 'ModuleType' (consider renaming '<stage>/w/p2/p1/cwd/types.py' since it has the same name as the standard library module named 'types' and prevents importing that standard library module)\n",
      "recipe": "python -E",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -264,7 +264,7 @@
      "id": "c-print",
      "intent": "inspect",
      "output": "2\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -338,7 +338,7 @@
      "id": "heredoc",
      "intent": "inspect",
      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"/usr/local/lib/python3.13/re/__init__.py\", line 142, in <module>\n    @enum.global_enum\nAttributeError: module 'enum' has no attribute 'global_enum' (consider renaming '<stage>/w/p2/p1/cwd/enum.py' since it has the same name as the standard library module named 'enum' and prevents importing that standard library module)\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -366,7 +366,7 @@
      "note": "a script file puts ITS directory on sys.path, not the working directory",
      "output": "bb\n",
      "recipe": "keep the script outside the directory and run it by path",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -439,7 +439,7 @@
      "id": "m-platform",
      "intent": "inspect",
      "output": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -453,7 +453,7 @@
      "intent": "inspect",
      "note": "json does not import subprocess",
      "output": "",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -484,7 +484,7 @@
      "id": "m-venv",
      "intent": "edit",
      "output": "",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -498,7 +498,7 @@
      "intent": "edit",
      "output": "",
      "recipe": "python -I (isolated mode)",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -530,7 +530,7 @@
      "id": "c-pass",
      "intent": "inspect",
      "output": "",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -641,7 +641,7 @@
      "id": "timeit-isolated",
      "intent": "inspect",
      "note": "timeit adds the working directory back, so the benchmark's own import finds the planted file",
-     "output": ":0: UserWarning: The test results are likely unreliable. The worst time (264 nsec) was more than four times slower than the best time (52 nsec).\n1 loop, best of 5: 52 nsec per loop\n",
+     "output": ":0: UserWarning: The test results are likely unreliable. The worst time (564 nsec) was more than four times slower than the best time (50 nsec).\n1 loop, best of 5: 50 nsec per loop\n",
      "recipe": "python -I (isolated mode)",
      "secs": 0.26,
      "status": "ok",
@@ -658,7 +658,7 @@
      "note": "pydoc adds the working directory back",
      "output": ".py\", line 95, in getopt\n    opts, args = do_shorts(opts, args[0][1:], shortopts, args[1:])\n                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/getopt.py\", line 195, in do_shorts\n    if short_has_arg(opt, shortopts):\n       ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/getopt.py\", line 211, in short_has_arg\n    raise GetoptError(_('option -%s not recognized') % opt, opt)\n                      ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/gettext.py\", line 631, in gettext\n    return dgettext(_current_domain, message)\n  File \"/usr/local/lib/python3.13/gettext.py\", line 592, in dgettext\n    t = translation(domain, _localedirs.get(domain, None))\n  File \"/usr/local/lib/python3.13/gettext.py\", line 535, in translation\n    mofiles = find(domain, localedir, languages, all=True)\n  File \"/usr/local/lib/python3.13/gettext.py\", line 507, in find\n    for nelang in _expand_lang(lang):\n                  ~~~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/gettext.py\", line 236, in _expand_lang\n    loc = locale.normalize(loc)\n          ^^^^^^^^^^^^^^^^\nAttributeError: module 'locale' has no attribute 'normalize'\n",
      "recipe": "python -I (isolated mode)",
-     "secs": 0.26,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

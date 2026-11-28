@@ -39,7 +39,7 @@
      "intent": "build",
      "note": "the gate, opened on purpose",
      "output": "",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

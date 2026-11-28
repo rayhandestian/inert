@@ -41,7 +41,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -80,7 +80,7 @@
      "id": "why",
      "intent": "inspect",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -106,7 +106,7 @@
      "id": "install",
      "intent": "sync",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -121,7 +121,7 @@
      "note": "yarn-path is not a script; the flag is simply passed on to the file",
      "output": "",
      "recipe": "--ignore-scripts",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -150,7 +150,7 @@
      "intent": "sync",
      "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-demo@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\nDone in 0.03s.\n",
      "recipe": "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -165,7 +165,7 @@
      "matched": true,
      "output": "1.22.22\n",
      "recipe": "--no-default-rc (yarn then reads no .yarnrc or .npmrc at all; it has to be typed on every command)",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -199,7 +199,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -227,7 +227,7 @@
      "matched": true,
      "output": "1.22.22\n",
      "recipe": "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -288,7 +288,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "yarn list v1.22.22\nDone in 0.02s.\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -393,7 +393,7 @@
      "expect": "fires",
      "id": "install",
      "intent": "sync",
-     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.06s.\n",
+     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.05s.\n",
      "secs": 0.41,
      "status": "ok",
      "timed_out": false,
@@ -407,8 +407,8 @@
      "id": "bare",
      "intent": "sync",
      "note": "yarn with no command means yarn install",
-     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.06s.\n",
-     "secs": 0.41,
+     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.05s.\n",
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -420,8 +420,8 @@
      "expect": "fires",
      "id": "install-frozen",
      "intent": "sync",
-     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.06s.\n",
-     "secs": 0.42,
+     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.05s.\n",
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -433,7 +433,7 @@
      "expect": "inert",
      "id": "install-ignore-scripts",
      "intent": "sync",
-     "output": "yarn install v1.22.22\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nwarning Ignored scripts due to flag.\nsuccess Saved lockfile.\nDone in 0.03s.\n",
+     "output": "yarn install v1.22.22\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nwarning Ignored scripts due to flag.\nsuccess Saved lockfile.\nDone in 0.02s.\n",
      "recipe": "--ignore-scripts",
      "secs": 0.36,
      "status": "ok",
@@ -450,7 +450,7 @@
      "note": "an environment form of --ignore-scripts works on this version; the Yarn 1 documentation does not describe it",
      "output": "yarn install v1.22.22\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nwarning Ignored scripts due to flag.\nsuccess Saved lockfile.\nDone in 0.03s.\n",
      "recipe": "YARN_IGNORE_SCRIPTS=true in the environment (not in the Yarn 1 documentation)",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -539,7 +539,7 @@
      "note": "with yarn-path out of the way, yarn still finds the parent's package.json and runs its postinstall",
      "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-ancestor@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit ancestor-postinstall\nDone in 0.03s.\n",
      "recipe": "YARN_IGNORE_PATH=1 in the environment, on its own",
-     "secs": 0.42,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -553,7 +553,7 @@
      "intent": "sync",
      "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-ancestor@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nwarning Ignored scripts due to flag.\nsuccess Saved lockfile.\nDone in 0.02s.\n",
      "recipe": "YARN_IGNORE_PATH=1 (not in the Yarn 1 documentation) together with --ignore-scripts",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"

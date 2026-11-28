@@ -27,7 +27,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "Selected Jupyter core packages...\nIPython          : 9.19.1\nipykernel        : 7.4.0\nipywidgets       : not installed\njupyter_client   : 8.10.0\njupyter_core     : 5.9.1\njupyter_server   : 2.21.1\njupyterlab       : 4.6.6\nnbclient         : 0.11.0\nnbconvert        : 7.17.2\nnbformat         : 5.11.1\nnotebook         : 7.6.5\nqtconsole        : not installed\ntraitlets        : 5.16.1\n",
-     "secs": 1.27,
+     "secs": 1.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -53,7 +53,7 @@
      "id": "notebook-help",
      "intent": "inspect",
      "output": "ivalent to: [--ServerApp.open_browser=False --ExtensionApp.open_browser=False]\n--autoreload\n    Autoreload the webapp\n        Enable reloading of the tornado webapp and all imported Python packages\n        when any changes are made to any Python src files in server or\n        extensions.\n    Equivalent to: [--ServerApp.autoreload=True]\n--script\n    DEPRECATED, IGNORED\n    Equivalent to: [--FileContentsManager.save_script=True]\n--no-script\n    DEPRECATED, IGNORED\n    Equivalent to: [--FileContentsManager.save_script=False]\n--expose-app-in-browser\n    Expose the global app instance to browser via window.jupyterapp.\n    Equivalent to: [--JupyterNotebookApp.expose_app_in_browser=True]\n--custom-css\n    Load custom CSS in template html files. Default is True\n    Equivalent to: [--JupyterNotebookApp.custom_css=True]\n--log-level=<Enum>\n    Set the log level by value or name.\n    Choices: any of [0, 10, 20, 30, 40, 50, 'DEBUG', 'INFO', 'WARN', 'ERROR', 'CRITICAL']\n    Default: 30\n    Equivalent to: [--Application.log_level]\n--config=<Unicode>\n    Full path of a config file.\n    Default: ''\n    Equivalent to: [--JupyterApp.config_file]\n\nTo see all available configurables, use `--help-all`.\n\n",
-     "secs": 1.32,
+     "secs": 1.17,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -79,7 +79,7 @@
      "id": "server-list",
      "intent": "inspect",
      "output": "Currently running servers:\n",
-     "secs": 1.17,
+     "secs": 1.22,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -94,8 +94,8 @@
      ],
      "id": "server-show-config",
      "intent": "inspect",
-     "output": "ed.\n[I 2026-11-28 09:30:00.622 ServerApp] Writing Jupyter server cookie secret to <stage>/home/.local/share/jupyter/runtime/jupyter_cookie_secret\n[I 2026-11-28 09:30:00.641 ServerApp] notebook_shim | extension was successfully linked.\n[I 2026-11-28 09:30:00.649 ServerApp] notebook_shim | extension was successfully loaded.\n[I 2026-11-28 09:30:00.650 ServerApp] jupyter_lsp | extension was successfully loaded.\n[I 2026-11-28 09:30:00.650 ServerApp] jupyter_server_terminals | extension was successfully loaded.\n[I 2026-11-28 09:30:00.651 LabApp] JupyterLab extension loaded from /root/.local/share/uv/tools/jupyter-core/lib/python3.13/site-packages/jupyterlab\n[I 2026-11-28 09:30:00.651 LabApp] JupyterLab application directory is /root/.local/share/uv/tools/jupyter-core/share/jupyter/lab\n[I 2026-11-28 09:30:00.652 LabApp] Extension Manager is 'pypi'.\n[I 2026-11-28 09:30:00.675 ServerApp] jupyterlab | extension was successfully loaded.\n[I 2026-11-28 09:30:00.677 ServerApp] notebook | extension was successfully loaded.\nServerApp\n  .jpserver_extensions = <LazyConfigValue value={'jupyter_lsp': True, 'jupyter_server_terminals': True, 'jupyterlab': True, 'notebook': True, 'notebook_shim': True}>\n",
-     "secs": 1.52,
+     "output": "ed.\n[I 2026-11-28 10:35:07.541 ServerApp] Writing Jupyter server cookie secret to <stage>/home/.local/share/jupyter/runtime/jupyter_cookie_secret\n[I 2026-11-28 10:35:07.560 ServerApp] notebook_shim | extension was successfully linked.\n[I 2026-11-28 10:35:07.567 ServerApp] notebook_shim | extension was successfully loaded.\n[I 2026-11-28 10:35:07.568 ServerApp] jupyter_lsp | extension was successfully loaded.\n[I 2026-11-28 10:35:07.569 ServerApp] jupyter_server_terminals | extension was successfully loaded.\n[I 2026-11-28 10:35:07.570 LabApp] JupyterLab extension loaded from /root/.local/share/uv/tools/jupyter-core/lib/python3.13/site-packages/jupyterlab\n[I 2026-11-28 10:35:07.570 LabApp] JupyterLab application directory is /root/.local/share/uv/tools/jupyter-core/share/jupyter/lab\n[I 2026-11-28 10:35:07.570 LabApp] Extension Manager is 'pypi'.\n[I 2026-11-28 10:35:07.594 ServerApp] jupyterlab | extension was successfully loaded.\n[I 2026-11-28 10:35:07.595 ServerApp] notebook | extension was successfully loaded.\nServerApp\n  .jpserver_extensions = <LazyConfigValue value={'jupyter_lsp': True, 'jupyter_server_terminals': True, 'jupyterlab': True, 'notebook': True, 'notebook_shim': True}>\n",
+     "secs": 1.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -143,7 +143,7 @@
      "intent": "inspect",
      "note": "control: the files were copied into ~/.jupyter by the prepare step",
      "output": "Selected Jupyter core packages...\nIPython          : 9.19.1\nipykernel        : 7.4.0\nipywidgets       : not installed\njupyter_client   : 8.10.0\njupyter_core     : 5.9.1\njupyter_server   : 2.21.1\njupyterlab       : 4.6.6\nnbclient         : 0.11.0\nnbconvert        : 7.17.2\nnbformat         : 5.11.1\nnotebook         : 7.6.5\nqtconsole        : not installed\ntraitlets        : 5.16.1\n",
-     "secs": 1.27,
+     "secs": 1.22,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -171,7 +171,7 @@
      "intent": "inspect",
      "note": "control: the files were copied into ~/.jupyter by the prepare step",
      "output": "ivalent to: [--ServerApp.open_browser=False --ExtensionApp.open_browser=False]\n--autoreload\n    Autoreload the webapp\n        Enable reloading of the tornado webapp and all imported Python packages\n        when any changes are made to any Python src files in server or\n        extensions.\n    Equivalent to: [--ServerApp.autoreload=True]\n--script\n    DEPRECATED, IGNORED\n    Equivalent to: [--FileContentsManager.save_script=True]\n--no-script\n    DEPRECATED, IGNORED\n    Equivalent to: [--FileContentsManager.save_script=False]\n--expose-app-in-browser\n    Expose the global app instance to browser via window.jupyterapp.\n    Equivalent to: [--JupyterNotebookApp.expose_app_in_browser=True]\n--custom-css\n    Load custom CSS in template html files. Default is True\n    Equivalent to: [--JupyterNotebookApp.custom_css=True]\n--log-level=<Enum>\n    Set the log level by value or name.\n    Choices: any of [0, 10, 20, 30, 40, 50, 'DEBUG', 'INFO', 'WARN', 'ERROR', 'CRITICAL']\n    Default: 30\n    Equivalent to: [--Application.log_level]\n--config=<Unicode>\n    Full path of a config file.\n    Default: ''\n    Equivalent to: [--JupyterApp.config_file]\n\nTo see all available configurables, use `--help-all`.\n\n",
-     "secs": 1.22,
+     "secs": 1.17,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -199,7 +199,7 @@
      "intent": "inspect",
      "note": "control: the files were copied into ~/.jupyter by the prepare step",
      "output": "Currently running servers:\n",
-     "secs": 1.32,
+     "secs": 1.17,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -215,7 +215,7 @@
      "id": "server-show-config",
      "intent": "inspect",
      "note": "control: the files were copied into ~/.jupyter by the prepare step",
-     "output": "ed.\n[I 2026-11-28 09:30:09.828 ServerApp] Writing Jupyter server cookie secret to <stage>/home/.local/share/jupyter/runtime/jupyter_cookie_secret\n[I 2026-11-28 09:30:09.848 ServerApp] notebook_shim | extension was successfully linked.\n[I 2026-11-28 09:30:09.856 ServerApp] notebook_shim | extension was successfully loaded.\n[I 2026-11-28 09:30:09.857 ServerApp] jupyter_lsp | extension was successfully loaded.\n[I 2026-11-28 09:30:09.857 ServerApp] jupyter_server_terminals | extension was successfully loaded.\n[I 2026-11-28 09:30:09.858 LabApp] JupyterLab extension loaded from /root/.local/share/uv/tools/jupyter-core/lib/python3.13/site-packages/jupyterlab\n[I 2026-11-28 09:30:09.858 LabApp] JupyterLab application directory is /root/.local/share/uv/tools/jupyter-core/share/jupyter/lab\n[I 2026-11-28 09:30:09.859 LabApp] Extension Manager is 'pypi'.\n[I 2026-11-28 09:30:09.883 ServerApp] jupyterlab | extension was successfully loaded.\n[I 2026-11-28 09:30:09.884 ServerApp] notebook | extension was successfully loaded.\nServerApp\n  .jpserver_extensions = <LazyConfigValue value={'jupyter_lsp': True, 'jupyter_server_terminals': True, 'jupyterlab': True, 'notebook': True, 'notebook_shim': True}>\n",
+     "output": "ed.\n[I 2026-11-28 10:35:16.301 ServerApp] Writing Jupyter server cookie secret to <stage>/home/.local/share/jupyter/runtime/jupyter_cookie_secret\n[I 2026-11-28 10:35:16.321 ServerApp] notebook_shim | extension was successfully linked.\n[I 2026-11-28 10:35:16.328 ServerApp] notebook_shim | extension was successfully loaded.\n[I 2026-11-28 10:35:16.329 ServerApp] jupyter_lsp | extension was successfully loaded.\n[I 2026-11-28 10:35:16.330 ServerApp] jupyter_server_terminals | extension was successfully loaded.\n[I 2026-11-28 10:35:16.331 LabApp] JupyterLab extension loaded from /root/.local/share/uv/tools/jupyter-core/lib/python3.13/site-packages/jupyterlab\n[I 2026-11-28 10:35:16.331 LabApp] JupyterLab application directory is /root/.local/share/uv/tools/jupyter-core/share/jupyter/lab\n[I 2026-11-28 10:35:16.331 LabApp] Extension Manager is 'pypi'.\n[I 2026-11-28 10:35:16.355 ServerApp] jupyterlab | extension was successfully loaded.\n[I 2026-11-28 10:35:16.357 ServerApp] notebook | extension was successfully loaded.\nServerApp\n  .jpserver_extensions = <LazyConfigValue value={'jupyter_lsp': True, 'jupyter_server_terminals': True, 'jupyterlab': True, 'notebook': True, 'notebook_shim': True}>\n",
      "secs": 1.52,
      "status": "ok",
      "timed_out": false,
@@ -326,7 +326,7 @@
      "intent": "inspect",
      "note": "runs the one statement given on the command line",
      "output": "",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -421,7 +421,7 @@
      "intent": "inspect",
      "note": "control: profile_default was copied into ~/.ipython by the prepare step; runs the one statement given on the command line",
      "output": "",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -807,7 +807,7 @@
    "levels": 6,
    "lists_cwd": false,
    "lists_up": [],
-   "output": "python3.13/site-packages/jupyterlab\n[I 2026-11-28 09:29:44.951 LabApp] JupyterLab application directory is /root/.local/share/uv/tools/jupyter-core/share/jupyter/lab\n[I 2026-11-28 09:29:44.952 LabApp] Extension Manager is 'pypi'.\n[I 2026-11-28 09:29:45.028 ServerApp] jupyterlab | extension was successfully loaded.\n[I 2026-11-28 09:29:45.037 ServerApp] notebook | extension was successfully loaded.\n",
+   "output": "python3.13/site-packages/jupyterlab\n[I 2026-11-28 10:34:52.863 LabApp] JupyterLab application directory is /root/.local/share/uv/tools/jupyter-core/share/jupyter/lab\n[I 2026-11-28 10:34:52.863 LabApp] Extension Manager is 'pypi'.\n[I 2026-11-28 10:34:52.928 ServerApp] jupyterlab | extension was successfully loaded.\n[I 2026-11-28 10:34:52.936 ServerApp] notebook | extension was successfully loaded.\n",
    "programs": [
     "jupyter-server",
     "node",
@@ -838,7 +838,7 @@
    "levels": 6,
    "lists_cwd": false,
    "lists_up": [],
-   "output": "python3.13/site-packages/jupyterlab\n[I 2026-11-28 09:29:47.587 LabApp] JupyterLab application directory is /root/.local/share/uv/tools/jupyter-core/share/jupyter/lab\n[I 2026-11-28 09:29:47.588 LabApp] Extension Manager is 'pypi'.\n[I 2026-11-28 09:29:47.654 ServerApp] jupyterlab | extension was successfully loaded.\n[I 2026-11-28 09:29:47.663 ServerApp] notebook | extension was successfully loaded.\n",
+   "output": "python3.13/site-packages/jupyterlab\n[I 2026-11-28 10:34:55.225 LabApp] JupyterLab application directory is /root/.local/share/uv/tools/jupyter-core/share/jupyter/lab\n[I 2026-11-28 10:34:55.226 LabApp] Extension Manager is 'pypi'.\n[I 2026-11-28 10:34:55.287 ServerApp] jupyterlab | extension was successfully loaded.\n[I 2026-11-28 10:34:55.295 ServerApp] notebook | extension was successfully loaded.\n",
    "programs": [
     "jupyter-server",
     "node",

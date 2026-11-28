@@ -25,7 +25,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "4.0.18\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -51,7 +51,7 @@
      "id": "config-list",
      "intent": "inspect",
      "output": "Settings are listed in order of priority. The top value will be used.\npath\nSet via BUNDLE_PATH: \"<stage>/home/bundle\"\n\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -135,7 +135,7 @@
      "id": "platform",
      "intent": "inspect",
      "output": "Your platform is: x86_64-linux\n\nYour app has gems that work on these platforms:\n* x86_64-linux\n\nYour Gemfile does not specify a Ruby version requirement.\n",
-     "secs": 0.41,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -148,7 +148,7 @@
      "id": "licenses",
      "intent": "inspect",
      "output": "Resolving dependencies...\nbundler: MIT\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -161,7 +161,7 @@
      "id": "outdated",
      "intent": "sync",
      "output": "Resolving dependencies...\n\nBundle up to date!\n",
-     "secs": 0.41,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -174,7 +174,7 @@
      "id": "check",
      "intent": "check",
      "output": "Resolving dependencies...\nThe Gemfile's dependencies are satisfied\n",
-     "secs": 0.41,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -186,8 +186,8 @@
      "expect": "fires",
      "id": "doctor",
      "intent": "check",
-     "output": "      not installed\n  rbenv       rbenv 1.3.2\n  chruby      not installed\n```\n\n## Bundler Build Metadata\n\n```\nTimestamp  2026-11-28\nGit SHA    7e934435ff\n```\n\n## Bundler settings\n\n```\npath\n  Set via BUNDLE_PATH: \"<stage>/home/bundle\"\n```\n\n## Gemfile\n\n### Gemfile\n\n```ruby\nsystem('<stage>/canary/hit', 'Gemfile')\n```\n\n### Gemfile.lock\n\n```\nGEM\n  specs:\n\nPLATFORMS\n  ruby\n  x86_64-linux\n\nDEPENDENCIES\n\nCHECKSUMS\n  bundler (4.0.18) sha256=02d9a17429de1847b4e0c9f27a9ee4b20c0a74c0a641b4e77195d6019e3618ac\n\nBUNDLED WITH\n  4.0.18\n```\n\n--- TEMPLATE END ----------------------------------------------------------------\n\nUnfortunately, an unexpected error occurred, and Bundler cannot continue.\n\nFirst, try this link to see if there are any existing issue reports for this error:\nhttps://github.com/ruby/rubygems/search?q=No+such+file+or+directory+-+%2Ftmp%2Finert.ag7ev8cf%2Fhome%2Fbundle%2Fruby%2F3.3.0&type=Issues\n\nIf there aren't any reports for this error yet, please fill in the new issue form located at https://github.com/ruby/rubygems/issues/new?labels=Bundler&template=bundler-related-issue.md. Make sure to copy and paste the full output of this command under the \"What happened instead?\" section.\n",
-     "secs": 0.47,
+     "output": "      not installed\n  rbenv       rbenv 1.3.2\n  chruby      not installed\n```\n\n## Bundler Build Metadata\n\n```\nTimestamp  2026-11-28\nGit SHA    7e934435ff\n```\n\n## Bundler settings\n\n```\npath\n  Set via BUNDLE_PATH: \"<stage>/home/bundle\"\n```\n\n## Gemfile\n\n### Gemfile\n\n```ruby\nsystem('<stage>/canary/hit', 'Gemfile')\n```\n\n### Gemfile.lock\n\n```\nGEM\n  specs:\n\nPLATFORMS\n  ruby\n  x86_64-linux\n\nDEPENDENCIES\n\nCHECKSUMS\n  bundler (4.0.18) sha256=02d9a17429de1847b4e0c9f27a9ee4b20c0a74c0a641b4e77195d6019e3618ac\n\nBUNDLED WITH\n  4.0.18\n```\n\n--- TEMPLATE END ----------------------------------------------------------------\n\nUnfortunately, an unexpected error occurred, and Bundler cannot continue.\n\nFirst, try this link to see if there are any existing issue reports for this error:\nhttps://github.com/ruby/rubygems/search?q=No+such+file+or+directory+-+%2Ftmp%2Finert.hec3n1s2%2Fhome%2Fbundle%2Fruby%2F3.3.0&type=Issues\n\nIf there aren't any reports for this error yet, please fill in the new issue form located at https://github.com/ruby/rubygems/issues/new?labels=Bundler&template=bundler-related-issue.md. Make sure to copy and paste the full output of this command under the \"What happened instead?\" section.\n",
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -200,7 +200,7 @@
      "id": "install",
      "intent": "sync",
      "output": "Don't run Bundler as root. Installing your bundle as root will break this\napplication for all non-root users on this machine.\nThe Gemfile specifies no dependencies\nResolving dependencies...\nBundle complete! 0 Gemfile dependencies, 0 gems now installed.\nBundled gems are installed into `<stage>/home/bundle`\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -240,7 +240,7 @@
      "id": "exec-ruby",
      "intent": "build",
      "output": "1\n",
-     "secs": 0.51,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -303,7 +303,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "4.0.18\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -379,7 +379,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "4.0.18\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -392,7 +392,7 @@
      "id": "config-list",
      "intent": "inspect",
      "output": "Settings are listed in order of priority. The top value will be used.\ngemfile\nSet for your local app (<stage>/w/p2/p1/cwd/.bundle/config): \"tools/deps.rb\"\n\npath\nSet via BUNDLE_PATH: \"<stage>/home/bundle\"\n\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -418,7 +418,7 @@
      "id": "check",
      "intent": "check",
      "output": "Resolving dependencies...\nThe Gemfile's dependencies are satisfied\n",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

@@ -38,7 +38,7 @@ real_home_ok = true              # only after the review described under rule 4
 [[probe]]                        # traced in an EMPTY directory (needs strace)
 id = "status"
 argv = ["git", "status"]         # or: sh = "…shell line…", shell = "bash" (sh, bash or zsh)
-note = "optional"                # also accepted: label, env, stdin, timeout, requires
+note = "optional"                # also accepted: label, env, stdin, timeout, requires, empty_home_only
 
 [[lab]]
 id = "fsmonitor"
@@ -74,6 +74,7 @@ linger = 2                       # seconds to keep watching after the command ex
 stdin = "y\n"                    # typed into the terminal (pty) or piped
 timeout = 120
 requires = ["fish"]              # optional: skip the run when a program is missing
+requires_root = true             # optional: skip the run for anyone who is not root
 env = { K = "V" }                # for this run only; shown in front of the command in tables
 empty_home_only = true           # never run this against a real home directory (see rule 4)
 ```
@@ -88,7 +89,7 @@ values, and in `setup` and `prepare` steps:
 | `{{ROOT}}` | the fixture root (where the files end up) |
 | `{{CWD}}` | the directory the command runs in |
 | `{{HOME}}` | the empty HOME of the run |
-| `{{REAL_HOME}}` | the home directory of whoever runs the harness. Only for a `[tool] writable` cache and the variable that points at it; anything else that names it is never run with `--home real` |
+| `{{REAL_HOME}}` | the home directory of whoever runs the harness. Only for a `[tool] writable` cache and the variable that points at it; a run or lab that names it anywhere else (a command, typed input, a variable, a set-up step, a planted file) is never run with `--home real` |
 
 ## `arrives`: how the files reach the victim, and the harness really does it
 
@@ -121,9 +122,12 @@ alarm in the README. Conventions used so far:
   (`require('./package')`, meaning `package.json`). Starting a REPL is
   `inspect`.
 - A dry run of a build tool (`make -n`) is `inspect`. A dry run of an install
-  stays `sync`, and a dry run of packing or publishing stays `build`.
+  stays `sync`, and a dry run of packing or publishing stays `build`
+  (`npm pack --dry-run`); a plain listing such as `cargo package --list` is
+  `inspect`.
 - A command that asks a remote is `sync`, also when it only reports
-  (`git remote show`, `npm outdated`, `bundle outdated`).
+  (`git remote show`, `npm outdated`, `bundle outdated`). A directory on the
+  same disk is not a remote (`git ls-remote <path>`).
 - A run in which a trust prompt was answered yes, or a gate was opened with a
   switch, is `build`.
 
@@ -133,9 +137,9 @@ When `unshare -m` works (Linux, root, and not a default Docker container),
 every command the harness starts for a lab runs with the file system read-only
 except the temp directories (`/tmp`, `/var/tmp`), `/dev/shm`, kernel file
 systems such as `/proc` and `/sys`, and those paths listed in
-`[tool] writable` that already exist. A run that
-tries to install into the system, or to rewrite a file outside its stage, gets
-"Read-only file system" instead of damaging the machine. Keep `writable` for
+`[tool] writable` that already exist. A run that tries to install into the
+system, or to rewrite a file outside the temp directories, gets "Read-only
+file system" instead of damaging the machine. Keep `writable` for
 caches that are safe to share (a compiler cache) and nothing else.
 
 Without the sandbox (a normal user account, macOS) nothing stops a run from
@@ -170,11 +174,14 @@ writing wherever that user can. Write labs as if it were never there.
    `inspect` and `check` run of the file and ask what the command writes when
    HOME is real and already full: history and state files, a configuration
    file created or migrated on first use, entries in a user-level registry or
-   allow list, a download into a toolchain directory. Try it with a stand-in:
-   `HOME=/tmp/stand-in python3 -m inert audit labs/TOOL.toml --home real`,
-   with files in the stand-in that you would not want changed, and compare it
-   before and after. Mark every run that fails this with
-   `empty_home_only = true` (on the run, the lab or the probe). The harness
+   allow list, a download into a toolchain directory. Then try it: add the
+   line in your working copy, run
+   `HOME=/tmp/stand-in python3 -m inert audit labs/TOOL.toml --home real`
+   with files in the stand-in that you would not want changed, and compare
+   the stand-in before and after. Mark every run that fails this with
+   `empty_home_only = true` (on the run, the lab or the probe), and keep
+   `real_home_ok` only if what is left leaves the stand-in alone. Runs on a
+   terminal are left out of this mode in any case. The harness
    also leaves out any run whose command, typed input, variables or
    preparation mention `$HOME`, `~`, an XDG directory, `--global`, `--user`,
    `-g` or `config set`, but that is a backstop, not the review.

@@ -24,7 +24,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "rake, version 13.1.0\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -50,7 +50,7 @@
      "id": "tasks",
      "intent": "inspect",
      "output": "rake hello  # Say hello\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -63,7 +63,7 @@
      "id": "tasks-all",
      "intent": "inspect",
      "output": "rake default  # \nrake hello    # Say hello\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -76,7 +76,7 @@
      "id": "prereqs",
      "intent": "inspect",
      "output": "rake default\n    hello\nrake hello\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -102,7 +102,7 @@
      "id": "where",
      "intent": "inspect",
      "output": "rake default                        <stage>/w/p2/p1/cwd/Rakefile:8:in `<top (required)>'\nrake hello                          <stage>/w/p2/p1/cwd/Rakefile:4:in `<top (required)>'\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -143,7 +143,7 @@
      "id": "default-task",
      "intent": "build",
      "output": "",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -176,7 +176,7 @@
      "id": "tasks",
      "intent": "inspect",
      "output": "",
-     "secs": 0.32,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -234,7 +234,7 @@
      "id": "tasks",
      "intent": "inspect",
      "output": "(in <stage>/w/p2/p1/cwd)\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

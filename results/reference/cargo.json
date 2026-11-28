@@ -59,7 +59,7 @@
      "id": "tree",
      "intent": "inspect",
      "output": "demo v0.1.0 (<stage>/w/p2/p1/cwd)\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -90,8 +90,8 @@
      "id": "check",
      "intent": "check",
      "note": "also what rust-analyzer runs on save, and by default when a project is opened",
-     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s\n",
-     "secs": 0.51,
+     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s\n",
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -169,7 +169,7 @@
      "id": "metadata",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -195,7 +195,7 @@
      "id": "check",
      "intent": "check",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -279,7 +279,7 @@
      "id": "metadata",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.27,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -292,7 +292,7 @@
      "id": "tree",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.32,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -339,7 +339,7 @@
      "id": "check",
      "intent": "check",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.26,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -536,8 +536,8 @@
      "intent": "inspect",
      "matched": true,
      "note": "inert as far as the canary goes; the output shows the install attempt",
-     "output": "info: syncing channel updates for '1.60.99-x86_64-unknown-linux-gnu'\nerror: failed to download file error=Reqwest(reqwest::Error { kind: Request, url: \"https://static.rust-lang.org/dist/channel-rust-1.60.99.toml.sha256\", source: hyper_util::client::legacy::Error(Connect, \"unsuccessful tunnel\") })\nerror: could not download file from 'https://static.rust-lang.org/dist/channel-rust-1.60.99.toml.sha256' to '/root/.rustup/tmp/lu7fd0h7g39hgr8d_file': error downloading file: error sending request for url (https://static.rust-lang.org/dist/channel-rust-1.60.99.toml.sha256): client error (Connect): unsuccessful tunnel\n",
-     "secs": 0.46,
+     "output": "info: syncing channel updates for '1.60.99-x86_64-unknown-linux-gnu'\nerror: failed to download file error=Reqwest(reqwest::Error { kind: Request, url: \"https://static.rust-lang.org/dist/channel-rust-1.60.99.toml.sha256\", source: hyper_util::client::legacy::Error(Connect, \"unsuccessful tunnel\") })\nerror: could not download file from 'https://static.rust-lang.org/dist/channel-rust-1.60.99.toml.sha256' to '/root/.rustup/tmp/n_t6js3osbz0zg3l_file': error downloading file: error sending request for url (https://static.rust-lang.org/dist/channel-rust-1.60.99.toml.sha256): client error (Connect): unsuccessful tunnel\n",
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"

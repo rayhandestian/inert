@@ -26,7 +26,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "v10.1.0\n",
-     "secs": 0.37,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -39,7 +39,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "suppressions  Ignore unused suppressions - default: false\n\nMiscellaneous:\n  --init                           Run config initialization wizard - default: false\n  --env-info                       Output execution environment information - default: false\n  --no-error-on-unmatched-pattern  Prevent errors when pattern is unmatched\n  --exit-on-fatal-error            Exit with exit code 2 in case of fatal error - default: false\n  --no-warn-ignored                Suppress warnings when the file list includes ignored files\n  --pass-on-no-patterns            Exit with exit code 0 in case no file patterns are passed\n  --debug                          Output debugging information\n  -h, --help                       Show help\n  -v, --version                    Output the version number\n  --print-config path::String      Print the configuration for the given file\n  --stats                          Add statistics to the lint report - default: false\n  --flag [String]                  Enable a feature flag\n  --mcp                            Start the ESLint MCP server\n  --concurrency Int|String         Number of linting threads, auto to choose automatically, off for no multithreading - default: off\n",
-     "secs": 0.36,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -51,8 +51,8 @@
      "exit": 0,
      "expect": "inert",
      "home_writes": [
-      ".npm/_logs/2026-11-28T09_25_25_912Z-debug-0.log",
-      ".npm/_logs/2026-11-28T09_25_26_068Z-debug-0.log"
+      ".npm/_logs/2026-11-28T10_30_35_661Z-debug-0.log",
+      ".npm/_logs/2026-11-28T10_30_35_822Z-debug-0.log"
      ],
      "id": "env-info",
      "intent": "inspect",
@@ -71,7 +71,7 @@
      "id": "lint-dot",
      "intent": "check",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -98,7 +98,7 @@
      "intent": "check",
      "note": "what editor integrations do with an unsaved buffer",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -125,7 +125,7 @@
      "id": "fix-dry-run",
      "intent": "check",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -205,7 +205,7 @@
      "id": "lint-dot",
      "intent": "check",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -218,7 +218,7 @@
      "id": "print-config",
      "intent": "check",
      "output": "{\n  \"linterOptions\": {\n    \"reportUnusedDisableDirectives\": 1\n  },\n  \"rules\": {},\n  \"plugins\": [\n    \"@\"\n  ],\n  \"language\": \"@/js\",\n  \"languageOptions\": {\n    \"sourceType\": \"module\",\n    \"ecmaVersion\": 2026,\n    \"parser\": \"espree@11.2.0\",\n    \"parserOptions\": {\n      \"sourceType\": \"module\"\n    }\n  }\n}\n",
-     "secs": 0.36,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -231,7 +231,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "v10.1.0\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -262,7 +262,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "v10.1.0\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -305,7 +305,7 @@
      "matched": true,
      "note": "the lookup starts from each file, so with nothing to lint no configuration is loaded",
      "output": "\nOops! Something went wrong! :(\n\nESLint: 10.1.0\n\nNo files matching the pattern \".\" were found.\nPlease check for typing mistakes in the pattern.\n\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -319,7 +319,7 @@
      "intent": "check",
      "output": "",
      "recipe": "--no-config-lookup",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -367,7 +367,7 @@
      "matched": true,
      "note": "the ESLint 9 switch back to eslintrc no longer has any effect",
      "output": "\nOops! Something went wrong! :(\n\nESLint: 10.1.0\n\nESLint couldn't find an eslint.config.(js|mjs|cjs) file.\n\nFrom ESLint v9.0.0, the default configuration file is now eslint.config.js.\nIf you are using a .eslintrc.* file, please follow the migration guide\nto update your configuration file to the new format:\n\nhttps://eslint.org/docs/latest/use/configure/migration-guide\n\nIf you still have problems after following the migration guide, please stop by\nhttps://eslint.org/chat/help to chat with the team.\n\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -540,13 +540,13 @@
      ],
      "found": true
     },
-    ".npm/_logs/2026-11-28T09_25_13_301Z-debug-0.log": {
+    ".npm/_logs/2026-11-28T10_30_23_528Z-debug-0.log": {
      "calls": [
       "openat"
      ],
      "found": true
     },
-    ".npm/_logs/2026-11-28T09_25_14_397Z-debug-0.log": {
+    ".npm/_logs/2026-11-28T10_30_24_533Z-debug-0.log": {
      "calls": [
       "openat"
      ],
@@ -675,10 +675,10 @@
     ".npm/_logs": [
      3
     ],
-    ".npm/_logs/2026-11-28T09_25_17_977Z-debug-0.log": [
+    ".npm/_logs/2026-11-28T10_30_27_958Z-debug-0.log": [
      3
     ],
-    ".npm/_logs/2026-11-28T09_25_18_904Z-debug-0.log": [
+    ".npm/_logs/2026-11-28T10_30_28_938Z-debug-0.log": [
      3
     ],
     ".npmrc": [

@@ -15,8 +15,8 @@ are reproducible, so check the ones you care about.
   (`docs/LABS.md` is the public part of it), wrote the labs for the JavaScript
   tools, the Python developer tools, and the JVM, Ruby and PHP tools. Each
   worked alone, ran its labs until they were stable, and reported back.
-- Four further instances reviewed the result, two at a time in two rounds,
-  without having seen it being made. What they found is in the last section.
+- Five further instances reviewed the result in three rounds, without having
+  seen it being made. What they found is in the last section.
 
 The same model family wrote the labs and checked them, so shared blind spots
 are possible. The defence against that is that verdicts come from running the
@@ -103,7 +103,7 @@ repository's owner for private disclosure.
 
 ## What the reviewers found
 
-Four reviewers in two rounds. Each worked from the repository as it stood,
+Five reviewers in three rounds. Each worked from the repository as it stood,
 read-only, and had not seen it being made.
 
 ### The first review
@@ -288,16 +288,50 @@ absolute path counts as "arrives by clone" although the repository has to
 know where it will be checked out (the README says so); the scrubbing of the
 measuring machine's proxy settings also redacts a few public host names.
 
+### The third review
+
+One more reviewer was given the repository after those changes, with two
+jobs: check every sentence that had been added or changed, and try once more
+to make `audit --home real` touch a stand-in home directory, this time with
+a hostile environment and a Git configuration full of hooks, pagers and
+helpers.
+
+- The fences held, with one exception. The victim repository and the stand-in
+  home came out identical under `GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`,
+  `CDPATH`, `GIT_CONFIG_GLOBAL` and a dozen more, also when the audit was
+  started from inside a real Git hook; a trace showed that no `init`, `add`,
+  `commit` or `clone` had been given the caller's environment.
+- The exception: with `less` as the caller's Git pager, the runs that give
+  Git a terminal started it, and `less` rewrote `~/.lesshst`. Runs on a
+  terminal are now left out of that mode.
+- The claim "it held if the canary ran without it and did not run with it"
+  was not what the code counted: in three of the rows the same command is
+  quiet without the switch too, and it is another command in the lab that
+  shows the plant is live. The README now gives the definition the code uses.
+- About a dozen smaller corrections: which tests touch the home directory (six,
+  not two); that the no-sandbox warning was only printed for root (now for
+  everyone); what an "empty home" still shares with the real one (tools on
+  PATH, toolchain locations); that the caller's language was passed through,
+  which would break the message checks on a machine that does not speak
+  English (the locale is now fixed); three labels that did not follow the
+  written conventions (one was relabelled, and the conventions were made
+  more exact for the other two).
+
+It recounted the README's numbers with its own script and they matched.
+
 ### What this says about the project
 
 Three times in one session this project's own files steered a trusted
 command somewhere it should not have gone: a deleted `/dev/null`, a wiped
 Python installation, and an audit command that would have written to its
 user's home directory. The third was caught by reading and by review instead
-of by damage, and it still took two rounds. Review by more instances of the
-same model found real problems each time and should not be mistaken for
-review by a person. Nobody has done that yet.
+of by damage, and each of the three review rounds still found one more way
+for it to change a file. The last one found is closed; nobody has looked
+since. Review by more instances of the same model found real problems each
+time and should not be mistaken for review by a person. Nobody has done that
+yet.
 
-The numbers in the README and in the method document are sentences produced
-from the results; a test fails if they are stale. Every command in the
-README's first table is checked against the results by another test.
+The numbers in the README are sentences produced from the results, and the
+one number in the method document comes from the recorded audit output; a
+test fails if either is stale. Every command in the README's first table is
+checked against the results by another test.

@@ -26,28 +26,28 @@
      "id": "git-ps1-default",
      "intent": "inspect",
      "output": "(main)",
-     "secs": 0.26,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
      "command": "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWDIRTYSTATE=1)",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857950962272385\nparent: git diff --no-ext-diff --quiet \nhit argv0=<stage>/canary/hit args=2 1795857950964781299\nparent: git diff --no-ext-diff --quiet \nhit argv0=<stage>/canary/hit args=2 \nparent: git diff --no-ext-diff --cached --quiet",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795861860844480927\nparent: git diff --no-ext-diff --quiet \nhit argv0=<stage>/canary/hit args=2 1795861860846930220\nparent: git diff --no-ext-diff --quiet \nhit argv0=<stage>/canary/hit args=2 \nparent: git diff --no-ext-diff --cached --quiet",
      "exact": "source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWDIRTYSTATE=1; __git_ps1 '(%s)'",
      "exit": 0,
      "expect": "fires",
      "id": "git-ps1-dirtystate",
      "intent": "inspect",
      "output": "warning: Empty last update token.\nwarning: Empty last update token.\nwarning: Empty last update token.\n(main)",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
      "command": "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWUNTRACKEDFILES=1)",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857951416710990\nparent: git ls-files --others --exclude-standard --directory --no-empty-directory --error-unmatch -- :/*",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795861861299142702\nparent: git ls-files --others --exclude-standard --directory --no-empty-directory --error-unmatch -- :/*",
      "exact": "source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWUNTRACKEDFILES=1; __git_ps1 '(%s)'",
      "exit": 0,
      "expect": "fires",
@@ -75,7 +75,7 @@
     },
     {
      "command": "oh-my-zsh git_prompt_info   (default theme)",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857952395336581\nparent: git status --porcelain --ignore-submodules=dirty",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795861862299725950\nparent: git status --porcelain --ignore-submodules=dirty",
      "exact": "autoload -U colors && colors; source /opt/ohmyzsh/lib/git.zsh; ZSH_THEME_GIT_PROMPT_DIRTY='*'; _omz_git_prompt_info",
      "exit": 0,
      "expect": "fires",
@@ -97,7 +97,7 @@
      "intent": "inspect",
      "note": "not usable as a defence: you would have to run it inside the directory first",
      "output": "main\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -178,7 +178,7 @@
     },
     {
      "command": "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWDIRTYSTATE=1)",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857955330467516\nparent: git diff --no-ext-diff --quiet \nhit argv0=<stage>/canary/hit args=2 1795857955334271641\nparent: git diff --no-ext-diff --cached --quiet",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795861865275806590\nparent: git diff --no-ext-diff --quiet \nhit argv0=<stage>/canary/hit args=2 1795861865279593114\nparent: git diff --no-ext-diff --cached --quiet",
      "exact": "source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWDIRTYSTATE=1; __git_ps1 '(%s)'",
      "exit": 0,
      "expect": "fires",
@@ -192,7 +192,7 @@
     },
     {
      "command": "oh-my-zsh git_prompt_info   (default theme)",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857955890382044\nparent: git status --porcelain --ignore-submodules=dirty",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795861865843265716\nparent: git status --porcelain --ignore-submodules=dirty",
      "exact": "autoload -U colors && colors; source /opt/ohmyzsh/lib/git.zsh; ZSH_THEME_GIT_PROMPT_DIRTY='*'; _omz_git_prompt_info",
      "exit": 0,
      "expect": "fires",
@@ -213,7 +213,7 @@
      "id": "fish-default",
      "intent": "inspect",
      "output": " (main)",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -227,7 +227,7 @@
      "id": "fish-informative",
      "intent": "inspect",
      "output": " (main|\u2714)",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -245,7 +245,7 @@
      "intent": "inspect",
      "output": "",
      "recipe": "git config --global safe.bareRepository explicit",
-     "secs": 0.23,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -270,7 +270,7 @@
     },
     {
      "command": "cd vendor/lib   (interactive zsh, oh-my-zsh with its default theme and settings)",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857959394981425\nparent: git status --porcelain --ignore-submodules=dirty \nhit argv0=<stage>/canary/hit args=2 1795857959810195247\nparent: git status --porcelain --ignore-submodules=dirty",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795861869365096501\nparent: git status --porcelain --ignore-submodules=dirty \nhit argv0=<stage>/canary/hit args=2 1795861869778796796\nparent: git status --porcelain --ignore-submodules=dirty",
      "exact": "mkdir -p \"$HOME/zd\" && printf '%s\\n' 'export ZSH=/opt/ohmyzsh' 'ZSH_THEME=robbyrussell' 'DISABLE_AUTO_UPDATE=true' 'ZSH_DISABLE_COMPFIX=true' 'plugins=(git)' 'source $ZSH/oh-my-zsh.sh' > \"$HOME/zd/.zshrc\" && cd ../.. && ZDOTDIR=\"$HOME/zd\" exec zsh -i",
      "exit": 0,
      "expect": "fires",
@@ -285,9 +285,9 @@
      "id": "omz-interactive-cd",
      "intent": "inspect",
      "note": "a real interactive shell started at the top of the clone; the only thing typed is the cd",
-     "output": "\u001b[1m\u001b[7m#\u001b[27m\u001b[1m\u001b[0m                                                                               \r \r\u001b]2;root@vm:<stage>/w/p2/p1/cwd\u0007\u001b]1;..d/w/p2/p1/cwd\u0007\u001b]7;file://vm<stage>/w/p2/p1/cwd\u001b\\\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mcwd\u001b[00m \u001b[K\u001b[?1h\u001b=\u001b[?2004h\r\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mcwd\u001b[00m \u001b[01;34mgit:(\u001b[31mmain\u001b[34m)\u001b[00m \u001b[Kc\bcd vendor/lib\u001b[?1l\u001b>\u001b[?2004l\r\n\u001b]2;cd vendor/lib\u0007\u001b]1;cd\u0007\u001b[1m\u001b[7m#\u001b[27m\u001b[1m\u001b[0m                                                                               \r \r\u001b]2;root@vm:<stage>/w/p2/p1/cwd/vendor/lib\u0007\u001b]1;..wd/vendor/lib\u0007\u001b]7;file://vm<stage>/w/p2/p1/cwd/vendor/lib\u001b\\\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mlib\u001b[00m \u001b[01;34mgit:(\u001b[31mmain\u001b[34m)\u001b[00m \u001b[K\u001b[?1h\u001b=\u001b[?2004h\r\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mlib\u001b[00m \u001b[01;34mgit:(\u001b[31mmain\u001b[34m) \u001b[33m\u2717\u001b[00m \u001b[K\u001b[?1l\u001b>\u001b[?2004l\r\n\u001b[1m\u001b[7m#\u001b[27m\u001b[1m\u001b[0m                                                                               \r \r\u001b]2;root@vm:<stage>/w/p2/p1/cwd/vendor/lib\u0007\u001b]1;..wd/vendor/lib\u0007\u001b]7;file://vm<stage>/w/p2/p1/cwd/vendor/lib\u001b\\\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mlib\u001b[00m \u001b[01;34mgit:(\u001b[31mmain\u001b[34m) \u001b[33m\u2717\u001b[00m \u001b[K\u001b[?1h\u001b=\u001b[?2004he\bexit\u001b[?1l\u001b>\u001b[?2004l\r\n\u001b]2;exit\u0007\u001b]1;exit\u0007",
+     "output": "\u001b[1m\u001b[7m#\u001b[27m\u001b[1m\u001b[0m                                                                               \r \r\u001b]2;root@vm:<stage>/w/p2/p1/cwd\u0007\u001b]1;..u/w/p2/p1/cwd\u0007\u001b]7;file://vm<stage>/w/p2/p1/cwd\u001b\\\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mcwd\u001b[00m \u001b[K\u001b[?1h\u001b=\u001b[?2004h\r\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mcwd\u001b[00m \u001b[01;34mgit:(\u001b[31mmain\u001b[34m)\u001b[00m \u001b[Kc\bcd vendor/lib\u001b[?1l\u001b>\u001b[?2004l\r\n\u001b]2;cd vendor/lib\u0007\u001b]1;cd\u0007\u001b[1m\u001b[7m#\u001b[27m\u001b[1m\u001b[0m                                                                               \r \r\u001b]2;root@vm:<stage>/w/p2/p1/cwd/vendor/lib\u0007\u001b]1;..wd/vendor/lib\u0007\u001b]7;file://vm<stage>/w/p2/p1/cwd/vendor/lib\u001b\\\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mlib\u001b[00m \u001b[01;34mgit:(\u001b[31mmain\u001b[34m)\u001b[00m \u001b[K\u001b[?1h\u001b=\u001b[?2004h\r\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mlib\u001b[00m \u001b[01;34mgit:(\u001b[31mmain\u001b[34m) \u001b[33m\u2717\u001b[00m \u001b[K\u001b[?1l\u001b>\u001b[?2004l\r\n\u001b[1m\u001b[7m#\u001b[27m\u001b[1m\u001b[0m                                                                               \r \r\u001b]2;root@vm:<stage>/w/p2/p1/cwd/vendor/lib\u0007\u001b]1;..wd/vendor/lib\u0007\u001b]7;file://vm<stage>/w/p2/p1/cwd/vendor/lib\u001b\\\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mlib\u001b[00m \u001b[01;34mgit:(\u001b[31mmain\u001b[34m) \u001b[33m\u2717\u001b[00m \u001b[K\u001b[?1h\u001b=\u001b[?2004he\bexit\u001b[?1l\u001b>\u001b[?2004l\r\n\u001b]2;exit\u0007\u001b]1;exit\u0007",
      "pty": true,
-     "secs": 3.6,
+     "secs": 3.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -308,9 +308,9 @@
      ],
      "id": "omz-interactive-stay",
      "intent": "inspect",
-     "output": "\u001b[1m\u001b[7m#\u001b[27m\u001b[1m\u001b[0m                                                                               \r \r\u001b]2;root@vm:<stage>/w/p2/p1/cwd\u0007\u001b]1;..2/w/p2/p1/cwd\u0007\u001b]7;file://vm<stage>/w/p2/p1/cwd\u001b\\\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mcwd\u001b[00m \u001b[K\u001b[?1h\u001b=\u001b[?2004h\r\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mcwd\u001b[00m \u001b[01;34mgit:(\u001b[31mmain\u001b[34m)\u001b[00m \u001b[K\u001b[?1l\u001b>\u001b[?2004l\r\n\u001b[1m\u001b[7m#\u001b[27m\u001b[1m\u001b[0m                                                                               \r \r\u001b]2;root@vm:<stage>/w/p2/p1/cwd\u0007\u001b]1;..2/w/p2/p1/cwd\u0007\u001b]7;file://vm<stage>/w/p2/p1/cwd\u001b\\\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mcwd\u001b[00m \u001b[01;34mgit:(\u001b[31mmain\u001b[34m)\u001b[00m \u001b[K\u001b[?1h\u001b=\u001b[?2004he\bexit\u001b[?1l\u001b>\u001b[?2004l\r\n\u001b]2;exit\u0007\u001b]1;exit\u0007",
+     "output": "\u001b[1m\u001b[7m#\u001b[27m\u001b[1m\u001b[0m                                                                               \r \r\u001b]2;root@vm:<stage>/w/p2/p1/cwd\u0007\u001b]1;..i/w/p2/p1/cwd\u0007\u001b]7;file://vm<stage>/w/p2/p1/cwd\u001b\\\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mcwd\u001b[00m \u001b[K\u001b[?1h\u001b=\u001b[?2004h\r\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mcwd\u001b[00m \u001b[01;34mgit:(\u001b[31mmain\u001b[34m)\u001b[00m \u001b[K\u001b[?1l\u001b>\u001b[?2004l\r\n\u001b[1m\u001b[7m#\u001b[27m\u001b[1m\u001b[0m                                                                               \r \r\u001b]2;root@vm:<stage>/w/p2/p1/cwd\u0007\u001b]1;..i/w/p2/p1/cwd\u0007\u001b]7;file://vm<stage>/w/p2/p1/cwd\u001b\\\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[01;32m\u279c  \u001b[36mcwd\u001b[00m \u001b[01;34mgit:(\u001b[31mmain\u001b[34m)\u001b[00m \u001b[K\u001b[?1h\u001b=\u001b[?2004he\bexit\u001b[?1l\u001b>\u001b[?2004l\r\n\u001b]2;exit\u0007\u001b]1;exit\u0007",
      "pty": true,
-     "secs": 3.12,
+     "secs": 3.1,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"

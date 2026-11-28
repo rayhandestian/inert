@@ -122,9 +122,10 @@ installed, `cd` into an embedded repository was enough
   dependencies, and `--ignore-scripts` does not cover that
   ([lab](results/npm.md#npmrc-git)). `--dry-run` does not stop scripts; it
   was not tried against the `git=` key.
-- pnpm 10: `npm_config_ignore_pnpmfile=true` in the environment was the one
-  form that worked for every command it was tried on (`--version`, `ls`,
-  `install`); `--ignore-pnpmfile` is honoured by
+- pnpm 10: `npm_config_ignore_pnpmfile=true` in the environment worked on
+  all three commands it was tried on (`--version`, `ls`, `install`).
+  `--config.ignore-pnpmfile=true` held on `ls`, the only command it was tried
+  on. `--ignore-pnpmfile` is honoured by
   `install` and silently ignored by `--version` ([pnpm](results/pnpm.md#pnpmfile)).
 - Yarn 1: `--no-default-rc`, or `YARN_IGNORE_PATH=1`
   ([yarn 1](results/yarn-classic.md#yarn-path)). Yarn 4: `YARN_IGNORE_PATH=1`

@@ -55,7 +55,7 @@
      "id": "ls",
      "intent": "inspect",
      "output": "",
-     "secs": 0.42,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -94,7 +94,7 @@
      "id": "bin",
      "intent": "inspect",
      "output": "<stage>/w/p2/p1/cwd/node_modules/.bin\n",
-     "secs": 0.47,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -107,7 +107,7 @@
      "id": "config-list",
      "intent": "inspect",
      "output": "@jsr:registry=https://<redacted>/\ncache=/home/claude/.npm\nglobalconfig=<stage>/home/.config/pnpm/rc\nhttps-proxy=<redacted>\nnoproxy=<redacted>\nnpm-globalconfig=/opt/node22/etc/npmrc\noffline=true\nprefix=/home/claude/.npm-global\nregistry=https://<redacted>/\nupdate-notifier=false\nuser-agent=pnpm/10.28.0 npm/? node/v22.23.5 linux x64\n",
-     "secs": 0.42,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -120,7 +120,7 @@
      "id": "store-path",
      "intent": "inspect",
      "output": "<stage>/home/.local/share/pnpm/store/v10\n",
-     "secs": 0.46,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -134,7 +134,7 @@
      "intent": "inspect",
      "note": "with no script name: list the scripts",
      "output": "Commands available via \"pnpm run\":\n  hello\n    echo hello\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -164,7 +164,7 @@
      ],
      "id": "install",
      "intent": "sync",
-     "output": "Already up to date\n\nDone in 259ms using pnpm v10.28.0\n",
+     "output": "Already up to date\n\nDone in 235ms using pnpm v10.28.0\n",
      "secs": 0.52,
      "status": "ok",
      "timed_out": false,
@@ -181,9 +181,9 @@
      "id": "install-ignore-scripts",
      "intent": "sync",
      "note": "documented: ignoreScripts does not prevent the execution of .pnpmfile.cjs",
-     "output": "Already up to date\n\nDone in 315ms using pnpm v10.28.0\n",
+     "output": "Already up to date\n\nDone in 286ms using pnpm v10.28.0\n",
      "recipe": "--ignore-scripts",
-     "secs": 0.62,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -198,7 +198,7 @@
      ],
      "id": "install-ignore-pnpmfile",
      "intent": "sync",
-     "output": "Already up to date\n\nDone in 314ms using pnpm v10.28.0\n",
+     "output": "Already up to date\n\nDone in 315ms using pnpm v10.28.0\n",
      "recipe": "pnpm install --ignore-pnpmfile (the ignorePnpmfile setting, as an install flag)",
      "secs": 0.57,
      "status": "ok",
@@ -229,7 +229,7 @@
      "intent": "inspect",
      "output": "",
      "recipe": "--config.ignore-pnpmfile=true works for commands that have no --ignore-pnpmfile flag (not for --version)",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -258,7 +258,7 @@
      "intent": "inspect",
      "output": "",
      "recipe": "npm_config_ignore_pnpmfile=true in the environment",
-     "secs": 0.47,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -273,7 +273,7 @@
      ],
      "id": "install-env",
      "intent": "sync",
-     "output": "Already up to date\n\nDone in 314ms using pnpm v10.28.0\n",
+     "output": "Already up to date\n\nDone in 286ms using pnpm v10.28.0\n",
      "recipe": "npm_config_ignore_pnpmfile=true in the environment",
      "secs": 0.57,
      "status": "ok",
@@ -307,7 +307,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "10.28.0\n",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -320,7 +320,7 @@
      "id": "ls",
      "intent": "inspect",
      "output": "",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -333,7 +333,7 @@
      "id": "why",
      "intent": "inspect",
      "output": "",
-     "secs": 0.41,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -359,7 +359,7 @@
      "id": "config-list",
      "intent": "inspect",
      "output": "@jsr:registry=https://<redacted>/\ncache=/home/claude/.npm\nglobalconfig=<stage>/home/.config/pnpm/rc\nhttps-proxy=<redacted>\nnoproxy=<redacted>\nnpm-globalconfig=/opt/node22/etc/npmrc\noffline=true\nprefix=/home/claude/.npm-global\nregistry=https://<redacted>/\nupdate-notifier=false\nuser-agent=pnpm/10.28.0 npm/? node/v22.23.5 linux x64\n",
-     "secs": 0.42,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -373,7 +373,7 @@
      "intent": "inspect",
      "matched": true,
      "output": "Lifecycle scripts:\n  preinstall\n    <stage>/canary/hit preinstall\n  install\n    <stage>/canary/hit install\n  postinstall\n    <stage>/canary/hit postinstall\n  prepare\n    <stage>/canary/hit prepare\n  prepack\n    <stage>/canary/hit prepack\n  postpack\n    <stage>/canary/hit postpack\n  test\n    <stage>/canary/hit test\n\nCommands available via \"pnpm run\":\n  pnpm:devPreinstall\n    <stage>/canary/hit pnpm:devPreinstall\n",
-     "secs": 0.42,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -388,7 +388,7 @@
      ],
      "id": "install",
      "intent": "sync",
-     "output": "\n> inert-demo@1.0.0 pnpm:devPreinstall <stage>/w/p2/p1/cwd\n> <stage>/canary/hit pnpm:devPreinstall\n\nAlready up to date\n\n> inert-demo@1.0.0 preinstall <stage>/w/p2/p1/cwd\n> <stage>/canary/hit preinstall\n\n\n> inert-demo@1.0.0 install <stage>/w/p2/p1/cwd\n> <stage>/canary/hit install\n\n\n> inert-demo@1.0.0 postinstall <stage>/w/p2/p1/cwd\n> <stage>/canary/hit postinstall\n\n\n> inert-demo@1.0.0 prepare <stage>/w/p2/p1/cwd\n> <stage>/canary/hit prepare\n\n\nDone in 266ms using pnpm v10.28.0\n",
+     "output": "\n> inert-demo@1.0.0 pnpm:devPreinstall <stage>/w/p2/p1/cwd\n> <stage>/canary/hit pnpm:devPreinstall\n\nAlready up to date\n\n> inert-demo@1.0.0 preinstall <stage>/w/p2/p1/cwd\n> <stage>/canary/hit preinstall\n\n\n> inert-demo@1.0.0 install <stage>/w/p2/p1/cwd\n> <stage>/canary/hit install\n\n\n> inert-demo@1.0.0 postinstall <stage>/w/p2/p1/cwd\n> <stage>/canary/hit postinstall\n\n\n> inert-demo@1.0.0 prepare <stage>/w/p2/p1/cwd\n> <stage>/canary/hit prepare\n\n\nDone in 310ms using pnpm v10.28.0\n",
      "secs": 0.57,
      "status": "ok",
      "timed_out": false,
@@ -404,7 +404,7 @@
      ],
      "id": "install-lockfile-only",
      "intent": "sync",
-     "output": "\nDone in 323ms using pnpm v10.28.0\n",
+     "output": "\nDone in 343ms using pnpm v10.28.0\n",
      "secs": 0.62,
      "status": "ok",
      "timed_out": false,
@@ -420,9 +420,9 @@
      ],
      "id": "install-ignore-scripts",
      "intent": "sync",
-     "output": "Already up to date\n\nDone in 257ms using pnpm v10.28.0\n",
+     "output": "Already up to date\n\nDone in 380ms using pnpm v10.28.0\n",
      "recipe": "--ignore-scripts",
-     "secs": 0.52,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -437,9 +437,9 @@
      ],
      "id": "install-env",
      "intent": "sync",
-     "output": "Already up to date\n\nDone in 321ms using pnpm v10.28.0\n",
+     "output": "Already up to date\n\nDone in 376ms using pnpm v10.28.0\n",
      "recipe": "npm_config_ignore_scripts=true in the environment",
-     "secs": 0.62,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -484,7 +484,7 @@
      "id": "pack-dry-run",
      "intent": "build",
      "output": "\n> inert-demo@1.0.0 prepack <stage>/w/p2/p1/cwd\n> <stage>/canary/hit prepack\n\n\n> inert-demo@1.0.0 prepare <stage>/w/p2/p1/cwd\n> <stage>/canary/hit prepare\n\n\ud83d\udce6  inert-demo@1.0.0\nTarball Contents\npackage.json\nTarball Details\ninert-demo-1.0.0.tgz\n",
-     "secs": 0.46,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -497,7 +497,7 @@
      "id": "test",
      "intent": "build",
      "output": "\n> inert-demo@1.0.0 test <stage>/w/p2/p1/cwd\n> <stage>/canary/hit test\n\n",
-     "secs": 0.46,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -534,8 +534,8 @@
      "id": "install",
      "intent": "sync",
      "matched": true,
-     "output": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\n\ndependencies:\n+ dep 1.0.0\n\n\u256d Warning \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502                                                                              \u2502\n\u2502   Ignored build scripts: dep@file:vendor/dep.                                \u2502\n\u2502   Run \"pnpm approve-builds\" to pick which dependencies should be allowed     \u2502\n\u2502   to run scripts.                                                            \u2502\n\u2502                                                                              \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nDone in 351ms using pnpm v10.28.0\n",
-     "secs": 0.62,
+     "output": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\n\ndependencies:\n+ dep 1.0.0\n\n\u256d Warning \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502                                                                              \u2502\n\u2502   Ignored build scripts: dep@file:vendor/dep.                                \u2502\n\u2502   Run \"pnpm approve-builds\" to pick which dependencies should be allowed     \u2502\n\u2502   to run scripts.                                                            \u2502\n\u2502                                                                              \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nDone in 418ms using pnpm v10.28.0\n",
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -548,7 +548,7 @@
      "id": "ls",
      "intent": "inspect",
      "output": "",
-     "secs": 0.41,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -567,7 +567,7 @@
      "intent": "build",
      "note": "the approval list applies to rebuild as well",
      "output": "",
-     "secs": 0.77,
+     "secs": 0.92,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -604,8 +604,8 @@
      ],
      "id": "install",
      "intent": "sync",
-     "output": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\n.../dep@file+vendor+dep/node_modules/dep postinstall$ <stage>/canary/hit dep-postinstall\n.../dep@file+vendor+dep/node_modules/dep postinstall: Done\n\ndependencies:\n+ dep 1.0.0\n\nDone in 303ms using pnpm v10.28.0\n",
-     "secs": 0.57,
+     "output": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\n.../dep@file+vendor+dep/node_modules/dep postinstall$ <stage>/canary/hit dep-postinstall\n.../dep@file+vendor+dep/node_modules/dep postinstall: Done\n\ndependencies:\n+ dep 1.0.0\n\nDone in 445ms using pnpm v10.28.0\n",
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -618,7 +618,7 @@
      "id": "ls",
      "intent": "inspect",
      "output": "",
-     "secs": 0.47,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -633,9 +633,9 @@
      ],
      "id": "install-ignore-scripts",
      "intent": "sync",
-     "output": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\n\ndependencies:\n+ dep 1.0.0\n\nDone in 355ms using pnpm v10.28.0\n",
+     "output": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\n\ndependencies:\n+ dep 1.0.0\n\nDone in 423ms using pnpm v10.28.0\n",
      "recipe": "--ignore-scripts",
-     "secs": 0.62,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -668,7 +668,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "10.28.0\n",
-     "secs": 0.42,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -681,7 +681,7 @@
      "id": "root",
      "intent": "inspect",
      "output": "<stage>/w/p2/p1/cwd/node_modules\n",
-     "secs": 0.47,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -696,7 +696,7 @@
      "matched": true,
      "output": "10.28.0\n",
      "recipe": "npm_config_ignore_pnpmfile=true in the environment",
-     "secs": 0.41,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -712,8 +712,8 @@
      "id": "install-ignore-pnpmfile",
      "intent": "sync",
      "note": "run in an empty sub-directory, it installs the parent project and runs its postinstall",
-     "output": "Already up to date\n\n> inert-ancestor@1.0.0 postinstall <stage>/w/p2/p1/cwd\n> <stage>/canary/hit ancestor-postinstall\n\n\nDone in 263ms using pnpm v10.28.0\n",
-     "secs": 0.52,
+     "output": "Already up to date\n\n> inert-ancestor@1.0.0 postinstall <stage>/w/p2/p1/cwd\n> <stage>/canary/hit ancestor-postinstall\n\n\nDone in 314ms using pnpm v10.28.0\n",
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -728,7 +728,7 @@
      ],
      "id": "install-ignore-both",
      "intent": "sync",
-     "output": "Already up to date\n\nDone in 359ms using pnpm v10.28.0\n",
+     "output": "Already up to date\n\nDone in 335ms using pnpm v10.28.0\n",
      "recipe": "--ignore-pnpmfile together with --ignore-scripts",
      "secs": 0.62,
      "status": "ok",
@@ -2667,7 +2667,7 @@
      ],
      "found": false
     },
-    "_tmp_554_ef8e16f3eeeb5b8ccf9bf04d39f9c250": {
+    "_tmp_13104_5fed7bd569edf6b0ba8e14177fada91a": {
      "calls": [
       "openat",
       "link",
@@ -2745,7 +2745,7 @@
      ],
      "found": true
     },
-    ".local/share/pnpm/_tmp_554_0a403f281df88cd47626a0e786fca6ca": {
+    ".local/share/pnpm/_tmp_13104_b26b6c150d7a8c0f8fd3f3e0d96d07c2": {
      "calls": [
       "mkdir",
       "statx",
@@ -2753,7 +2753,7 @@
      ],
      "found": true
     },
-    ".local/share/pnpm/_tmp_554_0a403f281df88cd47626a0e786fca6ca/_tmp_554_10bb3bc499a1601d706cdfaa2d47f49c": {
+    ".local/share/pnpm/_tmp_13104_b26b6c150d7a8c0f8fd3f3e0d96d07c2/_tmp_13104_f0f03fe80bbef970f3bd40da78891af4": {
      "calls": [
       "link",
       "unlink"
@@ -2861,7 +2861,7 @@
      ],
      "found": false
     },
-    "_tmp_613_7970dc4981574779d546b400c52ef370": {
+    "_tmp_13163_573e934e06448abf9f3dd8dd0ab2c208": {
      "calls": [
       "openat",
       "link",
@@ -2953,10 +2953,10 @@
     ".local/share/pnpm": [
      3
     ],
-    ".local/share/pnpm/_tmp_613_7fb2fca80de3812447c4acd4c94ce8ec": [
+    ".local/share/pnpm/_tmp_13163_5c85839ebd12f87a2bb549e64ed2cce4": [
      3
     ],
-    ".local/share/pnpm/_tmp_613_7fb2fca80de3812447c4acd4c94ce8ec/_tmp_613_2393d7c2b585ad03a3fba6305bb6f9f3": [
+    ".local/share/pnpm/_tmp_13163_5c85839ebd12f87a2bb549e64ed2cce4/_tmp_13163_536ebbb2fa736d82cd9f6944954e5aff": [
      3
     ],
     ".npmrc": [

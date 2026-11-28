@@ -822,6 +822,7 @@ sh = "chown -R 65534:65534 {{ROOT}} && git status"
 label = "git status   (the parent directory and its .git belong to another user)"
 match = "dubious ownership"
 note = "Git refuses a repository owned by someone else (safe.directory). Needs root to set up."
+requires_root = true
 
 # ----
 

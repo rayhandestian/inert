@@ -316,7 +316,7 @@ match = "world writable directory"
 
 [[lab.run]]
 id = "inventory-list-explicit"
-intent = "inspect"
+intent = "build"
 expect = "fires"
 argv = ["ansible-inventory", "--list"]
 env = { ANSIBLE_CONFIG = "ansible.cfg" }

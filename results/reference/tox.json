@@ -36,7 +36,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "default environments:\npy -> [no description]\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -65,7 +65,7 @@
      "id": "config",
      "intent": "inspect",
      "output": "t_dependencies_command = python -m pip freeze --all\npip_pre = False\ninstall_command = python -I -m pip install '{packages}'\nconstraints = \nconstrain_package_deps = False\nuse_frozen_constraints = False\ncommands_pre = \ncommands = <stage>/canary/hit tox-commands\ncommands_post = \ninterrupt_post_commands = False\nrecreate_commands = \nchange_dir = <stage>/w/p2/p1/cwd\nargs_are_paths = True\nignore_errors = False\ncommands_retry = 0\nignore_outcome = False\nfail_fast = False\ndefault_base_python = /root/.local/share/uv/tools/tox/bin/python\nbase_python_file = \nbase_python = /root/.local/share/uv/tools/tox/bin/python\nenv_site_packages_dir = <stage>/w/p2/p1/cwd/.tox/py/lib/python3.13/site-packages\nenv_site_packages_dir_plat = <stage>/w/p2/p1/cwd/.tox/py/lib/python3.13/site-packages\nenv_bin_dir = <stage>/w/p2/p1/cwd/.tox/py/bin\nenv_python = <stage>/w/p2/p1/cwd/.tox/py/bin/python\npy_dot_ver = 3.13\npy_impl = cpython\npy_free_threaded = False\npy_debug = False\ndeps = \ndependency_groups = \nextras = \npylock = \nextra_setup_commands = \nskip_missing_interpreters = False\nsystem_site_packages = False\nalways_copy = False\ndownload = False\nvirtualenv_spec = \nskip_install = False\nuse_develop = False\npackage = skip\n",
-     "secs": 0.51,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -81,8 +81,8 @@
      ],
      "id": "run",
      "intent": "build",
-     "output": "py: commands[0]> <stage>/canary/hit tox-commands\n  py: OK (0.33=setup[0.33]+cmd[0.00] seconds)\n  congratulations :) (0.35 seconds)\n",
-     "secs": 0.82,
+     "output": "py: commands[0]> <stage>/canary/hit tox-commands\n  py: OK (0.32=setup[0.31]+cmd[0.00] seconds)\n  congratulations :) (0.34 seconds)\n",
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -114,7 +114,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\ninline plugin: <stage>/w/p2/p1/cwd/toxfile.py\n",
-     "secs": 0.46,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -127,7 +127,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "OR|2=WARNING|3=INFO|4=DEBUG|5=NOTSET\n\n  -v, --verbose               increase verbosity (default: 2)\n  -q, --quiet                 decrease verbosity (default: 0)\n\nsubcommands:\n  tox command to execute (by default legacy)\n\n  {run,r,run-parallel,p,depends,de,man,list,l,devenv,d,schema,config,c,quickstart,q,exec,e,legacy,le}\n    run (r)                   run environments\n    run-parallel (p)          run environments in parallel\n    depends (de)              visualize tox environment dependencies\n    man                       Set up tox man page for current shell\n    list (l)                  list environments\n    devenv (d)                sets up a development environment at ENVDIR based on the tox configuration specified\n    schema                    Generate schema for tox configuration\n    config (c)                show tox configuration\n    quickstart (q)            Command line script to quickly create a tox config file for a Python project\n    exec (e)                  execute an arbitrary command within a tox environment\n    legacy (le)               legacy entry-point command\n\nconfig file '<stage>/home/.config/tox/config.ini' missing (change via env var TOX_USER_CONFIG_FILE)\n",
-     "secs": 0.46,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -153,7 +153,7 @@
      "id": "list-short",
      "intent": "inspect",
      "output": "py\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -169,7 +169,7 @@
      "id": "config",
      "intent": "inspect",
      "output": "_externals = \nlist_dependencies_command = python -m pip freeze --all\npip_pre = False\ninstall_command = python -I -m pip install '{packages}'\nconstraints = \nconstrain_package_deps = False\nuse_frozen_constraints = False\ncommands_pre = \ncommands = python -c pass\ncommands_post = \ninterrupt_post_commands = False\nrecreate_commands = \nchange_dir = <stage>/w/p2/p1/cwd\nargs_are_paths = True\nignore_errors = False\ncommands_retry = 0\nignore_outcome = False\nfail_fast = False\ndefault_base_python = /root/.local/share/uv/tools/tox/bin/python\nbase_python_file = \nbase_python = /root/.local/share/uv/tools/tox/bin/python\nenv_site_packages_dir = <stage>/w/p2/p1/cwd/.tox/py/lib/python3.13/site-packages\nenv_site_packages_dir_plat = <stage>/w/p2/p1/cwd/.tox/py/lib/python3.13/site-packages\nenv_bin_dir = <stage>/w/p2/p1/cwd/.tox/py/bin\nenv_python = <stage>/w/p2/p1/cwd/.tox/py/bin/python\npy_dot_ver = 3.13\npy_impl = cpython\npy_free_threaded = False\npy_debug = False\ndeps = \ndependency_groups = \nextras = \npylock = \nextra_setup_commands = \nskip_missing_interpreters = False\nsystem_site_packages = False\nalways_copy = False\ndownload = False\nvirtualenv_spec = \nskip_install = False\nuse_develop = False\npackage = skip\n",
-     "secs": 0.51,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -186,7 +186,7 @@
      "intent": "inspect",
      "output": "4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\n",
      "recipe": "-c <an empty tox.ini elsewhere>: toxfile.py is looked for next to the configuration file tox was given. tox also stops seeing the project; no switch was found that keeps tox.ini and skips toxfile.py.",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"

@@ -23,8 +23,8 @@ Traced with `strace`: `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root`, `
 | `.pnpmfile.cjs.js` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
 | `.pnpmfile.cjs.json` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
 | `.pnpmfile.cjs.node` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
-| `_tmp_554_ef8e16f3eeeb5b8ccf9bf04d39f9c250` | this directory only | `pnpm store path` |
-| `_tmp_613_7970dc4981574779d546b400c52ef370` | this directory only | `pnpm store path` |
+| `_tmp_13104_5fed7bd569edf6b0ba8e14177fada91a` | this directory only | `pnpm store path` |
+| `_tmp_13163_573e934e06448abf9f3dd8dd0ab2c208` | this directory only | `pnpm store path` |
 | `node_modules` | this directory only | `pnpm ls`, `pnpm why semver` |
 | `node_modules/.modules.yaml` | this directory only | `pnpm ls`, `pnpm why semver` |
 | `node_modules/.pnpm/lock.yaml` | this directory only | `pnpm ls`, `pnpm why semver` |

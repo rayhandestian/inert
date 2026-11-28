@@ -58,7 +58,7 @@
      "id": "status",
      "intent": "inspect",
      "output": "[Project] - cwd (current directory)\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -89,7 +89,7 @@
      ],
      "id": "env-find",
      "intent": "inspect",
-     "output": "<stage>/home/hatch-data/env/virtual/x/zw7a4-bM/x\n",
+     "output": "<stage>/home/hatch-data/env/virtual/x/6n2_cKky/x\n",
      "secs": 0.36,
      "status": "ok",
      "timed_out": false,
@@ -131,7 +131,7 @@
      "id": "project-version",
      "intent": "inspect",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n0\n",
-     "secs": 0.72,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -231,7 +231,7 @@
      "id": "status",
      "intent": "inspect",
      "output": "[Project] - cwd (current directory)\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -263,7 +263,7 @@
      "id": "project-version",
      "intent": "inspect",
      "output": "0\n",
-     "secs": 0.41,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -288,7 +288,7 @@
      "id": "project-metadata",
      "intent": "inspect",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n{\n    \"name\": \"x\",\n    \"version\": \"0\",\n    \"readme\": {\n        \"content-type\": \"text/markdown\",\n        \"text\": \"\"\n    }\n}\n",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -390,7 +390,7 @@
      "id": "env-show",
      "intent": "inspect",
      "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
-     "secs": 0.36,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -415,7 +415,7 @@
      "id": "build",
      "intent": "build",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sdist \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0.tar.gz\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 wheel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0-py2.py3-none-any.whl\n",
-     "secs": 0.92,
+     "secs": 0.97,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -450,7 +450,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "Hatch, version 1.18.2\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -466,7 +466,7 @@
      "id": "status",
      "intent": "inspect",
      "output": "[Project] - cwd (current directory)\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -498,7 +498,7 @@
      "id": "env-find",
      "intent": "inspect",
      "output": "<stage>/w/p2/p1/cwd/.venv\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -530,7 +530,7 @@
      "id": "dep-show",
      "intent": "inspect",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -546,7 +546,7 @@
      "id": "run",
      "intent": "build",
      "output": "Checking dependencies\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -678,7 +678,7 @@
      ],
      "found": true
     },
-    ".config/hatch/tmp_f5fopom": {
+    ".config/hatch/tmpyv7vls5u": {
      "calls": [
       "openat",
       "rename"
@@ -825,7 +825,7 @@
     ".config/hatch/config.toml": [
      3
     ],
-    ".config/hatch/tmpxtejwnj0": [
+    ".config/hatch/tmp9ig7cshe": [
      3
     ],
     ".git": [
@@ -936,7 +936,7 @@
      ],
      "found": true
     },
-    ".config/hatch/tmp_f1r8t4e": {
+    ".config/hatch/tmp_k8ef_7j": {
      "calls": [
       "openat",
       "rename"
@@ -1083,7 +1083,7 @@
     ".config/hatch/config.toml": [
      3
     ],
-    ".config/hatch/tmpfj773lud": [
+    ".config/hatch/tmpb488cxwm": [
      3
     ],
     ".git": [
@@ -1206,7 +1206,7 @@
      ],
      "found": true
     },
-    ".config/hatch/tmp8lfcqu7n": {
+    ".config/hatch/tmp7u7k2mo5": {
      "calls": [
       "openat",
       "rename"
@@ -1383,7 +1383,7 @@
     ".config/hatch/config.toml": [
      3
     ],
-    ".config/hatch/tmpr095rxhk": [
+    ".config/hatch/tmpo5ac2r2k": [
      3
     ],
     ".git": [

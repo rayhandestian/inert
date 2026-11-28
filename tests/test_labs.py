@@ -1069,3 +1069,116 @@ def test_the_version_of_a_tool_is_read_without_the_callers_settings(tmp_path, mo
     monkeypatch.setenv("SOME_RANDOM_THING", "1")
     t = tool(tmp_path, BASE.replace('"echo sh-test 1.0"', "\"echo v1 thing=${SOME_RANDOM_THING:-unset} cwd=$(ls -A | wc -l); env | grep -c '^HOME=%s$'\"" % home))
     assert tool_version(t) == "v1 thing=unset cwd=0"
+
+
+def test_with_the_real_home_a_run_on_a_terminal_is_left_out(tmp_path, monkeypatch):
+    # On a terminal the caller's own pager, editor or line editor takes part,
+    # and those keep history files in the home directory.
+    home = tmp_path / "myhome"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    t = tool(tmp_path, REVIEWED + """
+        [[lab]]
+        id = "terminal"
+        title = "t"
+        arrives = "ancestor"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "on-a-terminal"
+        intent = "inspect"
+        sh = ". ./plant.sh"
+        pty = true
+        [[lab.run]]
+        id = "on-pipes"
+        intent = "inspect"
+        sh = ". ./plant.sh"
+    """)
+    r = run_lab(t, t["lab"][0], real_home=True)
+    by_id = {run["id"]: run for run in r["runs"]}
+    assert by_id["on-a-terminal"]["status"] == "skipped" and by_id["on-a-terminal"]["needs_empty_home"] is True
+    assert "terminal" in by_id["on-a-terminal"]["skip_reason"]
+    assert by_id["on-pipes"]["verdict"] == "fires"
+
+
+@pytest.mark.parametrize("files", [
+    {"link": {"symlink": "{{REAL_HOME}}/Documents"}},
+    {"conf": "include {{REAL_HOME}}/.toolrc\n"},
+    {"conf": {"content": "x", "append": "path={{REAL_HOME}}\n"}},
+])
+def test_a_planted_file_that_names_the_real_home_keeps_its_lab_away_from_one(files):
+    from inert.labs import touches_user_state
+    assert touches_user_state({"argv": ["true"]}, {"files": files}) is True
+    assert touches_user_state({"argv": ["true"]}, {"files": {"conf": "path=$HOME/x ~/y\n"}}) is False   # only data
+
+
+def test_a_run_that_needs_root_is_skipped_for_anyone_else(tmp_path, monkeypatch):
+    body = BASE + """
+        [[lab]]
+        id = "owner"
+        title = "t"
+        arrives = "ancestor"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "chown"
+        intent = "inspect"
+        sh = ". ./plant.sh"
+        requires_root = true
+    """
+    import os
+    monkeypatch.setattr(os, "geteuid", lambda: 1000)
+    t = tool(tmp_path, body)
+    (run,) = run_lab(t, t["lab"][0])["runs"]
+    assert run["status"] == "skipped" and run["skip_reason"] == "needs root"
+
+
+def test_set_up_steps_do_not_read_system_wide_git_configuration_but_measured_commands_do(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "nosystem"
+        title = "t"
+        arrives = "ancestor"
+        setup = [["sh", "-c", "env | grep -c '^GIT_CONFIG_NOSYSTEM=1$' > seen-by-setup; true"]]
+        prepare = [["sh", "-c", "env | grep -c '^GIT_CONFIG_NOSYSTEM=1$' > seen-by-prepare; true"]]
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "look"
+        intent = "build"
+        sh = "cat seen-by-setup seen-by-prepare; env | grep -c '^GIT_CONFIG_NOSYSTEM'; . ./plant.sh"
+    """)
+    assert r["runs"][0]["output"].split() == ["1", "1", "0"]
+
+
+def test_isolated_runs_do_not_inherit_the_callers_language(tmp_path, monkeypatch):
+    # Messages are matched in English, so a run must not print them in the caller's language.
+    monkeypatch.setenv("LANG", "de_DE.UTF-8")
+    monkeypatch.setenv("LANGUAGE", "de:fr")
+    monkeypatch.setenv("LC_MESSAGES", "de_DE.UTF-8")
+    monkeypatch.setenv("LC_ALL", "de_DE.UTF-8")
+    r = one(tmp_path, """
+        [[lab]]
+        id = "locale"
+        title = "t"
+        arrives = "ancestor"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "look"
+        intent = "build"
+        sh = "env | grep -E '^(LANG|LANGUAGE|LC_[A-Z]+)=' | sort; . ./plant.sh"
+    """)
+    assert r["runs"][0]["output"].split() == ["LANG=C.UTF-8"]
+
+
+@pytest.mark.skipif(not have_strace(), reason="needs strace")
+def test_placeholders_are_expanded_in_what_is_typed_to_a_probe(tmp_path):
+    t = tool(tmp_path, BASE + """
+        [[probe]]
+        id = "typed"
+        sh = "read f; cat \\"$f\\" 2>/dev/null; true"
+        stdin = "{{CWD}}/named-in-stdin\\n"
+    """)
+    r = run_probe(t, t["probe"][0], layout="outside")
+    assert "named-in-stdin" in r["cwd"]

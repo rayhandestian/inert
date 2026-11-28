@@ -26,14 +26,14 @@ Traced with `strace`: `pytest --version`, `pytest --help`, `pytest --collect-onl
 | `__init__.py` | this directory only | `pytest --collect-only -q`, `pytest --fixtures` |
 | `conftest.py` | this directory only | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `pyproject.toml` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
-| `pytest-cache-files-dp7744bf` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-dp7744bf/.gitignore` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-dp7744bf/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-dp7744bf/README.md` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-h_6g3kmi` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-h_6g3kmi/.gitignore` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-h_6g3kmi/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-h_6g3kmi/README.md` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-2u89sapl` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-2u89sapl/.gitignore` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-2u89sapl/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-2u89sapl/README.md` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-o3so6_pz` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-o3so6_pz/.gitignore` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-o3so6_pz/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-o3so6_pz/README.md` | this directory only | `pytest --fixtures` |
 | `pytest.ini` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `pytest.toml` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `setup.cfg` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |

@@ -4,7 +4,11 @@ With a real home directory, a run is left out when its own command line would
 write there. What that rule cannot see is a *tool* that writes a personal file
 by itself: a shell history, an editor's state file. Every run with an empty
 HOME records the files that appeared in it, so the reference results can say
-whether any run that a real-home audit would make did that.
+whether any looking or checking run that the written rule lets through did
+that. This covers every tool, although only tools marked ``real_home_ok`` are
+ever given a real home: it is what a lab author checks first before asking
+for that mark, and it cannot show what a tool does to files that already
+exist.
 """
 import glob
 import json

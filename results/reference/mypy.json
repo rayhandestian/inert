@@ -26,7 +26,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "mypy 2.4.1 (compiled: yes)\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -52,7 +52,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
-     "secs": 0.72,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -93,7 +93,7 @@
      "intent": "check",
      "output": "/dev/null: No [mypy] section in config file\nSuccess: no issues found in 1 source file\n",
      "recipe": "--config-file /dev/null",
-     "secs": 0.77,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -140,7 +140,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
-     "secs": 0.77,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -186,7 +186,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
-     "secs": 0.77,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -220,7 +220,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "mypy 2.4.1 (compiled: yes)\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -275,7 +275,7 @@
      "intent": "check",
      "output": "/dev/null: No [mypy] section in config file\nSuccess: no issues found in 1 source file\n",
      "recipe": "--config-file /dev/null",
-     "secs": 0.77,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -308,7 +308,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
-     "secs": 0.77,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

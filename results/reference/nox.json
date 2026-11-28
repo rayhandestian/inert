@@ -25,7 +25,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "2026.10.20\n",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -51,7 +51,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "Sessions defined in <stage>/w/p2/p1/cwd/noxfile.py:\n\n* lint\n\nsessions marked with * are selected, sessions marked with - are skipped.\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -109,7 +109,7 @@
      "id": "run",
      "intent": "build",
      "output": "nox > Running session lint\nnox > <stage>/canary/hit session\nnox > Session lint was successful.\n",
-     "secs": 0.36,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -127,7 +127,7 @@
      "intent": "inspect",
      "output": "nox > No sessions found in <stage>/home/noxfile.py.\n",
      "recipe": "-f <an empty noxfile elsewhere>. It also stops seeing the project; no way was found to list the sessions of a noxfile without running it.",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -159,7 +159,7 @@
      "intent": "inspect",
      "matched": true,
      "output": "nox > Failed to load Noxfile <stage>/w/p2/p1/cwd/a/b/c/noxfile.py, no such file exists.\n",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -173,7 +173,7 @@
      "intent": "inspect",
      "note": "control: fires where the file lives",
      "output": "Sessions defined in <stage>/w/p2/p1/cwd/noxfile.py:\n\n* lint\n\nsessions marked with * are selected, sessions marked with - are skipped.\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

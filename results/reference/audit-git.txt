@@ -1,16 +1,13 @@
-71 looking and checking runs measured with your environment and HOME.
+64 looking and checking runs measured with your environment and HOME.
+7 runs left out: a command that writes to the home directory or to user-level configuration, that needs a home directory prepared by its lab, or that runs on a terminal, is only run with an empty HOME.
 
-Commands for looking or checking that ran the canary here (29):
+Commands for looking or checking that ran the canary here (25):
   Git                git status                                           <- core.fsmonitor in a .git/config that came with the directory [archive]
   Git                git diff                                             <- core.fsmonitor in a .git/config that came with the directory [archive]
   Git                git ls-files                                         <- core.fsmonitor in a .git/config that came with the directory [archive]
   Git                git describe --always --dirty                        <- core.fsmonitor in a .git/config that came with the directory [archive]
   Git                git blame a.txt                                      <- core.fsmonitor in a .git/config that came with the directory [archive]
   Git                git grep hello                                       <- core.fsmonitor in a .git/config that came with the directory [archive]
-  Git                git log -1                                           <- core.pager in a .git/config that came with the directory [archive]
-  Git                git diff                                             <- core.pager in a .git/config that came with the directory [archive]
-  Git                git branch                                           <- core.pager in a .git/config that came with the directory [archive]
-  Git                git config --list                                    <- core.pager in a .git/config that came with the directory [archive]
   Git                git status                                           <- hook scripts in a .git/hooks that came with the directory [archive]
   Git                git describe --always --dirty                        <- hook scripts in a .git/hooks that came with the directory [archive]
   Git                git status                                           <- core.hooksPath pointing at ordinary files in the tree [archive]

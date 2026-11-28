@@ -171,3 +171,26 @@ def test_run_records_what_every_run_of_a_tool_or_lab_was_given(tmp_path, capsys)
     assert saved["env"] == {"CACHE": "$HOME/cache"}
     assert saved["labs"][0]["notes"] == "Run as root."
     assert saved["labs"][0]["env"] == {"SWITCH": "on"}
+
+
+def test_anyone_without_a_sandbox_is_told_so(tmp_path, capsys, monkeypatch):
+    from inert import sandbox
+    monkeypatch.setattr(sandbox, "active", lambda: False)
+    monkeypatch.setattr(os, "geteuid", lambda: 1000)
+    main(["lab", write(tmp_path), "--lab", "source", "--run", "safe"])
+    assert "no sandbox" in capsys.readouterr().err
+
+
+def test_audit_calls_a_run_without_a_verdict_what_it_is(tmp_path, capsys):
+    p = tmp_path / "sh.toml"
+    p.write_text(textwrap.dedent(LAB) + textwrap.dedent("""
+        [[lab.run]]
+        id = "slow"
+        intent = "inspect"
+        argv = ["sleep", "5"]
+        timeout = 1
+        expect = "inert"
+    """))
+    main(["audit", str(p)])
+    out = capsys.readouterr().out
+    assert "no verdict" in out and "could not be set up" not in out

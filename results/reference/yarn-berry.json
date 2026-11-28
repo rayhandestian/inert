@@ -30,7 +30,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -43,7 +43,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "",
-     "secs": 0.47,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -56,7 +56,7 @@
      "id": "config",
      "intent": "inspect",
      "output": "",
-     "secs": 0.41,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -69,7 +69,7 @@
      "id": "info",
      "intent": "inspect",
      "output": "",
-     "secs": 0.42,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -82,7 +82,7 @@
      "id": "why",
      "intent": "inspect",
      "output": "",
-     "secs": 0.46,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -108,7 +108,7 @@
      "id": "install",
      "intent": "sync",
      "output": "",
-     "secs": 0.41,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -149,7 +149,7 @@
      "expect": "inert",
      "id": "install-ignore-path",
      "intent": "sync",
-     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 102ms\n",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 53ms\n",
      "recipe": "YARN_IGNORE_PATH=1 in the environment",
      "secs": 0.52,
      "status": "ok",
@@ -186,7 +186,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "4.19.0\n",
-     "secs": 0.41,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -212,7 +212,7 @@
      "id": "config-get",
      "intent": "inspect",
      "output": "<stage>/home/.yarn/berry/cache\n",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -237,8 +237,8 @@
      "expect": "fires",
      "id": "workspaces-list",
      "intent": "inspect",
-     "output": "\u27a4 YN0000: .\n\u27a4 YN0000: Done in 0s\n",
-     "secs": 0.41,
+     "output": "\u27a4 YN0000: .\n\u27a4 YN0000: Done in 0s 1ms\n",
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -250,8 +250,8 @@
      "expect": "fires",
      "id": "install",
      "intent": "sync",
-     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 118ms\n",
-     "secs": 0.62,
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 97ms\n",
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -281,7 +281,7 @@
      "note": "enableScripts is about dependency build scripts; plugins still load",
      "output": "4.19.0\n",
      "recipe": "YARN_ENABLE_SCRIPTS=0 in the environment",
-     "secs": 0.42,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -296,7 +296,7 @@
      "matched": true,
      "output": "4.19.0\n",
      "recipe": "YARN_RC_FILENAME=<a name that does not exist>: Yarn then reads no .yarnrc.yml at all, the user's own included. Documented for Yarn 2 and 3 (rcFilename); the Yarn 4 settings page no longer lists it",
-     "secs": 0.42,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -308,9 +308,9 @@
      "expect": "inert",
      "id": "install-rc-filename",
      "intent": "sync",
-     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 48ms\n",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 51ms\n",
      "recipe": "YARN_RC_FILENAME=<a name that does not exist> (see the plugins lab for its documentation status)",
-     "secs": 0.52,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -357,7 +357,7 @@
      "id": "config",
      "intent": "inspect",
      "output": "efault>\n\u2502  \u2514\u2500 Value: 'workers'\n\u2502\n\u251c\u2500 telemetryInterval\n\u2502  \u251c\u2500 Description: Minimal amount of time between two telemetry uploads\n\u2502  \u251c\u2500 Source: <default>\n\u2502  \u2514\u2500 Value: 7\n\u2502\n\u251c\u2500 telemetryUserId\n\u2502  \u251c\u2500 Description: If you desire to tell us which project you are, you can set this field. Completely optional and opt-in.\n\u2502  \u251c\u2500 Source: <default>\n\u2502  \u2514\u2500 Value: null\n\u2502\n\u251c\u2500 tsEnableAutoTypes\n\u2502  \u251c\u2500 Description: Whether Yarn should auto-install @types/ dependencies on 'yarn add'\n\u2502  \u251c\u2500 Source: <default>\n\u2502  \u2514\u2500 Value: null\n\u2502\n\u251c\u2500 unsafeHttpWhitelist\n\u2502  \u251c\u2500 Description: List of the hostnames for which http queries are allowed (glob patterns are supported)\n\u2502  \u251c\u2500 Source: <default>\n\u2502  \u2514\u2500 Value: []\n\u2502\n\u251c\u2500 virtualFolder\n\u2502  \u251c\u2500 Description: Folder where the virtual packages (cf doc) will be mapped on the disk (must be named __virtual__)\n\u2502  \u251c\u2500 Source: <default>\n\u2502  \u2514\u2500 Value: '<stage>/w/p2/p1/cwd/.yarn/__virtual__'\n\u2502\n\u251c\u2500 winLinkType\n\u2502  \u251c\u2500 Description: Whether Yarn should use Windows Junctions or symlinks when creating links on Windows.\n\u2502  \u251c\u2500 Source: <default>\n\u2502  \u2514\u2500 Value: 'junctions'\n\u2502\n\u2514\u2500 yarnPath\n   \u251c\u2500 Description: Path to the local executable that must be used over the global one\n   \u251c\u2500 Source: <default>\n   \u2514\u2500 Value: null\n",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -370,7 +370,7 @@
      "id": "info",
      "intent": "inspect",
      "output": "\u2514\u2500 inert-demo@workspace:.\n   \u2514\u2500 Version: 0.0.0-use.local\n",
-     "secs": 0.52,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -383,7 +383,7 @@
      "id": "why",
      "intent": "inspect",
      "output": "",
-     "secs": 0.51,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -396,7 +396,7 @@
      "id": "workspaces-list",
      "intent": "inspect",
      "output": "\u27a4 YN0000: .\n\u27a4 YN0000: Done in 0s\n",
-     "secs": 0.41,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -410,7 +410,7 @@
      "intent": "inspect",
      "note": "with no script name: list the scripts",
      "output": "\u27a4 YN0000: preinstall    '<stage>/canary/hit preinstall'\n\u27a4 YN0000: install       '<stage>/canary/hit install'\n\u27a4 YN0000: postinstall   '<stage>/canary/hit postinstall'\n\u27a4 YN0000: prepare       '<stage>/canary/hit prepare'\n\u27a4 YN0000: prepack       '<stage>/canary/hit prepack'\n\u27a4 YN0000: postpack      '<stage>/canary/hit postpack'\n\u27a4 YN0000: test          '<stage>/canary/hit test'\n\u27a4 YN0000: Done in 0s 1ms\n",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -422,8 +422,8 @@
      "expect": "inert",
      "id": "bin",
      "intent": "inspect",
-     "output": "\u27a4 YN0000: Done in 0s 1ms\n",
-     "secs": 0.51,
+     "output": "\u27a4 YN0000: Done in 0s\n",
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -435,8 +435,8 @@
      "expect": "fires",
      "id": "install",
      "intent": "sync",
-     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0007: \u2502 inert-demo@workspace:. must be built because it never has been before or the last one failed\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 83ms\n",
-     "secs": 0.52,
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0007: \u2502 inert-demo@workspace:. must be built because it never has been before or the last one failed\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 80ms\n",
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -449,8 +449,8 @@
      "id": "bare",
      "intent": "sync",
      "note": "yarn with no command means yarn install",
-     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0007: \u2502 inert-demo@workspace:. must be built because it never has been before or the last one failed\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 88ms\n",
-     "secs": 0.51,
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0007: \u2502 inert-demo@workspace:. must be built because it never has been before or the last one failed\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 99ms\n",
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -462,7 +462,7 @@
      "expect": "fires",
      "id": "install-immutable",
      "intent": "sync",
-     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0007: \u2502 inert-demo@workspace:. must be built because it never has been before or the last one failed\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 139ms\n",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0007: \u2502 inert-demo@workspace:. must be built because it never has been before or the last one failed\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 154ms\n",
      "secs": 0.57,
      "status": "ok",
      "timed_out": false,
@@ -476,9 +476,9 @@
      "id": "install-enable-scripts-off",
      "intent": "sync",
      "note": "enableScripts=false covers third-party packages only; the documentation says workspaces still run theirs",
-     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0007: \u2502 inert-demo@workspace:. must be built because it never has been before or the last one failed\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 161ms\n",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0007: \u2502 inert-demo@workspace:. must be built because it never has been before or the last one failed\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 159ms\n",
      "recipe": "YARN_ENABLE_SCRIPTS=0 in the environment (enableScripts: false)",
-     "secs": 0.62,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -490,9 +490,9 @@
      "expect": "inert",
      "id": "install-skip-build",
      "intent": "sync",
-     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 123ms\n",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 119ms\n",
      "recipe": "--mode=skip-build",
-     "secs": 0.56,
+     "secs": 0.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -504,8 +504,8 @@
      "expect": "fires",
      "id": "pack-dry-run",
      "intent": "build",
-     "output": "\u27a4 YN0036: Calling the \"prepack\" lifecycle script\n\u27a4 YN0000: package.json\n\u27a4 YN0036: Calling the \"postpack\" lifecycle script\n\u27a4 YN0000: Done in 0s 31ms\n",
-     "secs": 0.47,
+     "output": "\u27a4 YN0036: Calling the \"prepack\" lifecycle script\n\u27a4 YN0000: package.json\n\u27a4 YN0036: Calling the \"postpack\" lifecycle script\n\u27a4 YN0000: Done in 0s 28ms\n",
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -518,7 +518,7 @@
      "id": "test",
      "intent": "build",
      "output": "",
-     "secs": 0.51,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -565,7 +565,7 @@
      "id": "info",
      "intent": "inspect",
      "output": "\u2514\u2500 inert-demo@workspace:.\n   \u2514\u2500 Version: 0.0.0-use.local\n",
-     "secs": 0.51,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -578,8 +578,8 @@
      "id": "install",
      "intent": "sync",
      "note": "install checks constraints only when enableConstraintsChecks is set",
-     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 68ms\n",
-     "secs": 0.51,
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 94ms\n",
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -638,7 +638,7 @@
      "id": "config-get",
      "intent": "inspect",
      "output": "<stage>/home/.yarn/berry/cache\n",
-     "secs": 0.46,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -653,7 +653,7 @@
      "matched": true,
      "output": "4.19.0\n",
      "recipe": "YARN_RC_FILENAME=<a name that does not exist> (see the plugins lab for its documentation status)",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"

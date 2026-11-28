@@ -740,7 +740,7 @@
   ],
   "exit": 0,
   "expect": "fires",
-  "intent": "inspect",
+  "intent": "build",
   "lab": "world-writable",
   "note": "control: the documented approval step, naming the file yourself in ANSIBLE_CONFIG",
   "run": "inventory-list-explicit",

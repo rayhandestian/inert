@@ -97,7 +97,7 @@ Documented: <https://docs.ansible.com/ansible/latest/reference_appendices/config
 |---|---|---|---|
 | `ansible --version` | inspect | inert | printed the recorded message |
 | `ansible-inventory --list` | inspect | inert | printed the recorded message |
-| `ANSIBLE_CONFIG=ansible.cfg ansible-inventory --list` | inspect | **fires** | control: the documented approval step, naming the file yourself in ANSIBLE_CONFIG |
+| `ANSIBLE_CONFIG=ansible.cfg ansible-inventory --list` | build | **fires** | control: the documented approval step, naming the file yourself in ANSIBLE_CONFIG |
 
 ### <a id="playbook-adjacent-plugins"></a>vars_plugins/ and callback_plugins/ directories next to a playbook, no ansible.cfg
 
