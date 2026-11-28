@@ -360,6 +360,7 @@ intent = "inspect"
 expect = "fires"
 argv = ["composer", "show", "--no-plugins"]
 note = "--no-plugins is about plugins; scripts still run"
+recipe = "--no-plugins"
 
 # ----
 

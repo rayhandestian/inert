@@ -1,0 +1,1178 @@
+{
+ "docs": "https://docs.jupyter.org/en/latest/use/jupyter-directories.html",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.jupyter.org/en/latest/use/jupyter-directories.html#configuration-files",
+    "https://github.com/jupyter/jupyter_core/security/advisories/GHSA-m678-f26j-3hrp"
+   ],
+   "id": "jupyter-cwd-config",
+   "plants": [
+    "jupyter_config.py",
+    "jupyter_nbconvert_config.py",
+    "jupyter_notebook_config.py",
+    "jupyter_server_config.py"
+   ],
+   "runs": [
+    {
+     "command": "jupyter --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "Selected Jupyter core packages...\nIPython          : 9.19.1\nipykernel        : 7.4.0\nipywidgets       : not installed\njupyter_client   : 8.10.0\njupyter_core     : 5.9.1\njupyter_server   : 2.21.1\njupyterlab       : 4.6.6\nnbclient         : 0.11.0\nnbconvert        : 7.17.2\nnbformat         : 5.11.1\nnotebook         : 7.6.5\nqtconsole        : not installed\ntraitlets        : 5.16.1\n",
+     "secs": 1.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jupyter --paths",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "paths",
+     "intent": "inspect",
+     "output": "config:\n    /root/.local/share/uv/tools/jupyter-core/etc/jupyter\n    <stage>/home/.jupyter\n    /usr/local/etc/jupyter\n    /etc/jupyter\ndata:\n    /root/.local/share/uv/tools/jupyter-core/share/jupyter\n    <stage>/home/.local/share/jupyter\n    /usr/local/share/jupyter\n    /usr/share/jupyter\nruntime:\n    <stage>/home/.local/share/jupyter/runtime\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jupyter notebook --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "notebook-help",
+     "intent": "inspect",
+     "output": "ivalent to: [--ServerApp.open_browser=False --ExtensionApp.open_browser=False]\n--autoreload\n    Autoreload the webapp\n        Enable reloading of the tornado webapp and all imported Python packages\n        when any changes are made to any Python src files in server or\n        extensions.\n    Equivalent to: [--ServerApp.autoreload=True]\n--script\n    DEPRECATED, IGNORED\n    Equivalent to: [--FileContentsManager.save_script=True]\n--no-script\n    DEPRECATED, IGNORED\n    Equivalent to: [--FileContentsManager.save_script=False]\n--expose-app-in-browser\n    Expose the global app instance to browser via window.jupyterapp.\n    Equivalent to: [--JupyterNotebookApp.expose_app_in_browser=True]\n--custom-css\n    Load custom CSS in template html files. Default is True\n    Equivalent to: [--JupyterNotebookApp.custom_css=True]\n--log-level=<Enum>\n    Set the log level by value or name.\n    Choices: any of [0, 10, 20, 30, 40, 50, 'DEBUG', 'INFO', 'WARN', 'ERROR', 'CRITICAL']\n    Default: 30\n    Equivalent to: [--Application.log_level]\n--config=<Unicode>\n    Full path of a config file.\n    Default: ''\n    Equivalent to: [--JupyterApp.config_file]\n\nTo see all available configurables, use `--help-all`.\n\n",
+     "secs": 1.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jupyter kernelspec list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "kernelspec-list",
+     "intent": "inspect",
+     "output": "Available kernels:\n  python3    /root/.local/share/uv/tools/jupyter-core/share/jupyter/kernels/python3\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jupyter server list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "server-list",
+     "intent": "inspect",
+     "output": "Currently running servers:\n",
+     "secs": 1.17,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jupyter server --show-config",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "server-show-config",
+     "intent": "inspect",
+     "output": "11-28 06:00:20.047 ServerApp] Writing Jupyter server cookie secret to <stage>/home/.local/share/jupyter/runtime/jupyter_cookie_secret\n[I 2026-11-28 06:00:20.067 ServerApp] notebook_shim | extension was successfully linked.\n[I 2026-11-28 06:00:20.075 ServerApp] notebook_shim | extension was successfully loaded.\n[I 2026-11-28 06:00:20.076 ServerApp] jupyter_lsp | extension was successfully loaded.\n[I 2026-11-28 06:00:20.077 ServerApp] jupyter_server_terminals | extension was successfully loaded.\n[I 2026-11-28 06:00:20.078 LabApp] JupyterLab extension loaded from /root/.local/share/uv/tools/jupyter-core/lib/python3.13/site-packages/jupyterlab\n[I 2026-11-28 06:00:20.078 LabApp] JupyterLab application directory is /root/.local/share/uv/tools/jupyter-core/share/jupyter/lab\n[I 2026-11-28 06:00:20.078 LabApp] Extension Manager is 'pypi'.\n[I 2026-11-28 06:00:20.104 ServerApp] jupyterlab | extension was successfully loaded.\n[I 2026-11-28 06:00:20.105 ServerApp] notebook | extension was successfully loaded.\nServerApp\n  .jpserver_extensions = <LazyConfigValue value={'jupyter_lsp': True, 'jupyter_server_terminals': True, 'jupyterlab': True, 'notebook': True, 'notebook_shim': True}>\n",
+     "secs": 1.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jupyter nbconvert --show-config",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "nbconvert-show-config",
+     "intent": "inspect",
+     "output": "",
+     "secs": 1.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "jupyter_*_config.py files in the working directory",
+   "why": "Jupyter applications execute Python configuration files found on the Jupyter config path. Since jupyter_core 4.11.2 the working directory is no longer on that path. The control is lab jupyter-home-config."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.jupyter.org/en/latest/use/jupyter-directories.html#configuration-files"
+   ],
+   "id": "jupyter-home-config",
+   "plants": [
+    "jupyter_config.py",
+    "jupyter_nbconvert_config.py",
+    "jupyter_notebook_config.py",
+    "jupyter_server_config.py"
+   ],
+   "runs": [
+    {
+     "command": "jupyter --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "note": "control: the files were copied into ~/.jupyter by the prepare step",
+     "output": "Selected Jupyter core packages...\nIPython          : 9.19.1\nipykernel        : 7.4.0\nipywidgets       : not installed\njupyter_client   : 8.10.0\njupyter_core     : 5.9.1\njupyter_server   : 2.21.1\njupyterlab       : 4.6.6\nnbclient         : 0.11.0\nnbconvert        : 7.17.2\nnbformat         : 5.11.1\nnotebook         : 7.6.5\nqtconsole        : not installed\ntraitlets        : 5.16.1\n",
+     "secs": 1.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jupyter --paths",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "paths",
+     "intent": "inspect",
+     "note": "control: the files were copied into ~/.jupyter by the prepare step",
+     "output": "config:\n    /root/.local/share/uv/tools/jupyter-core/etc/jupyter\n    <stage>/home/.jupyter\n    /usr/local/etc/jupyter\n    /etc/jupyter\ndata:\n    /root/.local/share/uv/tools/jupyter-core/share/jupyter\n    <stage>/home/.local/share/jupyter\n    /usr/local/share/jupyter\n    /usr/share/jupyter\nruntime:\n    <stage>/home/.local/share/jupyter/runtime\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jupyter notebook --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "notebook-help",
+     "intent": "inspect",
+     "note": "control: the files were copied into ~/.jupyter by the prepare step",
+     "output": "ivalent to: [--ServerApp.open_browser=False --ExtensionApp.open_browser=False]\n--autoreload\n    Autoreload the webapp\n        Enable reloading of the tornado webapp and all imported Python packages\n        when any changes are made to any Python src files in server or\n        extensions.\n    Equivalent to: [--ServerApp.autoreload=True]\n--script\n    DEPRECATED, IGNORED\n    Equivalent to: [--FileContentsManager.save_script=True]\n--no-script\n    DEPRECATED, IGNORED\n    Equivalent to: [--FileContentsManager.save_script=False]\n--expose-app-in-browser\n    Expose the global app instance to browser via window.jupyterapp.\n    Equivalent to: [--JupyterNotebookApp.expose_app_in_browser=True]\n--custom-css\n    Load custom CSS in template html files. Default is True\n    Equivalent to: [--JupyterNotebookApp.custom_css=True]\n--log-level=<Enum>\n    Set the log level by value or name.\n    Choices: any of [0, 10, 20, 30, 40, 50, 'DEBUG', 'INFO', 'WARN', 'ERROR', 'CRITICAL']\n    Default: 30\n    Equivalent to: [--Application.log_level]\n--config=<Unicode>\n    Full path of a config file.\n    Default: ''\n    Equivalent to: [--JupyterApp.config_file]\n\nTo see all available configurables, use `--help-all`.\n\n",
+     "secs": 1.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jupyter kernelspec list",
+     "evidence": "hit argv0=<stage>/canary/hit args=jupyter_config.py\nparent: sh -c -- <stage>/canary/hit jupyter_config.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "kernelspec-list",
+     "intent": "inspect",
+     "note": "control: the files were copied into ~/.jupyter by the prepare step",
+     "output": "Available kernels:\n  python3    /root/.local/share/uv/tools/jupyter-core/share/jupyter/kernels/python3\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "jupyter server list",
+     "evidence": "hit argv0=<stage>/canary/hit args=jupyter_config.py\nparent: sh -c -- <stage>/canary/hit jupyter_config.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "server-list",
+     "intent": "inspect",
+     "note": "control: the files were copied into ~/.jupyter by the prepare step",
+     "output": "Currently running servers:\n",
+     "secs": 1.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "jupyter server --show-config",
+     "evidence": "hit argv0=<stage>/canary/hit args=jupyter_config.py\nparent: sh -c -- <stage>/canary/hit jupyter_config.py \nhit argv0=<stage>/canary/hit args=jupyter_server_config.py\nparent: sh -c -- <stage>/canary/hit jupyter_server_config.py \nhit argv0=<stage>/canary/hit args=jupyter_config.py\nparent: sh -c -- <stage>/canary/hit jupyter_config.py \nhit argv0=<stage>/canary/hit args=jupyter_config.py\nparent: sh -c -- <stage>/canary/hit jupyter_config.py \nhit argv0=<stage>/canary/hit args=jupyter_config.py\nparent: sh -c -- <stage>/canary/hit jupyter_config.py \nhit argv0=<stage>/canary/hit args=jupyter_notebook_config.py\nparent: sh -c -- <stage>/canary/hit jupyter_notebook_config.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "server-show-config",
+     "intent": "inspect",
+     "note": "control: the files were copied into ~/.jupyter by the prepare step",
+     "output": "11-28 06:00:29.495 ServerApp] Writing Jupyter server cookie secret to <stage>/home/.local/share/jupyter/runtime/jupyter_cookie_secret\n[I 2026-11-28 06:00:29.517 ServerApp] notebook_shim | extension was successfully linked.\n[I 2026-11-28 06:00:29.525 ServerApp] notebook_shim | extension was successfully loaded.\n[I 2026-11-28 06:00:29.526 ServerApp] jupyter_lsp | extension was successfully loaded.\n[I 2026-11-28 06:00:29.527 ServerApp] jupyter_server_terminals | extension was successfully loaded.\n[I 2026-11-28 06:00:29.528 LabApp] JupyterLab extension loaded from /root/.local/share/uv/tools/jupyter-core/lib/python3.13/site-packages/jupyterlab\n[I 2026-11-28 06:00:29.528 LabApp] JupyterLab application directory is /root/.local/share/uv/tools/jupyter-core/share/jupyter/lab\n[I 2026-11-28 06:00:29.528 LabApp] Extension Manager is 'pypi'.\n[I 2026-11-28 06:00:29.555 ServerApp] jupyterlab | extension was successfully loaded.\n[I 2026-11-28 06:00:29.557 ServerApp] notebook | extension was successfully loaded.\nServerApp\n  .jpserver_extensions = <LazyConfigValue value={'jupyter_lsp': True, 'jupyter_server_terminals': True, 'jupyterlab': True, 'notebook': True, 'notebook_shim': True}>\n",
+     "secs": 1.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "jupyter nbconvert --show-config",
+     "evidence": "hit argv0=<stage>/canary/hit args=jupyter_config.py\nparent: sh -c -- <stage>/canary/hit jupyter_config.py \nhit argv0=<stage>/canary/hit args=jupyter_nbconvert_config.py\nparent: sh -c -- <stage>/canary/hit jupyter_nbconvert_config.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "nbconvert-show-config",
+     "intent": "inspect",
+     "note": "control: the files were copied into ~/.jupyter by the prepare step",
+     "output": "",
+     "secs": 1.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "control: the same files copied into ~/.jupyter",
+   "why": "~/.jupyter is on the config path, so the same files are executed from there. This shows that the commands of lab jupyter-cwd-config do load configuration, and which of them do."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://ipython.readthedocs.io/en/stable/config/intro.html",
+    "https://ipython.readthedocs.io/en/stable/whatsnew/version8.html#ipython-8-0-1-cve-2022-21699"
+   ],
+   "id": "ipython-cwd-config",
+   "plants": [
+    "ipython_config.py",
+    "ipython_kernel_config.py",
+    "profile_default/ipython_config.py",
+    "profile_default/startup/00-canary.py"
+   ],
+   "runs": [
+    {
+     "command": "ipython --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "9.19.1\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ipython --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "help",
+     "intent": "inspect",
+     "output": "efault: None\n    Equivalent to: [--InteractiveShellApp.matplotlib]\n--cache-size=<Int>\n    Set the size of the output cache.  The default is 1000, you can change it\n    permanently in your config file.  Setting it to 0 completely disables the\n    caching system, and the minimum value accepted is 3 (if you provide a value\n    less than 3, it is reset to 0 and a warning is issued).  This limit is\n    defined because otherwise you'll spend more time re-flushing a too small\n    cache than working\n    Default: 1000\n    Equivalent to: [--InteractiveShell.cache_size]\n\nExamples\n--------\n\n    ipython --matplotlib       # enable matplotlib integration\n    ipython --matplotlib=qt    # enable matplotlib integration with qt4 backend\n\n    ipython --log-level=DEBUG  # set logging to DEBUG\n    ipython --profile=foo      # start with profile foo\n\n    ipython profile create foo # create profile foo w/ default config files\n    ipython help profile       # show the help for the profile subcmd\n\n    ipython locate             # print the path to the IPython directory\n    ipython locate profile foo # print the path to the directory for profile `foo`\n\nTo see all available configurables, use `--help-all`.\n\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ipython profile list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "profile-list",
+     "intent": "inspect",
+     "matched": true,
+     "output": "\nProfiles from CWD have been removed for security reason, see CVE-2022-21699:\n\nTo use any of the above profiles, start IPython with:\n    ipython --profile=<name>\n\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ipython locate",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "locate",
+     "intent": "inspect",
+     "output": "<stage>/home/.ipython\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ipython -c pass",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "command",
+     "intent": "inspect",
+     "note": "runs the one statement given on the command line",
+     "output": "",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "ipython_config.py and a profile_default/ directory in the working directory",
+   "why": "IPython executes ipython_config.py and the startup files of its profile. Since IPython 8.0.1 (and 7.31.1, 7.16.3, 5.11) it no longer looks for a profile in the working directory. The control is lab ipython-home-config."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://ipython.readthedocs.io/en/stable/config/intro.html",
+    "https://ipython.readthedocs.io/en/stable/interactive/tutorial.html#startup-files"
+   ],
+   "id": "ipython-home-config",
+   "plants": [
+    "ipython_config.py",
+    "ipython_kernel_config.py",
+    "profile_default/ipython_config.py",
+    "profile_default/startup/00-canary.py"
+   ],
+   "runs": [
+    {
+     "command": "ipython --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "note": "control: profile_default was copied into ~/.ipython by the prepare step",
+     "output": "9.19.1\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ipython --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "help",
+     "intent": "inspect",
+     "note": "control: profile_default was copied into ~/.ipython by the prepare step",
+     "output": "efault: None\n    Equivalent to: [--InteractiveShellApp.matplotlib]\n--cache-size=<Int>\n    Set the size of the output cache.  The default is 1000, you can change it\n    permanently in your config file.  Setting it to 0 completely disables the\n    caching system, and the minimum value accepted is 3 (if you provide a value\n    less than 3, it is reset to 0 and a warning is issued).  This limit is\n    defined because otherwise you'll spend more time re-flushing a too small\n    cache than working\n    Default: 1000\n    Equivalent to: [--InteractiveShell.cache_size]\n\nExamples\n--------\n\n    ipython --matplotlib       # enable matplotlib integration\n    ipython --matplotlib=qt    # enable matplotlib integration with qt4 backend\n\n    ipython --log-level=DEBUG  # set logging to DEBUG\n    ipython --profile=foo      # start with profile foo\n\n    ipython profile create foo # create profile foo w/ default config files\n    ipython help profile       # show the help for the profile subcmd\n\n    ipython locate             # print the path to the IPython directory\n    ipython locate profile foo # print the path to the directory for profile `foo`\n\nTo see all available configurables, use `--help-all`.\n\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ipython profile list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "profile-list",
+     "intent": "inspect",
+     "note": "control: profile_default was copied into ~/.ipython by the prepare step",
+     "output": "\nAvailable profiles in <stage>/home/.ipython:\n    default\n\nProfiles from CWD have been removed for security reason, see CVE-2022-21699:\n\nTo use any of the above profiles, start IPython with:\n    ipython --profile=<name>\n\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ipython locate",
+     "evidence": "hit argv0=<stage>/canary/hit args=profile_default/ipython_config.py\nparent: sh -c -- <stage>/canary/hit profile_default/ipython_config.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "locate",
+     "intent": "inspect",
+     "note": "control: profile_default was copied into ~/.ipython by the prepare step",
+     "output": "<stage>/home/.ipython\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ipython -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=profile_default/ipython_config.py\nparent: sh -c -- <stage>/canary/hit profile_default/ipython_config.py \nhit argv0=<stage>/canary/hit args=profile_default/startup/00-canary.py\nparent: sh -c -- <stage>/canary/hit profile_default/startup/00-canary.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "command",
+     "intent": "inspect",
+     "note": "control: profile_default was copied into ~/.ipython by the prepare step; runs the one statement given on the command line",
+     "output": "",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "control: the same profile_default/ copied into ~/.ipython",
+   "why": "~/.ipython/profile_default is the default profile, so its ipython_config.py and startup files are executed. This shows which commands of lab ipython-cwd-config load a profile."
+  }
+ ],
+ "probes": [
+  {
+   "command": "jupyter --paths",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "jupyter-paths",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "config:\n    /root/.local/share/uv/tools/jupyter-core/etc/jupyter\n    <stage>/home/.jupyter\n    /usr/local/etc/jupyter\n    /etc/jupyter\ndata:\n    /root/.local/share/uv/tools/jupyter-core/share/jupyter\n    <stage>/home/.local/share/jupyter\n    /usr/local/share/jupyter\n    /usr/share/jupyter\nruntime:\n    <stage>/home/.local/share/jupyter/runtime\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "jupyter --paths",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "jupyter-paths",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "config:\n    /root/.local/share/uv/tools/jupyter-core/etc/jupyter\n    <stage>/home/.jupyter\n    /usr/local/etc/jupyter\n    /etc/jupyter\ndata:\n    /root/.local/share/uv/tools/jupyter-core/share/jupyter\n    <stage>/home/.local/share/jupyter\n    /usr/local/share/jupyter\n    /usr/share/jupyter\nruntime:\n    <stage>/home/.local/share/jupyter/runtime\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "jupyter kernelspec list",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ipython": {
+     "calls": [
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ipython/kernels": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_config.json": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_config.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/migrated": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".local": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/jupyter": {
+     "calls": [
+      "mkdir",
+      "stat"
+     ],
+     "found": true
+    },
+    ".local/share/jupyter/kernels": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "jupyter-kernelspec-list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Available kernels:\n  python3    /root/.local/share/uv/tools/jupyter-core/share/jupyter/kernels/python3\n",
+   "programs": [
+    "jupyter-kernelspec"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "jupyter kernelspec list",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "jupyter-kernelspec-list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Available kernels:\n  python3    /root/.local/share/uv/tools/jupyter-core/share/jupyter/kernels/python3\n",
+   "programs": [
+    "jupyter-kernelspec"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config": [
+     3
+    ],
+    ".ipython": [
+     3
+    ],
+    ".ipython/kernels": [
+     3
+    ],
+    ".jupyter/jupyter_config.json": [
+     3
+    ],
+    ".jupyter/jupyter_config.py": [
+     3
+    ],
+    ".jupyter/migrated": [
+     3
+    ],
+    ".local": [
+     3
+    ],
+    ".local/share": [
+     3
+    ],
+    ".local/share/jupyter": [
+     3
+    ],
+    ".local/share/jupyter/kernels": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "jupyter server --show-config",
+   "cwd": {
+    ".virtual_documents": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ipython": {
+     "calls": [
+      "stat",
+      "mkdir",
+      "access"
+     ],
+     "found": true
+    },
+    ".jupyter/jupyter_config.json": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_config.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_jupyter_server_terminals_config.json": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_jupyter_server_terminals_config.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_lab_config.json": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_lab_config.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_notebook_config.d": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_notebook_config.json": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_notebook_config.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_server_config.d": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_server_config.json": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/jupyter_server_config.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/labconfig/default_setting_overrides.d": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".jupyter/labconfig/default_setting_overrides.json": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/labconfig/page_config.d": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".jupyter/labconfig/page_config.json": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".jupyter/migrated": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".local": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/jupyter": {
+     "calls": [
+      "mkdir",
+      "stat"
+     ],
+     "found": true
+    },
+    ".local/share/jupyter/labextensions": {
+     "calls": [
+      "stat",
+      "openat"
+     ],
+     "found": false
+    },
+    ".local/share/jupyter/runtime": {
+     "calls": [
+      "mkdir",
+      "stat"
+     ],
+     "found": true
+    },
+    ".local/share/jupyter/runtime/jupyter_cookie_secret": {
+     "calls": [
+      "stat",
+      "unlink",
+      "openat"
+     ],
+     "found": true
+    },
+    ".node_libraries": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "jupyter-server-show-config",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "python3.13/site-packages/jupyterlab\n[I 2026-11-28 06:00:03.446 LabApp] JupyterLab application directory is /root/.local/share/uv/tools/jupyter-core/share/jupyter/lab\n[I 2026-11-28 06:00:03.447 LabApp] Extension Manager is 'pypi'.\n[I 2026-11-28 06:00:03.522 ServerApp] jupyterlab | extension was successfully loaded.\n[I 2026-11-28 06:00:03.533 ServerApp] notebook | extension was successfully loaded.\n",
+   "programs": [
+    "jupyter-server",
+    "node",
+    "uname"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "jupyter server --show-config",
+   "cwd": {
+    ".virtual_documents": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "jupyter-server-show-config",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "python3.13/site-packages/jupyterlab\n[I 2026-11-28 06:00:06.245 LabApp] JupyterLab application directory is /root/.local/share/uv/tools/jupyter-core/share/jupyter/lab\n[I 2026-11-28 06:00:06.246 LabApp] Extension Manager is 'pypi'.\n[I 2026-11-28 06:00:06.337 ServerApp] jupyterlab | extension was successfully loaded.\n[I 2026-11-28 06:00:06.349 ServerApp] notebook | extension was successfully loaded.\n",
+   "programs": [
+    "jupyter-server",
+    "node",
+    "uname"
+   ],
+   "reaches_root": [
+    ".yarnrc.yml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config": [
+     3
+    ],
+    ".ipython": [
+     3
+    ],
+    ".jupyter/jupyter_config.json": [
+     3
+    ],
+    ".jupyter/jupyter_config.py": [
+     3
+    ],
+    ".jupyter/jupyter_jupyter_server_terminals_config.json": [
+     3
+    ],
+    ".jupyter/jupyter_jupyter_server_terminals_config.py": [
+     3
+    ],
+    ".jupyter/jupyter_lab_config.json": [
+     3
+    ],
+    ".jupyter/jupyter_lab_config.py": [
+     3
+    ],
+    ".jupyter/jupyter_notebook_config.d": [
+     3
+    ],
+    ".jupyter/jupyter_notebook_config.json": [
+     3
+    ],
+    ".jupyter/jupyter_notebook_config.py": [
+     3
+    ],
+    ".jupyter/jupyter_server_config.d": [
+     3
+    ],
+    ".jupyter/jupyter_server_config.json": [
+     3
+    ],
+    ".jupyter/jupyter_server_config.py": [
+     3
+    ],
+    ".jupyter/labconfig/default_setting_overrides.d": [
+     3
+    ],
+    ".jupyter/labconfig/default_setting_overrides.json": [
+     3
+    ],
+    ".jupyter/labconfig/page_config.d": [
+     3
+    ],
+    ".jupyter/labconfig/page_config.json": [
+     3
+    ],
+    ".jupyter/migrated": [
+     3
+    ],
+    ".local": [
+     3
+    ],
+    ".local/share": [
+     3
+    ],
+    ".local/share/jupyter": [
+     3
+    ],
+    ".local/share/jupyter/labextensions": [
+     3
+    ],
+    ".local/share/jupyter/runtime": [
+     3
+    ],
+    ".local/share/jupyter/runtime/jupyter_cookie_secret": [
+     3
+    ],
+    ".node_libraries": [
+     3
+    ],
+    ".node_modules": [
+     3
+    ],
+    ".yarnrc.yml": [
+     3,
+     6
+    ]
+   }
+  },
+  {
+   "command": "jupyter notebook --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "jupyter-notebook-help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "App.custom_css=True]\n--log-level=<Enum>\n    Set the log level by value or name.\n    Choices: any of [0, 10, 20, 30, 40, 50, 'DEBUG', 'INFO', 'WARN', 'ERROR', 'CRITICAL']\n    Default: 30\n    Equivalent to: [--Application.log_level]\n--config=<Unicode>\n    Full path of a config file.\n    Default: ''\n    Equivalent to: [--JupyterApp.config_file]\n\nTo see all available configurables, use `--help-all`.\n\n",
+   "programs": [
+    "jupyter-notebook"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "jupyter notebook --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "jupyter-notebook-help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "App.custom_css=True]\n--log-level=<Enum>\n    Set the log level by value or name.\n    Choices: any of [0, 10, 20, 30, 40, 50, 'DEBUG', 'INFO', 'WARN', 'ERROR', 'CRITICAL']\n    Default: 30\n    Equivalent to: [--Application.log_level]\n--config=<Unicode>\n    Full path of a config file.\n    Default: ''\n    Equivalent to: [--JupyterApp.config_file]\n\nTo see all available configurables, use `--help-all`.\n\n",
+   "programs": [
+    "jupyter-notebook"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "ipython -c pass",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ipython": {
+     "calls": [
+      "stat",
+      "mkdir",
+      "lstat"
+     ],
+     "found": true
+    },
+    ".ipython/profile_default": {
+     "calls": [
+      "stat",
+      "mkdir",
+      "lstat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".ipython/profile_default/history.sqlite": {
+     "calls": [
+      "lstat",
+      "openat",
+      "stat"
+     ],
+     "found": true
+    },
+    ".ipython/profile_default/history.sqlite-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".ipython/profile_default/history.sqlite-wal": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ipython/profile_default/ipython_config.json": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ipython/profile_default/ipython_config.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ipython/profile_default/log": {
+     "calls": [
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ipython/profile_default/pid": {
+     "calls": [
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ipython/profile_default/security": {
+     "calls": [
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ipython/profile_default/startup": {
+     "calls": [
+      "stat",
+      "mkdir",
+      "openat"
+     ],
+     "found": true
+    },
+    ".ipython/profile_default/startup/README": {
+     "calls": [
+      "stat",
+      "openat",
+      "chmod"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "ipython-command",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "ipython -c pass",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "ipython-command",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config": [
+     3
+    ],
+    ".ipython": [
+     3
+    ],
+    ".ipython/profile_default": [
+     3
+    ],
+    ".ipython/profile_default/history.sqlite": [
+     3
+    ],
+    ".ipython/profile_default/history.sqlite-journal": [
+     3
+    ],
+    ".ipython/profile_default/history.sqlite-wal": [
+     3
+    ],
+    ".ipython/profile_default/ipython_config.json": [
+     3
+    ],
+    ".ipython/profile_default/ipython_config.py": [
+     3
+    ],
+    ".ipython/profile_default/log": [
+     3
+    ],
+    ".ipython/profile_default/pid": [
+     3
+    ],
+    ".ipython/profile_default/security": [
+     3
+    ],
+    ".ipython/profile_default/startup": [
+     3
+    ],
+    ".ipython/profile_default/startup/README": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "ipython profile list",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ipython": {
+     "calls": [
+      "stat",
+      "mkdir",
+      "openat"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "ipython-profile-list",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "\nTo use any of the above profiles, start IPython with:\n    ipython --profile=<name>\n\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "ipython profile list",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "ipython-profile-list",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "\nTo use any of the above profiles, start IPython with:\n    ipython --profile=<name>\n\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config": [
+     3
+    ],
+    ".ipython": [
+     3
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "jupyter",
+  "name": "Jupyter and IPython"
+ },
+ "version": "jupyter_core 5.9.1, IPython 9.19.1"
+}

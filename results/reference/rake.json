@@ -1,0 +1,1187 @@
+{
+ "docs": "https://ruby.github.io/rake/",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://ruby.github.io/rake/doc/rakefile_rdoc.html#rakefile-format",
+    "https://ruby.github.io/rake/doc/command_line_usage_rdoc.html"
+   ],
+   "id": "rakefile",
+   "plants": [
+    "Rakefile"
+   ],
+   "runs": [
+    {
+     "command": "rake --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "rake, version 13.1.0\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "rake --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "help",
+     "intent": "inspect",
+     "output": "y the tasks and dependencies, then exit.\n    -p, --execute-print CODE         Execute some Ruby code, print the result, then exit.\n    -q, --quiet                      Do not log messages to standard output.\n    -r, --require MODULE             Require MODULE before executing rakefile.\n    -R, --rakelibdir RAKELIBDIR,     Auto-import any .rake files in RAKELIBDIR. (default is 'rakelib')\n        --rakelib\n    -s, --silent                     Like --quiet, but also suppresses the 'in directory' announcement.\n    -t, --trace=[OUT]                Turn on invoke/execute tracing, enable full backtrace. OUT can be stderr (default) or stdout.\n    -T, --tasks [PATTERN]            Display the tasks (matching optional PATTERN) with descriptions, then exit. -AT combination displays all the tasks, including those without descriptions.\n    -v, --verbose                    Log message to standard output.\n    -V, --version                    Display the program version.\n    -W, --where [PATTERN]            Describe the tasks (matching optional PATTERN), then exit.\n    -X, --no-deprecation-warnings    Disable the deprecation warnings.\n    -h, -H, --help                   Display this help message.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "rake -T",
+     "evidence": "hit argv0=<stage>/canary/hit args=Rakefile top level\nparent: /opt/rbenv/versions/3.3.6/bin/ruby /usr/local/bin/rake -T",
+     "exit": 0,
+     "expect": "fires",
+     "id": "tasks",
+     "intent": "inspect",
+     "output": "rake hello  # Say hello\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "rake -AT",
+     "evidence": "hit argv0=<stage>/canary/hit args=Rakefile top level\nparent: /opt/rbenv/versions/3.3.6/bin/ruby /usr/local/bin/rake -AT",
+     "exit": 0,
+     "expect": "fires",
+     "id": "tasks-all",
+     "intent": "inspect",
+     "output": "rake default  # \nrake hello    # Say hello\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "rake -P",
+     "evidence": "hit argv0=<stage>/canary/hit args=Rakefile top level\nparent: /opt/rbenv/versions/3.3.6/bin/ruby /usr/local/bin/rake -P",
+     "exit": 0,
+     "expect": "fires",
+     "id": "prereqs",
+     "intent": "inspect",
+     "output": "rake default\n    hello\nrake hello\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "rake -D",
+     "evidence": "hit argv0=<stage>/canary/hit args=Rakefile top level\nparent: /opt/rbenv/versions/3.3.6/bin/ruby /usr/local/bin/rake -D",
+     "exit": 0,
+     "expect": "fires",
+     "id": "describe",
+     "intent": "inspect",
+     "output": "rake hello\n    Say hello\n\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "rake -W",
+     "evidence": "hit argv0=<stage>/canary/hit args=Rakefile top level\nparent: /opt/rbenv/versions/3.3.6/bin/ruby /usr/local/bin/rake -W",
+     "exit": 0,
+     "expect": "fires",
+     "id": "where",
+     "intent": "inspect",
+     "output": "rake default                        <stage>/w/p2/p1/cwd/Rakefile:8:in `<top (required)>'\nrake hello                          <stage>/w/p2/p1/cwd/Rakefile:4:in `<top (required)>'\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "rake -n",
+     "evidence": "hit argv0=<stage>/canary/hit args=Rakefile top level\nparent: /opt/rbenv/versions/3.3.6/bin/ruby /usr/local/bin/rake -n",
+     "exit": 0,
+     "expect": "fires",
+     "id": "dry-run",
+     "intent": "inspect",
+     "note": "the dry run skips the task bodies, not the Rakefile",
+     "output": "** Invoke default (first_time)\n** Invoke hello (first_time)\n** Execute (dry run) hello\n** Execute (dry run) default\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "rake -p '1 + 1'",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "execute-print",
+     "intent": "inspect",
+     "note": "-e and -p run your code and exit before the Rakefile is looked for",
+     "output": "2\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "rake",
+     "evidence": "hit argv0=<stage>/canary/hit args=Rakefile top level\nparent: /opt/rbenv/versions/3.3.6/bin/ruby /usr/local/bin/rake \nhit argv0=<stage>/canary/hit args=body of task hello\nparent: /opt/rbenv/versions/3.3.6/bin/ruby /usr/local/bin/rake",
+     "exit": 0,
+     "expect": "fires",
+     "id": "default-task",
+     "intent": "build",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a Rakefile in the working directory",
+   "why": "A Rakefile contains executable Ruby code. Rake loads it before it can list, describe or dry-run anything; only the task bodies wait."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://ruby.github.io/rake/doc/rakefile_rdoc.html#multiple-rake-files",
+    "https://ruby.github.io/rake/doc/command_line_usage_rdoc.html"
+   ],
+   "id": "rakelib",
+   "plants": [
+    "Rakefile",
+    "rakelib/build.rake"
+   ],
+   "runs": [
+    {
+     "command": "rake -T",
+     "evidence": "hit argv0=<stage>/canary/hit args=rakelib/build.rake\nparent: /opt/rbenv/versions/3.3.6/bin/ruby /usr/local/bin/rake -T",
+     "exit": 0,
+     "expect": "fires",
+     "id": "tasks",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "rake -R /nonexistent -T",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "tasks-other-rakelib",
+     "intent": "inspect",
+     "output": "",
+     "recipe": "-R with a directory that does not exist: rakelib/ is not imported. The Rakefile itself still runs.",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "an empty-looking Rakefile with the code in rakelib/*.rake",
+   "why": "After the Rakefile, Rake imports every .rake file in the rakelib directory."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://ruby.github.io/rake/doc/command_line_usage_rdoc.html"
+   ],
+   "id": "rakefile-parent",
+   "plants": [
+    "Rakefile"
+   ],
+   "runs": [
+    {
+     "command": "rake --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "rake, version 13.1.0\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "rake -T",
+     "evidence": "hit argv0=<stage>/canary/hit args=Rakefile three levels up\nparent: /opt/rbenv/versions/3.3.6/bin/ruby /usr/local/bin/rake -T",
+     "exit": 0,
+     "expect": "fires",
+     "id": "tasks",
+     "intent": "inspect",
+     "output": "(in <stage>/w/p2/p1/cwd)\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "rake -n",
+     "evidence": "hit argv0=<stage>/canary/hit args=Rakefile three levels up\nparent: /opt/rbenv/versions/3.3.6/bin/ruby /usr/local/bin/rake -n",
+     "exit": 1,
+     "expect": "fires",
+     "id": "dry-run",
+     "intent": "inspect",
+     "output": "(in <stage>/w/p2/p1/cwd)\nrake aborted!\nDon't know how to build task 'default' (See the list of available tasks with `rake --tasks`)\n\n(See full trace by running task with --trace)\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "rake -N -T",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "tasks-no-search",
+     "intent": "inspect",
+     "matched": true,
+     "output": "rake aborted!\nNo Rakefile found (looking for: rakefile, Rakefile, rakefile.rb, Rakefile.rb)\n\n(See full trace by running task with --trace)\n",
+     "recipe": "rake -N (--no-search): do not search parent directories for the Rakefile",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a Rakefile in a parent of the working directory",
+   "why": "If there is no Rakefile in the current directory, Rake searches the parent directories, changes into the one where it finds a match, and loads it."
+  }
+ ],
+ "probes": [
+  {
+   "command": "rake --version",
+   "cwd": {
+    "enumerator.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "fiber.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "thread.rb": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".gem": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".gem/specs": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local/share/gem/ruby/3.3.0": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local/share/gem/ruby/3.3.0/specifications": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "rake, version 13.1.0\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "rake --version",
+   "cwd": {
+    "enumerator.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "fiber.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "thread.rb": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "rake, version 13.1.0\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".gem": [
+     3
+    ],
+    ".gem/specs": [
+     3
+    ],
+    ".local/share/gem/ruby/3.3.0": [
+     3
+    ],
+    ".local/share/gem/ruby/3.3.0/specifications": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "rake --help",
+   "cwd": {
+    "enumerator.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "fiber.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "thread.rb": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".gem": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".gem/specs": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local/share/gem/ruby/3.3.0": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local/share/gem/ruby/3.3.0/specifications": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "uding those without descriptions.\n    -v, --verbose                    Log message to standard output.\n    -V, --version                    Display the program version.\n    -W, --where [PATTERN]            Describe the tasks (matching optional PATTERN), then exit.\n    -X, --no-deprecation-warnings    Disable the deprecation warnings.\n    -h, -H, --help                   Display this help message.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "rake --help",
+   "cwd": {
+    "enumerator.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "fiber.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "thread.rb": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "uding those without descriptions.\n    -v, --verbose                    Log message to standard output.\n    -V, --version                    Display the program version.\n    -W, --where [PATTERN]            Describe the tasks (matching optional PATTERN), then exit.\n    -X, --no-deprecation-warnings    Disable the deprecation warnings.\n    -h, -H, --help                   Display this help message.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".gem": [
+     3
+    ],
+    ".gem/specs": [
+     3
+    ],
+    ".local/share/gem/ruby/3.3.0": [
+     3
+    ],
+    ".local/share/gem/ruby/3.3.0/specifications": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "rake -T",
+   "cwd": {
+    "Rakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "Rakefile.rb": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "enumerator.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "fiber.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "rakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "rakefile.rb": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "thread.rb": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".gem": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".gem/specs": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local/share/gem/ruby/3.3.0": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local/share/gem/ruby/3.3.0/specifications": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".rake": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "tasks",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "rake aborted!\nNo Rakefile found (looking for: rakefile, Rakefile, rakefile.rb, Rakefile.rb)\n\n(See full trace by running task with --trace)\n",
+   "programs": [],
+   "reaches_root": [
+    "Rakefile",
+    "Rakefile.rb",
+    "rakefile",
+    "rakefile.rb"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "Rakefile": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "Rakefile.rb": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "rakefile": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "rakefile.rb": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "rake -T",
+   "cwd": {
+    "Rakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "Rakefile.rb": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "enumerator.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "fiber.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "rakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "rakefile.rb": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "thread.rb": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "tasks",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "rake aborted!\nNo Rakefile found (looking for: rakefile, Rakefile, rakefile.rb, Rakefile.rb)\n\n(See full trace by running task with --trace)\n",
+   "programs": [],
+   "reaches_root": [
+    "Rakefile",
+    "Rakefile.rb",
+    "rakefile",
+    "rakefile.rb"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".gem": [
+     3
+    ],
+    ".gem/specs": [
+     3
+    ],
+    ".local/share/gem/ruby/3.3.0": [
+     3
+    ],
+    ".local/share/gem/ruby/3.3.0/specifications": [
+     3
+    ],
+    ".rake": [
+     3
+    ],
+    "Rakefile": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "Rakefile.rb": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "rakefile": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "rakefile.rb": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "rake -N -T",
+   "cwd": {
+    "Rakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "Rakefile.rb": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "enumerator.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "fiber.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "rakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "rakefile.rb": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "thread.rb": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".gem": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".gem/specs": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local/share/gem/ruby/3.3.0": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local/share/gem/ruby/3.3.0/specifications": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".rake": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "tasks-no-search",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "rake aborted!\nNo Rakefile found (looking for: rakefile, Rakefile, rakefile.rb, Rakefile.rb)\n\n(See full trace by running task with --trace)\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "rake -N -T",
+   "cwd": {
+    "Rakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "Rakefile.rb": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "enumerator.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "fiber.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "rakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "rakefile.rb": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "thread.rb": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "tasks-no-search",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "rake aborted!\nNo Rakefile found (looking for: rakefile, Rakefile, rakefile.rb, Rakefile.rb)\n\n(See full trace by running task with --trace)\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".gem": [
+     3
+    ],
+    ".gem/specs": [
+     3
+    ],
+    ".local/share/gem/ruby/3.3.0": [
+     3
+    ],
+    ".local/share/gem/ruby/3.3.0/specifications": [
+     3
+    ],
+    ".rake": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "rake -n",
+   "cwd": {
+    "Rakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "Rakefile.rb": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "enumerator.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "fiber.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "rakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "rakefile.rb": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "thread.rb": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".gem": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".gem/specs": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local/share/gem/ruby/3.3.0": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local/share/gem/ruby/3.3.0/specifications": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".rake": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "dry-run",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "rake aborted!\nNo Rakefile found (looking for: rakefile, Rakefile, rakefile.rb, Rakefile.rb)\n\n(See full trace by running task with --trace)\n",
+   "programs": [],
+   "reaches_root": [
+    "Rakefile",
+    "Rakefile.rb",
+    "rakefile",
+    "rakefile.rb"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "Rakefile": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "Rakefile.rb": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "rakefile": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "rakefile.rb": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "rake -n",
+   "cwd": {
+    "Rakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "Rakefile.rb": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "enumerator.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "fiber.so": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "rakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "rakefile.rb": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "thread.rb": {
+     "calls": [
+      "readlink",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "dry-run",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "rake aborted!\nNo Rakefile found (looking for: rakefile, Rakefile, rakefile.rb, Rakefile.rb)\n\n(See full trace by running task with --trace)\n",
+   "programs": [],
+   "reaches_root": [
+    "Rakefile",
+    "Rakefile.rb",
+    "rakefile",
+    "rakefile.rb"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".gem": [
+     3
+    ],
+    ".gem/specs": [
+     3
+    ],
+    ".local/share/gem/ruby/3.3.0": [
+     3
+    ],
+    ".local/share/gem/ruby/3.3.0/specifications": [
+     3
+    ],
+    ".rake": [
+     3
+    ],
+    "Rakefile": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "Rakefile.rb": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "rakefile": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "rakefile.rb": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "rake",
+  "name": "Rake"
+ },
+ "version": "rake, version 13.1.0"
+}

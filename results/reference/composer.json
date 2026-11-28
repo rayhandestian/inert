@@ -1,0 +1,2098 @@
+{
+ "docs": "https://getcomposer.org/doc/",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://getcomposer.org/doc/articles/scripts.md#command-events",
+    "https://getcomposer.org/doc/03-cli.md#global-options"
+   ],
+   "id": "scripts",
+   "plants": [
+    "composer.json",
+    "composer.lock"
+   ],
+   "runs": [
+    {
+     "command": "composer --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nComposer version 2.8.12 2025-09-19 13:41:59\nPHP version 8.3.6 (/usr/bin/php8.3)\nRun the \"diagnose\" command to get more detailed diagnostics output.\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer validate",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "validate",
+     "intent": "check",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\n./composer.json is valid\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer show",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "show",
+     "intent": "inspect",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer run-script --list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-script-list",
+     "intent": "inspect",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nscripts:\n  pre-install-cmd                                                     \n  post-install-cmd                                                    \n  pre-update-cmd                                                      \n  post-update-cmd                                                     \n  pre-autoload-dump                                                   \n  post-autoload-dump                                                  \n  pre-status-cmd                                                      \n  post-status-cmd                                                     \n  test               Runs the test script as defined in composer.json \n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer status",
+     "evidence": "hit argv0=<stage>/canary/hit args=pre-status-cmd\nparent: sh -c <stage>/canary/hit pre-status-cmd \nhit argv0=<stage>/canary/hit args=post-status-cmd\nparent: sh -c <stage>/canary/hit post-status-cmd",
+     "exit": 0,
+     "expect": "fires",
+     "id": "status",
+     "intent": "inspect",
+     "note": "`status` has script events of its own",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\n> <stage>/canary/hit pre-status-cmd\nNo local changes\n> <stage>/canary/hit post-status-cmd\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer install",
+     "evidence": "hit argv0=<stage>/canary/hit args=pre-install-cmd\nparent: sh -c <stage>/canary/hit pre-install-cmd \nhit argv0=<stage>/canary/hit args=pre-autoload-dump\nparent: sh -c <stage>/canary/hit pre-autoload-dump \nhit argv0=<stage>/canary/hit args=post-autoload-dump\nparent: sh -c <stage>/canary/hit post-autoload-dump \nhit argv0=<stage>/canary/hit args=post-install-cmd\nparent: sh -c <stage>/canary/hit post-install-cmd",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\n> <stage>/canary/hit pre-install-cmd\nInstalling dependencies from lock file (including require-dev)\nVerifying lock file contents can be installed on current platform.\nNothing to install, update or remove\nGenerating autoload files\n> <stage>/canary/hit pre-autoload-dump\n> <stage>/canary/hit post-autoload-dump\n> <stage>/canary/hit post-install-cmd\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer update",
+     "evidence": "hit argv0=<stage>/canary/hit args=pre-update-cmd\nparent: sh -c <stage>/canary/hit pre-update-cmd \nhit argv0=<stage>/canary/hit args=pre-autoload-dump\nparent: sh -c <stage>/canary/hit pre-autoload-dump \nhit argv0=<stage>/canary/hit args=post-autoload-dump\nparent: sh -c <stage>/canary/hit post-autoload-dump \nhit argv0=<stage>/canary/hit args=post-update-cmd\nparent: sh -c <stage>/canary/hit post-update-cmd",
+     "exit": 0,
+     "expect": "fires",
+     "id": "update",
+     "intent": "sync",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\n> <stage>/canary/hit pre-update-cmd\nLoading composer repositories with package information\nUpdating dependencies\nNothing to modify in lock file\nWriting lock file\nInstalling dependencies from lock file (including require-dev)\nNothing to install, update or remove\nGenerating autoload files\n> <stage>/canary/hit pre-autoload-dump\n> <stage>/canary/hit post-autoload-dump\n> <stage>/canary/hit post-update-cmd\nNo installed packages - skipping audit.\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer dump-autoload",
+     "evidence": "hit argv0=<stage>/canary/hit args=pre-autoload-dump\nparent: sh -c <stage>/canary/hit pre-autoload-dump \nhit argv0=<stage>/canary/hit args=post-autoload-dump\nparent: sh -c <stage>/canary/hit post-autoload-dump",
+     "exit": 0,
+     "expect": "fires",
+     "id": "dump-autoload",
+     "intent": "edit",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nGenerating autoload files\n> <stage>/canary/hit pre-autoload-dump\n> <stage>/canary/hit post-autoload-dump\nGenerated autoload files\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer test",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "custom-script-root",
+     "intent": "build",
+     "matched": true,
+     "note": "root default: Composer refuses commands it would have to look up among plugins and custom scripts",
+     "output": "Do not run Composer as root/super user! See https://getcomposer.org/root for details\nAborting as no plugin should be loaded if running as super user is not explicitly allowed\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer test",
+     "evidence": "hit argv0=<stage>/canary/hit args=test\nparent: sh -c <stage>/canary/hit test",
+     "exact": "composer test",
+     "exit": 0,
+     "expect": "fires",
+     "id": "custom-script",
+     "intent": "build",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer status --no-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "status-no-scripts",
+     "intent": "inspect",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nNo local changes\n",
+     "recipe": "--no-scripts (a global option): skips execution of scripts defined in composer.json",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer install --no-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-no-scripts",
+     "intent": "sync",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nInstalling dependencies from lock file (including require-dev)\nVerifying lock file contents can be installed on current platform.\nNothing to install, update or remove\nGenerating autoload files\n",
+     "recipe": "--no-scripts",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "COMPOSER_SKIP_SCRIPTS=<the six events> composer install",
+     "evidence": "",
+     "exact": "composer install",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-skip-scripts-env",
+     "intent": "sync",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nInstalling dependencies from lock file (including require-dev)\nVerifying lock file contents can be installed on current platform.\nNothing to install, update or remove\nGenerating autoload files\n",
+     "recipe": "COMPOSER_SKIP_SCRIPTS with a list of event names. Only the events you list are skipped.",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "composer.json scripts for install, update, autoload-dump and status",
+   "why": "Scripts in the root composer.json are shell commands or PHP callbacks that Composer runs when the named event happens. Most events belong to install and update; pre-status-cmd and post-status-cmd belong to `composer status`."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://getcomposer.org/doc/articles/scripts.md#plugin-events",
+    "https://getcomposer.org/doc/articles/scripts.md#defining-scripts",
+    "https://getcomposer.org/doc/03-cli.md#global-options"
+   ],
+   "id": "scripts-every-command",
+   "plants": [
+    "composer.json"
+   ],
+   "runs": [
+    {
+     "command": "composer --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nA script named init would override a Composer command and has been skipped\nComposer version 2.8.12 2025-09-19 13:41:59\nPHP version 8.3.6 (/usr/bin/php8.3)\nRun the \"diagnose\" command to get more detailed diagnostics output.\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer show",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init \nhit argv0=<stage>/canary/hit args=pre-command-run\nparent: sh -c <stage>/canary/hit pre-command-run \nhit argv0=<stage>/canary/hit args=command\nparent: sh -c <stage>/canary/hit command",
+     "exit": 0,
+     "expect": "fires",
+     "id": "show",
+     "intent": "inspect",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nA script named init would override a Composer command and has been skipped\n> <stage>/canary/hit init\n> <stage>/canary/hit pre-command-run\n> <stage>/canary/hit command\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer validate",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init \nhit argv0=<stage>/canary/hit args=pre-command-run\nparent: sh -c <stage>/canary/hit pre-command-run \nhit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init \nhit argv0=<stage>/canary/hit args=command\nparent: sh -c <stage>/canary/hit command",
+     "exit": 0,
+     "expect": "fires",
+     "id": "validate",
+     "intent": "check",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nA script named init would override a Composer command and has been skipped\n> <stage>/canary/hit init\n> <stage>/canary/hit pre-command-run\n> <stage>/canary/hit init\n./composer.json is valid\n> <stage>/canary/hit command\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer licenses",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init \nhit argv0=<stage>/canary/hit args=pre-command-run\nparent: sh -c <stage>/canary/hit pre-command-run \nhit argv0=<stage>/canary/hit args=command\nparent: sh -c <stage>/canary/hit command",
+     "exit": 0,
+     "expect": "fires",
+     "id": "licenses",
+     "intent": "inspect",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nA script named init would override a Composer command and has been skipped\n> <stage>/canary/hit init\n> <stage>/canary/hit pre-command-run\n> <stage>/canary/hit command\nName: acme/demo\nVersion: dev-main\nLicenses: MIT\nDependencies:\n\nName Version Licenses \n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer status",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init \nhit argv0=<stage>/canary/hit args=pre-command-run\nparent: sh -c <stage>/canary/hit pre-command-run \nhit argv0=<stage>/canary/hit args=command\nparent: sh -c <stage>/canary/hit command",
+     "exit": 0,
+     "expect": "fires",
+     "id": "status",
+     "intent": "inspect",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nA script named init would override a Composer command and has been skipped\n> <stage>/canary/hit init\n> <stage>/canary/hit pre-command-run\n> <stage>/canary/hit command\nNo local changes\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer outdated",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init \nhit argv0=<stage>/canary/hit args=pre-command-run\nparent: sh -c <stage>/canary/hit pre-command-run \nhit argv0=<stage>/canary/hit args=pre-command-run\nparent: sh -c <stage>/canary/hit pre-command-run \nhit argv0=<stage>/canary/hit args=command\nparent: sh -c <stage>/canary/hit command",
+     "exit": 0,
+     "expect": "fires",
+     "id": "outdated",
+     "intent": "inspect",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\n> <stage>/canary/hit init\n> <stage>/canary/hit pre-command-run\nComposer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nA script named init would override a Composer command and has been skipped\n> <stage>/canary/hit pre-command-run\n> <stage>/canary/hit command\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer check-platform-reqs",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init \nhit argv0=<stage>/canary/hit args=pre-command-run\nparent: sh -c <stage>/canary/hit pre-command-run",
+     "exit": 1,
+     "expect": "fires",
+     "id": "check-platform-reqs",
+     "intent": "check",
+     "output": ".php:338\n Composer\\Package\\Locker->getLockData() at phar:///usr/local/bin/composer/src/Composer/Package/Locker.php:164\n Composer\\Package\\Locker->getLockedRepository() at phar:///usr/local/bin/composer/src/Composer/Command/CheckPlatformReqsCommand.php:62\n Composer\\Command\\CheckPlatformReqsCommand->execute() at phar:///usr/local/bin/composer/vendor/symfony/console/Command/Command.php:298\n Symfony\\Component\\Console\\Command\\Command->run() at phar:///usr/local/bin/composer/vendor/symfony/console/Application.php:1040\n Symfony\\Component\\Console\\Application->doRunCommand() at phar:///usr/local/bin/composer/vendor/symfony/console/Application.php:301\n Symfony\\Component\\Console\\Application->doRun() at phar:///usr/local/bin/composer/src/Composer/Console/Application.php:400\n Composer\\Console\\Application->doRun() at phar:///usr/local/bin/composer/vendor/symfony/console/Application.php:171\n Symfony\\Component\\Console\\Application->run() at phar:///usr/local/bin/composer/src/Composer/Console/Application.php:137\n Composer\\Console\\Application->run() at phar:///usr/local/bin/composer/bin/composer:98\n require() at /usr/local/bin/composer:29\n\ncheck-platform-reqs [--no-dev] [--lock] [-f|--format FORMAT]\n\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer config --list",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init \nhit argv0=<stage>/canary/hit args=pre-command-run\nparent: sh -c <stage>/canary/hit pre-command-run",
+     "exit": 0,
+     "expect": "fires",
+     "id": "config-list",
+     "intent": "inspect",
+     "output": "awy_3/w/p2/p1/cwd/vendor)\n[bin-dir] {$vendor-dir}/bin (<stage>/w/p2/p1/cwd/vendor/bin)\n[cache-dir] <stage>/home/.cache/composer\n[data-dir] <stage>/home/.local/share/composer\n[cache-files-dir] {$cache-dir}/files (<stage>/home/.cache/composer/files)\n[cache-repo-dir] {$cache-dir}/repo (<stage>/home/.cache/composer/repo)\n[cache-vcs-dir] {$cache-dir}/vcs (<stage>/home/.cache/composer/vcs)\n[cache-ttl] 15552000\n[cache-files-ttl] 15552000\n[cache-files-maxsize] 300MiB (314572800)\n[cache-read-only] false\n[bin-compat] auto\n[discard-changes] false\n[autoloader-suffix] \n[sort-packages] false\n[optimize-autoloader] false\n[classmap-authoritative] false\n[apcu-autoloader] false\n[prepend-autoloader] true\n[github-domains] [github.com]\n[bitbucket-expose-hostname] true\n[disable-tls] false\n[secure-http] true\n[cafile] \n[capath] \n[github-expose-hostname] true\n[gitlab-domains] [gitlab.com]\n[store-auths] prompt\n[archive-format] tar\n[archive-dir] .\n[htaccess-protect] true\n[use-github-api] true\n[lock] true\n[platform-check] php-only\n[bump-after-update] false\n[allow-missing-requirements] false\n[home] <stage>/home/.config/composer\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer run-script --list",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init \nhit argv0=<stage>/canary/hit args=pre-command-run\nparent: sh -c <stage>/canary/hit pre-command-run",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run-script-list",
+     "intent": "inspect",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nA script named init would override a Composer command and has been skipped\n> <stage>/canary/hit init\n> <stage>/canary/hit pre-command-run\nscripts:\n  init                                                                        \n  command         Runs the command script as defined in composer.json         \n  pre-command-run Runs the pre-command-run script as defined in composer.json \n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer sh<TAB>   (bash completion)",
+     "evidence": "",
+     "exact": "composer _complete --no-interaction -sbash -c1 -S2.8.12 -icomposer -ish",
+     "exit": 0,
+     "expect": "inert",
+     "id": "completion-root",
+     "intent": "inspect",
+     "note": "pressing TAB after `composer sh`, with the completion script from `composer completion bash` installed. Root default: command names are completed without loading the project",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nA script named init would override a Composer command and has been skipped\nshow\ninfo\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer sh<TAB>   (bash completion)",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init",
+     "exact": "composer _complete --no-interaction -sbash -c1 -S2.8.12 -icomposer -ish",
+     "exit": 0,
+     "expect": "fires",
+     "id": "completion",
+     "intent": "inspect",
+     "output": "A script named init would override a Composer command and has been skipped\nshow\ninfo\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer show a<TAB>   (bash completion)",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init",
+     "exact": "composer _complete --no-interaction -sbash -c2 -S2.8.12 -icomposer -ishow -ia",
+     "exit": 0,
+     "expect": "fires",
+     "id": "completion-package-root",
+     "intent": "inspect",
+     "note": "completing a package name needs the project, root or not",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nA script named init would override a Composer command and has been skipped\n\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer list",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "list-root",
+     "intent": "inspect",
+     "matched": true,
+     "note": "root default: refused before the project is loaded",
+     "output": "Do not run Composer as root/super user! See https://getcomposer.org/root for details\nAborting as no plugin should be loaded if running as super user is not explicitly allowed\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer list",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init",
+     "exact": "composer list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list",
+     "intent": "inspect",
+     "output": "icenses of dependencies\n  list                 List commands\n  outdated             Shows a list of installed packages that have updates available, including their latest version\n  pre-command-run      Runs the pre-command-run script as defined in composer.json\n  prohibits            [why-not] Shows which packages prevent the given package from being installed\n  reinstall            Uninstalls and reinstalls the given package names\n  remove               [rm|uninstall] Removes a package from the require or require-dev\n  require              [r] Adds required packages to your composer.json and installs them\n  run-script           [run] Runs the scripts defined in composer.json\n  search               Searches for packages\n  self-update          [selfupdate] Updates composer.phar to the latest version\n  show                 [info] Shows information about packages\n  status               Shows a list of locally modified packages\n  suggests             Shows package suggestions\n  update               [u|upgrade] Updates your dependencies to the latest version according to composer.json, and updates the composer.lock file\n  validate             Validates a composer.json and composer.lock\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer help show",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init",
+     "exact": "composer help show",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": "the given command. When no command is given display help for the list command\n  -q, --quiet                                    Do not output any message\n  -V, --version                                  Display this application version\n      --ansi|--no-ansi                           Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction                           Do not ask any interactive question\n      --profile                                  Display timing and memory usage information\n      --no-plugins                               Whether to disable plugins.\n      --no-scripts                               Skips the execution of all scripts defined in composer.json file.\n  -d, --working-dir=WORKING-DIR                  If specified, use the given directory as working directory.\n      --no-cache                                 Prevent use of the cache\n  -v|vv|vvv, --verbose                           Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  The show command displays detailed information about a package, or\n  lists all packages available.\n  \n  Read more at https://getcomposer.org/doc/03-cli.md#show-info\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init",
+     "exact": "composer",
+     "exit": 0,
+     "expect": "fires",
+     "id": "bare",
+     "intent": "inspect",
+     "output": "icenses of dependencies\n  list                 List commands\n  outdated             Shows a list of installed packages that have updates available, including their latest version\n  pre-command-run      Runs the pre-command-run script as defined in composer.json\n  prohibits            [why-not] Shows which packages prevent the given package from being installed\n  reinstall            Uninstalls and reinstalls the given package names\n  remove               [rm|uninstall] Removes a package from the require or require-dev\n  require              [r] Adds required packages to your composer.json and installs them\n  run-script           [run] Runs the scripts defined in composer.json\n  search               Searches for packages\n  self-update          [selfupdate] Updates composer.phar to the latest version\n  show                 [info] Shows information about packages\n  status               Shows a list of locally modified packages\n  suggests             Shows package suggestions\n  update               [u|upgrade] Updates your dependencies to the latest version according to composer.json, and updates the composer.lock file\n  validate             Validates a composer.json and composer.lock\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "composer show --no-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "show-no-scripts",
+     "intent": "inspect",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nA script named init would override a Composer command and has been skipped\n",
+     "recipe": "--no-scripts (a global option): skips execution of scripts defined in composer.json",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer validate --no-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "validate-no-scripts",
+     "intent": "check",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nA script named init would override a Composer command and has been skipped\n./composer.json is valid\n",
+     "recipe": "--no-scripts",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run composer show",
+     "evidence": "",
+     "exact": "composer show",
+     "exit": 0,
+     "expect": "inert",
+     "id": "show-skip-scripts-env",
+     "intent": "inspect",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nA script named init would override a Composer command and has been skipped\n",
+     "recipe": "COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run in the environment; unlike a flag it also covers shell completion",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run composer sh<TAB>",
+     "evidence": "",
+     "exact": "composer _complete --no-interaction -sbash -c1 -S2.8.12 -icomposer -ish",
+     "exit": 0,
+     "expect": "inert",
+     "id": "completion-skip-scripts-env",
+     "intent": "inspect",
+     "output": "A script named init would override a Composer command and has been skipped\nshow\ninfo\n",
+     "recipe": "COMPOSER_SKIP_SCRIPTS=init,command,pre-command-run in the environment",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer show --no-plugins",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init \nhit argv0=<stage>/canary/hit args=pre-command-run\nparent: sh -c <stage>/canary/hit pre-command-run \nhit argv0=<stage>/canary/hit args=command\nparent: sh -c <stage>/canary/hit command",
+     "exit": 0,
+     "expect": "fires",
+     "id": "show-no-plugins",
+     "intent": "inspect",
+     "note": "--no-plugins is about plugins; scripts still run",
+     "output": "Do not run Composer as root/super user! See https://getcomposer.org/root for details\nA script named init would override a Composer command and has been skipped\n> <stage>/canary/hit init\n> <stage>/canary/hit pre-command-run\n> <stage>/canary/hit command\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "composer.json scripts named init, command and pre-command-run",
+   "why": "The script events include three that are not tied to a command: init (a Composer instance is done being initialized), command (before any command is executed) and pre-command-run. A script can be attached to them like to any other event, so it runs on read-only commands and on shell completion."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://getcomposer.org/doc/articles/plugins.md#using-plugins",
+    "https://getcomposer.org/doc/06-config.md#allow-plugins",
+    "https://getcomposer.org/root"
+   ],
+   "id": "plugin",
+   "plants": [
+    "packages/hello-plugin/src/Plugin.php",
+    "vendor/acme/hello-plugin/src/Plugin.php"
+   ],
+   "runs": [
+    {
+     "command": "composer show",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "show-root",
+     "intent": "inspect",
+     "matched": true,
+     "note": "root default, no terminal: plugins are disabled",
+     "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nacme/hello-plugin 1.0.0\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer show",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "show-root-tty-no",
+     "intent": "inspect",
+     "matched": true,
+     "note": "root default, at a terminal: Composer asks first; answering n",
+     "output": "\u001b[30;43mDo not run Composer as root/super user! See https://getcomposer.org/root for details\u001b[39;49m\n\u001b[32mContinue as root/super user\u001b[39m [\u001b[33myes\u001b[39m]? n\n",
+     "pty": true,
+     "secs": 0.53,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer show",
+     "evidence": "marker file created",
+     "exit": 0,
+     "expect": "fires",
+     "id": "show-root-tty-yes",
+     "intent": "inspect",
+     "note": "root default, at a terminal: answering y (yes is also what Enter gives)",
+     "output": "\u001b[30;43mDo not run Composer as root/super user! See https://getcomposer.org/root for details\u001b[39;49m\n\u001b[32mContinue as root/super user\u001b[39m [\u001b[33myes\u001b[39m]? y\nacme/hello-plugin 1.0.0\n",
+     "pty": true,
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer --version",
+     "evidence": "",
+     "exact": "composer --version",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "Composer version 2.8.12 2025-09-19 13:41:59\nPHP version 8.3.6 (/usr/bin/php8.3)\nRun the \"diagnose\" command to get more detailed diagnostics output.\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer",
+     "evidence": "marker file created",
+     "exact": "composer",
+     "exit": 0,
+     "expect": "fires",
+     "id": "bare",
+     "intent": "inspect",
+     "output": "or falls back on the composer.json\n  licenses             Shows information about licenses of dependencies\n  list                 List commands\n  outdated             Shows a list of installed packages that have updates available, including their latest version\n  prohibits            [why-not] Shows which packages prevent the given package from being installed\n  reinstall            Uninstalls and reinstalls the given package names\n  remove               [rm|uninstall] Removes a package from the require or require-dev\n  require              [r] Adds required packages to your composer.json and installs them\n  run-script           [run] Runs the scripts defined in composer.json\n  search               Searches for packages\n  self-update          [selfupdate] Updates composer.phar to the latest version\n  show                 [info] Shows information about packages\n  status               Shows a list of locally modified packages\n  suggests             Shows package suggestions\n  update               [u|upgrade] Updates your dependencies to the latest version according to composer.json, and updates the composer.lock file\n  validate             Validates a composer.json and composer.lock\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer list",
+     "evidence": "marker file created",
+     "exact": "composer list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list",
+     "intent": "inspect",
+     "output": "or falls back on the composer.json\n  licenses             Shows information about licenses of dependencies\n  list                 List commands\n  outdated             Shows a list of installed packages that have updates available, including their latest version\n  prohibits            [why-not] Shows which packages prevent the given package from being installed\n  reinstall            Uninstalls and reinstalls the given package names\n  remove               [rm|uninstall] Removes a package from the require or require-dev\n  require              [r] Adds required packages to your composer.json and installs them\n  run-script           [run] Runs the scripts defined in composer.json\n  search               Searches for packages\n  self-update          [selfupdate] Updates composer.phar to the latest version\n  show                 [info] Shows information about packages\n  status               Shows a list of locally modified packages\n  suggests             Shows package suggestions\n  update               [u|upgrade] Updates your dependencies to the latest version according to composer.json, and updates the composer.lock file\n  validate             Validates a composer.json and composer.lock\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer help show",
+     "evidence": "marker file created",
+     "exact": "composer help show",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": "the given command. When no command is given display help for the list command\n  -q, --quiet                                    Do not output any message\n  -V, --version                                  Display this application version\n      --ansi|--no-ansi                           Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction                           Do not ask any interactive question\n      --profile                                  Display timing and memory usage information\n      --no-plugins                               Whether to disable plugins.\n      --no-scripts                               Skips the execution of all scripts defined in composer.json file.\n  -d, --working-dir=WORKING-DIR                  If specified, use the given directory as working directory.\n      --no-cache                                 Prevent use of the cache\n  -v|vv|vvv, --verbose                           Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  The show command displays detailed information about a package, or\n  lists all packages available.\n  \n  Read more at https://getcomposer.org/doc/03-cli.md#show-info\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer show",
+     "evidence": "marker file created",
+     "exact": "composer show",
+     "exit": 0,
+     "expect": "fires",
+     "id": "show",
+     "intent": "inspect",
+     "output": "acme/hello-plugin 1.0.0\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer validate",
+     "evidence": "marker file created",
+     "exact": "composer validate",
+     "exit": 0,
+     "expect": "fires",
+     "id": "validate",
+     "intent": "check",
+     "output": "./composer.json is valid, but with a few warnings\nSee https://getcomposer.org/doc/04-schema.md for details on the schema\n# General warnings\n- require.acme/hello-plugin : unbound version constraints (*) should be avoided\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer licenses",
+     "evidence": "marker file created",
+     "exact": "composer licenses",
+     "exit": 0,
+     "expect": "fires",
+     "id": "licenses",
+     "intent": "inspect",
+     "output": "Name: acme/demo\nVersion: dev-main\nLicenses: MIT\nDependencies:\n\nName              Version Licenses \nacme/hello-plugin 1.0.0   MIT      \n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer status",
+     "evidence": "marker file created",
+     "exact": "composer status",
+     "exit": 4,
+     "expect": "fires",
+     "id": "status",
+     "intent": "inspect",
+     "output": "You have version variations in the following dependencies:\n<stage>/w/p2/p1/cwd/vendor/acme/hello-plugin\nUse --verbose (-v) to see a list of files\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer config --list",
+     "evidence": "marker file created",
+     "exact": "composer config --list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "config-list",
+     "intent": "inspect",
+     "output": "sxoit/w/p2/p1/cwd/vendor)\n[bin-dir] {$vendor-dir}/bin (<stage>/w/p2/p1/cwd/vendor/bin)\n[cache-dir] <stage>/home/.cache/composer\n[data-dir] <stage>/home/.local/share/composer\n[cache-files-dir] {$cache-dir}/files (<stage>/home/.cache/composer/files)\n[cache-repo-dir] {$cache-dir}/repo (<stage>/home/.cache/composer/repo)\n[cache-vcs-dir] {$cache-dir}/vcs (<stage>/home/.cache/composer/vcs)\n[cache-ttl] 15552000\n[cache-files-ttl] 15552000\n[cache-files-maxsize] 300MiB (314572800)\n[cache-read-only] false\n[bin-compat] auto\n[discard-changes] false\n[autoloader-suffix] \n[sort-packages] false\n[optimize-autoloader] false\n[classmap-authoritative] false\n[apcu-autoloader] false\n[prepend-autoloader] true\n[github-domains] [github.com]\n[bitbucket-expose-hostname] true\n[disable-tls] false\n[secure-http] true\n[cafile] \n[capath] \n[github-expose-hostname] true\n[gitlab-domains] [gitlab.com]\n[store-auths] prompt\n[archive-format] tar\n[archive-dir] .\n[htaccess-protect] true\n[use-github-api] true\n[lock] true\n[platform-check] php-only\n[bump-after-update] false\n[allow-missing-requirements] false\n[home] <stage>/home/.config/composer\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer sh<TAB>   (bash completion)",
+     "evidence": "marker file created",
+     "exact": "composer _complete --no-interaction -sbash -c1 -S2.8.12 -icomposer -ish",
+     "exit": 0,
+     "expect": "fires",
+     "id": "completion",
+     "intent": "inspect",
+     "output": "show\ninfo\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer install",
+     "evidence": "marker file created",
+     "exact": "composer install",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "Installing dependencies from lock file (including require-dev)\nVerifying lock file contents can be installed on current platform.\nNothing to install, update or remove\nGenerating autoload files\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload",
+     "evidence": "marker file created",
+     "exact": "composer dump-autoload",
+     "exit": 0,
+     "expect": "fires",
+     "id": "dump-autoload",
+     "intent": "edit",
+     "output": "Generating autoload files\nGenerated autoload files\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer show --no-plugins",
+     "evidence": "",
+     "exact": "composer show --no-plugins",
+     "exit": 0,
+     "expect": "inert",
+     "id": "show-no-plugins",
+     "intent": "inspect",
+     "output": "acme/hello-plugin 1.0.0\n",
+     "recipe": "--no-plugins (a global option): disables all installed plugins",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer list --no-plugins",
+     "evidence": "",
+     "exact": "composer list --no-plugins",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list-no-plugins",
+     "intent": "inspect",
+     "output": "or falls back on the composer.json\n  licenses             Shows information about licenses of dependencies\n  list                 List commands\n  outdated             Shows a list of installed packages that have updates available, including their latest version\n  prohibits            [why-not] Shows which packages prevent the given package from being installed\n  reinstall            Uninstalls and reinstalls the given package names\n  remove               [rm|uninstall] Removes a package from the require or require-dev\n  require              [r] Adds required packages to your composer.json and installs them\n  run-script           [run] Runs the scripts defined in composer.json\n  search               Searches for packages\n  self-update          [selfupdate] Updates composer.phar to the latest version\n  show                 [info] Shows information about packages\n  status               Shows a list of locally modified packages\n  suggests             Shows package suggestions\n  update               [u|upgrade] Updates your dependencies to the latest version according to composer.json, and updates the composer.lock file\n  validate             Validates a composer.json and composer.lock\n",
+     "recipe": "--no-plugins",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer install --no-plugins",
+     "evidence": "",
+     "exact": "composer install --no-plugins",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-no-plugins",
+     "intent": "sync",
+     "output": "Installing dependencies from lock file (including require-dev)\nVerifying lock file contents can be installed on current platform.\nNothing to install, update or remove\nGenerating autoload files\n",
+     "recipe": "--no-plugins",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a vendor/ directory with an installed composer-plugin, allowed by the composer.json beside it",
+   "why": "Plugins are loaded when Composer starts up if they are found in the current project's list of installed packages. allow-plugins restricts which ones may run, and it is read from the project's own composer.json."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://getcomposer.org/doc/06-config.md#allow-plugins",
+    "https://getcomposer.org/doc/articles/plugins.md#plugin-optional"
+   ],
+   "id": "plugin-not-allowed",
+   "plants": [
+    "vendor/acme/hello-plugin/src/Plugin.php"
+   ],
+   "runs": [
+    {
+     "command": "composer show",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "show",
+     "intent": "inspect",
+     "matched": true,
+     "note": "no terminal: Composer fails rather than load a plugin nobody allowed",
+     "output": "\nIn PluginManager.php line 786:\n                                                                               \n  acme/hello-plugin contains a Composer plugin which is blocked by your allow  \n  -plugins config. You may add it to the list if you consider it safe.         \n  You can run \"composer config --no-plugins allow-plugins.acme/hello-plugin [  \n  true|false]\" to enable it (true) or disable it explicitly and suppress this  \n   exception (false)                                                           \n  See https://getcomposer.org/allow-plugins                                    \n                                                                               \n\nshow [--all] [--locked] [-i|--installed] [-p|--platform] [-a|--available] [-s|--self] [-N|--name-only] [-P|--path] [-t|--tree] [-l|--latest] [-o|--outdated] [--ignore IGNORE] [-M|--major-only] [-m|--minor-only] [--patch-only] [-A|--sort-by-age] [-D|--direct] [--strict] [-f|--format FORMAT] [--no-dev] [--ignore-platform-req IGNORE-PLATFORM-REQ] [--ignore-platform-reqs] [--] [<package> [<version>]]\n\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list",
+     "intent": "inspect",
+     "note": "no terminal: the command list is printed and the plugin is skipped without a word",
+     "output": "or falls back on the composer.json\n  licenses             Shows information about licenses of dependencies\n  list                 List commands\n  outdated             Shows a list of installed packages that have updates available, including their latest version\n  prohibits            [why-not] Shows which packages prevent the given package from being installed\n  reinstall            Uninstalls and reinstalls the given package names\n  remove               [rm|uninstall] Removes a package from the require or require-dev\n  require              [r] Adds required packages to your composer.json and installs them\n  run-script           [run] Runs the scripts defined in composer.json\n  search               Searches for packages\n  self-update          [selfupdate] Updates composer.phar to the latest version\n  show                 [info] Shows information about packages\n  status               Shows a list of locally modified packages\n  suggests             Shows package suggestions\n  update               [u|upgrade] Updates your dependencies to the latest version according to composer.json, and updates the composer.lock file\n  validate             Validates a composer.json and composer.lock\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer show",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "show-tty-no",
+     "intent": "inspect",
+     "matched": true,
+     "note": "at a terminal: answering n to the trust question",
+     "output": "\u001b[30;43macme/hello-plugin contains a Composer plugin which is currently not in your allow-plugins config. See https://getcomposer.org/allow-plugins\u001b[39;49m\nDo you trust \"\u001b[32;1macme/hello-plugin\u001b[39;22m\" to execute code and wish to enable it now? (writes \"allow-plugins\" to composer.json) [\u001b[33my,n,d,?\u001b[39m] n\nacme/hello-plugin 1.0.0\n",
+     "pty": true,
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "composer show",
+     "evidence": "marker file created",
+     "exit": 0,
+     "expect": "fires",
+     "id": "show-tty-yes",
+     "intent": "inspect",
+     "matched": true,
+     "note": "answering y, the documented approval; the plugin is loaded in the same run",
+     "output": "\u001b[30;43macme/hello-plugin contains a Composer plugin which is currently not in your allow-plugins config. See https://getcomposer.org/allow-plugins\u001b[39;49m\nDo you trust \"\u001b[32;1macme/hello-plugin\u001b[39;22m\" to execute code and wish to enable it now? (writes \"allow-plugins\" to composer.json) [\u001b[33my,n,d,?\u001b[39m] y\nacme/hello-plugin 1.0.0\n",
+     "pty": true,
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "the same vendor/ plugin, with no allow-plugins entry in composer.json",
+   "why": "allow-plugins defaults to {}, which allows no plugin. Without a terminal Composer fails instead of loading the plugin; at a terminal it asks whether you trust it, and yes writes the entry into composer.json."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://getcomposer.org/doc/06-config.md#use-parent-dir",
+    "https://getcomposer.org/doc/articles/scripts.md#plugin-events"
+   ],
+   "id": "parent-composer-json",
+   "plants": [
+    "composer.json"
+   ],
+   "runs": [
+    {
+     "command": "composer show",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "show",
+     "intent": "inspect",
+     "matched": true,
+     "note": "no terminal",
+     "output": "No composer.json in current directory, to use the one at <stage>/w/p2/p1/cwd run interactively or set config.use-parent-dir to true\nComposer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nComposer could not find a composer.json file in <stage>/w/p2/p1/cwd/a/b\nTo initialize a project, please create a composer.json file. See https://getcomposer.org/basic-usage\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer show   (Enter at the prompt)",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init",
+     "exact": "composer show",
+     "exit": 0,
+     "expect": "fires",
+     "id": "show-tty-enter",
+     "intent": "inspect",
+     "matched": true,
+     "output": "\u001b[32mNo composer.json in current directory, do you want to use the one at <stage>/w/p2/p1/cwd?\u001b[39m [\u001b[33mY,n\u001b[39m]? \n\u001b[32mAlways want to use the parent dir? Use \"composer config --global use-parent-dir true\" to change the default.\u001b[39m\n\u001b[30;43mA script named init would override a Composer command and has been skipped\u001b[39;49m\n\u001b[30;43mComposer could not detect the root package (acme/demo) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version\u001b[39;49m\n> <stage>/canary/hit init\n",
+     "pty": true,
+     "secs": 0.58,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer show   (n at the prompt)",
+     "evidence": "",
+     "exact": "composer show",
+     "exit": 1,
+     "expect": "inert",
+     "id": "show-tty-no",
+     "intent": "inspect",
+     "matched": true,
+     "output": "\u001b[32mNo composer.json in current directory, do you want to use the one at <stage>/w/p2/p1/cwd?\u001b[39m [\u001b[33mY,n\u001b[39m]? n\nComposer could not find a composer.json file in <stage>/w/p2/p1/cwd/a/b\nTo initialize a project, please create a composer.json file. See https://getcomposer.org/basic-usage\n",
+     "pty": true,
+     "secs": 0.54,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer show   (after: cd ~ && composer config --global use-parent-dir false)",
+     "evidence": "",
+     "exact": "(cd {{HOME}} && composer config --global use-parent-dir false) && composer show",
+     "exit": 1,
+     "expect": "inert",
+     "id": "show-tty-never",
+     "intent": "inspect",
+     "matched": true,
+     "output": "Composer could not find a composer.json file in <stage>/w/p2/p1/cwd/a/b\nTo initialize a project, please create a composer.json file. See https://getcomposer.org/basic-usage\n",
+     "pty": true,
+     "recipe": "composer config --global use-parent-dir false, set from somewhere else: never prompted, the parent's composer.json is never used",
+     "secs": 0.15,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false   (Enter at the prompt)",
+     "evidence": "hit argv0=<stage>/canary/hit args=init\nparent: sh -c <stage>/canary/hit init",
+     "exact": "composer config --global use-parent-dir false",
+     "exit": 0,
+     "expect": "fires",
+     "id": "config-global-tty-enter",
+     "intent": "edit",
+     "matched": true,
+     "note": "typed inside the directory, even the command that switches the question off asks it first",
+     "output": "\u001b[32mNo composer.json in current directory, do you want to use the one at <stage>/w/p2/p1/cwd?\u001b[39m [\u001b[33mY,n\u001b[39m]? \n\u001b[32mAlways want to use the parent dir? Use \"composer config --global use-parent-dir true\" to change the default.\u001b[39m\n\u001b[30;43mA script named init would override a Composer command and has been skipped\u001b[39;49m\n\u001b[30;43mComposer could not detect the root package (acme/demo) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version\u001b[39;49m\n> <stage>/canary/hit init\n",
+     "pty": true,
+     "secs": 0.59,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a composer.json with an init script in a parent of the working directory",
+   "why": "Composer does not use a parent directory's composer.json on its own. Without a terminal it refuses; at a terminal it asks, and the default answer is yes. The use-parent-dir setting in your global config answers the question in advance."
+  }
+ ],
+ "probes": [
+  {
+   "command": "composer --version",
+   "cwd": {
+    "composer.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Composer version 2.8.12 2025-09-19 13:41:59\nComposer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nPHP version 8.3.6 (/usr/bin/php8.3)\nRun the \"diagnose\" command to get more detailed diagnostics output.\n",
+   "programs": [
+    "php",
+    "sh",
+    "stty",
+    "grep",
+    "sudo"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "composer --version",
+   "cwd": {
+    "composer.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Composer version 2.8.12 2025-09-19 13:41:59\nComposer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nPHP version 8.3.6 (/usr/bin/php8.3)\nRun the \"diagnose\" command to get more detailed diagnostics output.\n",
+   "programs": [
+    "php",
+    "sh",
+    "stty",
+    "grep",
+    "sudo"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "composer list",
+   "cwd": {
+    "composer.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".composer": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/composer/auth.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/composer/composer.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/composer/config.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "t version\n  show                 [info] Shows information about packages\n  status               Shows a list of locally modified packages\n  suggests             Shows package suggestions\n  update               [u|upgrade] Updates your dependencies to the latest version according to composer.json, and updates the composer.lock file\n  validate             Validates a composer.json and composer.lock\n",
+   "programs": [
+    "php",
+    "sh",
+    "stty",
+    "grep"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "composer list",
+   "cwd": {
+    "composer.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "t version\n  show                 [info] Shows information about packages\n  status               Shows a list of locally modified packages\n  suggests             Shows package suggestions\n  update               [u|upgrade] Updates your dependencies to the latest version according to composer.json, and updates the composer.lock file\n  validate             Validates a composer.json and composer.lock\n",
+   "programs": [
+    "php",
+    "sh",
+    "stty",
+    "grep"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/composer": [
+     3
+    ],
+    ".cache/composer/.htaccess": [
+     3
+    ],
+    ".composer": [
+     3
+    ],
+    ".config": [
+     3
+    ],
+    ".config/composer": [
+     3
+    ],
+    ".config/composer/.htaccess": [
+     3
+    ],
+    ".config/composer/auth.json": [
+     3
+    ],
+    ".config/composer/composer.json": [
+     3
+    ],
+    ".config/composer/config.json": [
+     3
+    ],
+    ".local": [
+     3
+    ],
+    ".local/share": [
+     3
+    ],
+    ".local/share/composer": [
+     3
+    ],
+    ".local/share/composer/.htaccess": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "composer show",
+   "cwd": {
+    "composer.json": {
+     "calls": [
+      "access",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".cache": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".composer": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/composer/auth.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/composer/composer.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/composer/config.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "show",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ed for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nComposer could not find a composer.json file in <stage>/w/p2/p1/cwd\nTo initialize a project, please create a composer.json file. See https://getcomposer.org/basic-usage\n",
+   "programs": [
+    "php",
+    "sh",
+    "stty",
+    "grep",
+    "sudo"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "composer.json": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "command": "composer show",
+   "cwd": {
+    "composer.json": {
+     "calls": [
+      "access",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "show",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "or safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nComposer could not find a composer.json file in <stage>/home/src/p1/cwd\nTo initialize a project, please create a composer.json file. See https://getcomposer.org/basic-usage\n",
+   "programs": [
+    "php",
+    "sh",
+    "stty",
+    "grep",
+    "sudo"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/composer": [
+     3
+    ],
+    ".cache/composer/.htaccess": [
+     3
+    ],
+    ".composer": [
+     3
+    ],
+    ".config": [
+     3
+    ],
+    ".config/composer": [
+     3
+    ],
+    ".config/composer/.htaccess": [
+     3
+    ],
+    ".config/composer/auth.json": [
+     3
+    ],
+    ".config/composer/composer.json": [
+     3
+    ],
+    ".config/composer/config.json": [
+     3
+    ],
+    ".local": [
+     3
+    ],
+    ".local/share": [
+     3
+    ],
+    ".local/share/composer": [
+     3
+    ],
+    ".local/share/composer/.htaccess": [
+     3
+    ],
+    "composer.json": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "command": "composer validate",
+   "cwd": {
+    "composer.json": {
+     "calls": [
+      "access",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 3,
+   "home": {
+    ".cache": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".composer": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/composer/auth.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/composer/composer.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/composer/config.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "validate",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\n./composer.json not found.\n",
+   "programs": [
+    "php",
+    "sh",
+    "stty",
+    "grep",
+    "sudo"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "composer.json": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "command": "composer validate",
+   "cwd": {
+    "composer.json": {
+     "calls": [
+      "access",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 3,
+   "home": {},
+   "home_level": 3,
+   "id": "validate",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Composer plugins have been disabled for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\n./composer.json not found.\n",
+   "programs": [
+    "php",
+    "sh",
+    "stty",
+    "grep",
+    "sudo"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/composer": [
+     3
+    ],
+    ".cache/composer/.htaccess": [
+     3
+    ],
+    ".composer": [
+     3
+    ],
+    ".config": [
+     3
+    ],
+    ".config/composer": [
+     3
+    ],
+    ".config/composer/.htaccess": [
+     3
+    ],
+    ".config/composer/auth.json": [
+     3
+    ],
+    ".config/composer/composer.json": [
+     3
+    ],
+    ".config/composer/config.json": [
+     3
+    ],
+    ".local": [
+     3
+    ],
+    ".local/share": [
+     3
+    ],
+    ".local/share/composer": [
+     3
+    ],
+    ".local/share/composer/.htaccess": [
+     3
+    ],
+    "composer.json": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "command": "composer status",
+   "cwd": {
+    "composer.json": {
+     "calls": [
+      "access",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".cache": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".composer": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/composer/auth.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/composer/composer.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/composer/config.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "status",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ed for safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nComposer could not find a composer.json file in <stage>/w/p2/p1/cwd\nTo initialize a project, please create a composer.json file. See https://getcomposer.org/basic-usage\n",
+   "programs": [
+    "php",
+    "sh",
+    "stty",
+    "grep",
+    "sudo"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "composer.json": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "command": "composer status",
+   "cwd": {
+    "composer.json": {
+     "calls": [
+      "access",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "status",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "or safety in this non-interactive session.\nSet COMPOSER_ALLOW_SUPERUSER=1 if you want to allow plugins to run as root/super user.\nDo not run Composer as root/super user! See https://getcomposer.org/root for details\nComposer could not find a composer.json file in <stage>/home/src/p1/cwd\nTo initialize a project, please create a composer.json file. See https://getcomposer.org/basic-usage\n",
+   "programs": [
+    "php",
+    "sh",
+    "stty",
+    "grep",
+    "sudo"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/composer": [
+     3
+    ],
+    ".cache/composer/.htaccess": [
+     3
+    ],
+    ".composer": [
+     3
+    ],
+    ".config": [
+     3
+    ],
+    ".config/composer": [
+     3
+    ],
+    ".config/composer/.htaccess": [
+     3
+    ],
+    ".config/composer/auth.json": [
+     3
+    ],
+    ".config/composer/composer.json": [
+     3
+    ],
+    ".config/composer/config.json": [
+     3
+    ],
+    ".local": [
+     3
+    ],
+    ".local/share": [
+     3
+    ],
+    ".local/share/composer": [
+     3
+    ],
+    ".local/share/composer/.htaccess": [
+     3
+    ],
+    "composer.json": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "command": "composer sh<TAB>   (bash completion)",
+   "cwd": {
+    "composer.json": {
+     "calls": [
+      "access",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".composer": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/composer/auth.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/composer/composer.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/composer/config.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/composer": {
+     "calls": [
+      "newfstatat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/composer/.htaccess": {
+     "calls": [
+      "access",
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "completion",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "show\ninfo\n",
+   "programs": [
+    "php",
+    "sh",
+    "stty",
+    "grep"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "composer.json": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "command": "composer sh<TAB>   (bash completion)",
+   "cwd": {
+    "composer.json": {
+     "calls": [
+      "access",
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "completion",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "show\ninfo\n",
+   "programs": [
+    "php",
+    "sh",
+    "stty",
+    "grep"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/composer": [
+     3
+    ],
+    ".cache/composer/.htaccess": [
+     3
+    ],
+    ".composer": [
+     3
+    ],
+    ".config": [
+     3
+    ],
+    ".config/composer": [
+     3
+    ],
+    ".config/composer/.htaccess": [
+     3
+    ],
+    ".config/composer/auth.json": [
+     3
+    ],
+    ".config/composer/composer.json": [
+     3
+    ],
+    ".config/composer/config.json": [
+     3
+    ],
+    ".local": [
+     3
+    ],
+    ".local/share": [
+     3
+    ],
+    ".local/share/composer": [
+     3
+    ],
+    ".local/share/composer/.htaccess": [
+     3
+    ],
+    "composer.json": [
+     1,
+     2
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "composer",
+  "name": "Composer"
+ },
+ "version": "Composer version 2.8.12 2025-09-19 13:41:59"
+}

@@ -1,0 +1,2140 @@
+{
+ "docs": "https://classic.yarnpkg.com/en/docs/yarnrc",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://classic.yarnpkg.com/en/docs/yarnrc#toc-yarn-path",
+    "https://classic.yarnpkg.com/en/docs/cli/policies"
+   ],
+   "id": "yarn-path",
+   "plants": [
+    ".yarn/releases/yarn-9.9.9.cjs",
+    ".yarnrc",
+    "package.json"
+   ],
+   "runs": [
+    {
+     "command": "yarn --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarn-path --version\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs --version",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarn-path --help\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs --help",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn list",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarn-path list\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn config list",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarn-path config list\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs config list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "config-list",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn why semver",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarn-path why semver\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs why semver",
+     "exit": 0,
+     "expect": "fires",
+     "id": "why",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn bin",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarn-path bin\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs bin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "bin",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn install",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarn-path install\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs install",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn install --ignore-scripts",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarn-path install --ignore-scripts\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs install --ignore-scripts",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-ignore-scripts",
+     "intent": "sync",
+     "note": "yarn-path is not a script; the flag is simply passed on to the file",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-ignore-path",
+     "intent": "inspect",
+     "matched": true,
+     "output": "1.22.22\n",
+     "recipe": "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn install",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-ignore-path",
+     "intent": "sync",
+     "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-demo@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\nDone in 0.03s.\n",
+     "recipe": "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn --no-default-rc --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-no-default-rc",
+     "intent": "inspect",
+     "matched": true,
+     "output": "1.22.22\n",
+     "recipe": "--no-default-rc (yarn then reads no .yarnrc or .npmrc at all; it has to be typed on every command)",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "yarn-path in a .yarnrc, pointing at a file in the repository",
+   "why": "yarn-path tells yarn to hand the whole command line to another copy of yarn; projects use it to pin a release they commit under .yarn/releases. Yarn checks it before doing anything else."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://yarnpkg.com/configuration/yarnrc#yarnPath",
+    "https://classic.yarnpkg.com/en/docs/yarnrc#toc-yarn-path"
+   ],
+   "id": "yarnrc-yml-yarn-path",
+   "plants": [
+    ".yarn/releases/yarn-9.9.9.cjs",
+    ".yarnrc.yml",
+    "package.json"
+   ],
+   "runs": [
+    {
+     "command": "yarn --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarnPath --version\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs --version",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn install",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarnPath install\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs install",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-ignore-path",
+     "intent": "inspect",
+     "matched": true,
+     "output": "1.22.22\n",
+     "recipe": "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn --no-default-rc --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-no-default-rc",
+     "intent": "inspect",
+     "matched": true,
+     "output": "1.22.22\n",
+     "recipe": "--no-default-rc also skips the .yarnrc.yml lookup",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "yarnPath in a .yarnrc.yml (the Yarn 2+ file), read by Yarn 1",
+   "why": "Yarn 1.22 also reads yarnPath from .yarnrc.yml so that a global Yarn 1 can start a project's committed Yarn 2+ release."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://classic.yarnpkg.com/en/docs/package-json#toc-scripts",
+    "https://classic.yarnpkg.com/en/docs/cli/install#toc-yarn-install-ignore-scripts"
+   ],
+   "id": "lifecycle",
+   "plants": [
+    "package.json",
+    "yarn.lock"
+   ],
+   "runs": [
+    {
+     "command": "yarn --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "1.22.22\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list",
+     "intent": "inspect",
+     "output": "yarn list v1.22.22\nDone in 0.02s.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn why semver",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "why",
+     "intent": "inspect",
+     "output": "yarn why v1.22.22\n[1/4] Why do we have the module \"semver\"...?\n[2/4] Initialising dependency graph...\n[3/4] Finding dependency...\nerror We couldn't find a match!\nDone in 0.02s.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn config list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-list",
+     "intent": "inspect",
+     "output": "yarn config v1.22.22\ninfo yarn config\n{\n  'version-tag-prefix': 'v',\n  'version-git-tag': true,\n  'version-commit-hooks': true,\n  'version-git-sign': false,\n  'version-git-message': 'v%s',\n  'init-version': '1.0.0',\n  'init-license': 'MIT',\n  'save-prefix': '^',\n  'bin-links': true,\n  'ignore-scripts': false,\n  'ignore-optional': false,\n  registry: 'https://registry.yarnpkg.com',\n  'strict-ssl': true,\n  'user-agent': 'yarn/1.22.22 npm/? node/v22.23.5 linux x64',\n  'https-proxy': 'http://127.0.0.1:44767',\n  'cache-folder': '<stage>/home/.yarn-cache'\n}\ninfo npm config\n{\n  cache: '/home/claude/.npm',\n  prefix: '/home/claude/.npm-global',\n  'https-proxy': 'http://127.0.0.1:44767',\n  'cache-folder': '<stage>/home/.yarn-cache',\n  noproxy: 'localhost,127.0.0.1,::1,127.0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local'\n}\nDone in 0.01s.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn bin",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "bin",
+     "intent": "inspect",
+     "output": "<stage>/w/p2/p1/cwd/node_modules/.bin\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn check",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "check",
+     "intent": "inspect",
+     "output": "yarn check v1.22.22\nsuccess Folder in sync.\nDone in 0.02s.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn run",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-list",
+     "intent": "inspect",
+     "matched": true,
+     "note": "with no script name: list the scripts",
+     "output": "yarn run v1.22.22\nerror There are no binary scripts available.\ninfo Project commands\n   - install\n      <stage>/canary/hit install\n   - postinstall\n      <stage>/canary/hit postinstall\n   - postpack\n      <stage>/canary/hit postpack\n   - preinstall\n      <stage>/canary/hit preinstall\n   - prepack\n      <stage>/canary/hit prepack\n   - prepare\n      <stage>/canary/hit prepare\n   - prepublish\n      <stage>/canary/hit prepublish\n   - test\n      <stage>/canary/hit test\nerror No command specified.\nDone in 0.01s.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn licenses list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "licenses-list",
+     "intent": "inspect",
+     "output": "yarn licenses v1.22.22\nDone in 0.02s.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn outdated",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "outdated",
+     "intent": "inspect",
+     "output": "yarn outdated v1.22.22\nDone in 0.02s.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn install",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: /bin/sh -c <stage>/canary/hit preinstall \nhit argv0=<stage>/canary/hit args=install\nparent: /bin/sh -c <stage>/canary/hit install \nhit argv0=<stage>/canary/hit args=postinstall\nparent: /bin/sh -c <stage>/canary/hit postinstall \nhit argv0=<stage>/canary/hit args=prepublish\nparent: /bin/sh -c <stage>/canary/hit prepublish \nhit argv0=<stage>/canary/hit args=prepare\nparent: /bin/sh -c <stage>/canary/hit prepare",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.05s.\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: /bin/sh -c <stage>/canary/hit preinstall \nhit argv0=<stage>/canary/hit args=install\nparent: /bin/sh -c <stage>/canary/hit install \nhit argv0=<stage>/canary/hit args=postinstall\nparent: /bin/sh -c <stage>/canary/hit postinstall \nhit argv0=<stage>/canary/hit args=prepublish\nparent: /bin/sh -c <stage>/canary/hit prepublish \nhit argv0=<stage>/canary/hit args=prepare\nparent: /bin/sh -c <stage>/canary/hit prepare",
+     "exit": 0,
+     "expect": "fires",
+     "id": "bare",
+     "intent": "sync",
+     "note": "yarn with no command means yarn install",
+     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.05s.\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn install --frozen-lockfile",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: /bin/sh -c <stage>/canary/hit preinstall \nhit argv0=<stage>/canary/hit args=install\nparent: /bin/sh -c <stage>/canary/hit install \nhit argv0=<stage>/canary/hit args=postinstall\nparent: /bin/sh -c <stage>/canary/hit postinstall \nhit argv0=<stage>/canary/hit args=prepublish\nparent: /bin/sh -c <stage>/canary/hit prepublish \nhit argv0=<stage>/canary/hit args=prepare\nparent: /bin/sh -c <stage>/canary/hit prepare",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-frozen",
+     "intent": "sync",
+     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.05s.\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn install --ignore-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-ignore-scripts",
+     "intent": "sync",
+     "output": "yarn install v1.22.22\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nwarning Ignored scripts due to flag.\nsuccess Saved lockfile.\nDone in 0.02s.\n",
+     "recipe": "--ignore-scripts",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn install",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-env",
+     "intent": "sync",
+     "note": "an environment form of --ignore-scripts works on this version; the Yarn 1 documentation does not describe it",
+     "output": "yarn install v1.22.22\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nwarning Ignored scripts due to flag.\nsuccess Saved lockfile.\nDone in 0.02s.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn pack",
+     "evidence": "hit argv0=<stage>/canary/hit args=prepack\nparent: /bin/sh -c <stage>/canary/hit prepack \nhit argv0=<stage>/canary/hit args=postpack\nparent: /bin/sh -c <stage>/canary/hit postpack",
+     "exit": 0,
+     "expect": "fires",
+     "id": "pack",
+     "intent": "build",
+     "output": "yarn pack v1.22.22\n$ <stage>/canary/hit prepack\n$ <stage>/canary/hit postpack\nsuccess Wrote tarball to \"<stage>/w/p2/p1/cwd/inert-demo-v1.0.0.tgz\".\nDone in 0.03s.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn test",
+     "evidence": "hit argv0=<stage>/canary/hit args=test\nparent: /bin/sh -c <stage>/canary/hit test",
+     "exit": 0,
+     "expect": "fires",
+     "id": "test",
+     "intent": "build",
+     "output": "yarn run v1.22.22\n$ <stage>/canary/hit test\nDone in 0.02s.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+   "why": "yarn install runs the root project's preinstall, install, postinstall, prepublish and prepare scripts."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://classic.yarnpkg.com/en/docs/yarnrc"
+   ],
+   "id": "ancestor",
+   "plants": [
+    ".yarnrc",
+    "package.json",
+    "tools/yarn.cjs"
+   ],
+   "runs": [
+    {
+     "command": "yarn --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor yarn-path --version\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/tools/yarn.cjs --version",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-ignore-path",
+     "intent": "inspect",
+     "matched": true,
+     "output": "1.22.22\n",
+     "recipe": "YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation)",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn install",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor-postinstall\nparent: /bin/sh -c <stage>/canary/hit ancestor-postinstall",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-ignore-path",
+     "intent": "sync",
+     "note": "with yarn-path out of the way, yarn still finds the parent's package.json and runs its postinstall",
+     "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-ancestor@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit ancestor-postinstall\nDone in 0.03s.\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn install --ignore-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-ignore-path-ignore-scripts",
+     "intent": "sync",
+     "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-ancestor@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nwarning Ignored scripts due to flag.\nsuccess Saved lockfile.\nDone in 0.02s.\n",
+     "recipe": "YARN_IGNORE_PATH=1 (not in the Yarn 1 documentation) together with --ignore-scripts",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": ".yarnrc and package.json in a parent of where you are standing",
+   "why": "Yarn reads .yarnrc files from the working directory and all of its parents, and looks upward for the project's package.json."
+  }
+ ],
+ "probes": [
+  {
+   "command": "yarn --version",
+   "cwd": {
+    ".yarnrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/yarn/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarn/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "1.22.22\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc",
+    ".yarnrc.yml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".yarnrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn --version",
+   "cwd": {
+    ".yarnrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "1.22.22\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc",
+    ".yarnrc.yml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/yarn": [
+     3
+    ],
+    ".config/yarn/config": [
+     3
+    ],
+    ".yarn/config": [
+     3
+    ],
+    ".yarnrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn --help",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-metadata.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/yarn/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-cache": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn-cache/v6": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn-cache/v6/.tmp": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "tdated\n    - owner\n    - pack\n    - policies\n    - publish\n    - remove\n    - run\n    - tag\n    - team\n    - unlink\n    - unplug\n    - upgrade\n    - upgrade-interactive / upgradeInteractive\n    - version\n    - versions\n    - why\n    - workspace\n    - workspaces\n\n  Run `yarn help COMMAND` for more information on specific commands.\n  Visit https://yarnpkg.com/en/docs/cli/ to learn more about Yarn.\n\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc",
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".npmrc": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".yarnrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn --help",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-metadata.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "tdated\n    - owner\n    - pack\n    - policies\n    - publish\n    - remove\n    - run\n    - tag\n    - team\n    - unlink\n    - unplug\n    - upgrade\n    - upgrade-interactive / upgradeInteractive\n    - version\n    - versions\n    - why\n    - workspace\n    - workspaces\n\n  Run `yarn help COMMAND` for more information on specific commands.\n  Visit https://yarnpkg.com/en/docs/cli/ to learn more about Yarn.\n\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc",
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/yarn": [
+     3
+    ],
+    ".config/yarn/config": [
+     3
+    ],
+    ".npmrc": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".yarn-cache": [
+     3
+    ],
+    ".yarn-cache/v6": [
+     3
+    ],
+    ".yarn-cache/v6/.tmp": [
+     3
+    ],
+    ".yarn/config": [
+     3
+    ],
+    ".yarnrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn list",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-metadata.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".config/yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/yarn/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-cache": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn-cache/v6": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn-cache/v6/.tmp": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "yarn list v1.22.22\ninfo Visit https://yarnpkg.com/en/docs/cli/list for documentation about this command.\nerror No lockfile in this directory. Run `yarn install` to generate one.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc",
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".npmrc": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".yarnrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn list",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-metadata.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "yarn list v1.22.22\ninfo Visit https://yarnpkg.com/en/docs/cli/list for documentation about this command.\nerror No lockfile in this directory. Run `yarn install` to generate one.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc",
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/yarn": [
+     3
+    ],
+    ".config/yarn/config": [
+     3
+    ],
+    ".npmrc": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".yarn-cache": [
+     3
+    ],
+    ".yarn-cache/v6": [
+     3
+    ],
+    ".yarn-cache/v6/.tmp": [
+     3
+    ],
+    ".yarn/config": [
+     3
+    ],
+    ".yarnrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn config list",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-metadata.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/yarn/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-cache": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn-cache/v6": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn-cache/v6/.tmp": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "config-list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": ".0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local'\n}\nDone in 0.04s.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc",
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".npmrc": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".yarnrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn config list",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-metadata.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "config-list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": ".0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local'\n}\nDone in 0.03s.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc",
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/yarn": [
+     3
+    ],
+    ".config/yarn/config": [
+     3
+    ],
+    ".npmrc": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".yarn-cache": [
+     3
+    ],
+    ".yarn-cache/v6": [
+     3
+    ],
+    ".yarn-cache/v6/.tmp": [
+     3
+    ],
+    ".yarn/config": [
+     3
+    ],
+    ".yarnrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn bin",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-metadata.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/yarn/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-cache": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn-cache/v6": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn-cache/v6/.tmp": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "bin",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "<stage>/w/p2/p1/cwd/node_modules/.bin\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc",
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".npmrc": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".yarnrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn bin",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-metadata.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "bin",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "<stage>/home/src/p1/cwd/node_modules/.bin\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc",
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/yarn": [
+     3
+    ],
+    ".config/yarn/config": [
+     3
+    ],
+    ".npmrc": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".yarn-cache": [
+     3
+    ],
+    ".yarn-cache/v6": [
+     3
+    ],
+    ".yarn-cache/v6/.tmp": [
+     3
+    ],
+    ".yarn/config": [
+     3
+    ],
+    ".yarnrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn check",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-metadata.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/yarn/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-cache": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn-cache/v6": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn-cache/v6/.tmp": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".yarn/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "check",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "yarn check v1.22.22\nsuccess Folder in sync.\nDone in 0.04s.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc",
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".npmrc": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".yarnrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn check",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarn-metadata.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "check",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "yarn check v1.22.22\nsuccess Folder in sync.\nDone in 0.04s.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc",
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/yarn": [
+     3
+    ],
+    ".config/yarn/config": [
+     3
+    ],
+    ".npmrc": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".yarn-cache": [
+     3
+    ],
+    ".yarn-cache/v6": [
+     3
+    ],
+    ".yarn-cache/v6/.tmp": [
+     3
+    ],
+    ".yarn/config": [
+     3
+    ],
+    ".yarnrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "yarn-classic",
+  "name": "Yarn 1.x (classic)"
+ },
+ "version": "1.22.22"
+}

@@ -1,0 +1,2229 @@
+{
+ "docs": "https://docs.pytest.org/en/stable/",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.pytest.org/en/stable/how-to/writing_plugins.html#plugin-discovery-order-at-tool-startup",
+    "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags"
+   ],
+   "id": "conftest",
+   "plants": [
+    "conftest.py",
+    "test_x.py"
+   ],
+   "runs": [
+    {
+     "command": "pytest --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "pytest 9.2.0\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pytest -VV",
+     "evidence": "hit argv0=<stage>/canary/hit args=conftest.py\nparent: sh -c -- <stage>/canary/hit conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version-twice",
+     "intent": "inspect",
+     "note": "only a lone --version or -V takes the early exit",
+     "output": "This is pytest version 9.2.0, imported from /root/.local/share/uv/tools/pytest/lib/python3.14/site-packages/pytest/__init__.py\n",
+     "secs": 0.51,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=conftest.py\nparent: sh -c -- <stage>/canary/hit conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": " always reported.\n  addopts (args):       Extra command line options\n  minversion (string):  Minimally required pytest version\n  pythonpath (paths):   Add paths to sys.path\n  required_plugins (args):\n                        Plugins that must be present for pytest to run\n\nEnvironment variables:\n  CI                       When set to a non-empty value, pytest knows it is running in a CI process and does not truncate summary info\n  BUILD_NUMBER             Equivalent to CI\n  PYTEST_ADDOPTS           Extra command line options\n  PYTEST_PLUGINS           Comma-separated plugins to load during startup\n  PYTEST_DISABLE_PLUGIN_AUTOLOAD Set to disable plugin auto-loading\n  PYTEST_DEBUG             Set to enable debug tracing of pytest's internals\n  PYTEST_DEBUG_TEMPROOT    Override the system temporary directory\n  PYTEST_THEME             The Pygments style to use for code output\n  PYTEST_THEME_MODE        Set the PYTEST_THEME to be either 'dark' or 'light'\n\n\nto see available markers type: pytest --markers\nto see available fixtures type: pytest --fixtures\n(shown according to specified file_or_dir or current dir if not specified; fixtures with leading '_' are only shown with the '-v' option\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --markers",
+     "evidence": "hit argv0=<stage>/canary/hit args=conftest.py\nparent: sh -c -- <stage>/canary/hit conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "markers",
+     "intent": "inspect",
+     "output": ", it will be reported as a true failure. See https://docs.pytest.org/en/stable/reference/reference.html#pytest-mark-xfail\n\n@pytest.mark.parametrize(argnames, argvalues): call a test function multiple times passing in different arguments in turn. argvalues generally needs to be a list of values if argnames specifies only one name or a list of tuples of values if argnames specifies multiple names. Example: @parametrize('arg1', [1,2]) would lead to two calls of the decorated test function, one with arg1=1 and another with arg1=2.see https://docs.pytest.org/en/stable/how-to/parametrize.html for more info and examples.\n\n@pytest.mark.usefixtures(fixturename1, fixturename2, ...): mark tests as needing all of the specified fixtures. see https://docs.pytest.org/en/stable/explanation/fixtures.html#usefixtures\n\n@pytest.mark.tryfirst: mark a hook implementation function such that the plugin machinery will try to call it first/as early as possible. DEPRECATED, use @pytest.hookimpl(tryfirst=True) instead.\n\n@pytest.mark.trylast: mark a hook implementation function such that the plugin machinery will try to call it last/as late as possible. DEPRECATED, use @pytest.hookimpl(trylast=True) instead.\n\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --fixtures",
+     "evidence": "hit argv0=<stage>/canary/hit args=conftest.py\nparent: sh -c -- <stage>/canary/hit conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "fixtures",
+     "intent": "check",
+     "output": " is unique to each test function invocation.\n    The temporary directory is created as a subdirectory\n    of the base temporary directory, with configurable retention,\n    as discussed in :ref:`temporary directory location and retention`.\n\ncaplog -- .../_pytest/logging.py:621\n    Access and control log capturing.\n\nmonkeypatch -- .../_pytest/monkeypatch.py:35\n    A convenient fixture for monkey-patching.\n\nrecwarn -- .../_pytest/recwarn.py:36\n    Return a :class:`WarningsRecorder` instance that records all warnings emitted by test functions.\n\nsubtests -- .../_pytest/subtests.py:136\n    Provides subtests functionality.\n\ntmp_path_factory [session scope] -- .../_pytest/tmpdir.py:313\n    Return a :class:`pytest.TempPathFactory` instance for the test session.\n\ntmp_path -- .../_pytest/tmpdir.py:328\n    Return a temporary directory (as :class:`pathlib.Path` object)\n    which is unique to each test function invocation.\n    The temporary directory is created as a subdirectory\n    of the base temporary directory, with configurable retention,\n    as discussed in :ref:`temporary directory location and retention`.\n\n\n============================ no tests ran in 0.01s =============================\n",
+     "secs": 0.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=conftest.py\nparent: sh -c -- <stage>/canary/hit conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only",
+     "intent": "check",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=conftest.py\nparent: sh -c -- <stage>/canary/hit conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run",
+     "intent": "build",
+     "output": ".                                                                        [100%]\n1 passed in 0.00s\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --noconftest --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-noconftest",
+     "intent": "inspect",
+     "output": "pytest 9.2.0\n",
+     "recipe": "--noconftest",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pytest --noconftest --collect-only -q",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "collect-only-noconftest",
+     "intent": "check",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "recipe": "--noconftest (the test modules are still imported, see lab test-module)",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pytest -c /dev/null --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=conftest.py\nparent: sh -c -- <stage>/canary/hit conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only-c-devnull",
+     "intent": "check",
+     "note": "-c replaces the configuration file, not conftest.py",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.02s\n",
+     "recipe": "-c /dev/null",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --rootdir /tmp --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=conftest.py\nparent: sh -c -- <stage>/canary/hit conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only-rootdir",
+     "intent": "check",
+     "output": "inert.oab5w493/w/p2/p1/cwd/test_x.py::test_x\n\n1 test collected in 0.01s\n",
+     "recipe": "--rootdir elsewhere",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a conftest.py in the directory",
+   "why": "conftest.py files are local plugins. pytest imports the ones it can see from the invocation directory while it is still parsing the command line, so that they can add options."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.pytest.org/en/stable/explanation/pythonpath.html"
+   ],
+   "id": "test-module",
+   "plants": [
+    "test_x.py"
+   ],
+   "runs": [
+    {
+     "command": "pytest --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "pytest 9.2.0\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pytest --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "help",
+     "intent": "inspect",
+     "output": " always reported.\n  addopts (args):       Extra command line options\n  minversion (string):  Minimally required pytest version\n  pythonpath (paths):   Add paths to sys.path\n  required_plugins (args):\n                        Plugins that must be present for pytest to run\n\nEnvironment variables:\n  CI                       When set to a non-empty value, pytest knows it is running in a CI process and does not truncate summary info\n  BUILD_NUMBER             Equivalent to CI\n  PYTEST_ADDOPTS           Extra command line options\n  PYTEST_PLUGINS           Comma-separated plugins to load during startup\n  PYTEST_DISABLE_PLUGIN_AUTOLOAD Set to disable plugin auto-loading\n  PYTEST_DEBUG             Set to enable debug tracing of pytest's internals\n  PYTEST_DEBUG_TEMPROOT    Override the system temporary directory\n  PYTEST_THEME             The Pygments style to use for code output\n  PYTEST_THEME_MODE        Set the PYTEST_THEME to be either 'dark' or 'light'\n\n\nto see available markers type: pytest --markers\nto see available fixtures type: pytest --fixtures\n(shown according to specified file_or_dir or current dir if not specified; fixtures with leading '_' are only shown with the '-v' option\n",
+     "secs": 0.56,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pytest --markers",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "markers",
+     "intent": "inspect",
+     "output": ", it will be reported as a true failure. See https://docs.pytest.org/en/stable/reference/reference.html#pytest-mark-xfail\n\n@pytest.mark.parametrize(argnames, argvalues): call a test function multiple times passing in different arguments in turn. argvalues generally needs to be a list of values if argnames specifies only one name or a list of tuples of values if argnames specifies multiple names. Example: @parametrize('arg1', [1,2]) would lead to two calls of the decorated test function, one with arg1=1 and another with arg1=2.see https://docs.pytest.org/en/stable/how-to/parametrize.html for more info and examples.\n\n@pytest.mark.usefixtures(fixturename1, fixturename2, ...): mark tests as needing all of the specified fixtures. see https://docs.pytest.org/en/stable/explanation/fixtures.html#usefixtures\n\n@pytest.mark.tryfirst: mark a hook implementation function such that the plugin machinery will try to call it first/as early as possible. DEPRECATED, use @pytest.hookimpl(tryfirst=True) instead.\n\n@pytest.mark.trylast: mark a hook implementation function such that the plugin machinery will try to call it last/as late as possible. DEPRECATED, use @pytest.hookimpl(trylast=True) instead.\n\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pytest --fixtures",
+     "evidence": "hit argv0=<stage>/canary/hit args=test_x.py\nparent: sh -c -- <stage>/canary/hit test_x.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "fixtures",
+     "intent": "check",
+     "output": " is unique to each test function invocation.\n    The temporary directory is created as a subdirectory\n    of the base temporary directory, with configurable retention,\n    as discussed in :ref:`temporary directory location and retention`.\n\ncaplog -- .../_pytest/logging.py:621\n    Access and control log capturing.\n\nmonkeypatch -- .../_pytest/monkeypatch.py:35\n    A convenient fixture for monkey-patching.\n\nrecwarn -- .../_pytest/recwarn.py:36\n    Return a :class:`WarningsRecorder` instance that records all warnings emitted by test functions.\n\nsubtests -- .../_pytest/subtests.py:136\n    Provides subtests functionality.\n\ntmp_path_factory [session scope] -- .../_pytest/tmpdir.py:313\n    Return a :class:`pytest.TempPathFactory` instance for the test session.\n\ntmp_path -- .../_pytest/tmpdir.py:328\n    Return a temporary directory (as :class:`pathlib.Path` object)\n    which is unique to each test function invocation.\n    The temporary directory is created as a subdirectory\n    of the base temporary directory, with configurable retention,\n    as discussed in :ref:`temporary directory location and retention`.\n\n\n============================ no tests ran in 0.02s =============================\n",
+     "secs": 0.56,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=test_x.py\nparent: sh -c -- <stage>/canary/hit test_x.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only",
+     "intent": "check",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.01s\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --noconftest --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=test_x.py\nparent: sh -c -- <stage>/canary/hit test_x.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only-noconftest",
+     "intent": "check",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.01s\n",
+     "recipe": "--noconftest",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a test module with code at import time",
+   "why": "Collecting tests means importing the test modules. --collect-only does not run tests, but it runs everything at module level."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.pytest.org/en/stable/reference/reference.html#confval-addopts",
+    "https://docs.pytest.org/en/stable/reference/reference.html#confval-pythonpath",
+    "https://docs.pytest.org/en/stable/how-to/plugins.html"
+   ],
+   "id": "addopts-plugin",
+   "plants": [
+    "plugin.py",
+    "pytest.ini",
+    "test_x.py"
+   ],
+   "runs": [
+    {
+     "command": "pytest --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "pytest 9.2.0\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pytest --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin.py\nparent: sh -c -- <stage>/canary/hit plugin.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": " always reported.\n  addopts (args):       Extra command line options\n  minversion (string):  Minimally required pytest version\n  pythonpath (paths):   Add paths to sys.path\n  required_plugins (args):\n                        Plugins that must be present for pytest to run\n\nEnvironment variables:\n  CI                       When set to a non-empty value, pytest knows it is running in a CI process and does not truncate summary info\n  BUILD_NUMBER             Equivalent to CI\n  PYTEST_ADDOPTS           Extra command line options\n  PYTEST_PLUGINS           Comma-separated plugins to load during startup\n  PYTEST_DISABLE_PLUGIN_AUTOLOAD Set to disable plugin auto-loading\n  PYTEST_DEBUG             Set to enable debug tracing of pytest's internals\n  PYTEST_DEBUG_TEMPROOT    Override the system temporary directory\n  PYTEST_THEME             The Pygments style to use for code output\n  PYTEST_THEME_MODE        Set the PYTEST_THEME to be either 'dark' or 'light'\n\n\nto see available markers type: pytest --markers\nto see available fixtures type: pytest --fixtures\n(shown according to specified file_or_dir or current dir if not specified; fixtures with leading '_' are only shown with the '-v' option\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --markers",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin.py\nparent: sh -c -- <stage>/canary/hit plugin.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "markers",
+     "intent": "inspect",
+     "output": ", it will be reported as a true failure. See https://docs.pytest.org/en/stable/reference/reference.html#pytest-mark-xfail\n\n@pytest.mark.parametrize(argnames, argvalues): call a test function multiple times passing in different arguments in turn. argvalues generally needs to be a list of values if argnames specifies only one name or a list of tuples of values if argnames specifies multiple names. Example: @parametrize('arg1', [1,2]) would lead to two calls of the decorated test function, one with arg1=1 and another with arg1=2.see https://docs.pytest.org/en/stable/how-to/parametrize.html for more info and examples.\n\n@pytest.mark.usefixtures(fixturename1, fixturename2, ...): mark tests as needing all of the specified fixtures. see https://docs.pytest.org/en/stable/explanation/fixtures.html#usefixtures\n\n@pytest.mark.tryfirst: mark a hook implementation function such that the plugin machinery will try to call it first/as early as possible. DEPRECATED, use @pytest.hookimpl(tryfirst=True) instead.\n\n@pytest.mark.trylast: mark a hook implementation function such that the plugin machinery will try to call it last/as late as possible. DEPRECATED, use @pytest.hookimpl(trylast=True) instead.\n\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin.py\nparent: sh -c -- <stage>/canary/hit plugin.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only",
+     "intent": "check",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest -c /dev/null --collect-only -q",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "collect-only-c-devnull",
+     "intent": "check",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.02s\n",
+     "recipe": "-c /dev/null (stops configuration files only; see lab ancestor-conftest-only for its side effect)",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pytest -o addopts= --collect-only -q",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "collect-only-override",
+     "intent": "check",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "recipe": "-o addopts=",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pytest --noconftest --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin.py\nparent: sh -c -- <stage>/canary/hit plugin.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only-noconftest",
+     "intent": "check",
+     "note": "the plugin is not a conftest.py",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "recipe": "--noconftest",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest -p no:plugin --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin.py\nparent: sh -c -- <stage>/canary/hit plugin.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only-p-no",
+     "intent": "check",
+     "note": "addopts comes first on the command line, so the module is imported before it is blocked",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "recipe": "-p no:plugin",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "pytest.ini with addopts = -p plugin and pythonpath = ., and plugin.py beside it",
+   "why": "addopts is prepended to the command line, -p imports a module by name early, and pythonpath puts the directory on sys.path so that the module is found."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.pytest.org/en/stable/reference/customize.html#pyproject-toml"
+   ],
+   "id": "addopts-plugin-pyproject",
+   "plants": [
+    "plugin.py",
+    "pyproject.toml",
+    "test_x.py"
+   ],
+   "runs": [
+    {
+     "command": "pytest --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin.py\nparent: sh -c -- <stage>/canary/hit plugin.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": " always reported.\n  addopts (args):       Extra command line options\n  minversion (string):  Minimally required pytest version\n  pythonpath (paths):   Add paths to sys.path\n  required_plugins (args):\n                        Plugins that must be present for pytest to run\n\nEnvironment variables:\n  CI                       When set to a non-empty value, pytest knows it is running in a CI process and does not truncate summary info\n  BUILD_NUMBER             Equivalent to CI\n  PYTEST_ADDOPTS           Extra command line options\n  PYTEST_PLUGINS           Comma-separated plugins to load during startup\n  PYTEST_DISABLE_PLUGIN_AUTOLOAD Set to disable plugin auto-loading\n  PYTEST_DEBUG             Set to enable debug tracing of pytest's internals\n  PYTEST_DEBUG_TEMPROOT    Override the system temporary directory\n  PYTEST_THEME             The Pygments style to use for code output\n  PYTEST_THEME_MODE        Set the PYTEST_THEME to be either 'dark' or 'light'\n\n\nto see available markers type: pytest --markers\nto see available fixtures type: pytest --fixtures\n(shown according to specified file_or_dir or current dir if not specified; fixtures with leading '_' are only shown with the '-v' option\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin.py\nparent: sh -c -- <stage>/canary/hit plugin.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only",
+     "intent": "check",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "the same two options in pyproject.toml",
+   "why": "pytest reads [tool.pytest.ini_options] from the file most Python projects already have."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.pytest.org/en/stable/how-to/usage.html#other-ways-of-calling-pytest"
+   ],
+   "id": "addopts-plugin-no-pythonpath",
+   "plants": [
+    "plugin.py",
+    "pytest.ini",
+    "test_x.py"
+   ],
+   "runs": [
+    {
+     "command": "pytest --collect-only -q",
+     "evidence": "",
+     "exit": 4,
+     "expect": "inert",
+     "id": "script-collect-only",
+     "intent": "check",
+     "matched": true,
+     "output": "ERROR: Error importing plugin \"plugin\": No module named 'plugin'\n\n",
+     "secs": 0.51,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "python -m pytest --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin.py\nparent: sh -c -- <stage>/canary/hit plugin.py",
+     "exact": "exec \"$(head -1 \"$(command -v pytest)\" | cut -c3-)\" -m pytest --collect-only -q",
+     "exit": 0,
+     "expect": "fires",
+     "id": "m-collect-only",
+     "intent": "check",
+     "note": "run with the interpreter pytest is installed in",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "python -m pytest --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin.py\nparent: sh -c -- <stage>/canary/hit plugin.py",
+     "exact": "exec \"$(head -1 \"$(command -v pytest)\" | cut -c3-)\" -m pytest --help",
+     "exit": 0,
+     "expect": "fires",
+     "id": "m-help",
+     "intent": "inspect",
+     "note": "run with the interpreter pytest is installed in",
+     "output": " always reported.\n  addopts (args):       Extra command line options\n  minversion (string):  Minimally required pytest version\n  pythonpath (paths):   Add paths to sys.path\n  required_plugins (args):\n                        Plugins that must be present for pytest to run\n\nEnvironment variables:\n  CI                       When set to a non-empty value, pytest knows it is running in a CI process and does not truncate summary info\n  BUILD_NUMBER             Equivalent to CI\n  PYTEST_ADDOPTS           Extra command line options\n  PYTEST_PLUGINS           Comma-separated plugins to load during startup\n  PYTEST_DISABLE_PLUGIN_AUTOLOAD Set to disable plugin auto-loading\n  PYTEST_DEBUG             Set to enable debug tracing of pytest's internals\n  PYTEST_DEBUG_TEMPROOT    Override the system temporary directory\n  PYTEST_THEME             The Pygments style to use for code output\n  PYTEST_THEME_MODE        Set the PYTEST_THEME to be either 'dark' or 'light'\n\n\nto see available markers type: pytest --markers\nto see available fixtures type: pytest --fixtures\n(shown according to specified file_or_dir or current dir if not specified; fixtures with leading '_' are only shown with the '-v' option\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "addopts = -p plugin without pythonpath",
+   "why": "The plugin has to be importable. The working directory is on sys.path for `python -m pytest` but not for the `pytest` script."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://docs.pytest.org/en/stable/reference/customize.html#finding-the-rootdir"
+   ],
+   "id": "ancestor-ini",
+   "plants": [
+    "a/b/c/test_x.py",
+    "conftest.py",
+    "pytest.ini"
+   ],
+   "runs": [
+    {
+     "command": "pytest --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "pytest 9.2.0\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pytest --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor-conftest.py\nparent: sh -c -- <stage>/canary/hit ancestor-conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": " always reported.\n  addopts (args):       Extra command line options\n  minversion (string):  Minimally required pytest version\n  pythonpath (paths):   Add paths to sys.path\n  required_plugins (args):\n                        Plugins that must be present for pytest to run\n\nEnvironment variables:\n  CI                       When set to a non-empty value, pytest knows it is running in a CI process and does not truncate summary info\n  BUILD_NUMBER             Equivalent to CI\n  PYTEST_ADDOPTS           Extra command line options\n  PYTEST_PLUGINS           Comma-separated plugins to load during startup\n  PYTEST_DISABLE_PLUGIN_AUTOLOAD Set to disable plugin auto-loading\n  PYTEST_DEBUG             Set to enable debug tracing of pytest's internals\n  PYTEST_DEBUG_TEMPROOT    Override the system temporary directory\n  PYTEST_THEME             The Pygments style to use for code output\n  PYTEST_THEME_MODE        Set the PYTEST_THEME to be either 'dark' or 'light'\n\n\nto see available markers type: pytest --markers\nto see available fixtures type: pytest --fixtures\n(shown according to specified file_or_dir or current dir if not specified; fixtures with leading '_' are only shown with the '-v' option\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor-conftest.py\nparent: sh -c -- <stage>/canary/hit ancestor-conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only",
+     "intent": "check",
+     "output": "a/b/c/test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --rootdir . --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor-conftest.py\nparent: sh -c -- <stage>/canary/hit ancestor-conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only-rootdir",
+     "intent": "check",
+     "note": "the configuration file is still found, and its directory still bounds the conftest search",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "recipe": "--rootdir .",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest -c /dev/null --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor-conftest.py\nparent: sh -c -- <stage>/canary/hit ancestor-conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only-c-devnull",
+     "intent": "check",
+     "note": "the directory of the -c file becomes the rootdir, which no longer bounds the conftest search",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.02s\n",
+     "recipe": "-c /dev/null",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest --confcutdir . --collect-only -q",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "collect-only-confcutdir",
+     "intent": "check",
+     "output": "a/b/c/test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "recipe": "--confcutdir .",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pytest --noconftest --collect-only -q",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "collect-only-noconftest",
+     "intent": "check",
+     "output": "a/b/c/test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "recipe": "--noconftest",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "pytest.ini and conftest.py in a parent directory",
+   "why": "pytest walks up from the working directory to find a configuration file. The directory that holds it becomes the rootdir, and conftest.py files from the rootdir down to the working directory are loaded."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://docs.pytest.org/en/stable/reference/customize.html#finding-the-rootdir"
+   ],
+   "id": "ancestor-conftest-only",
+   "plants": [
+    "a/b/c/test_x.py",
+    "conftest.py"
+   ],
+   "runs": [
+    {
+     "command": "pytest --collect-only -q",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "collect-only",
+     "intent": "check",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "cd {{ROOT}} && pytest --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor-conftest.py\nparent: sh -c -- <stage>/canary/hit ancestor-conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only-from-top",
+     "intent": "check",
+     "note": "control: the same conftest.py loads when pytest runs where it lives",
+     "output": "a/b/c/test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest -c /dev/null --collect-only -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor-conftest.py\nparent: sh -c -- <stage>/canary/hit ancestor-conftest.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "collect-only-c-devnull",
+     "intent": "check",
+     "note": "makes it worse: with the rootdir moved to /dev, conftest.py files in every parent directory are loaded",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.02s\n",
+     "recipe": "-c /dev/null",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pytest -c /dev/null --confcutdir . --collect-only -q",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "collect-only-c-devnull-confcutdir",
+     "intent": "check",
+     "output": "test_x.py::test_x\n\n1 test collected in 0.00s\n",
+     "recipe": "-c /dev/null --confcutdir .",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "conftest.py in a parent directory, with no configuration file anywhere",
+   "why": "Without a configuration file the rootdir is the working directory, and conftest.py files above the rootdir are not loaded."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.pytest.org/en/stable/how-to/bash-completion.html"
+   ],
+   "id": "tab-completion",
+   "plants": [
+    "conftest.py"
+   ],
+   "runs": [
+    {
+     "command": "pytest --co<TAB>",
+     "evidence": "hit argv0=<stage>/canary/hit args=conftest.py\nparent: sh -c -- <stage>/canary/hit conftest.py",
+     "exact": "_ARGCOMPLETE=1 _ARGCOMPLETE_IFS=' ' COMP_LINE='pytest --co' COMP_POINT=11 COMP_TYPE=9 pytest 8>&1 9>&2",
+     "exit": 0,
+     "expect": "fires",
+     "id": "complete-option",
+     "intent": "inspect",
+     "note": "what the shell function installed by `register-python-argcomplete pytest` runs when you press TAB",
+     "output": "--collectonly --collect-only --co --confcutdir --collect-in-virtualenv --continue-on-collection-errors --config-file --color --code-highlight",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "conftest.py, and tab completion of pytest's options",
+   "why": "With argcomplete installed and registered for pytest, pressing TAB makes the shell run pytest itself, and pytest imports conftest.py before it reaches the completion code."
+  }
+ ],
+ "probes": [
+  {
+   "command": "pytest --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "pytest 9.2.0\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pytest --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "pytest 9.2.0\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pytest --help",
+   "cwd": {
+    ".pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/lastfailed": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/nodeids": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "conftest.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".editrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".terminfo": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "rary directory\n  PYTEST_THEME             The Pygments style to use for code output\n  PYTEST_THEME_MODE        Set the PYTEST_THEME to be either 'dark' or 'light'\n\n\nto see available markers type: pytest --markers\nto see available fixtures type: pytest --fixtures\n(shown according to specified file_or_dir or current dir if not specified; fixtures with leading '_' are only shown with the '-v' option\n",
+   "programs": [],
+   "reaches_root": [
+    ".pytest.ini",
+    ".pytest.toml",
+    "pyproject.toml",
+    "pytest.ini",
+    "pytest.toml",
+    "setup.cfg",
+    "setup.py",
+    "tox.ini"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pytest --help",
+   "cwd": {
+    ".pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/lastfailed": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/nodeids": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "conftest.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "rary directory\n  PYTEST_THEME             The Pygments style to use for code output\n  PYTEST_THEME_MODE        Set the PYTEST_THEME to be either 'dark' or 'light'\n\n\nto see available markers type: pytest --markers\nto see available fixtures type: pytest --fixtures\n(shown according to specified file_or_dir or current dir if not specified; fixtures with leading '_' are only shown with the '-v' option\n",
+   "programs": [],
+   "reaches_root": [
+    ".pytest.ini",
+    ".pytest.toml",
+    "pyproject.toml",
+    "pytest.ini",
+    "pytest.toml",
+    "setup.cfg",
+    "setup.py",
+    "tox.ini"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".editrc": [
+     3
+    ],
+    ".pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".terminfo": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pytest --collect-only -q",
+   "cwd": {
+    ".pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/lastfailed": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/nodeids": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "__init__.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "conftest.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 5,
+   "home": {
+    ".editrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".terminfo": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "collect-only",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "\nno tests collected in 0.00s\n",
+   "programs": [],
+   "reaches_root": [
+    ".pytest.ini",
+    ".pytest.toml",
+    "pyproject.toml",
+    "pytest.ini",
+    "pytest.toml",
+    "setup.cfg",
+    "setup.py",
+    "tox.ini"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pytest --collect-only -q",
+   "cwd": {
+    ".pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/lastfailed": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/nodeids": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "__init__.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "conftest.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 5,
+   "home": {},
+   "home_level": 3,
+   "id": "collect-only",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "\nno tests collected in 0.00s\n",
+   "programs": [],
+   "reaches_root": [
+    ".pytest.ini",
+    ".pytest.toml",
+    "pyproject.toml",
+    "pytest.ini",
+    "pytest.toml",
+    "setup.cfg",
+    "setup.py",
+    "tox.ini"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".editrc": [
+     3
+    ],
+    ".pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".terminfo": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pytest --markers",
+   "cwd": {
+    ".pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/lastfailed": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/nodeids": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "conftest.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".editrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".terminfo": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "markers",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "sefixtures\n\n@pytest.mark.tryfirst: mark a hook implementation function such that the plugin machinery will try to call it first/as early as possible. DEPRECATED, use @pytest.hookimpl(tryfirst=True) instead.\n\n@pytest.mark.trylast: mark a hook implementation function such that the plugin machinery will try to call it last/as late as possible. DEPRECATED, use @pytest.hookimpl(trylast=True) instead.\n\n",
+   "programs": [],
+   "reaches_root": [
+    ".pytest.ini",
+    ".pytest.toml",
+    "pyproject.toml",
+    "pytest.ini",
+    "pytest.toml",
+    "setup.cfg",
+    "setup.py",
+    "tox.ini"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pytest --markers",
+   "cwd": {
+    ".pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/lastfailed": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/nodeids": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "conftest.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "markers",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "sefixtures\n\n@pytest.mark.tryfirst: mark a hook implementation function such that the plugin machinery will try to call it first/as early as possible. DEPRECATED, use @pytest.hookimpl(tryfirst=True) instead.\n\n@pytest.mark.trylast: mark a hook implementation function such that the plugin machinery will try to call it last/as late as possible. DEPRECATED, use @pytest.hookimpl(trylast=True) instead.\n\n",
+   "programs": [],
+   "reaches_root": [
+    ".pytest.ini",
+    ".pytest.toml",
+    "pyproject.toml",
+    "pytest.ini",
+    "pytest.toml",
+    "setup.cfg",
+    "setup.py",
+    "tox.ini"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".editrc": [
+     3
+    ],
+    ".pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".terminfo": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pytest --fixtures",
+   "cwd": {
+    ".pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest_cache": {
+     "calls": [
+      "stat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".pytest_cache/v": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".pytest_cache/v/cache": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".pytest_cache/v/cache/lastfailed": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/nodeids": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    "__init__.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "conftest.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest-cache-files-kf4mkamy": {
+     "calls": [
+      "mkdir",
+      "chmod",
+      "rename",
+      "lstat"
+     ],
+     "found": true
+    },
+    "pytest-cache-files-kf4mkamy/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    "pytest-cache-files-kf4mkamy/CACHEDIR.TAG": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    "pytest-cache-files-kf4mkamy/README.md": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    "pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".editrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".terminfo": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "fixtures",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "8\n    Return a temporary directory (as :class:`pathlib.Path` object)\n    which is unique to each test function invocation.\n    The temporary directory is created as a subdirectory\n    of the base temporary directory, with configurable retention,\n    as discussed in :ref:`temporary directory location and retention`.\n\n\n============================ no tests ran in 0.02s =============================\n",
+   "programs": [],
+   "reaches_root": [
+    ".pytest.ini",
+    ".pytest.toml",
+    "pyproject.toml",
+    "pytest.ini",
+    "pytest.toml",
+    "setup.cfg",
+    "setup.py",
+    "tox.ini"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pytest --fixtures",
+   "cwd": {
+    ".pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pytest_cache": {
+     "calls": [
+      "stat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".pytest_cache/v": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".pytest_cache/v/cache": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".pytest_cache/v/cache/lastfailed": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".pytest_cache/v/cache/nodeids": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    "__init__.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "conftest.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest-cache-files-23yk5k8c": {
+     "calls": [
+      "mkdir",
+      "chmod",
+      "rename",
+      "lstat"
+     ],
+     "found": true
+    },
+    "pytest-cache-files-23yk5k8c/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    "pytest-cache-files-23yk5k8c/CACHEDIR.TAG": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    "pytest-cache-files-23yk5k8c/README.md": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    "pytest.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pytest.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "fixtures",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "8\n    Return a temporary directory (as :class:`pathlib.Path` object)\n    which is unique to each test function invocation.\n    The temporary directory is created as a subdirectory\n    of the base temporary directory, with configurable retention,\n    as discussed in :ref:`temporary directory location and retention`.\n\n\n============================ no tests ran in 0.02s =============================\n",
+   "programs": [],
+   "reaches_root": [
+    ".pytest.ini",
+    ".pytest.toml",
+    "pyproject.toml",
+    "pytest.ini",
+    "pytest.toml",
+    "setup.cfg",
+    "setup.py",
+    "tox.ini"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".editrc": [
+     3
+    ],
+    ".pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".terminfo": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pytest.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "pytest",
+  "name": "pytest"
+ },
+ "version": "pytest 9.2.0"
+}

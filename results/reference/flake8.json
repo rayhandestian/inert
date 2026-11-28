@@ -1,0 +1,681 @@
+{
+ "docs": "https://flake8.pycqa.org/en/latest/user/configuration.html",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://flake8.pycqa.org/en/latest/user/configuration.html#using-local-plugins"
+   ],
+   "id": "local-plugins",
+   "plants": [
+    ".flake8",
+    "p.py",
+    "x.py"
+   ],
+   "runs": [
+    {
+     "command": "flake8 --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version",
+     "intent": "inspect",
+     "output": "7.4.1 (mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0) CPython 3.13.18 on\nLinux\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "flake8 --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": "E4,E51,W234``.\n  --disable-noqa        Disable the effect of \"# noqa\". This will report\n                        errors on lines with \"# noqa\" at the end.\n  --show-source         Show the source generate each error or warning.\n  --no-show-source      Negate --show-source\n  --statistics          Count errors.\n  --exit-zero           Exit with status code \"0\" even if there are errors.\n  -j, --jobs JOBS       Number of subprocesses to use to run checks in\n                        parallel. This is ignored on Windows. The default,\n                        \"auto\", will auto-detect the number of processors\n                        available to use. (Default: auto)\n  --tee                 Write to stdout and output-file.\n  --benchmark           Print benchmark information about this run of Flake8\n  --bug-report          Print information necessary when preparing a bug\n                        report\n\nmccabe:\n  --max-complexity MAX_COMPLEXITY\n                        McCabe complexity threshold\n\npyflakes:\n  --builtins BUILTINS   define more built-ins, comma separated\n  --doctests            also check syntax of the doctests\n\nInstalled plugins: mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "flake8 --bug-report",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "bug-report",
+     "intent": "inspect",
+     "output": "{\n  \"platform\": {\n    \"python_implementation\": \"CPython\",\n    \"python_version\": \"3.13.18\",\n    \"system\": \"Linux\"\n  },\n  \"plugins\": [\n    {\n      \"plugin\": \"mccabe\",\n      \"version\": \"0.7.0\"\n    },\n    {\n      \"plugin\": \"pycodestyle\",\n      \"version\": \"2.15.0\"\n    },\n    {\n      \"plugin\": \"pyflakes\",\n      \"version\": \"4.0.0\"\n    }\n  ],\n  \"version\": \"7.4.1\"\n}\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "flake8 x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint-file",
+     "intent": "check",
+     "output": "",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "flake8 .",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint-dir",
+     "intent": "check",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "flake8 -",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint-stdin",
+     "intent": "check",
+     "note": "linting standard input, as editors do",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "flake8 --isolated --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-isolated",
+     "intent": "inspect",
+     "output": "7.4.1 (mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0) CPython 3.13.18 on\nLinux\n",
+     "recipe": "--isolated",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "flake8 --isolated x.py",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "lint-isolated",
+     "intent": "check",
+     "output": "",
+     "recipe": "--isolated",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "flake8 --config '{{HOME}}/empty.cfg' x.py",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "lint-config-devnull",
+     "intent": "check",
+     "output": "",
+     "recipe": "--config <an empty file>",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": ".flake8 with [flake8:local-plugins] and paths = .",
+   "why": "Local plugins let a project ship its own checks without packaging them. flake8 adds `paths` to sys.path and imports the named class before it parses the command line, because plugins may add options."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://flake8.pycqa.org/en/latest/user/configuration.html#configuration-locations"
+   ],
+   "id": "local-plugins-setup-cfg",
+   "plants": [
+    "p.py",
+    "setup.cfg",
+    "x.py"
+   ],
+   "runs": [
+    {
+     "command": "flake8 --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version",
+     "intent": "inspect",
+     "output": "7.4.1 (mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0) CPython 3.13.18 on\nLinux\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "flake8 x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint-file",
+     "intent": "check",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "the same section in setup.cfg",
+   "why": "flake8 reads setup.cfg, tox.ini and .flake8."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://flake8.pycqa.org/en/latest/user/configuration.html#configuration-locations"
+   ],
+   "id": "local-plugins-tox-ini",
+   "plants": [
+    "p.py",
+    "tox.ini",
+    "x.py"
+   ],
+   "runs": [
+    {
+     "command": "flake8 --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": "E4,E51,W234``.\n  --disable-noqa        Disable the effect of \"# noqa\". This will report\n                        errors on lines with \"# noqa\" at the end.\n  --show-source         Show the source generate each error or warning.\n  --no-show-source      Negate --show-source\n  --statistics          Count errors.\n  --exit-zero           Exit with status code \"0\" even if there are errors.\n  -j, --jobs JOBS       Number of subprocesses to use to run checks in\n                        parallel. This is ignored on Windows. The default,\n                        \"auto\", will auto-detect the number of processors\n                        available to use. (Default: auto)\n  --tee                 Write to stdout and output-file.\n  --benchmark           Print benchmark information about this run of Flake8\n  --bug-report          Print information necessary when preparing a bug\n                        report\n\nmccabe:\n  --max-complexity MAX_COMPLEXITY\n                        McCabe complexity threshold\n\npyflakes:\n  --builtins BUILTINS   define more built-ins, comma separated\n  --doctests            also check syntax of the doctests\n\nInstalled plugins: mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "flake8 x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint-file",
+     "intent": "check",
+     "output": "",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "the same section in tox.ini",
+   "why": "flake8 reads setup.cfg, tox.ini and .flake8."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://flake8.pycqa.org/en/latest/user/configuration.html#configuration-locations"
+   ],
+   "id": "ancestor-config",
+   "plants": [
+    ".flake8",
+    "a/b/c/x.py",
+    "p.py"
+   ],
+   "runs": [
+    {
+     "command": "flake8 --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version",
+     "intent": "inspect",
+     "output": "7.4.1 (mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0) CPython 3.13.18 on\nLinux\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "flake8 x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint-file",
+     "intent": "check",
+     "output": "",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "cd {{ROOT}} && flake8 a/b/c/x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=flake8-plugin\nparent: sh -c -- <stage>/canary/hit flake8-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint-from-top",
+     "intent": "check",
+     "note": "control: fires where the file lives",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": ".flake8 with local plugins in a parent directory",
+   "why": "Measures how far up flake8 looks for a configuration file. `paths` is relative to the file that names it."
+  }
+ ],
+ "probes": [
+  {
+   "command": "flake8 --version",
+   "cwd": {
+    ".flake8": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "7.4.1 (mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0) CPython 3.13.18 on\nLinux\n",
+   "programs": [],
+   "reaches_root": [
+    ".flake8",
+    "setup.cfg",
+    "tox.ini"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".flake8": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "flake8 --version",
+   "cwd": {
+    ".flake8": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "7.4.1 (mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0) CPython 3.13.18 on\nLinux\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".flake8": [
+     1,
+     2
+    ],
+    "setup.cfg": [
+     1,
+     2
+    ],
+    "tox.ini": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "command": "flake8 --help",
+   "cwd": {
+    ".flake8": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "-bug-report          Print information necessary when preparing a bug\n                        report\n\nmccabe:\n  --max-complexity MAX_COMPLEXITY\n                        McCabe complexity threshold\n\npyflakes:\n  --builtins BUILTINS   define more built-ins, comma separated\n  --doctests            also check syntax of the doctests\n\nInstalled plugins: mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0\n",
+   "programs": [],
+   "reaches_root": [
+    ".flake8",
+    "setup.cfg",
+    "tox.ini"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".flake8": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "flake8 --help",
+   "cwd": {
+    ".flake8": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "-bug-report          Print information necessary when preparing a bug\n                        report\n\nmccabe:\n  --max-complexity MAX_COMPLEXITY\n                        McCabe complexity threshold\n\npyflakes:\n  --builtins BUILTINS   define more built-ins, comma separated\n  --doctests            also check syntax of the doctests\n\nInstalled plugins: mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".flake8": [
+     1,
+     2
+    ],
+    "setup.cfg": [
+     1,
+     2
+    ],
+    "tox.ini": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "command": "flake8 .",
+   "cwd": {
+    ".flake8": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "lint",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "",
+   "programs": [],
+   "reaches_root": [
+    ".flake8",
+    "setup.cfg",
+    "tox.ini"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".flake8": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "flake8 .",
+   "cwd": {
+    ".flake8": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "lint",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".flake8": [
+     1,
+     2
+    ],
+    "setup.cfg": [
+     1,
+     2
+    ],
+    "tox.ini": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "command": "flake8 --isolated .",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "isolated",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "flake8 --isolated .",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "isolated",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  }
+ ],
+ "tool": {
+  "id": "flake8",
+  "name": "Flake8"
+ },
+ "version": "7.4.1 (mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0) CPython 3.13.18 on"
+}

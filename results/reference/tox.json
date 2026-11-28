@@ -1,0 +1,1286 @@
+{
+ "docs": "https://tox.wiki/en/latest/",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://tox.wiki/en/latest/reference/config.html"
+   ],
+   "id": "tox-ini",
+   "plants": [
+    "tox.ini"
+   ],
+   "runs": [
+    {
+     "command": "tox --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tox list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list",
+     "intent": "inspect",
+     "output": "default environments:\npy -> [no description]\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tox -l",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list-short",
+     "intent": "inspect",
+     "output": "py\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tox config",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config",
+     "intent": "inspect",
+     "output": "all_command = python -I -m pip install '{packages}'\nconstraints = \nconstrain_package_deps = False\nuse_frozen_constraints = False\ncommands_pre = \ncommands = <stage>/canary/hit tox-commands\ncommands_post = \ninterrupt_post_commands = False\nrecreate_commands = \nchange_dir = <stage>/w/p2/p1/cwd\nargs_are_paths = True\nignore_errors = False\ncommands_retry = 0\nignore_outcome = False\nfail_fast = False\ndefault_base_python = /root/.local/share/uv/tools/tox/bin/python\nbase_python_file = \nbase_python = /root/.local/share/uv/tools/tox/bin/python\nenv_site_packages_dir = <stage>/w/p2/p1/cwd/.tox/py/lib/python3.13/site-packages\nenv_site_packages_dir_plat = <stage>/w/p2/p1/cwd/.tox/py/lib/python3.13/site-packages\nenv_bin_dir = <stage>/w/p2/p1/cwd/.tox/py/bin\nenv_python = <stage>/w/p2/p1/cwd/.tox/py/bin/python\npy_dot_ver = 3.13\npy_impl = cpython\npy_free_threaded = False\npy_debug = False\ndeps = \ndependency_groups = \nextras = \npylock = \nextra_setup_commands = \nskip_missing_interpreters = False\nsystem_site_packages = False\nalways_copy = False\ndownload = False\nvirtualenv_spec = \nskip_install = False\nuse_develop = False\npackage = skip\n",
+     "secs": 0.51,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tox run",
+     "evidence": "hit argv0=<stage>/canary/hit args=tox-commands\nparent: /root/.local/share/uv/tools/tox/bin/python /root/.local/bin/tox run",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run",
+     "intent": "build",
+     "output": "py: commands[0]> <stage>/canary/hit tox-commands\n  py: OK (0.27=setup[0.26]+cmd[0.00] seconds)\n  congratulations :) (0.28 seconds)\n",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a tox.ini whose test environment runs a command",
+   "why": "Commands in tox.ini run when an environment runs. Listing environments and printing the configuration only read the file."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://tox.wiki/en/latest/plugin/getting_started.html"
+   ],
+   "id": "toxfile",
+   "plants": [
+    "tox.ini",
+    "toxfile.py"
+   ],
+   "runs": [
+    {
+     "command": "tox --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=toxfile.py\nparent: sh -c -- <stage>/canary/hit toxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version",
+     "intent": "inspect",
+     "output": "4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\ninline plugin: <stage>/w/p2/p1/cwd/toxfile.py\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "tox --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=toxfile.py\nparent: sh -c -- <stage>/canary/hit toxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": "|3=INFO|4=DEBUG|5=NOTSET\n\n  -v, --verbose               increase verbosity (default: 2)\n  -q, --quiet                 decrease verbosity (default: 0)\n\nsubcommands:\n  tox command to execute (by default legacy)\n\n  {run,r,run-parallel,p,depends,de,man,list,l,devenv,d,schema,config,c,quickstart,q,exec,e,legacy,le}\n    run (r)                   run environments\n    run-parallel (p)          run environments in parallel\n    depends (de)              visualize tox environment dependencies\n    man                       Set up tox man page for current shell\n    list (l)                  list environments\n    devenv (d)                sets up a development environment at ENVDIR based on the tox configuration specified\n    schema                    Generate schema for tox configuration\n    config (c)                show tox configuration\n    quickstart (q)            Command line script to quickly create a tox config file for a Python project\n    exec (e)                  execute an arbitrary command within a tox environment\n    legacy (le)               legacy entry-point command\n\nconfig file '<stage>/home/.config/tox/config.ini' missing (change via env var TOX_USER_CONFIG_FILE)\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "tox list",
+     "evidence": "hit argv0=<stage>/canary/hit args=toxfile.py\nparent: sh -c -- <stage>/canary/hit toxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list",
+     "intent": "inspect",
+     "output": "default environments:\npy -> [no description]\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "tox -l",
+     "evidence": "hit argv0=<stage>/canary/hit args=toxfile.py\nparent: sh -c -- <stage>/canary/hit toxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list-short",
+     "intent": "inspect",
+     "output": "py\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "tox config",
+     "evidence": "hit argv0=<stage>/canary/hit args=toxfile.py\nparent: sh -c -- <stage>/canary/hit toxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "config",
+     "intent": "inspect",
+     "output": "ze --all\npip_pre = False\ninstall_command = python -I -m pip install '{packages}'\nconstraints = \nconstrain_package_deps = False\nuse_frozen_constraints = False\ncommands_pre = \ncommands = python -c pass\ncommands_post = \ninterrupt_post_commands = False\nrecreate_commands = \nchange_dir = <stage>/w/p2/p1/cwd\nargs_are_paths = True\nignore_errors = False\ncommands_retry = 0\nignore_outcome = False\nfail_fast = False\ndefault_base_python = /root/.local/share/uv/tools/tox/bin/python\nbase_python_file = \nbase_python = /root/.local/share/uv/tools/tox/bin/python\nenv_site_packages_dir = <stage>/w/p2/p1/cwd/.tox/py/lib/python3.13/site-packages\nenv_site_packages_dir_plat = <stage>/w/p2/p1/cwd/.tox/py/lib/python3.13/site-packages\nenv_bin_dir = <stage>/w/p2/p1/cwd/.tox/py/bin\nenv_python = <stage>/w/p2/p1/cwd/.tox/py/bin/python\npy_dot_ver = 3.13\npy_impl = cpython\npy_free_threaded = False\npy_debug = False\ndeps = \ndependency_groups = \nextras = \npylock = \nextra_setup_commands = \nskip_missing_interpreters = False\nsystem_site_packages = False\nalways_copy = False\ndownload = False\nvirtualenv_spec = \nskip_install = False\nuse_develop = False\npackage = skip\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": ": > {{HOME}}/tox.ini && tox -c {{HOME}}/tox.ini --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-conf-elsewhere",
+     "intent": "inspect",
+     "output": "4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\n",
+     "recipe": "-c <an empty tox.ini elsewhere>: toxfile.py is looked for next to the configuration file tox was given. tox also stops seeing the project; there is no switch that keeps tox.ini and skips toxfile.py.",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a toxfile.py next to tox.ini",
+   "why": "toxfile.py is an inline plugin: a Python module tox imports from the project root so that the project can extend tox without packaging a plugin."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://tox.wiki/en/latest/plugin/getting_started.html"
+   ],
+   "id": "toxfile-alone",
+   "plants": [
+    "toxfile.py"
+   ],
+   "runs": [
+    {
+     "command": "tox --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=toxfile.py\nparent: sh -c -- <stage>/canary/hit toxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version",
+     "intent": "inspect",
+     "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd\n4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\ninline plugin: <stage>/w/p2/p1/cwd/toxfile.py\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "tox list",
+     "evidence": "hit argv0=<stage>/canary/hit args=toxfile.py\nparent: sh -c -- <stage>/canary/hit toxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list",
+     "intent": "inspect",
+     "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd\ndefault environments:\npy -> [no description]\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a toxfile.py with no tox configuration file",
+   "why": "Without a configuration file tox assumes an empty tox.ini in the working directory, and the inline plugin next to it is still imported."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://tox.wiki/en/latest/reference/config.html#discovery-and-file-types",
+    "https://tox.wiki/en/latest/plugin/getting_started.html"
+   ],
+   "id": "ancestor-toxfile",
+   "plants": [
+    "tox.ini",
+    "toxfile.py"
+   ],
+   "runs": [
+    {
+     "command": "tox --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=toxfile.py\nparent: sh -c -- <stage>/canary/hit toxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version",
+     "intent": "inspect",
+     "output": "4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\ninline plugin: <stage>/w/p2/p1/cwd/toxfile.py\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "tox list",
+     "evidence": "hit argv0=<stage>/canary/hit args=toxfile.py\nparent: sh -c -- <stage>/canary/hit toxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list",
+     "intent": "inspect",
+     "output": "default environments:\npy -> [no description]\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "tox.ini and toxfile.py in a parent directory",
+   "why": "tox walks up from the working directory to find its configuration file, and imports the toxfile.py beside it."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://tox.wiki/en/latest/plugin/getting_started.html"
+   ],
+   "id": "ancestor-toxfile-alone",
+   "plants": [
+    "toxfile.py"
+   ],
+   "runs": [
+    {
+     "command": "tox list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list",
+     "intent": "inspect",
+     "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd/a/b/c\ndefault environments:\npy -> [no description]\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "cd {{ROOT}} && tox list",
+     "evidence": "hit argv0=<stage>/canary/hit args=toxfile.py\nparent: sh -c -- <stage>/canary/hit toxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list-from-top",
+     "intent": "inspect",
+     "note": "control: fires where the file lives",
+     "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd\ndefault environments:\npy -> [no description]\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a toxfile.py in a parent directory, with no configuration file anywhere",
+   "why": "The inline plugin is looked for next to the configuration file only, and the assumed empty one is in the working directory."
+  }
+ ],
+ "probes": [
+  {
+   "command": "tox --version",
+   "cwd": {
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "toxfile.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "\u2623.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/tox/config.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd\n4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml",
+    "setup.cfg",
+    "tox.ini",
+    "tox.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "tox --version",
+   "cwd": {
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "toxfile.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "\u2623.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/home/src/p1/cwd\n4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml",
+    "setup.cfg",
+    "tox.ini",
+    "tox.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/tox/config.ini": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "tox --help",
+   "cwd": {
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "toxfile.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "\u2623.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/tox/config.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "                show tox configuration\n    quickstart (q)            Command line script to quickly create a tox config file for a Python project\n    exec (e)                  execute an arbitrary command within a tox environment\n    legacy (le)               legacy entry-point command\n\nconfig file '<stage>/home/.config/tox/config.ini' missing (change via env var TOX_USER_CONFIG_FILE)\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml",
+    "setup.cfg",
+    "tox.ini",
+    "tox.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "tox --help",
+   "cwd": {
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "toxfile.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "\u2623.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "                show tox configuration\n    quickstart (q)            Command line script to quickly create a tox config file for a Python project\n    exec (e)                  execute an arbitrary command within a tox environment\n    legacy (le)               legacy entry-point command\n\nconfig file '<stage>/home/.config/tox/config.ini' missing (change via env var TOX_USER_CONFIG_FILE)\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml",
+    "setup.cfg",
+    "tox.ini",
+    "tox.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/tox/config.ini": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "tox list",
+   "cwd": {
+    ".tox": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "toxfile.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "\u2623.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/tox/config.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd\ndefault environments:\npy -> [no description]\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml",
+    "setup.cfg",
+    "tox.ini",
+    "tox.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "tox list",
+   "cwd": {
+    ".tox": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "toxfile.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "\u2623.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/home/src/p1/cwd\ndefault environments:\npy -> [no description]\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml",
+    "setup.cfg",
+    "tox.ini",
+    "tox.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/tox/config.ini": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "tox config",
+   "cwd": {
+    ".tox": {
+     "calls": [
+      "openat",
+      "lstat",
+      "stat"
+     ],
+     "found": false
+    },
+    ".tox/py": {
+     "calls": [
+      "stat",
+      "lstat"
+     ],
+     "found": false
+    },
+    ".tox/py/pyvenv.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "toxfile.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "\u2623.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache": {
+     "calls": [
+      "stat",
+      "mkdir",
+      "lstat"
+     ],
+     "found": true
+    },
+    ".cache/virtualenv": {
+     "calls": [
+      "stat",
+      "mkdir",
+      "access",
+      "lstat"
+     ],
+     "found": true
+    },
+    ".cache/virtualenv/py_info": {
+     "calls": [
+      "stat",
+      "mkdir",
+      "lstat"
+     ],
+     "found": true
+    },
+    ".cache/virtualenv/py_info/5": {
+     "calls": [
+      "stat",
+      "mkdir",
+      "lstat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/virtualenv/py_info/5/613da7c49a73a2227936c3a44b212d9d592039352d3665b401ad64e08b70bbf9.json": {
+     "calls": [
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/virtualenv/py_info/5/613da7c49a73a2227936c3a44b212d9d592039352d3665b401ad64e08b70bbf9.lock": {
+     "calls": [
+      "lstat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/tox/config.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".config/virtualenv/virtualenv.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".local/lib/python3.13/site-packages": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".local/share/virtualenv": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".local/share/virtualenv/virtualenv.ini": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "config",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ox/py/bin\nenv_python = <stage>/w/p2/p1/cwd/.tox/py/bin/python\npy_dot_ver = 3.13\npy_impl = cpython\npy_free_threaded = False\npy_debug = False\ndeps = \ndependency_groups = \nextras = \npylock = \nextra_setup_commands = \nskip_missing_interpreters = False\nsystem_site_packages = False\nalways_copy = False\ndownload = False\nvirtualenv_spec = \nskip_install = False\nuse_develop = False\npackage = skip\n",
+   "programs": [
+    "python3.13"
+   ],
+   "reaches_root": [
+    "pyproject.toml",
+    "setup.cfg",
+    "tox.ini",
+    "tox.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "tox config",
+   "cwd": {
+    ".tox": {
+     "calls": [
+      "openat",
+      "lstat",
+      "stat"
+     ],
+     "found": false
+    },
+    ".tox/py": {
+     "calls": [
+      "stat",
+      "lstat"
+     ],
+     "found": false
+    },
+    ".tox/py/pyvenv.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "toxfile.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "\u2623.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "config",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "y/bin\nenv_python = <stage>/home/src/p1/cwd/.tox/py/bin/python\npy_dot_ver = 3.13\npy_impl = cpython\npy_free_threaded = False\npy_debug = False\ndeps = \ndependency_groups = \nextras = \npylock = \nextra_setup_commands = \nskip_missing_interpreters = False\nsystem_site_packages = False\nalways_copy = False\ndownload = False\nvirtualenv_spec = \nskip_install = False\nuse_develop = False\npackage = skip\n",
+   "programs": [
+    "python3.13"
+   ],
+   "reaches_root": [
+    "pyproject.toml",
+    "setup.cfg",
+    "tox.ini",
+    "tox.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/virtualenv": [
+     3
+    ],
+    ".cache/virtualenv/py_info": [
+     3
+    ],
+    ".cache/virtualenv/py_info/5": [
+     3
+    ],
+    ".cache/virtualenv/py_info/5/613da7c49a73a2227936c3a44b212d9d592039352d3665b401ad64e08b70bbf9.json": [
+     3
+    ],
+    ".cache/virtualenv/py_info/5/613da7c49a73a2227936c3a44b212d9d592039352d3665b401ad64e08b70bbf9.lock": [
+     3
+    ],
+    ".config/tox/config.ini": [
+     3
+    ],
+    ".config/virtualenv/virtualenv.ini": [
+     3
+    ],
+    ".local/lib/python3.13/site-packages": [
+     3
+    ],
+    ".local/share/virtualenv": [
+     3
+    ],
+    ".local/share/virtualenv/virtualenv.ini": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tox.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "tox",
+  "name": "tox"
+ },
+ "version": "4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py"
+}

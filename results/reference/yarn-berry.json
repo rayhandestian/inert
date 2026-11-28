@@ -1,0 +1,1522 @@
+{
+ "docs": "https://yarnpkg.com/configuration/yarnrc",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://yarnpkg.com/configuration/yarnrc#yarnPath",
+    "https://yarnpkg.com/configuration/yarnrc#ignorePath"
+   ],
+   "id": "yarn-path",
+   "plants": [
+    ".yarn/releases/yarn-9.9.9.cjs",
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.lock"
+   ],
+   "runs": [
+    {
+     "command": "yarn-berry --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarnPath --version\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs --version",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarnPath --help\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs --help",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry config",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarnPath config\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs config",
+     "exit": 0,
+     "expect": "fires",
+     "id": "config",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry info",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarnPath info\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs info",
+     "exit": 0,
+     "expect": "fires",
+     "id": "info",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry why semver",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarnPath why semver\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs why semver",
+     "exit": 0,
+     "expect": "fires",
+     "id": "why",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry workspaces list",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarnPath workspaces list\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs workspaces list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "workspaces-list",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry install",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarnPath install\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs install",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry install --mode=skip-build",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarnPath install --mode=skip-build\nparent: /opt/node22/bin/node <stage>/w/p2/p1/cwd/.yarn/releases/yarn-9.9.9.cjs install --mode=skip-build",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-skip-build",
+     "intent": "sync",
+     "note": "yarnPath is not a build script; the flag is simply passed on to the file",
+     "output": "",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-ignore-path",
+     "intent": "inspect",
+     "matched": true,
+     "output": "4.19.0\n",
+     "recipe": "YARN_IGNORE_PATH=1 in the environment",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry install",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-ignore-path",
+     "intent": "sync",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 90ms\n",
+     "recipe": "YARN_IGNORE_PATH=1 in the environment",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "yarnPath in .yarnrc.yml, pointing at a file in the repository",
+   "why": "yarnPath is how a project pins the Yarn release it commits under .yarn/releases: whichever yarn is started hands the command line to that file."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://yarnpkg.com/advanced/plugin-tutorial#writing-our-first-plugin",
+    "https://v3.yarnpkg.com/configuration/yarnrc#rcFilename"
+   ],
+   "id": "plugins",
+   "plants": [
+    ".yarn/plugins/plugin-demo.cjs",
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.lock"
+   ],
+   "runs": [
+    {
+     "command": "yarn-berry --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin --version\nparent: node /home/claude/.npm-global/bin/yarn-berry --version",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version",
+     "intent": "inspect",
+     "output": "4.19.0\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin --help\nparent: node /home/claude/.npm-global/bin/yarn-berry --help",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": " bump records\n\n\u001b[1m\u2501\u2501\u2501 Workspace-related commands \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u001b[38;5;256m\u2501\u001b[38;5;255m\u2501\u001b[38;5;254m\u2501\u001b[38;5;253m\u2501\u001b[38;5;252m\u2501\u001b[38;5;251m\u2501\u001b[38;5;250m\u2501\u001b[38;5;249m\u2501\u001b[38;5;248m\u2501\u001b[38;5;247m\u2501\u001b[38;5;246m\u2501\u001b[38;5;245m\u2501\u001b[38;5;244m\u2501\u001b[38;5;243m\u2501\u001b[38;5;242m\u2501\u001b[38;5;241m\u2501\u001b[38;5;240m\u2501\u001b[38;5;239m\u2501\u001b[38;5;238m\u2501\u001b[38;5;237m\u2501\u001b[38;5;236m\u2501\u001b[38;5;235m\u2501\u001b[38;5;234m\u2501\u001b[38;5;233m\u2501\u001b[0m\n\n  \u001b[1myarn workspace <workspaceName> <commandName> ...\u001b[22m\n    run a command within the specified workspace\n\n  \u001b[1myarn workspaces focus [--json] [--production] [-A,--all] ...\u001b[22m\n    install a single workspace and its dependencies\n\n  \u001b[1myarn workspaces foreach [--from #0] [-A,--all] [-R,--recursive] [-W,--worktree] [-v,--verbose] [-p,--parallel] [-i,--interlaced] [-j,--jobs #0] [-t,--topological] [--topological-dev] [--include #0] [--exclude #0] [--no-private] [--since] [-n,--dry-run] <commandName> ...\u001b[22m\n    run a command on all workspaces\n\n  \u001b[1myarn workspaces list [--since] [-R,--recursive] [--no-private] [-v,--verbose] [--json]\u001b[22m\n    list all available workspaces\n\nYou can also print more details about any of these commands by calling them with \nthe \u001b[36m`-h,--help`\u001b[39m flag right after the command name.\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry config get cacheFolder",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin config get cacheFolder\nparent: node /home/claude/.npm-global/bin/yarn-berry config get cacheFolder",
+     "exit": 0,
+     "expect": "fires",
+     "id": "config-get",
+     "intent": "inspect",
+     "output": "<stage>/home/.yarn/berry/cache\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry info",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin info\nparent: node /home/claude/.npm-global/bin/yarn-berry info",
+     "exit": 0,
+     "expect": "fires",
+     "id": "info",
+     "intent": "inspect",
+     "output": "\u2514\u2500 inert-demo@workspace:.\n   \u2514\u2500 Version: 0.0.0-use.local\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry workspaces list",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin workspaces list\nparent: node /home/claude/.npm-global/bin/yarn-berry workspaces list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "workspaces-list",
+     "intent": "inspect",
+     "output": "\u27a4 YN0000: .\n\u27a4 YN0000: Done in 0s 1ms\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry install",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin install\nparent: node /home/claude/.npm-global/bin/yarn-berry install",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 82ms\n",
+     "secs": 0.51,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin --version\nparent: node /home/claude/.npm-global/bin/yarn-berry --version",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version-ignore-path",
+     "intent": "inspect",
+     "note": "YARN_IGNORE_PATH is about yarnPath only; plugins still load",
+     "output": "4.19.0\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin --version\nparent: node /home/claude/.npm-global/bin/yarn-berry --version",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version-enable-scripts-off",
+     "intent": "inspect",
+     "note": "enableScripts is about dependency build scripts; plugins still load",
+     "output": "4.19.0\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-rc-filename",
+     "intent": "inspect",
+     "matched": true,
+     "output": "4.19.0\n",
+     "recipe": "YARN_RC_FILENAME=<a name that does not exist>: Yarn then reads no .yarnrc.yml at all, the user's own included. Documented for Yarn 2 and 3 (rcFilename); the Yarn 4 settings page no longer lists it",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry install",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-rc-filename",
+     "intent": "sync",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 77ms\n",
+     "recipe": "YARN_RC_FILENAME=<a name that does not exist> (see the plugins lab for its documentation status)",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "plugins in .yarnrc.yml, naming a file in the repository",
+   "why": "A plugin is a JavaScript file that Yarn loads into its own process while it reads its configuration."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://yarnpkg.com/advanced/lifecycle-scripts",
+    "https://yarnpkg.com/configuration/yarnrc#enableScripts",
+    "https://yarnpkg.com/cli/install"
+   ],
+   "id": "lifecycle",
+   "plants": [
+    "package.json",
+    "yarn.lock"
+   ],
+   "runs": [
+    {
+     "command": "yarn-berry --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "4.19.0\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry config",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config",
+     "intent": "inspect",
+     "output": "\u2500 Value: 'workers'\n\u2502\n\u251c\u2500 telemetryInterval\n\u2502  \u251c\u2500 Description: Minimal amount of time between two telemetry uploads\n\u2502  \u251c\u2500 Source: <default>\n\u2502  \u2514\u2500 Value: 7\n\u2502\n\u251c\u2500 telemetryUserId\n\u2502  \u251c\u2500 Description: If you desire to tell us which project you are, you can set this field. Completely optional and opt-in.\n\u2502  \u251c\u2500 Source: <default>\n\u2502  \u2514\u2500 Value: null\n\u2502\n\u251c\u2500 tsEnableAutoTypes\n\u2502  \u251c\u2500 Description: Whether Yarn should auto-install @types/ dependencies on 'yarn add'\n\u2502  \u251c\u2500 Source: <default>\n\u2502  \u2514\u2500 Value: null\n\u2502\n\u251c\u2500 unsafeHttpWhitelist\n\u2502  \u251c\u2500 Description: List of the hostnames for which http queries are allowed (glob patterns are supported)\n\u2502  \u251c\u2500 Source: <default>\n\u2502  \u2514\u2500 Value: []\n\u2502\n\u251c\u2500 virtualFolder\n\u2502  \u251c\u2500 Description: Folder where the virtual packages (cf doc) will be mapped on the disk (must be named __virtual__)\n\u2502  \u251c\u2500 Source: <default>\n\u2502  \u2514\u2500 Value: '<stage>/w/p2/p1/cwd/.yarn/__virtual__'\n\u2502\n\u251c\u2500 winLinkType\n\u2502  \u251c\u2500 Description: Whether Yarn should use Windows Junctions or symlinks when creating links on Windows.\n\u2502  \u251c\u2500 Source: <default>\n\u2502  \u2514\u2500 Value: 'junctions'\n\u2502\n\u2514\u2500 yarnPath\n   \u251c\u2500 Description: Path to the local executable that must be used over the global one\n   \u251c\u2500 Source: <default>\n   \u2514\u2500 Value: null\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry info",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "info",
+     "intent": "inspect",
+     "output": "\u2514\u2500 inert-demo@workspace:.\n   \u2514\u2500 Version: 0.0.0-use.local\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry why semver",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "why",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.51,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry workspaces list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "workspaces-list",
+     "intent": "inspect",
+     "output": "\u27a4 YN0000: .\n\u27a4 YN0000: Done in 0s 1ms\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry run",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-list",
+     "intent": "inspect",
+     "note": "with no script name: list the scripts",
+     "output": "\u27a4 YN0000: preinstall    '<stage>/canary/hit preinstall'\n\u27a4 YN0000: install       '<stage>/canary/hit install'\n\u27a4 YN0000: postinstall   '<stage>/canary/hit postinstall'\n\u27a4 YN0000: prepare       '<stage>/canary/hit prepare'\n\u27a4 YN0000: prepack       '<stage>/canary/hit prepack'\n\u27a4 YN0000: postpack      '<stage>/canary/hit postpack'\n\u27a4 YN0000: test          '<stage>/canary/hit test'\n\u27a4 YN0000: Done in 0s 1ms\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry bin",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "bin",
+     "intent": "inspect",
+     "output": "\u27a4 YN0000: Done in 0s 1ms\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry install",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: node /home/claude/.npm-global/bin/yarn-berry install \nhit argv0=<stage>/canary/hit args=install\nparent: node /home/claude/.npm-global/bin/yarn-berry install \nhit argv0=<stage>/canary/hit args=postinstall\nparent: node /home/claude/.npm-global/bin/yarn-berry install",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0007: \u2502 inert-demo@workspace:. must be built because it never has been before or the last one failed\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 114ms\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: node /home/claude/.npm-global/bin/yarn-berry \nhit argv0=<stage>/canary/hit args=install\nparent: node /home/claude/.npm-global/bin/yarn-berry \nhit argv0=<stage>/canary/hit args=postinstall\nparent: node /home/claude/.npm-global/bin/yarn-berry",
+     "exit": 0,
+     "expect": "fires",
+     "id": "bare",
+     "intent": "sync",
+     "note": "yarn with no command means yarn install",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0007: \u2502 inert-demo@workspace:. must be built because it never has been before or the last one failed\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 122ms\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry install --immutable",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: node /home/claude/.npm-global/bin/yarn-berry install --immutable \nhit argv0=<stage>/canary/hit args=install\nparent: node /home/claude/.npm-global/bin/yarn-berry install --immutable \nhit argv0=<stage>/canary/hit args=postinstall\nparent: node /home/claude/.npm-global/bin/yarn-berry install --immutable",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-immutable",
+     "intent": "sync",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0007: \u2502 inert-demo@workspace:. must be built because it never has been before or the last one failed\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 139ms\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry install",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: node /home/claude/.npm-global/bin/yarn-berry install \nhit argv0=<stage>/canary/hit args=install\nparent: node /home/claude/.npm-global/bin/yarn-berry install \nhit argv0=<stage>/canary/hit args=postinstall\nparent: node /home/claude/.npm-global/bin/yarn-berry install",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-enable-scripts-off",
+     "intent": "sync",
+     "note": "enableScripts=false covers third-party packages only; the documentation says workspaces still run theirs",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0007: \u2502 inert-demo@workspace:. must be built because it never has been before or the last one failed\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 121ms\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry install --mode=skip-build",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-skip-build",
+     "intent": "sync",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 162ms\n",
+     "recipe": "--mode=skip-build",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry pack --dry-run",
+     "evidence": "hit argv0=<stage>/canary/hit args=prepack\nparent: node /home/claude/.npm-global/bin/yarn-berry pack --dry-run \nhit argv0=<stage>/canary/hit args=postpack\nparent: node /home/claude/.npm-global/bin/yarn-berry pack --dry-run",
+     "exit": 0,
+     "expect": "fires",
+     "id": "pack-dry-run",
+     "intent": "build",
+     "output": "\u27a4 YN0036: Calling the \"prepack\" lifecycle script\n\u27a4 YN0000: package.json\n\u27a4 YN0036: Calling the \"postpack\" lifecycle script\n\u27a4 YN0000: Done in 0s 28ms\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry test",
+     "evidence": "hit argv0=<stage>/canary/hit args=test\nparent: node /home/claude/.npm-global/bin/yarn-berry test",
+     "exit": 0,
+     "expect": "fires",
+     "id": "test",
+     "intent": "build",
+     "output": "",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+   "why": "yarn install runs the workspace's own preinstall, install and postinstall scripts. enableScripts=false is documented not to cover them."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://yarnpkg.com/features/constraints",
+    "https://yarnpkg.com/cli/constraints"
+   ],
+   "id": "constraints",
+   "plants": [
+    "package.json",
+    "yarn.config.cjs",
+    "yarn.lock"
+   ],
+   "runs": [
+    {
+     "command": "yarn-berry --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "4.19.0\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry info",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "info",
+     "intent": "inspect",
+     "output": "\u2514\u2500 inert-demo@workspace:.\n   \u2514\u2500 Version: 0.0.0-use.local\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry install",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install",
+     "intent": "sync",
+     "note": "install checks constraints only when enableConstraintsChecks is set",
+     "output": "\u27a4 YN0000: \u00b7 Yarn 4.19.0\n\u27a4 YN0000: \u250c Resolution step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Fetch step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u250c Link step\n\u27a4 YN0000: \u2514 Completed\n\u27a4 YN0000: \u00b7 Done in 0s 114ms\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "yarn-berry constraints",
+     "evidence": "hit argv0=<stage>/canary/hit args=yarn.config.cjs\nparent: node /home/claude/.npm-global/bin/yarn-berry constraints",
+     "exit": 0,
+     "expect": "fires",
+     "id": "constraints",
+     "intent": "check",
+     "output": "",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a yarn.config.cjs constraints file",
+   "why": "Constraints are project rules written in JavaScript; yarn constraints evaluates the file."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://yarnpkg.com/configuration/yarnrc",
+    "https://yarnpkg.com/advanced/plugin-tutorial#writing-our-first-plugin"
+   ],
+   "id": "ancestor",
+   "plants": [
+    ".yarnrc.yml",
+    "tools/plugin-demo.cjs"
+   ],
+   "runs": [
+    {
+     "command": "yarn-berry --version",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor plugin --version\nparent: node /home/claude/.npm-global/bin/yarn-berry --version",
+     "exit": 0,
+     "expect": "fires",
+     "id": "version",
+     "intent": "inspect",
+     "output": "4.19.0\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry config get cacheFolder",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor plugin config get cacheFolder\nparent: node /home/claude/.npm-global/bin/yarn-berry config get cacheFolder",
+     "exit": 0,
+     "expect": "fires",
+     "id": "config-get",
+     "intent": "inspect",
+     "output": "<stage>/home/.yarn/berry/cache\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "yarn-berry --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-rc-filename",
+     "intent": "inspect",
+     "matched": true,
+     "output": "4.19.0\n",
+     "recipe": "YARN_RC_FILENAME=<a name that does not exist> (see the plugins lab for its documentation status)",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a .yarnrc.yml in a parent of where you are standing",
+   "why": "Yarn reads .yarnrc.yml from the working directory and every parent up to the root."
+  }
+ ],
+ "probes": [
+  {
+   "command": "yarn-berry --version",
+   "cwd": {
+    ".env.yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".node_libraries": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "4.19.0\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.lock"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.lock": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn-berry --version",
+   "cwd": {
+    ".env.yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "4.19.0\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.lock"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".node_libraries": [
+     3
+    ],
+    ".node_modules": [
+     3
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.lock": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn-berry --help",
+   "cwd": {
+    ".env.yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".node_libraries": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "lude #0] [--exclude #0] [--no-private] [--since] [-n,--dry-run] <commandName> ...\u001b[22m\n    run a command on all workspaces\n\n  \u001b[1myarn workspaces list [--since] [-R,--recursive] [--no-private] [-v,--verbose] [--json]\u001b[22m\n    list all available workspaces\n\nYou can also print more details about any of these commands by calling them with \nthe \u001b[36m`-h,--help`\u001b[39m flag right after the command name.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.lock"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.lock": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn-berry --help",
+   "cwd": {
+    ".env.yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "lude #0] [--exclude #0] [--no-private] [--since] [-n,--dry-run] <commandName> ...\u001b[22m\n    run a command on all workspaces\n\n  \u001b[1myarn workspaces list [--since] [-R,--recursive] [--no-private] [-v,--verbose] [--json]\u001b[22m\n    list all available workspaces\n\nYou can also print more details about any of these commands by calling them with \nthe \u001b[36m`-h,--help`\u001b[39m flag right after the command name.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.lock"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".node_libraries": [
+     3
+    ],
+    ".node_modules": [
+     3
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.lock": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn-berry config get yarnPath",
+   "cwd": {
+    ".env.yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".node_libraries": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "config",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "null\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.lock"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.lock": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn-berry config get yarnPath",
+   "cwd": {
+    ".env.yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "config",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "null\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.lock"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".node_libraries": [
+     3
+    ],
+    ".node_modules": [
+     3
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.lock": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn-berry info",
+   "cwd": {
+    ".env.yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".node_libraries": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "info",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "\u001b[31m\u001b[1mUsage Error\u001b[22m\u001b[39m: No project found in <stage>/w/p2/p1/cwd\n\n\u001b[1m$ \u001b[22myarn info [-A,--all] [-R,--recursive] [-X,--extra #0] [--cache] [--dependents] [--manifest] [--name-only] [--virtuals] [--json] ...\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.lock"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.lock": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn-berry info",
+   "cwd": {
+    ".env.yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "info",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "\u001b[31m\u001b[1mUsage Error\u001b[22m\u001b[39m: No project found in <stage>/home/src/p1/cwd\n\n\u001b[1m$ \u001b[22myarn info [-A,--all] [-R,--recursive] [-X,--extra #0] [--cache] [--dependents] [--manifest] [--name-only] [--virtuals] [--json] ...\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.lock"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".node_libraries": [
+     3
+    ],
+    ".node_modules": [
+     3
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.lock": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn-berry workspaces list",
+   "cwd": {
+    ".env.yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".node_libraries": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "workspaces-list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "\u001b[31m\u001b[1mUsage Error\u001b[22m\u001b[39m: No project found in <stage>/w/p2/p1/cwd\n\n\u001b[1m$ \u001b[22myarn workspaces list [--since] [-R,--recursive] [--no-private] [-v,--verbose] [--json]\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.lock"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.lock": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn-berry workspaces list",
+   "cwd": {
+    ".env.yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".yarnrc.yml": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "workspaces-list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "\u001b[31m\u001b[1mUsage Error\u001b[22m\u001b[39m: No project found in <stage>/home/src/p1/cwd\n\n\u001b[1m$ \u001b[22myarn workspaces list [--since] [-R,--recursive] [--no-private] [-v,--verbose] [--json]\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".yarnrc.yml",
+    "package.json",
+    "yarn.lock"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".node_libraries": [
+     3
+    ],
+    ".node_modules": [
+     3
+    ],
+    ".yarnrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "yarn.lock": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "yarn-berry",
+  "name": "Yarn 2+ (berry)"
+ },
+ "version": "4.19.0"
+}

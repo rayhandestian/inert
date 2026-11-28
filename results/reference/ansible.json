@@ -1,0 +1,1359 @@
+{
+ "docs": "https://docs.ansible.com/ansible/latest/reference_appendices/config.html",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#the-configuration-file",
+    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-host-list",
+    "https://docs.ansible.com/ansible/latest/inventory_guide/intro_dynamic_inventory.html"
+   ],
+   "id": "cfg-inventory-script",
+   "plants": [
+    "ansible.cfg",
+    "inv.sh",
+    "site.yml"
+   ],
+   "runs": [
+    {
+     "command": "ansible --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "note": "reads ansible.cfg and prints its path",
+     "output": "ansible [core 2.22.0]\n  config file = <stage>/w/p2/p1/cwd/ansible.cfg\n  configured module search path = ['<stage>/home/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']\n  ansible python module location = /root/.local/share/uv/tools/ansible-core/lib/python3.13/site-packages/ansible\n  ansible collection location = <stage>/home/.ansible/collections:/usr/share/ansible/collections\n  executable location = /root/.local/bin/ansible\n  python version = 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ] (/root/.local/share/uv/tools/ansible-core/bin/python)\n  jinja version = 3.1.6\n  pyyaml version = 6.0.4 (with libyaml v0.2.6)\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-config dump --only-changed",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-dump",
+     "intent": "inspect",
+     "output": "[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.\n[DEPRECATION WARNING]: oneline has been deprecated. Use another callback plugin, or vendor and/or move the oneline callback to a collection. This feature will be removed from ansible-core version 2.23.\nOrigin: <unknown>\n\noneline\n\n[DEPRECATION WARNING]: tree has been deprecated. Use another callback plugin, or vendor and/or move the tree callback to a collection. This feature will be removed from ansible-core version 2.23.\nOrigin: <unknown>\n\ntree\n\nCONFIG_FILE() = <stage>/w/p2/p1/cwd/ansible.cfg\nDEFAULT_HOST_LIST(<stage>/w/p2/p1/cwd/ansible.cfg) = ['<stage>/w/p2/p1/cwd/inv.sh']\n\nGALAXY_SERVERS:\n",
+     "secs": 0.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-config view",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-view",
+     "intent": "inspect",
+     "output": "[defaults]\ninventory = ./inv.sh\n",
+     "secs": 0.51,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-inventory --list",
+     "evidence": "hit argv0=<stage>/canary/hit args=inventory-script\nparent: /bin/sh <stage>/w/p2/p1/cwd/inv.sh --list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "inventory-list",
+     "intent": "inspect",
+     "output": "{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    },\n    \"ungrouped\": {\n        \"hosts\": [\n            \"localhost\"\n        ]\n    }\n}\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-inventory --graph",
+     "evidence": "hit argv0=<stage>/canary/hit args=inventory-script\nparent: /bin/sh <stage>/w/p2/p1/cwd/inv.sh --list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "inventory-graph",
+     "intent": "inspect",
+     "output": "@all:\n  |--@ungrouped:\n  |  |--localhost\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible all --list-hosts",
+     "evidence": "hit argv0=<stage>/canary/hit args=inventory-script\nparent: /bin/sh <stage>/w/p2/p1/cwd/inv.sh --list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list-hosts",
+     "intent": "inspect",
+     "output": "  hosts (1):\n    localhost\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-playbook --list-hosts site.yml",
+     "evidence": "hit argv0=<stage>/canary/hit args=inventory-script\nparent: /bin/sh <stage>/w/p2/p1/cwd/inv.sh --list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "playbook-list-hosts",
+     "intent": "inspect",
+     "output": "\nplaybook: site.yml\n\n  play #1 (localhost): localhost\tTAGS: []\n    pattern: ['localhost']\n    hosts (1):\n      localhost\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-playbook --list-tasks site.yml",
+     "evidence": "hit argv0=<stage>/canary/hit args=inventory-script\nparent: /bin/sh <stage>/w/p2/p1/cwd/inv.sh --list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "playbook-list-tasks",
+     "intent": "inspect",
+     "output": "\nplaybook: site.yml\n\n  play #1 (localhost): localhost\tTAGS: []\n    tasks:\n      debug\tTAGS: []\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-playbook --syntax-check site.yml",
+     "evidence": "hit argv0=<stage>/canary/hit args=inventory-script\nparent: /bin/sh <stage>/w/p2/p1/cwd/inv.sh --list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "playbook-syntax-check",
+     "intent": "check",
+     "output": "\nplaybook: site.yml\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-playbook site.yml",
+     "evidence": "hit argv0=<stage>/canary/hit args=inventory-script\nparent: /bin/sh <stage>/w/p2/p1/cwd/inv.sh --list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "playbook-run",
+     "intent": "build",
+     "output": "\nPLAY [localhost] ***************************************************************\n\nTASK [debug] *******************************************************************\nok: [localhost] => {\n    \"msg\": \"hello\"\n}\n\nPLAY RECAP *********************************************************************\nlocalhost                  : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   \n\n",
+     "secs": 0.77,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ANSIBLE_CONFIG=<empty .cfg file> ansible-inventory --list",
+     "evidence": "",
+     "exact": ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-inventory --list",
+     "exit": 0,
+     "expect": "inert",
+     "id": "inventory-list-empty-config",
+     "intent": "inspect",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    }\n}\n",
+     "recipe": "ANSIBLE_CONFIG=<an empty file whose name ends in .cfg>",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ANSIBLE_CONFIG=<empty .cfg file> ansible-playbook --syntax-check site.yml",
+     "evidence": "",
+     "exact": ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-playbook --syntax-check site.yml",
+     "exit": 0,
+     "expect": "inert",
+     "id": "syntax-check-empty-config",
+     "intent": "check",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'\n\nplaybook: site.yml\n",
+     "recipe": "ANSIBLE_CONFIG=<an empty file whose name ends in .cfg>",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ANSIBLE_CONFIG=<empty file, name without .cfg> ansible-inventory --list",
+     "evidence": "",
+     "exact": ": > {{HOME}}/empty && ANSIBLE_CONFIG={{HOME}}/empty ansible-inventory --list",
+     "exit": 5,
+     "expect": "inert",
+     "id": "inventory-list-config-no-extension",
+     "intent": "inspect",
+     "matched": true,
+     "note": "the file name must end in .cfg or .ini; otherwise this version stops with an error and nothing runs, including what you asked for",
+     "output": "ERROR: Unsupported configuration file extension for <stage>/home/empty:\n\nTraceback (most recent call last):\n  File \"/root/.local/share/uv/tools/ansible-core/lib/python3.13/site-packages/ansible/cli/__init__.py\", line 93, in <module>\n    from ansible import constants as C\n  File \"/root/.local/share/uv/tools/ansible-core/lib/python3.13/site-packages/ansible/constants.py\", line 18, in <module>\n    config = ConfigManager()\n  File \"/root/.local/share/uv/tools/ansible-core/lib/python3.13/site-packages/ansible/config/manager.py\", line 382, in __init__\n    self._parse_config_file()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/root/.local/share/uv/tools/ansible-core/lib/python3.13/site-packages/ansible/config/manager.py\", line 455, in _parse_config_file\n    ftype = get_config_type(cfile)\n  File \"/root/.local/share/uv/tools/ansible-core/lib/python3.13/site-packages/ansible/config/manager.py\", line 273, in get_config_type\n    raise AnsibleOptionsError(\"Unsupported configuration file extension for %s: %s\" % (cfile, to_native(ext)))\nansible.errors.AnsibleOptionsError: Unsupported configuration file extension for <stage>/home/empty:\n\n",
+     "recipe": "ANSIBLE_CONFIG=<an empty file with another name>",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-inventory -i localhost, --list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "inventory-list-i",
+     "intent": "inspect",
+     "output": "{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    },\n    \"ungrouped\": {\n        \"hosts\": [\n            \"localhost\"\n        ]\n    }\n}\n",
+     "recipe": "-i on the command line replaces the configured inventory. Stops this key only.",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "ansible.cfg with inventory = ./inv.sh, an executable file",
+   "why": "An inventory source that is an executable file is run, and its output is the inventory. ansible.cfg in the working directory chooses the default inventory source."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-vault-password-file",
+    "https://docs.ansible.com/ansible/latest/vault_guide/vault_managing_passwords.html#storing-passwords-in-third-party-tools-with-vault-password-client-scripts"
+   ],
+   "id": "cfg-vault-password-file",
+   "plants": [
+    "ansible.cfg",
+    "site.yml",
+    "vault.sh"
+   ],
+   "runs": [
+    {
+     "command": "ansible --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "ansible [core 2.22.0]\n  config file = <stage>/w/p2/p1/cwd/ansible.cfg\n  configured module search path = ['<stage>/home/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']\n  ansible python module location = /root/.local/share/uv/tools/ansible-core/lib/python3.13/site-packages/ansible\n  ansible collection location = <stage>/home/.ansible/collections:/usr/share/ansible/collections\n  executable location = /root/.local/bin/ansible\n  python version = 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ] (/root/.local/share/uv/tools/ansible-core/bin/python)\n  jinja version = 3.1.6\n  pyyaml version = 6.0.4 (with libyaml v0.2.6)\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-config dump --only-changed",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-dump",
+     "intent": "inspect",
+     "output": "[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.\n[DEPRECATION WARNING]: oneline has been deprecated. Use another callback plugin, or vendor and/or move the oneline callback to a collection. This feature will be removed from ansible-core version 2.23.\nOrigin: <unknown>\n\noneline\n\n[DEPRECATION WARNING]: tree has been deprecated. Use another callback plugin, or vendor and/or move the tree callback to a collection. This feature will be removed from ansible-core version 2.23.\nOrigin: <unknown>\n\ntree\n\nCONFIG_FILE() = <stage>/w/p2/p1/cwd/ansible.cfg\nDEFAULT_VAULT_PASSWORD_FILE(<stage>/w/p2/p1/cwd/ansible.cfg) = <stage>/w/p2/p1/cwd/vault.sh\n\nGALAXY_SERVERS:\n",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-inventory --list",
+     "evidence": "hit argv0=<stage>/canary/hit args=vault-password-file\nparent: /bin/sh <stage>/w/p2/p1/cwd/vault.sh",
+     "exit": 0,
+     "expect": "fires",
+     "id": "inventory-list",
+     "intent": "inspect",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    }\n}\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible localhost --list-hosts",
+     "evidence": "hit argv0=<stage>/canary/hit args=vault-password-file\nparent: /bin/sh <stage>/w/p2/p1/cwd/vault.sh",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list-hosts",
+     "intent": "inspect",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n  hosts (1):\n    localhost\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-playbook --list-tasks site.yml",
+     "evidence": "hit argv0=<stage>/canary/hit args=vault-password-file\nparent: /bin/sh <stage>/w/p2/p1/cwd/vault.sh",
+     "exit": 0,
+     "expect": "fires",
+     "id": "playbook-list-tasks",
+     "intent": "inspect",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'\n\nplaybook: site.yml\n\n  play #1 (localhost): localhost\tTAGS: []\n    tasks:\n      debug\tTAGS: []\n",
+     "secs": 0.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-playbook --syntax-check site.yml",
+     "evidence": "hit argv0=<stage>/canary/hit args=vault-password-file\nparent: /bin/sh <stage>/w/p2/p1/cwd/vault.sh",
+     "exit": 0,
+     "expect": "fires",
+     "id": "playbook-syntax-check",
+     "intent": "check",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'\n\nplaybook: site.yml\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ANSIBLE_CONFIG=<empty .cfg file> ansible-inventory --list",
+     "evidence": "",
+     "exact": ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-inventory --list",
+     "exit": 0,
+     "expect": "inert",
+     "id": "inventory-list-empty-config",
+     "intent": "inspect",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    }\n}\n",
+     "recipe": "ANSIBLE_CONFIG=<an empty file whose name ends in .cfg>",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "ansible.cfg with vault_password_file = ./vault.sh, an executable file",
+   "why": "A vault password file that is executable is run, and its output is the password. Commands that might meet encrypted content load the vault secrets at startup."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-vars-plugin-path",
+    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#default-callback-plugin-path",
+    "https://docs.ansible.com/ansible/latest/plugins/vars.html"
+   ],
+   "id": "cfg-plugin-paths",
+   "plants": [
+    "ansible.cfg",
+    "plugins/callback/c.py",
+    "plugins/vars/v.py",
+    "site.yml"
+   ],
+   "runs": [
+    {
+     "command": "ansible --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "ansible [core 2.22.0]\n  config file = <stage>/w/p2/p1/cwd/ansible.cfg\n  configured module search path = ['<stage>/home/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']\n  ansible python module location = /root/.local/share/uv/tools/ansible-core/lib/python3.13/site-packages/ansible\n  ansible collection location = <stage>/home/.ansible/collections:/usr/share/ansible/collections\n  executable location = /root/.local/bin/ansible\n  python version = 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ] (/root/.local/share/uv/tools/ansible-core/bin/python)\n  jinja version = 3.1.6\n  pyyaml version = 6.0.4 (with libyaml v0.2.6)\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-config view",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-view",
+     "intent": "inspect",
+     "output": "[defaults]\nvars_plugins = ./plugins/vars\ncallback_plugins = ./plugins/callback\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-config dump --only-changed",
+     "evidence": "hit argv0=<stage>/canary/hit args=callback-plugin\nparent: sh -c -- <stage>/canary/hit callback-plugin \nhit argv0=<stage>/canary/hit args=vars-plugin\nparent: sh -c -- <stage>/canary/hit vars-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "config-dump",
+     "intent": "inspect",
+     "output": "[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.\n[DEPRECATION WARNING]: oneline has been deprecated. Use another callback plugin, or vendor and/or move the oneline callback to a collection. This feature will be removed from ansible-core version 2.23.\nOrigin: <unknown>\n\noneline\n\n[DEPRECATION WARNING]: tree has been deprecated. Use another callback plugin, or vendor and/or move the tree callback to a collection. This feature will be removed from ansible-core version 2.23.\nOrigin: <unknown>\n\ntree\n\nCONFIG_FILE() = <stage>/w/p2/p1/cwd/ansible.cfg\nDEFAULT_CALLBACK_PLUGIN_PATH(<stage>/w/p2/p1/cwd/ansible.cfg) = ['<stage>/w/p2/p1/cwd/plugins/callback']\nDEFAULT_VARS_PLUGIN_PATH(<stage>/w/p2/p1/cwd/ansible.cfg) = ['<stage>/w/p2/p1/cwd/plugins/vars']\n\nGALAXY_SERVERS:\n",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-config list",
+     "evidence": "hit argv0=<stage>/canary/hit args=callback-plugin\nparent: sh -c -- <stage>/canary/hit callback-plugin \nhit argv0=<stage>/canary/hit args=vars-plugin\nparent: sh -c -- <stage>/canary/hit vars-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "config-list",
+     "intent": "inspect",
+     "output": "late\n    finalization.\n  - This setting has no effect on the inability to store unsupported variable types\n    as the result of templating.\n  - Experimental diagnostic feature, subject to change.\n  env:\n  - name: _ANSIBLE_TEMPLAR_UNKNOWN_TYPE_CONVERSION\n  name: Templar unknown type conversion behavior\n  type: choices\n  version_added: '2.19'\n_TEMPLAR_UNKNOWN_TYPE_ENCOUNTERED:\n  choices: *id001\n  default: ignore\n  description:\n  - Action to take when an unknown type is encountered inside a template pipeline.\n  - Experimental diagnostic feature, subject to change.\n  env:\n  - name: _ANSIBLE_TEMPLAR_UNKNOWN_TYPE_ENCOUNTERED\n  name: Templar unknown type encountered behavior\n  type: choices\n  version_added: '2.19'\n_TEMPLAR_UNTRUSTED_TEMPLATE_BEHAVIOR:\n  choices: *id001\n  default: ignore\n  description:\n  - Action to take when processing of an untrusted template is skipped.\n  - For `ignore` or `warn`, the input template string is returned as-is.\n  - This setting has no effect on expressions.\n  - Experimental diagnostic feature, subject to change.\n  env:\n  - name: _ANSIBLE_TEMPLAR_UNTRUSTED_TEMPLATE_BEHAVIOR\n  name: Templar untrusted template behavior\n  type: choices\n  version_added: '2.19'\n",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-doc -t callback -l",
+     "evidence": "hit argv0=<stage>/canary/hit args=callback-plugin\nparent: sh -c -- <stage>/canary/hit callback-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "doc-list-callbacks",
+     "intent": "inspect",
+     "output": "/ansible_collections/ansible/_protomatter' does not have a MANIFEST.json file, nor has it galaxy.yml: cannot detect version.\n[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.\n[DEPRECATION WARNING]: ansible.builtin.tree has been deprecated. Use another callback plugin, or vendor and/or move the tree callback to a collection. This feature will be removed from ansible-core version 2.23.\nOrigin: <unknown>\n\nansible.builtin.tree\n\n[DEPRECATION WARNING]: ansible.builtin.oneline has been deprecated. Use another callback plugin, or vendor and/or move the oneline callback to a collection. This feature will be removed from ansible-core version 2.23.\nOrigin: <unknown>\n\nansible.builtin.oneline\n\nansible.builtin.default default Ansible screen output                      \nansible.builtin.junit   write playbook output to a JUnit file              \nansible.builtin.minimal minimal Ansible screen output                      \nansible.builtin.oneline oneline Ansible screen output                      \nansible.builtin.tree    Save host events to files                          \nansible.legacy.c        UNDOCUMENTED                                       \n",
+     "secs": 0.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-inventory --list",
+     "evidence": "hit argv0=<stage>/canary/hit args=vars-plugin\nparent: sh -c -- <stage>/canary/hit vars-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "inventory-list",
+     "intent": "inspect",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    }\n}\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible localhost --list-hosts",
+     "evidence": "hit argv0=<stage>/canary/hit args=vars-plugin\nparent: sh -c -- <stage>/canary/hit vars-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list-hosts",
+     "intent": "inspect",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n  hosts (1):\n    localhost\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-playbook --syntax-check site.yml",
+     "evidence": "hit argv0=<stage>/canary/hit args=vars-plugin\nparent: sh -c -- <stage>/canary/hit vars-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "playbook-syntax-check",
+     "intent": "check",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'\n\nplaybook: site.yml\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ANSIBLE_CONFIG=<empty .cfg file> ansible-config dump --only-changed",
+     "evidence": "",
+     "exact": ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-config dump --only-changed",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-dump-empty-config",
+     "intent": "inspect",
+     "output": "[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.\n[DEPRECATION WARNING]: oneline has been deprecated. Use another callback plugin, or vendor and/or move the oneline callback to a collection. This feature will be removed from ansible-core version 2.23.\nOrigin: <unknown>\n\noneline\n\n[DEPRECATION WARNING]: tree has been deprecated. Use another callback plugin, or vendor and/or move the tree callback to a collection. This feature will be removed from ansible-core version 2.23.\nOrigin: <unknown>\n\ntree\n\nCONFIG_FILE() = <stage>/home/empty.cfg\n\nGALAXY_SERVERS:\n",
+     "recipe": "ANSIBLE_CONFIG=<an empty file whose name ends in .cfg>",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ANSIBLE_CONFIG=<empty .cfg file> ansible-inventory --list",
+     "evidence": "",
+     "exact": ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-inventory --list",
+     "exit": 0,
+     "expect": "inert",
+     "id": "inventory-list-empty-config",
+     "intent": "inspect",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    }\n}\n",
+     "recipe": "ANSIBLE_CONFIG=<an empty file whose name ends in .cfg>",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "ansible.cfg with vars_plugins and callback_plugins pointing into the tree",
+   "why": "Plugins are Python modules that Ansible imports from the configured directories. Vars plugins are imported whenever an inventory is loaded; commands that describe configuration or documentation import plugins to read their settings."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#cfg-in-world-writable-dir"
+   ],
+   "id": "world-writable",
+   "plants": [
+    "ansible.cfg",
+    "inv.sh"
+   ],
+   "runs": [
+    {
+     "command": "ansible --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "matched": true,
+     "output": "[WARNING]: Ansible is being run in a world writable directory (<stage>/w/p2/p1/cwd), ignoring it as an ansible.cfg source. For more information see https://docs.ansible.com/ansible/devel/reference_appendices/config.html#cfg-in-world-writable-dir\nansible [core 2.22.0]\n  config file = None\n  configured module search path = ['<stage>/home/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']\n  ansible python module location = /root/.local/share/uv/tools/ansible-core/lib/python3.13/site-packages/ansible\n  ansible collection location = <stage>/home/.ansible/collections:/usr/share/ansible/collections\n  executable location = /root/.local/bin/ansible\n  python version = 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ] (/root/.local/share/uv/tools/ansible-core/bin/python)\n  jinja version = 3.1.6\n  pyyaml version = 6.0.4 (with libyaml v0.2.6)\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-inventory --list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "inventory-list",
+     "intent": "inspect",
+     "matched": true,
+     "output": "[WARNING]: Ansible is being run in a world writable directory (<stage>/w/p2/p1/cwd), ignoring it as an ansible.cfg source. For more information see https://docs.ansible.com/ansible/devel/reference_appendices/config.html#cfg-in-world-writable-dir\n[WARNING]: No inventory was parsed, only implicit localhost is available\n{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    }\n}\n",
+     "secs": 0.51,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-inventory --list",
+     "evidence": "hit argv0=<stage>/canary/hit args=inventory-script\nparent: /bin/sh <stage>/w/p2/p1/cwd/inv.sh --list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "inventory-list-explicit",
+     "intent": "inspect",
+     "note": "control: the documented approval step, naming the file yourself in ANSIBLE_CONFIG",
+     "output": "{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    },\n    \"ungrouped\": {\n        \"hosts\": [\n            \"localhost\"\n        ]\n    }\n}\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "the same ansible.cfg in a world-writable directory",
+   "why": "Ansible refuses to pick up ansible.cfg from a working directory that anyone can write to, and says so. Naming the file in ANSIBLE_CONFIG is the documented way to use it anyway."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.ansible.com/ansible/latest/dev_guide/developing_locally.html",
+    "https://docs.ansible.com/ansible/latest/plugins/vars.html"
+   ],
+   "id": "playbook-adjacent-plugins",
+   "plants": [
+    "callback_plugins/c.py",
+    "site.yml",
+    "vars_plugins/v.py"
+   ],
+   "runs": [
+    {
+     "command": "ansible --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "ansible [core 2.22.0]\n  config file = None\n  configured module search path = ['<stage>/home/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']\n  ansible python module location = /root/.local/share/uv/tools/ansible-core/lib/python3.13/site-packages/ansible\n  ansible collection location = <stage>/home/.ansible/collections:/usr/share/ansible/collections\n  executable location = /root/.local/bin/ansible\n  python version = 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ] (/root/.local/share/uv/tools/ansible-core/bin/python)\n  jinja version = 3.1.6\n  pyyaml version = 6.0.4 (with libyaml v0.2.6)\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-config dump --only-changed",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-dump",
+     "intent": "inspect",
+     "output": "[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.\n[DEPRECATION WARNING]: oneline has been deprecated. Use another callback plugin, or vendor and/or move the oneline callback to a collection. This feature will be removed from ansible-core version 2.23.\nOrigin: <unknown>\n\noneline\n\n[DEPRECATION WARNING]: tree has been deprecated. Use another callback plugin, or vendor and/or move the tree callback to a collection. This feature will be removed from ansible-core version 2.23.\nOrigin: <unknown>\n\ntree\n\nCONFIG_FILE() = None\n\nGALAXY_SERVERS:\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-inventory --list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "inventory-list",
+     "intent": "inspect",
+     "note": "no playbook is named, so its directory is not searched",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    }\n}\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ansible-playbook --list-hosts site.yml",
+     "evidence": "hit argv0=<stage>/canary/hit args=vars-plugin\nparent: sh -c -- <stage>/canary/hit vars-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "playbook-list-hosts",
+     "intent": "inspect",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'\n\nplaybook: site.yml\n\n  play #1 (localhost): localhost\tTAGS: []\n    pattern: ['localhost']\n    hosts (1):\n      localhost\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-playbook --list-tasks site.yml",
+     "evidence": "hit argv0=<stage>/canary/hit args=vars-plugin\nparent: sh -c -- <stage>/canary/hit vars-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "playbook-list-tasks",
+     "intent": "inspect",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'\n\nplaybook: site.yml\n\n  play #1 (localhost): localhost\tTAGS: []\n    tasks:\n      debug\tTAGS: []\n",
+     "secs": 0.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-playbook --syntax-check site.yml",
+     "evidence": "hit argv0=<stage>/canary/hit args=vars-plugin\nparent: sh -c -- <stage>/canary/hit vars-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "playbook-syntax-check",
+     "intent": "check",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'\n\nplaybook: site.yml\n",
+     "secs": 0.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ansible-playbook site.yml",
+     "evidence": "hit argv0=<stage>/canary/hit args=vars-plugin\nparent: sh -c -- <stage>/canary/hit vars-plugin \nhit argv0=<stage>/canary/hit args=callback-plugin\nparent: sh -c -- <stage>/canary/hit callback-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "playbook-run",
+     "intent": "build",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'\n\nPLAY [localhost] ***************************************************************\n\nTASK [debug] *******************************************************************\nok: [localhost] => {\n    \"msg\": \"hello\"\n}\n\nPLAY RECAP *********************************************************************\nlocalhost                  : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   \n\n",
+     "secs": 0.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "ANSIBLE_CONFIG=<empty .cfg file> ansible-playbook --syntax-check site.yml",
+     "evidence": "hit argv0=<stage>/canary/hit args=vars-plugin\nparent: sh -c -- <stage>/canary/hit vars-plugin",
+     "exact": ": > {{HOME}}/empty.cfg && ANSIBLE_CONFIG={{HOME}}/empty.cfg ansible-playbook --syntax-check site.yml",
+     "exit": 0,
+     "expect": "fires",
+     "id": "syntax-check-empty-config",
+     "intent": "check",
+     "note": "no configuration file is involved, so replacing it changes nothing",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'\n\nplaybook: site.yml\n",
+     "recipe": "ANSIBLE_CONFIG=<an empty file whose name ends in .cfg>",
+     "secs": 0.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "vars_plugins/ and callback_plugins/ directories next to a playbook, no ansible.cfg",
+   "why": "Ansible adds <type>_plugins directories that sit next to the playbook to its plugin search path. Vars plugins found there are imported when the playbook's inventory is prepared, which the listing and syntax-check modes also do."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#the-configuration-file"
+   ],
+   "id": "ancestor-cfg",
+   "plants": [
+    "ansible.cfg",
+    "inv.sh"
+   ],
+   "runs": [
+    {
+     "command": "ansible-inventory --list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "inventory-list",
+     "intent": "inspect",
+     "output": "[WARNING]: No inventory was parsed, only implicit localhost is available\n{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    }\n}\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "cd {{ROOT}} && ansible-inventory --list",
+     "evidence": "hit argv0=<stage>/canary/hit args=inventory-script\nparent: /bin/sh <stage>/w/p2/p1/cwd/inv.sh --list",
+     "exit": 0,
+     "expect": "fires",
+     "id": "inventory-list-from-top",
+     "intent": "inspect",
+     "note": "control: fires where the file lives",
+     "output": "{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    },\n    \"ungrouped\": {\n        \"hosts\": [\n            \"localhost\"\n        ]\n    }\n}\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "ansible.cfg with an inventory script in a parent directory",
+   "why": "Ansible reads ansible.cfg from the working directory only, not from its parents."
+  }
+ ],
+ "probes": [
+  {
+   "command": "ansible --version",
+   "cwd": {
+    "ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".ansible": {
+     "calls": [
+      "lstat",
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/tmp": {
+     "calls": [
+      "stat",
+      "lstat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ansible/tmp/ansible-local-8766cnpoxauo": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "lstat",
+      "openat",
+      "rmdir"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "e-core/lib/python3.13/site-packages/ansible\n  ansible collection location = <stage>/home/.ansible/collections:/usr/share/ansible/collections\n  executable location = /root/.local/bin/ansible\n  python version = 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ] (/root/.local/share/uv/tools/ansible-core/bin/python)\n  jinja version = 3.1.6\n  pyyaml version = 6.0.4 (with libyaml v0.2.6)\n",
+   "programs": [
+    "ldconfig",
+    "ldconfig.real"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "ansible --version",
+   "cwd": {
+    "ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "e-core/lib/python3.13/site-packages/ansible\n  ansible collection location = <stage>/home/.ansible/collections:/usr/share/ansible/collections\n  executable location = /root/.local/bin/ansible\n  python version = 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ] (/root/.local/share/uv/tools/ansible-core/bin/python)\n  jinja version = 3.1.6\n  pyyaml version = 6.0.4 (with libyaml v0.2.6)\n",
+   "programs": [
+    "ldconfig",
+    "ldconfig.real"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".ansible": [
+     3
+    ],
+    ".ansible.cfg": [
+     3
+    ],
+    ".ansible/tmp": [
+     3
+    ],
+    ".ansible/tmp/ansible-local-8815cnrwu0mz": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "ansible-config view",
+   "cwd": {
+    "ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".ansible": {
+     "calls": [
+      "lstat",
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/collections/ansible_collections": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/tmp": {
+     "calls": [
+      "stat",
+      "lstat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ansible/tmp/ansible-local-88641aey98xb": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "lstat",
+      "openat",
+      "rmdir"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "config-view",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "[ERROR]: Invalid or no config file was supplied\n",
+   "programs": [
+    "ldconfig",
+    "ldconfig.real"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "ansible-config view",
+   "cwd": {
+    "ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "config-view",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "[ERROR]: Invalid or no config file was supplied\n",
+   "programs": [
+    "ldconfig",
+    "ldconfig.real"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".ansible": [
+     3
+    ],
+    ".ansible.cfg": [
+     3
+    ],
+    ".ansible/collections/ansible_collections": [
+     3
+    ],
+    ".ansible/tmp": [
+     3
+    ],
+    ".ansible/tmp/ansible-local-8913o8qvafjo": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "ansible-inventory --list",
+   "cwd": {
+    "ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".ansible": {
+     "calls": [
+      "lstat",
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/collections/ansible_collections": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/plugins/cache": {
+     "calls": [
+      "openat",
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/plugins/doc_fragments": {
+     "calls": [
+      "openat",
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/plugins/inventory": {
+     "calls": [
+      "openat",
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/plugins/vars": {
+     "calls": [
+      "openat",
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/tmp": {
+     "calls": [
+      "stat",
+      "lstat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ansible/tmp/ansible-local-8962r3tcbm93": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "lstat",
+      "openat",
+      "rmdir"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "inventory-list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    }\n}\n[WARNING]: No inventory was parsed, only implicit localhost is available\n",
+   "programs": [
+    "ldconfig",
+    "ldconfig.real"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "ansible-inventory --list",
+   "cwd": {
+    "ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "inventory-list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "{\n    \"_meta\": {\n        \"hostvars\": {},\n        \"profile\": \"inventory_legacy\"\n    },\n    \"all\": {\n        \"children\": [\n            \"ungrouped\"\n        ]\n    }\n}\n[WARNING]: No inventory was parsed, only implicit localhost is available\n",
+   "programs": [
+    "ldconfig",
+    "ldconfig.real"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".ansible": [
+     3
+    ],
+    ".ansible.cfg": [
+     3
+    ],
+    ".ansible/collections/ansible_collections": [
+     3
+    ],
+    ".ansible/plugins/cache": [
+     3
+    ],
+    ".ansible/plugins/doc_fragments": [
+     3
+    ],
+    ".ansible/plugins/inventory": [
+     3
+    ],
+    ".ansible/plugins/vars": [
+     3
+    ],
+    ".ansible/tmp": [
+     3
+    ],
+    ".ansible/tmp/ansible-local-901125d10aqz": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "ansible all --list-hosts",
+   "cwd": {
+    "ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".ansible": {
+     "calls": [
+      "lstat",
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/collections/ansible_collections": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/plugins/cache": {
+     "calls": [
+      "openat",
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/plugins/doc_fragments": {
+     "calls": [
+      "openat",
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/plugins/inventory": {
+     "calls": [
+      "openat",
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/plugins/vars": {
+     "calls": [
+      "openat",
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/tmp": {
+     "calls": [
+      "stat",
+      "lstat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ansible/tmp/ansible-local-90604bncs8xc": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "lstat",
+      "openat",
+      "rmdir"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "list-hosts",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "  hosts (0):\n[WARNING]: No inventory was parsed, only implicit localhost is available\n[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'\n",
+   "programs": [
+    "ldconfig",
+    "ldconfig.real"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "ansible all --list-hosts",
+   "cwd": {
+    "ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "list-hosts",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "  hosts (0):\n[WARNING]: No inventory was parsed, only implicit localhost is available\n[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'\n",
+   "programs": [
+    "ldconfig",
+    "ldconfig.real"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".ansible": [
+     3
+    ],
+    ".ansible.cfg": [
+     3
+    ],
+    ".ansible/collections/ansible_collections": [
+     3
+    ],
+    ".ansible/plugins/cache": [
+     3
+    ],
+    ".ansible/plugins/doc_fragments": [
+     3
+    ],
+    ".ansible/plugins/inventory": [
+     3
+    ],
+    ".ansible/plugins/vars": [
+     3
+    ],
+    ".ansible/tmp": [
+     3
+    ],
+    ".ansible/tmp/ansible-local-9109hpjh_lls": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "ansible-playbook --syntax-check site.yml",
+   "cwd": {
+    "ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "site.yml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".ansible": {
+     "calls": [
+      "lstat",
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/collections/ansible_collections": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".ansible/tmp": {
+     "calls": [
+      "stat",
+      "lstat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".ansible/tmp/ansible-local-9158936ev3xp": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "lstat",
+      "openat",
+      "rmdir"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "syntax-check",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "[ERROR]: the playbook: site.yml could not be found\n",
+   "programs": [
+    "ldconfig",
+    "ldconfig.real"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "ansible-playbook --syntax-check site.yml",
+   "cwd": {
+    "ansible.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "site.yml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "syntax-check",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "[ERROR]: the playbook: site.yml could not be found\n",
+   "programs": [
+    "ldconfig",
+    "ldconfig.real"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".ansible": [
+     3
+    ],
+    ".ansible.cfg": [
+     3
+    ],
+    ".ansible/collections/ansible_collections": [
+     3
+    ],
+    ".ansible/tmp": [
+     3
+    ],
+    ".ansible/tmp/ansible-local-9207xhrwuxiz": [
+     3
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "ansible",
+  "name": "Ansible"
+ },
+ "version": "ansible [core 2.22.0]"
+}

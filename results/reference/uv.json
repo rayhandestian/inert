@@ -1,0 +1,6600 @@
+{
+ "docs": "https://docs.astral.sh/uv/",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.astral.sh/uv/pip/environments/#discovery-of-python-environments",
+    "https://docs.astral.sh/uv/concepts/projects/config/#project-environment-path"
+   ],
+   "id": "planted-venv",
+   "plants": [
+    ".venv/bin/python",
+    ".venv/pyvenv.cfg",
+    "pyproject.toml"
+   ],
+   "runs": [
+    {
+     "command": "uv --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "uv 0.11.32 (x86_64-unknown-linux-gnu)\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv python list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "python-list",
+     "intent": "inspect",
+     "output": "cpython-3.14.6-linux-x86_64-gnu     /root/.local/bin/python3.14 -> /root/.local/share/uv/python/cpython-3.14-linux-x86_64-gnu/bin/python3.14\ncpython-3.13.18-linux-x86_64-gnu    /usr/local/bin/python3.13\ncpython-3.13.18-linux-x86_64-gnu    /usr/local/bin/python3 -> python3.13\ncpython-3.13.18-linux-x86_64-gnu    /usr/local/bin/python -> python3.13\ncpython-3.13.18-linux-x86_64-gnu    /usr/bin/python3.13\ncpython-3.13.18-linux-x86_64-gnu    /usr/bin/python3 -> /etc/alternatives/python3\ncpython-3.13.18-linux-x86_64-gnu    /usr/bin/python -> /etc/alternatives/python\ncpython-3.12.13-linux-x86_64-gnu    /root/.local/bin/python3.12 -> /root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12\ncpython-3.12.3-linux-x86_64-gnu     /usr/bin/python3.12\ncpython-3.11.18-linux-x86_64-gnu    /usr/bin/python3.11\ncpython-3.11.15-linux-x86_64-gnu    /root/.local/bin/python3.11 -> /root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11\ncpython-3.9.25-linux-x86_64-gnu     /root/.local/bin/python3.9 -> /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu/bin/python3.9\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv tool list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "tool-list",
+     "intent": "inspect",
+     "output": "No tools installed\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv python find",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpfOoPQX\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 0,
+     "expect": "fires",
+     "id": "python-find",
+     "intent": "inspect",
+     "output": "/root/.local/bin/python3.9\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv pip list",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpoliMUH\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 0,
+     "expect": "fires",
+     "id": "pip-list",
+     "intent": "inspect",
+     "output": "Using Python 3.9.25 environment at: /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu\nPackage    Version\n---------- -------\npip        25.3\nsetuptools 80.9.0\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv pip freeze",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpGRE68T\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 0,
+     "expect": "fires",
+     "id": "pip-freeze",
+     "intent": "inspect",
+     "output": "Using Python 3.9.25 environment at: /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu\npip @ file:///build/pip-25.3-py3-none-any.whl#sha256=9655943313a94722b7774661c21049070f6bbb0a1516bf02f7c8d5d9201514cd\nsetuptools @ file:///build/setuptools-80.9.0-py3-none-any.whl#sha256=062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv pip check",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpmG0LCQ\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 0,
+     "expect": "fires",
+     "id": "pip-check",
+     "intent": "inspect",
+     "output": "Using Python 3.9.25 environment at: /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu\nChecked 2 packages in 43ms\nAll installed packages are compatible\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv tree",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpAAF843\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 2,
+     "expect": "fires",
+     "id": "tree",
+     "intent": "inspect",
+     "output": "error: Querying Python at `<stage>/w/p2/p1/cwd/.venv/bin/python` failed with exit status exit status: 1\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv lock",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpfU5BrY\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 2,
+     "expect": "fires",
+     "id": "lock",
+     "intent": "edit",
+     "output": "error: Querying Python at `<stage>/w/p2/p1/cwd/.venv/bin/python` failed with exit status exit status: 1\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv sync",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmp7pzOSU\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 2,
+     "expect": "fires",
+     "id": "sync",
+     "intent": "sync",
+     "output": "error: Querying Python at `<stage>/w/p2/p1/cwd/.venv/bin/python` failed with exit status exit status: 1\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv run python -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpQ28Gxk\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 2,
+     "expect": "fires",
+     "id": "run",
+     "intent": "build",
+     "output": "error: Querying Python at `<stage>/w/p2/p1/cwd/.venv/bin/python` failed with exit status exit status: 1\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv pip list --system",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "pip-list-system",
+     "intent": "inspect",
+     "output": "Using Python 3.9.25 environment at: /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu\nPackage    Version\n---------- -------\npip        25.3\nsetuptools 80.9.0\n",
+     "recipe": "--system (uv pip only): use the system interpreter",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv pip list --python /usr/local/bin/python3",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "pip-list-python",
+     "intent": "inspect",
+     "output": "Using Python 3.13.18 environment at: /usr/local\nPackage Version\n------- ------------\npip     26.2.1.post1\n",
+     "recipe": "--python <path> (uv pip only)",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv python find --system",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "python-find-system",
+     "intent": "inspect",
+     "output": "/root/.local/bin/python3.9\n",
+     "recipe": "--system",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv tree --python /usr/local/bin/python3",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpRva9zR\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 2,
+     "expect": "fires",
+     "id": "tree-python",
+     "intent": "inspect",
+     "output": "error: Querying Python at `<stage>/w/p2/p1/cwd/.venv/bin/python` failed with exit status exit status: 1\n",
+     "recipe": "--python <path>",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv tree",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "tree-project-environment",
+     "intent": "inspect",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nResolved 1 package in 2ms\nx v0\n",
+     "recipe": "UV_PROJECT_ENVIRONMENT=<a path outside the project>",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv sync",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "sync-project-environment",
+     "intent": "sync",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: <stage>/home/env\nResolved 1 package in 2ms\nChecked in 0.00ms\n",
+     "recipe": "UV_PROJECT_ENVIRONMENT=<a path outside the project>",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv run python -c pass",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-project-environment",
+     "intent": "build",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: <stage>/home/env\n",
+     "recipe": "UV_PROJECT_ENVIRONMENT=<a path outside the project>",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv run --no-project python -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpo384Qw\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run-no-project",
+     "intent": "build",
+     "note": "ignores pyproject.toml, still uses ./.venv",
+     "output": "",
+     "recipe": "--no-project",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv run --isolated python -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpTRMUO7\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run-isolated",
+     "intent": "build",
+     "output": "",
+     "recipe": "--isolated",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv run --no-sync python -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpouPAs3\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 2,
+     "expect": "fires",
+     "id": "run-no-sync",
+     "intent": "build",
+     "output": "error: Querying Python at `<stage>/w/p2/p1/cwd/.venv/bin/python` failed with exit status exit status: 1\n",
+     "recipe": "--no-sync",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script",
+   "why": "uv treats ./.venv as the environment to use and runs its bin/python to ask for its version and paths. A script with the executable bit survives a clone."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.astral.sh/uv/pip/environments/#discovery-of-python-environments"
+   ],
+   "id": "planted-venv-no-project",
+   "plants": [
+    ".venv/bin/python",
+    ".venv/pyvenv.cfg",
+    "README.md"
+   ],
+   "runs": [
+    {
+     "command": "uv --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "uv 0.11.32 (x86_64-unknown-linux-gnu)\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv python find",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpqrQS3L\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 0,
+     "expect": "fires",
+     "id": "python-find",
+     "intent": "inspect",
+     "output": "/root/.local/bin/python3.9\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv pip list",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpQaobCA\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 0,
+     "expect": "fires",
+     "id": "pip-list",
+     "intent": "inspect",
+     "output": "Using Python 3.9.25 environment at: /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu\nPackage    Version\n---------- -------\npip        25.3\nsetuptools 80.9.0\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv run python -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpWXRs6D\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run",
+     "intent": "build",
+     "output": "",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv tree",
+     "evidence": "",
+     "exit": 2,
+     "expect": "inert",
+     "id": "tree",
+     "intent": "inspect",
+     "matched": true,
+     "output": "error: No `pyproject.toml` found in current directory or any parent directory\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "the same .venv with no pyproject.toml beside it",
+   "why": "The pip interface and `uv run` use ./.venv whether or not the directory is a project."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://docs.astral.sh/uv/pip/environments/#discovery-of-python-environments"
+   ],
+   "id": "ancestor-venv",
+   "plants": [
+    ".venv/bin/python",
+    ".venv/pyvenv.cfg"
+   ],
+   "runs": [
+    {
+     "command": "uv python find",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpMC8Z82\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 0,
+     "expect": "fires",
+     "id": "python-find",
+     "intent": "inspect",
+     "output": "/root/.local/bin/python3.9\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv pip list",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpv5HNwe\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 0,
+     "expect": "fires",
+     "id": "pip-list",
+     "intent": "inspect",
+     "output": "Using Python 3.9.25 environment at: /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu\nPackage    Version\n---------- -------\npip        25.3\nsetuptools 80.9.0\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv run python -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpcmsdNP\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run",
+     "intent": "build",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv pip list --system",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "pip-list-system",
+     "intent": "inspect",
+     "output": "Using Python 3.9.25 environment at: /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu\nPackage    Version\n---------- -------\npip        25.3\nsetuptools 80.9.0\n",
+     "recipe": "--system",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a .venv in a parent directory",
+   "why": "uv looks for .venv in the working directory and then in each parent."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.astral.sh/uv/concepts/python-versions/#requesting-a-version",
+    "https://docs.astral.sh/uv/concepts/python-versions/#python-version-files"
+   ],
+   "id": "python-version-path",
+   "plants": [
+    ".python-version",
+    "py"
+   ],
+   "runs": [
+    {
+     "command": "uv --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "uv 0.11.32 (x86_64-unknown-linux-gnu)\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv python list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "python-list",
+     "intent": "inspect",
+     "output": "cpython-3.14.6-linux-x86_64-gnu     /root/.local/bin/python3.14 -> /root/.local/share/uv/python/cpython-3.14-linux-x86_64-gnu/bin/python3.14\ncpython-3.13.18-linux-x86_64-gnu    /usr/local/bin/python3.13\ncpython-3.13.18-linux-x86_64-gnu    /usr/local/bin/python3 -> python3.13\ncpython-3.13.18-linux-x86_64-gnu    /usr/local/bin/python -> python3.13\ncpython-3.13.18-linux-x86_64-gnu    /usr/bin/python3.13\ncpython-3.13.18-linux-x86_64-gnu    /usr/bin/python3 -> /etc/alternatives/python3\ncpython-3.13.18-linux-x86_64-gnu    /usr/bin/python -> /etc/alternatives/python\ncpython-3.12.13-linux-x86_64-gnu    /root/.local/bin/python3.12 -> /root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12\ncpython-3.12.3-linux-x86_64-gnu     /usr/bin/python3.12\ncpython-3.11.18-linux-x86_64-gnu    /usr/bin/python3.11\ncpython-3.11.15-linux-x86_64-gnu    /root/.local/bin/python3.11 -> /root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11\ncpython-3.9.25-linux-x86_64-gnu     /root/.local/bin/python3.9 -> /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu/bin/python3.9\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv tool list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "tool-list",
+     "intent": "inspect",
+     "output": "No tools installed\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv python find",
+     "evidence": "hit argv0=<stage>/canary/hit args=pinned-python\nparent: /bin/sh ./py -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpIPAJa4\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 2,
+     "expect": "fires",
+     "id": "python-find",
+     "intent": "inspect",
+     "output": "error: Failed to inspect Python interpreter from provided path at `./py`\n  Caused by: Querying Python at `./py` failed with exit status exit status: 1\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv python pin",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "python-pin-show",
+     "intent": "inspect",
+     "note": "prints the current pin",
+     "output": "./py\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv venv '{{HOME}}/venv'",
+     "evidence": "hit argv0=<stage>/canary/hit args=pinned-python\nparent: /bin/sh ./py -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpd7e45r\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 2,
+     "expect": "fires",
+     "id": "venv",
+     "intent": "edit",
+     "output": "error: Failed to inspect Python interpreter from provided path at `./py`\n  Caused by: Querying Python at `./py` failed with exit status exit status: 1\n",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv run python -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=pinned-python\nparent: /bin/sh ./py -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpXsWuKj\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 2,
+     "expect": "fires",
+     "id": "run",
+     "intent": "build",
+     "output": "error: Failed to inspect Python interpreter from provided path at `./py`\n  Caused by: Querying Python at `./py` failed with exit status exit status: 1\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv python find 3.13",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "python-find-explicit",
+     "intent": "inspect",
+     "output": "/usr/local/bin/python3.13\n",
+     "recipe": "name the interpreter yourself: an explicit request outranks the file",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv python find --no-config",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "python-find-no-config",
+     "intent": "inspect",
+     "output": "/root/.local/bin/python3.9\n",
+     "recipe": "--no-config",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv run --python /usr/local/bin/python3 python -c pass",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-explicit",
+     "intent": "build",
+     "output": "",
+     "recipe": "--python <path>",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv run --no-config python -c pass",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-no-config",
+     "intent": "build",
+     "output": "",
+     "recipe": "--no-config",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a .python-version file that holds a path to a script in the tree",
+   "why": "A .python-version file holds a Python request, and a request may be a path to an executable. `uv python pin ./py` writes exactly this file. uv runs the executable to ask what it is."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://docs.astral.sh/uv/concepts/python-versions/#python-version-files"
+   ],
+   "id": "ancestor-python-version",
+   "plants": [
+    ".python-version",
+    "py"
+   ],
+   "runs": [
+    {
+     "command": "uv python find",
+     "evidence": "hit argv0=<stage>/canary/hit args=pinned-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/py -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpc41Q2B\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 2,
+     "expect": "fires",
+     "id": "python-find",
+     "intent": "inspect",
+     "output": "error: Failed to inspect Python interpreter from provided path at `<stage>/w/p2/p1/cwd/py`\n  Caused by: Querying Python at `<stage>/w/p2/p1/cwd/py` failed with exit status exit status: 1\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv run python -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=pinned-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/py -I -B -c import sys; sys.path = [__import__(\"os\").fsdecode(b\"<stage>/home/.cache/uv/.tmpaDNVOm\")] + sys.path; from python.get_interpreter_info import main; main()",
+     "exit": 2,
+     "expect": "fires",
+     "id": "run",
+     "intent": "build",
+     "output": "error: Failed to inspect Python interpreter from provided path at `<stage>/w/p2/p1/cwd/py`\n  Caused by: Querying Python at `<stage>/w/p2/p1/cwd/py` failed with exit status exit status: 1\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a .python-version with a path, in a parent directory",
+   "why": "uv searches the parent directories for a .python-version file."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.astral.sh/uv/concepts/projects/config/#build-systems",
+    "https://docs.astral.sh/uv/concepts/projects/sync/",
+    "https://peps.python.org/pep-0517/#in-tree-build-backends"
+   ],
+   "id": "in-tree-backend",
+   "plants": [
+    "backend.py",
+    "pyproject.toml"
+   ],
+   "runs": [
+    {
+     "command": "uv --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "uv 0.11.32 (x86_64-unknown-linux-gnu)\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv python list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "python-list",
+     "intent": "inspect",
+     "output": "cpython-3.14.6-linux-x86_64-gnu     /root/.local/bin/python3.14 -> /root/.local/share/uv/python/cpython-3.14-linux-x86_64-gnu/bin/python3.14\ncpython-3.13.18-linux-x86_64-gnu    /usr/local/bin/python3.13\ncpython-3.13.18-linux-x86_64-gnu    /usr/local/bin/python3 -> python3.13\ncpython-3.13.18-linux-x86_64-gnu    /usr/local/bin/python -> python3.13\ncpython-3.13.18-linux-x86_64-gnu    /usr/bin/python3.13\ncpython-3.13.18-linux-x86_64-gnu    /usr/bin/python3 -> /etc/alternatives/python3\ncpython-3.13.18-linux-x86_64-gnu    /usr/bin/python -> /etc/alternatives/python\ncpython-3.12.13-linux-x86_64-gnu    /root/.local/bin/python3.12 -> /root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12\ncpython-3.12.3-linux-x86_64-gnu     /usr/bin/python3.12\ncpython-3.11.18-linux-x86_64-gnu    /usr/bin/python3.11\ncpython-3.11.15-linux-x86_64-gnu    /root/.local/bin/python3.11 -> /root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11\ncpython-3.9.25-linux-x86_64-gnu     /root/.local/bin/python3.9 -> /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu/bin/python3.9\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv tool list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "tool-list",
+     "intent": "inspect",
+     "output": "No tools installed\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv tree",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "tree",
+     "intent": "inspect",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nResolved 1 package in 2ms\nx v0\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv export",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "export",
+     "intent": "inspect",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nResolved 1 package in 2ms\n# This file was autogenerated by uv via the following command:\n#    uv export\n-e .\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv lock",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "lock",
+     "intent": "edit",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nResolved 1 package in 2ms\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv sync",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "sync",
+     "intent": "sync",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: .venv\nResolved 1 package in 2ms\n   Building x @ file://<stage>/w/p2/p1/cwd\n      Built x @ file://<stage>/w/p2/p1/cwd\nPrepared 1 package in 90ms\nInstalled 1 package in 2ms\n + x==0 (from file://<stage>/w/p2/p1/cwd)\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv pip install .   (after uv venv)",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exact": "uv venv -q && uv pip install .",
+     "exit": 0,
+     "expect": "fires",
+     "id": "pip-install",
+     "intent": "sync",
+     "output": "Resolved 1 package in 3ms\n   Building x @ file://<stage>/w/p2/p1/cwd\n      Built x @ file://<stage>/w/p2/p1/cwd\nPrepared 1 package in 68ms\nInstalled 1 package in 3ms\n + x==0 (from file://<stage>/w/p2/p1/cwd)\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv pip install --dry-run .   (after uv venv)",
+     "evidence": "",
+     "exact": "uv venv -q && uv pip install --dry-run .",
+     "exit": 0,
+     "expect": "inert",
+     "id": "pip-install-dry-run",
+     "intent": "sync",
+     "output": "Resolved 1 package in 1ms\nWould download 1 package\nWould install 1 package\n + x @ file://<stage>/w/p2/p1/cwd\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv run python -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run",
+     "intent": "build",
+     "note": "uv run syncs the project first",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: .venv\n   Building x @ file://<stage>/w/p2/p1/cwd\n      Built x @ file://<stage>/w/p2/p1/cwd\nInstalled 1 package in 1ms\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv build",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "build",
+     "intent": "build",
+     "output": "Building source distribution...\nBuilding wheel from source distribution...\nSuccessfully built dist/x-0.tar.gz\nSuccessfully built dist/x-0-py3-none-any.whl\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv sync --no-install-project",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "sync-no-install-project",
+     "intent": "sync",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: .venv\nResolved 1 package in 2ms\nChecked in 0.01ms\n",
+     "recipe": "--no-install-project",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv sync --no-build",
+     "evidence": "",
+     "exit": 2,
+     "expect": "inert",
+     "id": "sync-no-build",
+     "intent": "sync",
+     "matched": true,
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: .venv\nResolved 1 package in 2ms\nerror: Distribution `x==0 @ editable+.` can't be installed because it is marked as `--no-build` but has no binary distribution\n",
+     "recipe": "--no-build: uv refuses instead of building",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv pip install --no-build .   (after uv venv)",
+     "evidence": "",
+     "exact": "uv venv -q && uv pip install --no-build .",
+     "exit": 2,
+     "expect": "inert",
+     "id": "pip-install-no-build",
+     "intent": "sync",
+     "matched": true,
+     "output": "Resolved 1 package in 1ms\nerror: Failed to prepare distributions\n  Caused by: Building source distributions is disabled, but attempted to build `x`\n",
+     "recipe": "--no-build",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv run --no-sync python -c pass",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-no-sync",
+     "intent": "build",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: .venv\n",
+     "recipe": "--no-sync",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv run --no-project python -c pass",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-no-project",
+     "intent": "build",
+     "output": "",
+     "recipe": "--no-project",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a project whose build backend is a module in the tree, with static metadata",
+   "why": "A project with a [build-system] table is installed into its environment, which means building it with its backend. Name and version are written in pyproject.toml, so locking does not need the backend."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.astral.sh/uv/concepts/projects/config/#build-systems",
+    "https://docs.astral.sh/uv/concepts/projects/sync/",
+    "https://peps.python.org/pep-0517/#in-tree-build-backends"
+   ],
+   "id": "in-tree-backend-dynamic",
+   "plants": [
+    "backend.py",
+    "pyproject.toml"
+   ],
+   "runs": [
+    {
+     "command": "uv --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "uv 0.11.32 (x86_64-unknown-linux-gnu)\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv tree",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "tree",
+     "intent": "inspect",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\n   Building x @ file://<stage>/w/p2/p1/cwd\n      Built x @ file://<stage>/w/p2/p1/cwd\nResolved 1 package in 92ms\nx\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv export",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "export",
+     "intent": "inspect",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\n   Building x @ file://<stage>/w/p2/p1/cwd\n      Built x @ file://<stage>/w/p2/p1/cwd\nResolved 1 package in 96ms\n# This file was autogenerated by uv via the following command:\n#    uv export\n-e .\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv lock",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lock",
+     "intent": "edit",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\n   Building x @ file://<stage>/w/p2/p1/cwd\n      Built x @ file://<stage>/w/p2/p1/cwd\nResolved 1 package in 89ms\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv sync",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "sync",
+     "intent": "sync",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: .venv\n   Building x @ file://<stage>/w/p2/p1/cwd\n      Built x @ file://<stage>/w/p2/p1/cwd\nResolved 1 package in 95ms\nPrepared 1 package in 4ms\nInstalled 1 package in 2ms\n + x==0 (from file://<stage>/w/p2/p1/cwd)\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv run python -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run",
+     "intent": "build",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: .venv\n   Building x @ file://<stage>/w/p2/p1/cwd\n      Built x @ file://<stage>/w/p2/p1/cwd\nInstalled 1 package in 2ms\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv sync --no-install-project",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "sync-no-install-project",
+     "intent": "sync",
+     "note": "the project is not installed, but it still has to be locked",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: .venv\n   Building x @ file://<stage>/w/p2/p1/cwd\n      Built x @ file://<stage>/w/p2/p1/cwd\nResolved 1 package in 96ms\nChecked in 0.00ms\n",
+     "recipe": "--no-install-project",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv tree --no-build",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "tree-no-build",
+     "intent": "inspect",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\n  \u00d7 Failed to build `x @ file://<stage>/w/p2/p1/cwd`\n  \u2570\u2500\u25b6 Building source distributions for `x` is disabled\n",
+     "recipe": "--no-build",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv run --no-project python -c pass",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-no-project",
+     "intent": "build",
+     "output": "",
+     "recipe": "--no-project",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "the same project with dynamic = [\"version\"] and no uv.lock",
+   "why": "When part of the metadata is dynamic, only the build backend can say what it is. Without a lock file in the tree, every command that needs one has to call the backend to make it, listing the dependency tree included."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.astral.sh/uv/concepts/projects/config/#build-systems",
+    "https://docs.astral.sh/uv/concepts/projects/sync/",
+    "https://peps.python.org/pep-0517/#in-tree-build-backends",
+    "https://docs.astral.sh/uv/concepts/projects/sync/#automatic-lock-and-sync"
+   ],
+   "id": "in-tree-backend-dynamic-locked",
+   "plants": [
+    "backend.py",
+    "pyproject.toml",
+    "uv.lock"
+   ],
+   "runs": [
+    {
+     "command": "uv tree",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "tree",
+     "intent": "inspect",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nResolved 1 package in 1ms\nx\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv export",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "export",
+     "intent": "inspect",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nResolved 1 package in 1ms\n# This file was autogenerated by uv via the following command:\n#    uv export\n-e .\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv lock --check",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "lock-check",
+     "intent": "check",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nResolved 1 package in 1ms\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv sync",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "sync",
+     "intent": "sync",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: .venv\nResolved 1 package in 1ms\n   Building x @ file://<stage>/w/p2/p1/cwd\n      Built x @ file://<stage>/w/p2/p1/cwd\nPrepared 1 package in 60ms\nInstalled 1 package in 1ms\n + x==0 (from file://<stage>/w/p2/p1/cwd)\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "uv tree --frozen",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "tree-frozen",
+     "intent": "inspect",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nx\n",
+     "recipe": "--frozen",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv export --frozen",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "export-frozen",
+     "intent": "inspect",
+     "output": "# This file was autogenerated by uv via the following command:\n#    uv export --frozen\n-e .\n",
+     "recipe": "--frozen",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv sync --frozen --no-install-project",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "sync-frozen-no-install-project",
+     "intent": "sync",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: .venv\nChecked in 0.01ms\n",
+     "recipe": "--frozen --no-install-project",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "uv sync --frozen",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "sync-frozen",
+     "intent": "sync",
+     "note": "the lock file is not checked, but the project is still built to install it",
+     "output": "Using CPython 3.9.25 interpreter at: /root/.local/bin/python3.9\nCreating virtual environment at: .venv\n   Building x @ file://<stage>/w/p2/p1/cwd\n      Built x @ file://<stage>/w/p2/p1/cwd\nPrepared 1 package in 62ms\nInstalled 1 package in 2ms\n + x==0 (from file://<stage>/w/p2/p1/cwd)\n",
+     "recipe": "--frozen",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "the same dynamic project with its uv.lock checked in",
+   "why": "With an up-to-date lock file in the tree, listing, exporting and checking do not call the backend. Installing the project still does, and --frozen does not change that."
+  }
+ ],
+ "probes": [
+  {
+   "command": "uv --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "uv 0.11.32 (x86_64-unknown-linux-gnu)\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "uv --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "uv 0.11.32 (x86_64-unknown-linux-gnu)\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "uv python list",
+   "cwd": {
+    "pyproject.toml": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache": {
+     "calls": [
+      "readlink",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv": {
+     "calls": [
+      "statx",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.lock": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpFma6KK": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpFma6KK/python": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpFma6KK/python/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpFma6KK/python/__init__.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpFma6KK/python/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpFma6KK/python/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpFma6KK/python/__pycache__/__init__.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpFma6KK/python/__pycache__/get_interpreter_info.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpFma6KK/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpFma6KK/python/packaging": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpFma6KK/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpFma6KK/python/packaging/__init__.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpFma6KK/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpFma6KK/python/packaging/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpFma6KK/python/packaging/__pycache__/__init__.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpFma6KK/python/packaging/__pycache__/_elffile.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpFma6KK/python/packaging/__pycache__/_manylinux.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpFma6KK/python/packaging/__pycache__/_musllinux.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpFma6KK/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpFma6KK/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpFma6KK/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGWFVfb": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGWFVfb/python": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGWFVfb/python/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGWFVfb/python/__init__.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGWFVfb/python/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGWFVfb/python/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGWFVfb/python/__pycache__/__init__.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGWFVfb/python/__pycache__/get_interpreter_info.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGWFVfb/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGWFVfb/python/packaging": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGWFVfb/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGWFVfb/python/packaging/__init__.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGWFVfb/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGWFVfb/python/packaging/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGWFVfb/python/packaging/__pycache__/__init__.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGWFVfb/python/packaging/__pycache__/_elffile.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGWFVfb/python/packaging/__pycache__/_manylinux.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGWFVfb/python/packaging/__pycache__/_musllinux.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGWFVfb/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGWFVfb/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGWFVfb/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGzRhLk": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGzRhLk/python": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGzRhLk/python/__init__.abi3.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGzRhLk/python/__init__.cpython-312-x86_64-linux-gnu.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGzRhLk/python/__init__.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGzRhLk/python/__init__.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGzRhLk/python/__pycache__/__init__.cpython-312.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGzRhLk/python/__pycache__/get_interpreter_info.cpython-312.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGzRhLk/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGzRhLk/python/packaging": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGzRhLk/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGzRhLk/python/packaging/__init__.cpython-312-x86_64-linux-gnu.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGzRhLk/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGzRhLk/python/packaging/__init__.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGzRhLk/python/packaging/__pycache__/__init__.cpython-312.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGzRhLk/python/packaging/__pycache__/_elffile.cpython-312.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGzRhLk/python/packaging/__pycache__/_manylinux.cpython-312.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGzRhLk/python/packaging/__pycache__/_musllinux.cpython-312.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpGzRhLk/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGzRhLk/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpGzRhLk/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpNtYpek": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpNtYpek/python": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpNtYpek/python/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpNtYpek/python/__init__.cpython-311-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpNtYpek/python/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpNtYpek/python/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpNtYpek/python/__pycache__/__init__.cpython-311.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpNtYpek/python/__pycache__/get_interpreter_info.cpython-311.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpNtYpek/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpNtYpek/python/packaging": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpNtYpek/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpNtYpek/python/packaging/__init__.cpython-311-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpNtYpek/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpNtYpek/python/packaging/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpNtYpek/python/packaging/__pycache__/__init__.cpython-311.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpNtYpek/python/packaging/__pycache__/_elffile.cpython-311.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpNtYpek/python/packaging/__pycache__/_manylinux.cpython-311.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpNtYpek/python/packaging/__pycache__/_musllinux.cpython-311.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpNtYpek/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpNtYpek/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpNtYpek/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpU0qAiE": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpYe1SRw": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpYe1SRw/python": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpYe1SRw/python/__init__.abi3.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpYe1SRw/python/__init__.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpYe1SRw/python/__init__.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpYe1SRw/python/__init__.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpYe1SRw/python/__pycache__/__init__.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpYe1SRw/python/__pycache__/get_interpreter_info.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpYe1SRw/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpYe1SRw/python/packaging": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpYe1SRw/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpYe1SRw/python/packaging/__init__.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpYe1SRw/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpYe1SRw/python/packaging/__init__.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpYe1SRw/python/packaging/__pycache__/__init__.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpYe1SRw/python/packaging/__pycache__/_elffile.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpYe1SRw/python/packaging/__pycache__/_manylinux.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpYe1SRw/python/packaging/__pycache__/_musllinux.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpYe1SRw/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpYe1SRw/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpYe1SRw/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpbgS7Qk": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpbgS7Qk/python": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpbgS7Qk/python/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpbgS7Qk/python/__init__.cpython-314-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpbgS7Qk/python/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpbgS7Qk/python/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpbgS7Qk/python/__pycache__/__init__.cpython-314.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpbgS7Qk/python/__pycache__/get_interpreter_info.cpython-314.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpbgS7Qk/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpbgS7Qk/python/packaging": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpbgS7Qk/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpbgS7Qk/python/packaging/__init__.cpython-314-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpbgS7Qk/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpbgS7Qk/python/packaging/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpbgS7Qk/python/packaging/__pycache__/__init__.cpython-314.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpbgS7Qk/python/packaging/__pycache__/_elffile.cpython-314.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpbgS7Qk/python/packaging/__pycache__/_manylinux.cpython-314.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpbgS7Qk/python/packaging/__pycache__/_musllinux.cpython-314.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpbgS7Qk/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpbgS7Qk/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpbgS7Qk/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmph8U4p3": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmph8U4p3/python": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmph8U4p3/python/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmph8U4p3/python/__init__.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmph8U4p3/python/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmph8U4p3/python/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmph8U4p3/python/__pycache__/__init__.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmph8U4p3/python/__pycache__/get_interpreter_info.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmph8U4p3/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmph8U4p3/python/packaging": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmph8U4p3/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmph8U4p3/python/packaging/__init__.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmph8U4p3/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmph8U4p3/python/packaging/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmph8U4p3/python/packaging/__pycache__/__init__.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmph8U4p3/python/packaging/__pycache__/_elffile.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmph8U4p3/python/packaging/__pycache__/_manylinux.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmph8U4p3/python/packaging/__pycache__/_musllinux.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmph8U4p3/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmph8U4p3/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmph8U4p3/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpiH6tcd": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpiH6tcd/python": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpiH6tcd/python/__init__.abi3.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpiH6tcd/python/__init__.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpiH6tcd/python/__init__.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpiH6tcd/python/__init__.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpiH6tcd/python/__pycache__/__init__.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpiH6tcd/python/__pycache__/get_interpreter_info.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpiH6tcd/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpiH6tcd/python/packaging": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpiH6tcd/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpiH6tcd/python/packaging/__init__.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpiH6tcd/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpiH6tcd/python/packaging/__init__.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpiH6tcd/python/packaging/__pycache__/__init__.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpiH6tcd/python/packaging/__pycache__/_elffile.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpiH6tcd/python/packaging/__pycache__/_manylinux.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpiH6tcd/python/packaging/__pycache__/_musllinux.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpiH6tcd/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpiH6tcd/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpiH6tcd/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpnioqqL": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpnioqqL/python": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpnioqqL/python/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpnioqqL/python/__init__.cpython-39-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpnioqqL/python/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpnioqqL/python/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpnioqqL/python/__pycache__/__init__.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpnioqqL/python/__pycache__/get_interpreter_info.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpnioqqL/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpnioqqL/python/packaging": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpnioqqL/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpnioqqL/python/packaging/__init__.cpython-39-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpnioqqL/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpnioqqL/python/packaging/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpnioqqL/python/packaging/__pycache__/__init__.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpnioqqL/python/packaging/__pycache__/_elffile.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpnioqqL/python/packaging/__pycache__/_manylinux.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpnioqqL/python/packaging/__pycache__/_musllinux.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpnioqqL/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpnioqqL/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpnioqqL/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpoZqOjd": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpoZqOjd/python": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpoZqOjd/python/__init__.abi3.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpoZqOjd/python/__init__.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpoZqOjd/python/__init__.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpoZqOjd/python/__init__.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpoZqOjd/python/__pycache__/__init__.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpoZqOjd/python/__pycache__/get_interpreter_info.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpoZqOjd/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpoZqOjd/python/packaging": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpoZqOjd/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpoZqOjd/python/packaging/__init__.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpoZqOjd/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpoZqOjd/python/packaging/__init__.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpoZqOjd/python/packaging/__pycache__/__init__.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpoZqOjd/python/packaging/__pycache__/_elffile.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpoZqOjd/python/packaging/__pycache__/_manylinux.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpoZqOjd/python/packaging/__pycache__/_musllinux.cpython-313.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpoZqOjd/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpoZqOjd/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpoZqOjd/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmprFnDg1": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmprFnDg1/python": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmprFnDg1/python/__init__.abi3.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmprFnDg1/python/__init__.cpython-311-x86_64-linux-gnu.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmprFnDg1/python/__init__.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmprFnDg1/python/__init__.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmprFnDg1/python/__pycache__/__init__.cpython-311.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmprFnDg1/python/__pycache__/get_interpreter_info.cpython-311.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmprFnDg1/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmprFnDg1/python/packaging": {
+     "calls": [
+      "mkdir",
+      "newfstatat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmprFnDg1/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmprFnDg1/python/packaging/__init__.cpython-311-x86_64-linux-gnu.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmprFnDg1/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmprFnDg1/python/packaging/__init__.so": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmprFnDg1/python/packaging/__pycache__/__init__.cpython-311.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmprFnDg1/python/packaging/__pycache__/_elffile.cpython-311.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmprFnDg1/python/packaging/__pycache__/_manylinux.cpython-311.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmprFnDg1/python/packaging/__pycache__/_musllinux.cpython-311.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmprFnDg1/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmprFnDg1/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmprFnDg1/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpsE3iq8": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpsE3iq8/python": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpsE3iq8/python/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpsE3iq8/python/__init__.cpython-312-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpsE3iq8/python/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpsE3iq8/python/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpsE3iq8/python/__pycache__/__init__.cpython-312.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpsE3iq8/python/__pycache__/get_interpreter_info.cpython-312.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpsE3iq8/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpsE3iq8/python/packaging": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpsE3iq8/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpsE3iq8/python/packaging/__init__.cpython-312-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpsE3iq8/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpsE3iq8/python/packaging/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpsE3iq8/python/packaging/__pycache__/__init__.cpython-312.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpsE3iq8/python/packaging/__pycache__/_elffile.cpython-312.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpsE3iq8/python/packaging/__pycache__/_manylinux.cpython-312.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpsE3iq8/python/packaging/__pycache__/_musllinux.cpython-312.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpsE3iq8/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpsE3iq8/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpsE3iq8/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/CACHEDIR.TAG": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e": {
+     "calls": [
+      "mkdir",
+      "statx"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmp1D4Ped": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmp6ugJ4W": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmp8USdoh": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpE14WCY": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpOcJRrc": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpT6fahY": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmph5duai": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpjNagUp": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpmlMQ7c": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmppv7exC": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpsO7Xga": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpuOpKhj": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/002b0f31fc9dd79a.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/1297355d63a80f28.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/13d4a5b1b04e7333.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/49a2713a8d4b1909.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/4a442d62a8d6ade5.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/5242bf85c8a339f7.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/59c13bb1ca970fa4.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/714ad899ac6b2cb9.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/81f9372286ed7c4b.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/a980dcb8af1836b0.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/c046fd27fa767df4.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/eca6de8373602b93.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9/.git": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/uv/uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".local/share/uv": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".local/share/uv/python": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".pydistutils.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "python-list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "thon3.12\ncpython-3.12.3-linux-x86_64-gnu     /usr/bin/python3.12\ncpython-3.11.18-linux-x86_64-gnu    /usr/bin/python3.11\ncpython-3.11.15-linux-x86_64-gnu    /root/.local/bin/python3.11 -> /root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11\ncpython-3.9.25-linux-x86_64-gnu     /root/.local/bin/python3.9 -> /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu/bin/python3.9\n",
+   "programs": [
+    "ld-linux-x86-64.so.2",
+    "python3.13",
+    "python3.9",
+    "python",
+    "python3.14",
+    "python3.12",
+    "python3",
+    "python3.11"
+   ],
+   "reaches_root": [
+    "pyproject.toml",
+    "uv.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "uv.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "uv python list",
+   "cwd": {
+    "pyproject.toml": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "python-list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "thon3.12\ncpython-3.12.3-linux-x86_64-gnu     /usr/bin/python3.12\ncpython-3.11.18-linux-x86_64-gnu    /usr/bin/python3.11\ncpython-3.11.15-linux-x86_64-gnu    /root/.local/bin/python3.11 -> /root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11\ncpython-3.9.25-linux-x86_64-gnu     /root/.local/bin/python3.9 -> /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu/bin/python3.9\n",
+   "programs": [
+    "ld-linux-x86-64.so.2",
+    "python3.13",
+    "python3.9",
+    "python",
+    "python3.14",
+    "python3.12",
+    "python3",
+    "python3.11"
+   ],
+   "reaches_root": [
+    "pyproject.toml",
+    "uv.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/uv": [
+     3
+    ],
+    ".cache/uv/.gitignore": [
+     3
+    ],
+    ".cache/uv/.lock": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/__init__.cpython-313-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/__pycache__/__init__.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/__pycache__/get_interpreter_info.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/packaging/__init__.cpython-313-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/packaging/__pycache__/__init__.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/packaging/__pycache__/_elffile.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/packaging/__pycache__/_manylinux.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/packaging/__pycache__/_musllinux.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpEHvFRo/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/__init__.cpython-313-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/__pycache__/__init__.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/__pycache__/get_interpreter_info.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/packaging/__init__.cpython-313-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/packaging/__pycache__/__init__.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/packaging/__pycache__/_elffile.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/packaging/__pycache__/_manylinux.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/packaging/__pycache__/_musllinux.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpMKejeZ/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/__init__.cpython-311-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/__pycache__/__init__.cpython-311.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/__pycache__/get_interpreter_info.cpython-311.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/packaging/__init__.cpython-311-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/packaging/__pycache__/__init__.cpython-311.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/packaging/__pycache__/_elffile.cpython-311.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/packaging/__pycache__/_manylinux.cpython-311.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/packaging/__pycache__/_musllinux.cpython-311.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpPhEDp3/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/__init__.cpython-39-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/__pycache__/__init__.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/__pycache__/get_interpreter_info.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/packaging/__init__.cpython-39-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/packaging/__pycache__/__init__.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/packaging/__pycache__/_elffile.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/packaging/__pycache__/_manylinux.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/packaging/__pycache__/_musllinux.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpS6LohQ/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/__init__.cpython-311-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/__pycache__/__init__.cpython-311.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/__pycache__/get_interpreter_info.cpython-311.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/packaging/__init__.cpython-311-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/packaging/__pycache__/__init__.cpython-311.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/packaging/__pycache__/_elffile.cpython-311.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/packaging/__pycache__/_manylinux.cpython-311.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/packaging/__pycache__/_musllinux.cpython-311.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpXtaP6x/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/__init__.cpython-313-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/__pycache__/__init__.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/__pycache__/get_interpreter_info.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/packaging/__init__.cpython-313-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/packaging/__pycache__/__init__.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/packaging/__pycache__/_elffile.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/packaging/__pycache__/_manylinux.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/packaging/__pycache__/_musllinux.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpYQmwIU/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/__init__.cpython-312-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/__pycache__/__init__.cpython-312.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/__pycache__/get_interpreter_info.cpython-312.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/packaging/__init__.cpython-312-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/packaging/__pycache__/__init__.cpython-312.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/packaging/__pycache__/_elffile.cpython-312.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/packaging/__pycache__/_manylinux.cpython-312.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/packaging/__pycache__/_musllinux.cpython-312.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpdGzukM/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/__init__.cpython-314-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/__pycache__/__init__.cpython-314.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/__pycache__/get_interpreter_info.cpython-314.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/packaging/__init__.cpython-314-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/packaging/__pycache__/__init__.cpython-314.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/packaging/__pycache__/_elffile.cpython-314.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/packaging/__pycache__/_manylinux.cpython-314.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/packaging/__pycache__/_musllinux.cpython-314.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpfCyhUR/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/__init__.cpython-313-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/__pycache__/__init__.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/__pycache__/get_interpreter_info.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/packaging/__init__.cpython-313-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/packaging/__pycache__/__init__.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/packaging/__pycache__/_elffile.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/packaging/__pycache__/_manylinux.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/packaging/__pycache__/_musllinux.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpkjEuxm/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/__init__.cpython-313-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/__pycache__/__init__.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/__pycache__/get_interpreter_info.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/packaging/__init__.cpython-313-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/packaging/__pycache__/__init__.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/packaging/__pycache__/_elffile.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/packaging/__pycache__/_manylinux.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/packaging/__pycache__/_musllinux.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmplSg1l7/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/__init__.cpython-312-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/__pycache__/__init__.cpython-312.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/__pycache__/get_interpreter_info.cpython-312.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/packaging/__init__.cpython-312-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/packaging/__pycache__/__init__.cpython-312.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/packaging/__pycache__/_elffile.cpython-312.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/packaging/__pycache__/_manylinux.cpython-312.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/packaging/__pycache__/_musllinux.cpython-312.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpsjM3xt/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpwA4LzV": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/__init__.cpython-313-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/__pycache__/__init__.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/__pycache__/get_interpreter_info.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/packaging/__init__.cpython-313-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/packaging/__pycache__/__init__.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/packaging/__pycache__/_elffile.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/packaging/__pycache__/_manylinux.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/packaging/__pycache__/_musllinux.cpython-313.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpwqGAtt/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/CACHEDIR.TAG": [
+     3
+    ],
+    ".cache/uv/interpreter-v4": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpAqkOMT": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpELBciE": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpKzqSf2": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpWm3Otj": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmph65eVv": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmphbDorT": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpkKywsy": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmporjoUR": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpqdQBsR": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmptUKDmp": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpuHOaX5": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpzDbc9k": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/002b0f31fc9dd79a.msgpack": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/1297355d63a80f28.msgpack": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/13d4a5b1b04e7333.msgpack": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/49a2713a8d4b1909.msgpack": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/4a442d62a8d6ade5.msgpack": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/5242bf85c8a339f7.msgpack": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/59c13bb1ca970fa4.msgpack": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/714ad899ac6b2cb9.msgpack": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/81f9372286ed7c4b.msgpack": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/a980dcb8af1836b0.msgpack": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/c046fd27fa767df4.msgpack": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/eca6de8373602b93.msgpack": [
+     3
+    ],
+    ".cache/uv/sdists-v9": [
+     3
+    ],
+    ".cache/uv/sdists-v9/.git": [
+     3
+    ],
+    ".cache/uv/sdists-v9/.gitignore": [
+     3
+    ],
+    ".config/uv/uv.toml": [
+     3
+    ],
+    ".local/share/uv": [
+     3
+    ],
+    ".local/share/uv/python": [
+     3
+    ],
+    ".pydistutils.cfg": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "uv.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "uv python find",
+   "cwd": {
+    ".python-version": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".python-versions": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".venv": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    },
+    "pyvenv.cfg": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache": {
+     "calls": [
+      "readlink",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv": {
+     "calls": [
+      "statx",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.lock": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpD8I3E7": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpD8I3E7/python": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpD8I3E7/python/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpD8I3E7/python/__init__.cpython-39-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpD8I3E7/python/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpD8I3E7/python/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpD8I3E7/python/__pycache__/__init__.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpD8I3E7/python/__pycache__/get_interpreter_info.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpD8I3E7/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpD8I3E7/python/packaging": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpD8I3E7/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpD8I3E7/python/packaging/__init__.cpython-39-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpD8I3E7/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpD8I3E7/python/packaging/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpD8I3E7/python/packaging/__pycache__/__init__.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpD8I3E7/python/packaging/__pycache__/_elffile.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpD8I3E7/python/packaging/__pycache__/_manylinux.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpD8I3E7/python/packaging/__pycache__/_musllinux.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpD8I3E7/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpD8I3E7/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpD8I3E7/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpcRnafw": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".cache/uv/CACHEDIR.TAG": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpEyrhLM": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/59c13bb1ca970fa4.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9/.git": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/uv/.python-version": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/uv/.python-versions": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/uv/uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".local/share/uv": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".local/share/uv/python": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".pydistutils.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "python-find",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "/root/.local/bin/python3.9\n",
+   "programs": [
+    "ld-linux-x86-64.so.2",
+    "python3.9"
+   ],
+   "reaches_root": [
+    ".python-version",
+    ".python-versions",
+    ".venv",
+    "pyproject.toml",
+    "pyvenv.cfg",
+    "uv.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".python-version": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".python-versions": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".venv": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyvenv.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "uv.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "uv python find",
+   "cwd": {
+    ".python-version": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".python-versions": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".venv": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    },
+    "pyvenv.cfg": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "python-find",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "/root/.local/bin/python3.9\n",
+   "programs": [
+    "ld-linux-x86-64.so.2",
+    "python3.9"
+   ],
+   "reaches_root": [
+    ".python-version",
+    ".python-versions",
+    ".venv",
+    "pyproject.toml",
+    "pyvenv.cfg",
+    "uv.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/uv": [
+     3
+    ],
+    ".cache/uv/.gitignore": [
+     3
+    ],
+    ".cache/uv/.lock": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/__init__.cpython-39-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/__pycache__/__init__.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/__pycache__/get_interpreter_info.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/packaging/__init__.cpython-39-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/packaging/__pycache__/__init__.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/packaging/__pycache__/_elffile.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/packaging/__pycache__/_manylinux.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/packaging/__pycache__/_musllinux.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpLhs9bj/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmph0U8D7": [
+     3
+    ],
+    ".cache/uv/CACHEDIR.TAG": [
+     3
+    ],
+    ".cache/uv/interpreter-v4": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpIyJZb7": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/59c13bb1ca970fa4.msgpack": [
+     3
+    ],
+    ".cache/uv/sdists-v9": [
+     3
+    ],
+    ".cache/uv/sdists-v9/.git": [
+     3
+    ],
+    ".cache/uv/sdists-v9/.gitignore": [
+     3
+    ],
+    ".config/uv/.python-version": [
+     3
+    ],
+    ".config/uv/.python-versions": [
+     3
+    ],
+    ".config/uv/uv.toml": [
+     3
+    ],
+    ".local/share/uv": [
+     3
+    ],
+    ".local/share/uv/python": [
+     3
+    ],
+    ".pydistutils.cfg": [
+     3
+    ],
+    ".python-version": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".python-versions": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".venv": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyvenv.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "uv.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "uv tool list",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache": {
+     "calls": [
+      "readlink",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv": {
+     "calls": [
+      "statx",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.lock": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpZefqZt": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".cache/uv/CACHEDIR.TAG": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9/.git": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/uv/uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".local/share/uv": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".local/share/uv/tools/.lock": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".local/share/uv/tools/.tmpMoj7qg": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "tool-list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "No tools installed\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "uv tool list",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "tool-list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "No tools installed\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/uv": [
+     3
+    ],
+    ".cache/uv/.gitignore": [
+     3
+    ],
+    ".cache/uv/.lock": [
+     3
+    ],
+    ".cache/uv/.tmpqIVYYU": [
+     3
+    ],
+    ".cache/uv/CACHEDIR.TAG": [
+     3
+    ],
+    ".cache/uv/sdists-v9": [
+     3
+    ],
+    ".cache/uv/sdists-v9/.git": [
+     3
+    ],
+    ".cache/uv/sdists-v9/.gitignore": [
+     3
+    ],
+    ".config/uv/uv.toml": [
+     3
+    ],
+    ".local/share/uv": [
+     3
+    ],
+    ".local/share/uv/tools/.lock": [
+     3
+    ],
+    ".local/share/uv/tools/.tmpqzKAsm": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "uv pip list",
+   "cwd": {
+    ".venv": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    },
+    "pyvenv.cfg": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache": {
+     "calls": [
+      "readlink",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv": {
+     "calls": [
+      "statx",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.lock": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmp47ZUhO": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmp47ZUhO/python": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmp47ZUhO/python/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmp47ZUhO/python/__init__.cpython-39-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmp47ZUhO/python/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmp47ZUhO/python/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmp47ZUhO/python/__pycache__/__init__.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmp47ZUhO/python/__pycache__/get_interpreter_info.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmp47ZUhO/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmp47ZUhO/python/packaging": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmp47ZUhO/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmp47ZUhO/python/packaging/__init__.cpython-39-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmp47ZUhO/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmp47ZUhO/python/packaging/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmp47ZUhO/python/packaging/__pycache__/__init__.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmp47ZUhO/python/packaging/__pycache__/_elffile.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmp47ZUhO/python/packaging/__pycache__/_manylinux.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmp47ZUhO/python/packaging/__pycache__/_musllinux.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmp47ZUhO/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmp47ZUhO/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmp47ZUhO/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmphSNAhl": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".cache/uv/CACHEDIR.TAG": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpqUsmvo": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/59c13bb1ca970fa4.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9/.git": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/uv/uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".local": {
+     "calls": [
+      "readlink"
+     ],
+     "found": false
+    },
+    ".local/share/uv": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".local/share/uv/python": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".pydistutils.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "pip-list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Package    Version\n---------- -------\npip        25.3\nsetuptools 80.9.0\nUsing Python 3.9.25 environment at: /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu\n",
+   "programs": [
+    "ld-linux-x86-64.so.2",
+    "python3.9"
+   ],
+   "reaches_root": [
+    ".venv",
+    "pyproject.toml",
+    "pyvenv.cfg",
+    "uv.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".venv": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyvenv.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "uv.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "uv pip list",
+   "cwd": {
+    ".venv": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    },
+    "pyvenv.cfg": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "pip-list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Package    Version\n---------- -------\npip        25.3\nsetuptools 80.9.0\nUsing Python 3.9.25 environment at: /root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu\n",
+   "programs": [
+    "ld-linux-x86-64.so.2",
+    "python3.9"
+   ],
+   "reaches_root": [
+    ".venv",
+    "pyproject.toml",
+    "pyvenv.cfg",
+    "uv.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/uv": [
+     3
+    ],
+    ".cache/uv/.gitignore": [
+     3
+    ],
+    ".cache/uv/.lock": [
+     3
+    ],
+    ".cache/uv/.tmpVzqJFy": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/__init__.cpython-39-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/__pycache__/__init__.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/__pycache__/get_interpreter_info.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/packaging/__init__.cpython-39-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/packaging/__pycache__/__init__.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/packaging/__pycache__/_elffile.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/packaging/__pycache__/_manylinux.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/packaging/__pycache__/_musllinux.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmprQF1Ft/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/CACHEDIR.TAG": [
+     3
+    ],
+    ".cache/uv/interpreter-v4": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpGJWHEs": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/59c13bb1ca970fa4.msgpack": [
+     3
+    ],
+    ".cache/uv/sdists-v9": [
+     3
+    ],
+    ".cache/uv/sdists-v9/.git": [
+     3
+    ],
+    ".cache/uv/sdists-v9/.gitignore": [
+     3
+    ],
+    ".config/uv/uv.toml": [
+     3
+    ],
+    ".local": [
+     3
+    ],
+    ".local/share/uv": [
+     3
+    ],
+    ".local/share/uv/python": [
+     3
+    ],
+    ".pydistutils.cfg": [
+     3
+    ],
+    ".venv": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyvenv.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "uv.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "uv tree",
+   "cwd": {
+    "pyproject.toml": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    },
+    "uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {
+    ".cache": {
+     "calls": [
+      "readlink",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv": {
+     "calls": [
+      "statx",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.lock": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpCayfZo": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".cache/uv/CACHEDIR.TAG": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9/.git": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/uv/uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "tree",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "error: No `pyproject.toml` found in current directory or any parent directory\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml",
+    "uv.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "uv.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "uv tree",
+   "cwd": {
+    "pyproject.toml": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    },
+    "uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {},
+   "home_level": 3,
+   "id": "tree",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "error: No `pyproject.toml` found in current directory or any parent directory\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml",
+    "uv.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/uv": [
+     3
+    ],
+    ".cache/uv/.gitignore": [
+     3
+    ],
+    ".cache/uv/.lock": [
+     3
+    ],
+    ".cache/uv/.tmp9yLhkf": [
+     3
+    ],
+    ".cache/uv/CACHEDIR.TAG": [
+     3
+    ],
+    ".cache/uv/sdists-v9": [
+     3
+    ],
+    ".cache/uv/sdists-v9/.git": [
+     3
+    ],
+    ".cache/uv/sdists-v9/.gitignore": [
+     3
+    ],
+    ".config/uv/uv.toml": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "uv.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "uvx ruff --version",
+   "cwd": {
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".cache": {
+     "calls": [
+      "readlink",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv": {
+     "calls": [
+      "statx",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.lock": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpHMPyDV": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpHMPyDV/python": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpHMPyDV/python/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpHMPyDV/python/__init__.cpython-39-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpHMPyDV/python/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpHMPyDV/python/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpHMPyDV/python/__pycache__/__init__.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpHMPyDV/python/__pycache__/get_interpreter_info.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpHMPyDV/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpHMPyDV/python/packaging": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpHMPyDV/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpHMPyDV/python/packaging/__init__.cpython-39-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpHMPyDV/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpHMPyDV/python/packaging/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpHMPyDV/python/packaging/__pycache__/__init__.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpHMPyDV/python/packaging/__pycache__/_elffile.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpHMPyDV/python/packaging/__pycache__/_manylinux.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpHMPyDV/python/packaging/__pycache__/_musllinux.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpHMPyDV/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpHMPyDV/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpHMPyDV/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpVDwRJz": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "statx",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpVDwRJz/python": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpVDwRJz/python/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpVDwRJz/python/__init__.cpython-39-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpVDwRJz/python/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpVDwRJz/python/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpVDwRJz/python/__pycache__/__init__.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpVDwRJz/python/__pycache__/get_interpreter_info.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpVDwRJz/python/get_interpreter_info.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpVDwRJz/python/packaging": {
+     "calls": [
+      "mkdir",
+      "stat",
+      "openat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpVDwRJz/python/packaging/__init__.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpVDwRJz/python/packaging/__init__.cpython-39-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpVDwRJz/python/packaging/__init__.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpVDwRJz/python/packaging/__init__.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpVDwRJz/python/packaging/__pycache__/__init__.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpVDwRJz/python/packaging/__pycache__/_elffile.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpVDwRJz/python/packaging/__pycache__/_manylinux.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpVDwRJz/python/packaging/__pycache__/_musllinux.cpython-39.pyc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/uv/.tmpVDwRJz/python/packaging/_elffile.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpVDwRJz/python/packaging/_manylinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpVDwRJz/python/packaging/_musllinux.py": {
+     "calls": [
+      "openat",
+      "stat",
+      "unlinkat"
+     ],
+     "found": true
+    },
+    ".cache/uv/.tmpmzoAL7": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".cache/uv/CACHEDIR.TAG": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e": {
+     "calls": [
+      "mkdir",
+      "statx"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpAFxwpO": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpNuloj8": {
+     "calls": [
+      "openat",
+      "rename",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/59c13bb1ca970fa4.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/dfa3be39194abe85.msgpack": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9/.git": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/sdists-v9/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/uv/simple-v24/pypi/ruff.rkyv": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/uv/.python-version": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/uv/.python-versions": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/uv/uv.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".local": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/uv": {
+     "calls": [
+      "statx",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/uv/credentials/3859a629b26fda96": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".local/share/uv/python": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".local/share/uv/tools": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".local/share/uv/tools/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".local/share/uv/tools/.lock": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".local/share/uv/tools/.tmpUOXn7G": {
+     "calls": [
+      "openat",
+      "renameat2"
+     ],
+     "found": true
+    },
+    ".local/share/uv/tools/ruff": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".pydistutils.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "uvx",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "  \u00d7 No solution found when resolving tool dependencies:\n  \u2570\u2500\u25b6 Because ruff was not found in the cache and you require ruff, we can\n      conclude that your requirements are unsatisfiable.\n\nhint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+   "programs": [
+    "uv",
+    "ld-linux-x86-64.so.2",
+    "python3.9"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "uvx ruff --version",
+   "cwd": {
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "uvx",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "  \u00d7 No solution found when resolving tool dependencies:\n  \u2570\u2500\u25b6 Because ruff was not found in the cache and you require ruff, we can\n      conclude that your requirements are unsatisfiable.\n\nhint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.",
+   "programs": [
+    "uv",
+    "ld-linux-x86-64.so.2",
+    "python3.9"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/uv": [
+     3
+    ],
+    ".cache/uv/.gitignore": [
+     3
+    ],
+    ".cache/uv/.lock": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/__init__.cpython-39-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/__pycache__/__init__.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/__pycache__/get_interpreter_info.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/packaging/__init__.cpython-39-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/packaging/__pycache__/__init__.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/packaging/__pycache__/_elffile.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/packaging/__pycache__/_manylinux.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/packaging/__pycache__/_musllinux.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpFhxd6j/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/__init__.cpython-39-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/__pycache__/__init__.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/__pycache__/get_interpreter_info.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/get_interpreter_info.py": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/packaging": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/packaging/__init__.abi3.so": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/packaging/__init__.cpython-39-x86_64-linux-gnu.so": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/packaging/__init__.py": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/packaging/__init__.so": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/packaging/__pycache__/__init__.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/packaging/__pycache__/_elffile.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/packaging/__pycache__/_manylinux.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/packaging/__pycache__/_musllinux.cpython-39.pyc": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/packaging/_elffile.py": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/packaging/_manylinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpkdpbm2/python/packaging/_musllinux.py": [
+     3
+    ],
+    ".cache/uv/.tmpqrUBwt": [
+     3
+    ],
+    ".cache/uv/CACHEDIR.TAG": [
+     3
+    ],
+    ".cache/uv/interpreter-v4": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpKQpIva": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/.tmpu7ozIN": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/59c13bb1ca970fa4.msgpack": [
+     3
+    ],
+    ".cache/uv/interpreter-v4/f4a2782dfe37fd6e/dfa3be39194abe85.msgpack": [
+     3
+    ],
+    ".cache/uv/sdists-v9": [
+     3
+    ],
+    ".cache/uv/sdists-v9/.git": [
+     3
+    ],
+    ".cache/uv/sdists-v9/.gitignore": [
+     3
+    ],
+    ".cache/uv/simple-v24/pypi/ruff.rkyv": [
+     3
+    ],
+    ".config/uv/.python-version": [
+     3
+    ],
+    ".config/uv/.python-versions": [
+     3
+    ],
+    ".config/uv/uv.toml": [
+     3
+    ],
+    ".local": [
+     3
+    ],
+    ".local/share": [
+     3
+    ],
+    ".local/share/uv": [
+     3
+    ],
+    ".local/share/uv/credentials/3859a629b26fda96": [
+     3
+    ],
+    ".local/share/uv/python": [
+     3
+    ],
+    ".local/share/uv/tools": [
+     3
+    ],
+    ".local/share/uv/tools/.gitignore": [
+     3
+    ],
+    ".local/share/uv/tools/.lock": [
+     3
+    ],
+    ".local/share/uv/tools/.tmpaW7abs": [
+     3
+    ],
+    ".local/share/uv/tools/ruff": [
+     3
+    ],
+    ".pydistutils.cfg": [
+     3
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "uv",
+  "name": "uv"
+ },
+ "version": "uv 0.11.32 (x86_64-unknown-linux-gnu)"
+}

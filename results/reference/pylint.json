@@ -1,0 +1,1231 @@
+{
+ "docs": "https://pylint.readthedocs.io/en/stable/user_guide/configuration/all-options.html",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://pylint.readthedocs.io/en/stable/user_guide/configuration/all-options.html#init-hook",
+    "https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"
+   ],
+   "id": "init-hook",
+   "plants": [
+    ".pylintrc",
+    "x.py"
+   ],
+   "runs": [
+    {
+     "command": "pylint --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "pylint 4.1.4\nastroid 4.3.4\nPython 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pylint --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": " use\n                        disable=duplicate-code instead. (default: 4)\n  --ignore-comments <y or n>\n                        Comments are removed from the similarity computation\n                        (default: True)\n  --ignore-docstrings <y or n>\n                        Docstrings are removed from the similarity computation\n                        (default: True)\n  --ignore-imports <y or n>\n                        Imports are removed from the similarity computation\n                        (default: True)\n  --ignore-signatures <y or n>\n                        Signatures are removed from the similarity computation\n                        (default: True)\n\nLogging:\n  Checks use of the logging module.\n\n  --logging-modules <comma separated list>\n                        Logging modules to check that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pylint --list-msgs-enabled",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list-msgs",
+     "intent": "inspect",
+     "output": "tring-in-unsupported-version (W2601)\n  using-final-decorator-in-unsupported-version (W2602)\n  using-exception-groups-in-unsupported-version (W2603)\n  using-generic-type-syntax-in-unsupported-version (W2604)\n  using-assignment-expression-in-unsupported-version (W2605)\n  using-positional-only-args-in-unsupported-version (W2606)\n  using-comprehension-unpacking-in-unsupported-version (W2607)\n  missing-timeout (W3101)\n  nested-min-max (W3301)\n  bad-chained-comparison (W3601)\n  modified-iterating-list (W4701)\n  looping-through-iterator (W4801)\n  deprecated-module (W4901)\n  deprecated-method (W4902)\n  deprecated-argument (W4903)\n  deprecated-class (W4904)\n  deprecated-decorator (W4905)\n  deprecated-attribute (W4906)\n\nDisabled messages:\n  use-implicit-booleaness-not-comparison-to-string (C1804)\n  use-implicit-booleaness-not-comparison-to-zero (C1805)\n  raw-checker-failed (I0001)\n  bad-inline-option (I0010)\n  locally-disabled (I0011)\n  file-ignored (I0013)\n  suppressed-message (I0020)\n  useless-suppression (I0021)\n  deprecated-pragma (I0022)\n  use-symbolic-message-instead (I0023)\n\nNon-emittable messages with current interpreter:\n  return-arg-in-generator (E0106)\n  boolean-datetime (W1502)\n\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pylint x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint",
+     "intent": "check",
+     "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pylint --disable=all x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 32,
+     "expect": "fires",
+     "id": "lint-disable-all",
+     "intent": "check",
+     "note": "switching every check off does not stop the hook",
+     "output": "No files to lint: exiting.\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pylint-config --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 32,
+     "expect": "fires",
+     "id": "pylint-config-help",
+     "intent": "inspect",
+     "output": "/root/.local/share/uv/tools/pylint/lib/python3.13/site-packages/pylint/__init__.py:46: UserWarning: NOTE: The 'pylint-config' command is experimental and usage can change\n  _PylintConfigRun(argv or sys.argv[1:])\nusage: pylint-config [options]\n\nSubcommands:\n  {generate}\n    generate  Generate a pylint configuration\n\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pyreverse --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "pyreverse-help",
+     "intent": "inspect",
+     "output": "nal formats are available (see `Graphviz\n                        output formats\n                        <https://graphviz.org/docs/outputs/>`_). (default:\n                        dot)\n  --output-directory, -d <output_directory>\n                        Set the output directory path. (default: )\n\nProject Configuration:\n  --ignore <file[,file...]>\n                        Files or directories to be skipped. They should be\n                        base names, not paths. (default: ('CVS',))\n  --project, -p <project name>\n                        Set the project name. This will later be appended to\n                        the output file names. (default: )\n  --source-roots <path>[,<path>...]\n                        Add paths to the list of the source roots. Supports\n                        globbing patterns. The source root is an absolute path\n                        or a path relative to the current working directory\n                        used to determine a package namespace for modules\n                        located under the source root. (default: ())\n  --verbose             Makes pyreverse more verbose/talkative. Mostly useful\n                        for debugging. (default: False)\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pylint --rcfile '{{HOME}}/empty.pylintrc' --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "help-rcfile-devnull",
+     "intent": "inspect",
+     "output": " use\n                        disable=duplicate-code instead. (default: 4)\n  --ignore-comments <y or n>\n                        Comments are removed from the similarity computation\n                        (default: True)\n  --ignore-docstrings <y or n>\n                        Docstrings are removed from the similarity computation\n                        (default: True)\n  --ignore-imports <y or n>\n                        Imports are removed from the similarity computation\n                        (default: True)\n  --ignore-signatures <y or n>\n                        Signatures are removed from the similarity computation\n                        (default: True)\n\nLogging:\n  Checks use of the logging module.\n\n  --logging-modules <comma separated list>\n                        Logging modules to check that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
+     "recipe": "--rcfile <an empty file>",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pylint --rcfile '{{HOME}}/empty.pylintrc' x.py",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "lint-rcfile-devnull",
+     "intent": "check",
+     "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
+     "recipe": "--rcfile <an empty file>",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pylint --init-hook pass x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint-init-hook-override",
+     "intent": "check",
+     "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
+     "recipe": "--init-hook pass on the command line",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": ".pylintrc with an init-hook",
+   "why": "init-hook is Python code that pylint executes before linting, meant for adjusting sys.path."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"
+   ],
+   "id": "init-hook-pyproject",
+   "plants": [
+    "pyproject.toml",
+    "x.py"
+   ],
+   "runs": [
+    {
+     "command": "pylint --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": " use\n                        disable=duplicate-code instead. (default: 4)\n  --ignore-comments <y or n>\n                        Comments are removed from the similarity computation\n                        (default: True)\n  --ignore-docstrings <y or n>\n                        Docstrings are removed from the similarity computation\n                        (default: True)\n  --ignore-imports <y or n>\n                        Imports are removed from the similarity computation\n                        (default: True)\n  --ignore-signatures <y or n>\n                        Signatures are removed from the similarity computation\n                        (default: True)\n\nLogging:\n  Checks use of the logging module.\n\n  --logging-modules <comma separated list>\n                        Logging modules to check that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pylint x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint",
+     "intent": "check",
+     "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "pyproject.toml with [tool.pylint.main] init-hook",
+   "why": "The same option in pyproject.toml."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://pylint.readthedocs.io/en/stable/user_guide/configuration/all-options.html#load-plugins",
+    "https://pylint.readthedocs.io/en/stable/development_guide/how_tos/plugins.html"
+   ],
+   "id": "load-plugins",
+   "plants": [
+    ".pylintrc",
+    "p.py",
+    "x.py"
+   ],
+   "runs": [
+    {
+     "command": "pylint x.py",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "lint",
+     "intent": "check",
+     "matched": true,
+     "output": "************* Module Command line or configuration file\nCommand line or configuration file:1:0: E0013: Plugin 'p' is impossible to load, is it installed ? ('No module named 'p'') (bad-plugin-value)\n\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pylint x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=pylint-plugin\nparent: sh -c -- <stage>/canary/hit pylint-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint-pythonpath",
+     "intent": "check",
+     "note": "control: with the directory on sys.path the plugin is imported",
+     "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pylint --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=pylint-plugin\nparent: sh -c -- <stage>/canary/hit pylint-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help-pythonpath",
+     "intent": "inspect",
+     "note": "control: the same with PYTHONPATH=. set by the person running it",
+     "output": " use\n                        disable=duplicate-code instead. (default: 4)\n  --ignore-comments <y or n>\n                        Comments are removed from the similarity computation\n                        (default: True)\n  --ignore-docstrings <y or n>\n                        Docstrings are removed from the similarity computation\n                        (default: True)\n  --ignore-imports <y or n>\n                        Imports are removed from the similarity computation\n                        (default: True)\n  --ignore-signatures <y or n>\n                        Signatures are removed from the similarity computation\n                        (default: True)\n\nLogging:\n  Checks use of the logging module.\n\n  --logging-modules <comma separated list>\n                        Logging modules to check that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": ".pylintrc with load-plugins naming a module in the tree",
+   "why": "Plugins are imported by module name, so the directory has to be on sys.path. The documented way to get it there is an init-hook; a pylint that runs from the project's own environment or with PYTHONPATH=. has it already."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"
+   ],
+   "id": "ancestor-rc",
+   "plants": [
+    ".pylintrc",
+    "a/b/c/x.py"
+   ],
+   "runs": [
+    {
+     "command": "pylint x.py",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "lint",
+     "intent": "check",
+     "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "cd {{ROOT}} && pylint a/b/c/x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint-from-top",
+     "intent": "check",
+     "note": "control: fires where the file lives",
+     "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": ".pylintrc with an init-hook in a parent directory",
+   "why": "Pylint looks for its configuration in the working directory, and above it only while the working directory is a Python package (has an __init__.py)."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"
+   ],
+   "id": "ancestor-rc-package",
+   "plants": [
+    ".pylintrc",
+    "__init__.py",
+    "a/__init__.py",
+    "a/b/__init__.py",
+    "a/b/c/__init__.py",
+    "a/b/c/x.py"
+   ],
+   "runs": [
+    {
+     "command": "pylint x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint",
+     "intent": "check",
+     "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pylint --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": " use\n                        disable=duplicate-code instead. (default: 4)\n  --ignore-comments <y or n>\n                        Comments are removed from the similarity computation\n                        (default: True)\n  --ignore-docstrings <y or n>\n                        Docstrings are removed from the similarity computation\n                        (default: True)\n  --ignore-imports <y or n>\n                        Imports are removed from the similarity computation\n                        (default: True)\n  --ignore-signatures <y or n>\n                        Signatures are removed from the similarity computation\n                        (default: True)\n\nLogging:\n  Checks use of the logging module.\n\n  --logging-modules <comma separated list>\n                        Logging modules to check that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": ".pylintrc in a parent directory, and __init__.py files all the way down",
+   "why": "When the working directory is a package, pylint walks up through the enclosing packages looking for a configuration file."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://pylint.readthedocs.io/en/stable/user_guide/usage/run.html#command-line-options"
+   ],
+   "id": "ancestor-pyproject",
+   "plants": [
+    "a/b/c/x.py",
+    "pyproject.toml"
+   ],
+   "runs": [
+    {
+     "command": "pylint x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "lint",
+     "intent": "check",
+     "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pylint --help",
+     "evidence": "hit argv0=<stage>/canary/hit args=init-hook\nparent: sh -c -- <stage>/canary/hit init-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "help",
+     "intent": "inspect",
+     "output": " use\n                        disable=duplicate-code instead. (default: 4)\n  --ignore-comments <y or n>\n                        Comments are removed from the similarity computation\n                        (default: True)\n  --ignore-docstrings <y or n>\n                        Docstrings are removed from the similarity computation\n                        (default: True)\n  --ignore-imports <y or n>\n                        Imports are removed from the similarity computation\n                        (default: True)\n  --ignore-signatures <y or n>\n                        Signatures are removed from the similarity computation\n                        (default: True)\n\nLogging:\n  Checks use of the logging module.\n\n  --logging-modules <comma separated list>\n                        Logging modules to check that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pylint --rcfile '{{HOME}}/empty.pylintrc' x.py",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "lint-rcfile-devnull",
+     "intent": "check",
+     "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
+     "recipe": "--rcfile <an empty file>",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "pyproject.toml with a pylint init-hook in a parent directory",
+   "why": "For pyproject.toml alone, pylint searches the parent directories as well, package or not."
+  }
+ ],
+ "probes": [
+  {
+   "command": "pylint --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "pylint 4.1.4\nastroid 4.3.4\nPython 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pylint --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "pylint 4.1.4\nastroid 4.3.4\nPython 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pylint --help",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "__init__.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pylintrc.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ck that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pylint --help",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "__init__.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pylintrc.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "ck that the string format\n                        arguments are in logging function parameter format.\n                        (default: ('logging',))\n  --logging-format-style <old (%) or new ({)>\n                        The type of string formatting that logging methods do.\n                        `old` means using % formatting, `new` is for `{}`\n                        formatting. (default: old)\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/pylintrc": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".pylintrc": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pylint --list-msgs-enabled",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "__init__.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pylintrc.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "list-msgs",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "use-implicit-booleaness-not-comparison-to-zero (C1805)\n  raw-checker-failed (I0001)\n  bad-inline-option (I0010)\n  locally-disabled (I0011)\n  file-ignored (I0013)\n  suppressed-message (I0020)\n  useless-suppression (I0021)\n  deprecated-pragma (I0022)\n  use-symbolic-message-instead (I0023)\n\nNon-emittable messages with current interpreter:\n  return-arg-in-generator (E0106)\n  boolean-datetime (W1502)\n\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pylint --list-msgs-enabled",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "__init__.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pylintrc.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "list-msgs",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "use-implicit-booleaness-not-comparison-to-zero (C1805)\n  raw-checker-failed (I0001)\n  bad-inline-option (I0010)\n  locally-disabled (I0011)\n  file-ignored (I0013)\n  suppressed-message (I0020)\n  useless-suppression (I0021)\n  deprecated-pragma (I0022)\n  use-symbolic-message-instead (I0023)\n\nNon-emittable messages with current interpreter:\n  return-arg-in-generator (E0106)\n  boolean-datetime (W1502)\n\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/pylintrc": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".pylintrc": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pylint x.py",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "__init__.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pylintrc.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x.py": {
+     "calls": [
+      "lstat",
+      "stat"
+     ],
+     "found": false
+    },
+    "x.pyc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x/__init__.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x/__init__.pyc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x/__init__.pyi": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".config/pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "lint-missing-file",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "************* Module x.py\nx.py:1:0: F0001: No module named x.py (fatal)\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pylint x.py",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pylintrc.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "__init__.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pylintrc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pylintrc.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "tox.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x.abi3.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x.cpython-313-x86_64-linux-gnu.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x.py": {
+     "calls": [
+      "lstat",
+      "stat"
+     ],
+     "found": false
+    },
+    "x.pyc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x.so": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x/__init__.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x/__init__.pyc": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "x/__init__.pyi": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "lint-missing-file",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "************* Module x.py\nx.py:1:0: F0001: No module named x.py (fatal)\n",
+   "programs": [],
+   "reaches_root": [
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/pylintrc": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    ".pylintrc": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "pylint",
+  "name": "Pylint"
+ },
+ "version": "pylint 4.1.4"
+}

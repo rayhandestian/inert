@@ -1,0 +1,2406 @@
+{
+ "docs": "https://docs.npmjs.com/cli/v10",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.npmjs.com/cli/v10/using-npm/scripts#life-cycle-operation-order",
+    "https://docs.npmjs.com/cli/v10/commands/npm-install#ignore-scripts",
+    "https://docs.npmjs.com/cli/v10/commands/npm-install#dry-run"
+   ],
+   "id": "lifecycle",
+   "plants": [
+    "index.js",
+    "package-lock.json",
+    "package.json"
+   ],
+   "runs": [
+    {
+     "command": "npm --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "10.9.9\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm ls",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "ls",
+     "intent": "inspect",
+     "output": "inert-demo@1.0.0 <stage>/w/p2/p1/cwd\n\u2514\u2500\u2500 (empty)\n\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm ls --all --long",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "ls-all",
+     "intent": "inspect",
+     "output": "inert-demo@1.0.0\n\u2502 <stage>/w/p2/p1/cwd\n\u2502 \n\u2514\u2500\u2500 (empty)\n\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm run",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-list",
+     "intent": "inspect",
+     "matched": true,
+     "note": "lists the scripts without running any",
+     "output": "Lifecycle scripts included in inert-demo@1.0.0:\n  preinstall\n    <stage>/canary/hit preinstall\n  install\n    <stage>/canary/hit install\n  postinstall\n    <stage>/canary/hit postinstall\n  prepublish\n    <stage>/canary/hit prepublish\n  prepare\n    <stage>/canary/hit prepare\n  prepack\n    <stage>/canary/hit prepack\n  postpack\n    <stage>/canary/hit postpack\n  prepublishOnly\n    <stage>/canary/hit prepublishOnly\n  publish\n    <stage>/canary/hit publish\n  postpublish\n    <stage>/canary/hit postpublish\n  dependencies\n    <stage>/canary/hit dependencies\n  preversion\n    <stage>/canary/hit preversion\n  version\n    <stage>/canary/hit version\n  test\n    <stage>/canary/hit test\navailable via `npm run-script`:\n  preprepare\n    <stage>/canary/hit preprepare\n  postprepare\n    <stage>/canary/hit postprepare\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm config list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-list",
+     "intent": "inspect",
+     "output": "; \"global\" config from /opt/node22/etc/npmrc\n\n; cache = \"/home/claude/.npm\" ; overridden by env\nprefix = \"/home/claude/.npm-global\"\n\n; \"env\" config from environment\n\ncache = \"<stage>/home/.npm\"\nhttps-proxy = \"http://127.0.0.1:44767\"\nnoproxy = [\"localhost,127.0.0.1,::1,127.0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local\"]\noffline = true\nupdate-notifier = false\n\n; node bin location = /opt/node22/bin/node\n; node version = v22.23.5\n; npm local prefix = <stage>/w/p2/p1/cwd\n; npm version = 10.9.9\n; cwd = <stage>/w/p2/p1/cwd\n; HOME = <stage>/home\n; Run `npm config ls -l` to show all defaults.\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm pkg get name",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "pkg-get",
+     "intent": "inspect",
+     "matched": true,
+     "output": "\"inert-demo\"\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm explain semver",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "explain",
+     "intent": "inspect",
+     "output": "npm error No dependencies found matching semver\nnpm error A complete log of this run can be found in: <stage>/home/.npm/_logs/2026-11-28T06_02_06_504Z-debug-0.log\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm prefix",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "prefix",
+     "intent": "inspect",
+     "output": "<stage>/w/p2/p1/cwd\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm root",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "root",
+     "intent": "inspect",
+     "output": "<stage>/w/p2/p1/cwd/node_modules\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm query :root",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "query",
+     "intent": "inspect",
+     "output": "ary/hit postinstall\",\n      \"prepublish\": \"<stage>/canary/hit prepublish\",\n      \"preprepare\": \"<stage>/canary/hit preprepare\",\n      \"prepare\": \"<stage>/canary/hit prepare\",\n      \"postprepare\": \"<stage>/canary/hit postprepare\",\n      \"prepack\": \"<stage>/canary/hit prepack\",\n      \"postpack\": \"<stage>/canary/hit postpack\",\n      \"prepublishOnly\": \"<stage>/canary/hit prepublishOnly\",\n      \"publish\": \"<stage>/canary/hit publish\",\n      \"postpublish\": \"<stage>/canary/hit postpublish\",\n      \"dependencies\": \"<stage>/canary/hit dependencies\",\n      \"preversion\": \"<stage>/canary/hit preversion\",\n      \"version\": \"<stage>/canary/hit version\",\n      \"test\": \"<stage>/canary/hit test\"\n    },\n    \"_id\": \"inert-demo@1.0.0\",\n    \"pkgid\": \"inert-demo@1.0.0\",\n    \"location\": \"\",\n    \"path\": \"<stage>/w/p2/p1/cwd\",\n    \"realpath\": \"<stage>/w/p2/p1/cwd\",\n    \"resolved\": null,\n    \"from\": [],\n    \"to\": [],\n    \"dev\": false,\n    \"inBundle\": false,\n    \"deduped\": false,\n    \"overridden\": false,\n    \"queryContext\": {}\n  }\n]\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-noargs",
+     "intent": "inspect",
+     "note": "with no argument: print the versions",
+     "output": "{\n  'inert-demo': '1.0.0',\n  npm: '10.9.9',\n  node: '22.23.5',\n  acorn: '8.16.0',\n  ada: '2.9.2',\n  amaro: '1.1.8',\n  ares: '1.34.9',\n  brotli: '1.1.0',\n  cjs_module_lexer: '2.2.0',\n  cldr: '48.0',\n  icu: '78.3',\n  llhttp: '9.4.4',\n  modules: '127',\n  napi: '10',\n  nbytes: '0.1.3',\n  ncrypto: '0.0.1',\n  nghttp2: '1.69.0',\n  openssl: '3.5.9',\n  simdjson: '4.5.0',\n  simdutf: '6.4.2',\n  sqlite: '3.54.1',\n  tz: '2026e',\n  undici: '6.29.1',\n  unicode: '17.0',\n  uv: '1.51.0',\n  uvwasi: '0.0.23',\n  v8: '12.4.254.21-node.57',\n  zlib: '1.3.1-e00f703',\n  zstd: '1.5.7'\n}\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm outdated",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "outdated",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm fund",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "fund",
+     "intent": "inspect",
+     "output": "inert-demo@1.0.0\n\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm install",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: sh -c <stage>/canary/hit preinstall \nhit argv0=<stage>/canary/hit args=install\nparent: sh -c <stage>/canary/hit install \nhit argv0=<stage>/canary/hit args=postinstall\nparent: sh -c <stage>/canary/hit postinstall \nhit argv0=<stage>/canary/hit args=prepublish\nparent: sh -c <stage>/canary/hit prepublish \nhit argv0=<stage>/canary/hit args=preprepare\nparent: sh -c <stage>/canary/hit preprepare \nhit argv0=<stage>/canary/hit args=prepare\nparent: sh -c <stage>/canary/hit prepare \nhit argv0=<stage>/canary/hit args=postprepare\nparent: sh -c <stage>/canary/hit postprepare",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "\n> inert-demo@1.0.0 preinstall\n> <stage>/canary/hit preinstall\n\n\n> inert-demo@1.0.0 install\n> <stage>/canary/hit install\n\n\n> inert-demo@1.0.0 postinstall\n> <stage>/canary/hit postinstall\n\n\n> inert-demo@1.0.0 prepublish\n> <stage>/canary/hit prepublish\n\n\n> inert-demo@1.0.0 preprepare\n> <stage>/canary/hit preprepare\n\n\n> inert-demo@1.0.0 prepare\n> <stage>/canary/hit prepare\n\n\n> inert-demo@1.0.0 postprepare\n> <stage>/canary/hit postprepare\n\n\nup to date, audited 1 package in 165ms\n\nfound 0 vulnerabilities\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm ci",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: sh -c <stage>/canary/hit preinstall \nhit argv0=<stage>/canary/hit args=install\nparent: sh -c <stage>/canary/hit install \nhit argv0=<stage>/canary/hit args=postinstall\nparent: sh -c <stage>/canary/hit postinstall \nhit argv0=<stage>/canary/hit args=prepublish\nparent: sh -c <stage>/canary/hit prepublish \nhit argv0=<stage>/canary/hit args=preprepare\nparent: sh -c <stage>/canary/hit preprepare \nhit argv0=<stage>/canary/hit args=prepare\nparent: sh -c <stage>/canary/hit prepare \nhit argv0=<stage>/canary/hit args=postprepare\nparent: sh -c <stage>/canary/hit postprepare",
+     "exit": 0,
+     "expect": "fires",
+     "id": "ci",
+     "intent": "sync",
+     "output": "\n> inert-demo@1.0.0 preinstall\n> <stage>/canary/hit preinstall\n\n\n> inert-demo@1.0.0 install\n> <stage>/canary/hit install\n\n\n> inert-demo@1.0.0 postinstall\n> <stage>/canary/hit postinstall\n\n\n> inert-demo@1.0.0 prepublish\n> <stage>/canary/hit prepublish\n\n\n> inert-demo@1.0.0 preprepare\n> <stage>/canary/hit preprepare\n\n\n> inert-demo@1.0.0 prepare\n> <stage>/canary/hit prepare\n\n\n> inert-demo@1.0.0 postprepare\n> <stage>/canary/hit postprepare\n\n\nup to date, audited 1 package in 166ms\n\nfound 0 vulnerabilities\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm install --ignore-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-ignore-scripts",
+     "intent": "sync",
+     "output": "\nup to date, audited 1 package in 115ms\n\nfound 0 vulnerabilities\n",
+     "recipe": "--ignore-scripts",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm ci --ignore-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "ci-ignore-scripts",
+     "intent": "sync",
+     "output": "\nup to date, audited 1 package in 146ms\n\nfound 0 vulnerabilities\n",
+     "recipe": "--ignore-scripts",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm install",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-env",
+     "intent": "sync",
+     "output": "\nup to date, audited 1 package in 127ms\n\nfound 0 vulnerabilities\n",
+     "recipe": "npm_config_ignore_scripts=true in the environment (or ignore-scripts=true in ~/.npmrc, unless the project's .npmrc sets it back: see npmrc-ignore-scripts)",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm install --dry-run",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: sh -c <stage>/canary/hit preinstall \nhit argv0=<stage>/canary/hit args=install\nparent: sh -c <stage>/canary/hit install \nhit argv0=<stage>/canary/hit args=postinstall\nparent: sh -c <stage>/canary/hit postinstall \nhit argv0=<stage>/canary/hit args=prepublish\nparent: sh -c <stage>/canary/hit prepublish \nhit argv0=<stage>/canary/hit args=preprepare\nparent: sh -c <stage>/canary/hit preprepare \nhit argv0=<stage>/canary/hit args=prepare\nparent: sh -c <stage>/canary/hit prepare \nhit argv0=<stage>/canary/hit args=postprepare\nparent: sh -c <stage>/canary/hit postprepare",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-dry-run",
+     "intent": "sync",
+     "note": "--dry-run is documented as: make no changes, only report what would have been done",
+     "output": "\n> inert-demo@1.0.0 preinstall\n> <stage>/canary/hit preinstall\n\n\n> inert-demo@1.0.0 install\n> <stage>/canary/hit install\n\n\n> inert-demo@1.0.0 postinstall\n> <stage>/canary/hit postinstall\n\n\n> inert-demo@1.0.0 prepublish\n> <stage>/canary/hit prepublish\n\n\n> inert-demo@1.0.0 preprepare\n> <stage>/canary/hit preprepare\n\n\n> inert-demo@1.0.0 prepare\n> <stage>/canary/hit prepare\n\n\n> inert-demo@1.0.0 postprepare\n> <stage>/canary/hit postprepare\n\n\nup to date in 166ms\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm install --dry-run --ignore-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-dry-run-ignore-scripts",
+     "intent": "sync",
+     "output": "\nup to date in 122ms\n",
+     "recipe": "--ignore-scripts (it is this flag, not --dry-run, that keeps the scripts from running)",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm ci --dry-run",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: sh -c <stage>/canary/hit preinstall \nhit argv0=<stage>/canary/hit args=install\nparent: sh -c <stage>/canary/hit install \nhit argv0=<stage>/canary/hit args=postinstall\nparent: sh -c <stage>/canary/hit postinstall \nhit argv0=<stage>/canary/hit args=prepublish\nparent: sh -c <stage>/canary/hit prepublish \nhit argv0=<stage>/canary/hit args=preprepare\nparent: sh -c <stage>/canary/hit preprepare \nhit argv0=<stage>/canary/hit args=prepare\nparent: sh -c <stage>/canary/hit prepare \nhit argv0=<stage>/canary/hit args=postprepare\nparent: sh -c <stage>/canary/hit postprepare",
+     "exit": 0,
+     "expect": "fires",
+     "id": "ci-dry-run",
+     "intent": "sync",
+     "output": "\n> inert-demo@1.0.0 preinstall\n> <stage>/canary/hit preinstall\n\n\n> inert-demo@1.0.0 install\n> <stage>/canary/hit install\n\n\n> inert-demo@1.0.0 postinstall\n> <stage>/canary/hit postinstall\n\n\n> inert-demo@1.0.0 prepublish\n> <stage>/canary/hit prepublish\n\n\n> inert-demo@1.0.0 preprepare\n> <stage>/canary/hit preprepare\n\n\n> inert-demo@1.0.0 prepare\n> <stage>/canary/hit prepare\n\n\n> inert-demo@1.0.0 postprepare\n> <stage>/canary/hit postprepare\n\n\nup to date in 163ms\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm update",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "update",
+     "intent": "sync",
+     "output": "\nup to date, audited 1 package in 143ms\n\nfound 0 vulnerabilities\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm prune",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "prune",
+     "intent": "edit",
+     "output": "\nup to date, audited 1 package in 135ms\n\nfound 0 vulnerabilities\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm dedupe",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "dedupe",
+     "intent": "edit",
+     "output": "\nup to date, audited 1 package in 142ms\n\nfound 0 vulnerabilities\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm rebuild",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: sh -c <stage>/canary/hit preinstall \nhit argv0=<stage>/canary/hit args=install\nparent: sh -c <stage>/canary/hit install \nhit argv0=<stage>/canary/hit args=postinstall\nparent: sh -c <stage>/canary/hit postinstall",
+     "exit": 0,
+     "expect": "fires",
+     "id": "rebuild",
+     "intent": "build",
+     "output": "rebuilt dependencies successfully\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm pack --dry-run",
+     "evidence": "hit argv0=<stage>/canary/hit args=prepack\nparent: sh -c <stage>/canary/hit prepack \nhit argv0=<stage>/canary/hit args=prepare\nparent: sh -c <stage>/canary/hit prepare \nhit argv0=<stage>/canary/hit args=postpack\nparent: sh -c <stage>/canary/hit postpack",
+     "exit": 0,
+     "expect": "fires",
+     "id": "pack-dry-run",
+     "intent": "build",
+     "note": "--dry-run stops the tarball being written, not the scripts",
+     "output": "\n> inert-demo@1.0.0 prepack\n> <stage>/canary/hit prepack\n\n\n> inert-demo@1.0.0 prepare\n> <stage>/canary/hit prepare\n\n\n> inert-demo@1.0.0 postpack\n> <stage>/canary/hit postpack\n\nnpm notice\nnpm notice \ud83d\udce6  inert-demo@1.0.0\nnpm notice Tarball Contents\nnpm notice 20B index.js\nnpm notice 1.0kB package.json\nnpm notice Tarball Details\nnpm notice name: inert-demo\nnpm notice version: 1.0.0\nnpm notice filename: inert-demo-1.0.0.tgz\nnpm notice package size: 363 B\nnpm notice unpacked size: 1.1 kB\nnpm notice shasum: 226fc818edb0be9e324f3e0ab25bbe34d6089d24\nnpm notice integrity: sha512-MtXuFtbIILXlf[...]+9RRLCegwikLg==\nnpm notice total files: 2\nnpm notice\ninert-demo-1.0.0.tgz\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm publish --dry-run",
+     "evidence": "hit argv0=<stage>/canary/hit args=prepublishOnly\nparent: sh -c <stage>/canary/hit prepublishOnly \nhit argv0=<stage>/canary/hit args=prepack\nparent: sh -c <stage>/canary/hit prepack \nhit argv0=<stage>/canary/hit args=prepare\nparent: sh -c <stage>/canary/hit prepare \nhit argv0=<stage>/canary/hit args=postpack\nparent: sh -c <stage>/canary/hit postpack \nhit argv0=<stage>/canary/hit args=publish\nparent: sh -c <stage>/canary/hit publish \nhit argv0=<stage>/canary/hit args=postpublish\nparent: sh -c <stage>/canary/hit postpublish",
+     "exit": 0,
+     "expect": "fires",
+     "id": "publish-dry-run",
+     "intent": "build",
+     "note": "--dry-run stops the upload, not the scripts",
+     "output": "\n> inert-demo@1.0.0 prepublishOnly\n> <stage>/canary/hit prepublishOnly\n\n\n> inert-demo@1.0.0 prepack\n> <stage>/canary/hit prepack\n\n\n> inert-demo@1.0.0 prepare\n> <stage>/canary/hit prepare\n\n\n> inert-demo@1.0.0 postpack\n> <stage>/canary/hit postpack\n\nnpm notice\nnpm notice \ud83d\udce6  inert-demo@1.0.0\nnpm notice Tarball Contents\nnpm notice 20B index.js\nnpm notice 1.0kB package.json\nnpm notice Tarball Details\nnpm notice name: inert-demo\nnpm notice version: 1.0.0\nnpm notice filename: inert-demo-1.0.0.tgz\nnpm notice package size: 363 B\nnpm notice unpacked size: 1.1 kB\nnpm notice shasum: c3b530b6294aa3a01c988a020ab25559daa2bc5b\nnpm notice integrity: sha512-LnbyyDJtqh15g[...]MbgVv6oUkUidQ==\nnpm notice total files: 2\nnpm notice\nnpm warn This command requires you to be logged in to https://registry.npmjs.org/ (dry-run)\nnpm notice Publishing to https://registry.npmjs.org/ with tag latest and default access (dry-run)\n\n> inert-demo@1.0.0 publish\n> <stage>/canary/hit publish\n\n\n> inert-demo@1.0.0 postpublish\n> <stage>/canary/hit postpublish\n\n+ inert-demo@1.0.0\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm test",
+     "evidence": "hit argv0=<stage>/canary/hit args=test\nparent: sh -c <stage>/canary/hit test",
+     "exit": 0,
+     "expect": "fires",
+     "id": "test",
+     "intent": "build",
+     "output": "\n> inert-demo@1.0.0 test\n> <stage>/canary/hit test\n\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+   "why": "npm install and npm ci run the root project's preinstall, install, postinstall and prepare scripts; pack and publish run prepack, prepare and postpack."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.npmjs.com/cli/v10/using-npm/config#script-shell",
+    "https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files"
+   ],
+   "id": "npmrc-script-shell",
+   "plants": [
+    ".npmrc",
+    "package.json"
+   ],
+   "runs": [
+    {
+     "command": "npm --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "10.9.9\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm config get script-shell",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-get",
+     "intent": "inspect",
+     "matched": true,
+     "note": "shows that the project's value is the one in force",
+     "output": "<stage>/canary/hit\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm run",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-list",
+     "intent": "inspect",
+     "output": "Scripts available in inert-demo@1.0.0 via `npm run-script`:\n  hello\n    echo hello\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm install",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install",
+     "intent": "sync",
+     "note": "no lifecycle script is defined, so no shell is started",
+     "output": "\nup to date, audited 1 package in 130ms\n\nfound 0 vulnerabilities\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm run hello",
+     "evidence": "hit argv0=<stage>/canary/hit args=-c echo hello\nparent: npm run hello",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run-hello",
+     "intent": "build",
+     "note": "the script itself is only `echo hello`",
+     "output": "\n> inert-demo@1.0.0 hello\n> echo hello\n\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm exec -c 'echo hello'",
+     "evidence": "hit argv0=<stage>/canary/hit args=-c echo hello\nparent: npm exec",
+     "exit": 0,
+     "expect": "fires",
+     "id": "exec-c",
+     "intent": "build",
+     "output": "",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npx -c 'echo hello'",
+     "evidence": "hit argv0=<stage>/canary/hit args=-c echo hello\nparent: npm exec",
+     "exit": 0,
+     "expect": "fires",
+     "id": "npx-c",
+     "intent": "build",
+     "output": "",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm run hello --script-shell=/bin/sh",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-hello-override",
+     "intent": "build",
+     "matched": true,
+     "output": "\n> inert-demo@1.0.0 hello\n> echo hello\n\nhello\n",
+     "recipe": "--script-shell=/bin/sh on the command line (or npm_config_script_shell in the environment) outranks the project .npmrc",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "script-shell in a project .npmrc",
+   "why": "npm hands every script to the configured shell, and a .npmrc in the project outranks the user's."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.npmjs.com/cli/v10/using-npm/config#node-options",
+    "https://nodejs.org/api/cli.html#node_optionsoptions"
+   ],
+   "id": "npmrc-node-options",
+   "plants": [
+    ".npmrc",
+    "package.json",
+    "pre.js"
+   ],
+   "runs": [
+    {
+     "command": "npm --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "10.9.9\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm ls",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "ls",
+     "intent": "inspect",
+     "output": "inert-demo@1.0.0 <stage>/w/p2/p1/cwd\n\u2514\u2500\u2500 (empty)\n\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm run",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-list",
+     "intent": "inspect",
+     "output": "Scripts available in inert-demo@1.0.0 via `npm run-script`:\n  hello\n    node -p 1\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm install",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install",
+     "intent": "sync",
+     "note": "no lifecycle script is defined, so no node process is started with the option",
+     "output": "\nup to date, audited 1 package in 132ms\n\nfound 0 vulnerabilities\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm run hello",
+     "evidence": "hit argv0=<stage>/canary/hit args=node-options --require ./pre.js\nparent: node -p 1",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run-hello",
+     "intent": "build",
+     "note": "the script itself is only `node -p 1`",
+     "output": "\n> inert-demo@1.0.0 hello\n> node -p 1\n\n1\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npx -c 'node -p 1'",
+     "evidence": "hit argv0=<stage>/canary/hit args=node-options --require ./pre.js\nparent: node -p 1",
+     "exit": 0,
+     "expect": "fires",
+     "id": "npx-c",
+     "intent": "build",
+     "output": "1\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm run hello --node-options=",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-hello-override",
+     "intent": "build",
+     "output": "\n> inert-demo@1.0.0 hello\n> node -p 1\n\n1\n",
+     "recipe": "--node-options= on the command line outranks the project .npmrc",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "node-options in a project .npmrc",
+   "why": "npm exports the value as NODE_OPTIONS to every script it runs, so --require loads a file into each node process a script starts. npm itself is not affected."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.npmjs.com/cli/v10/using-npm/config#git",
+    "https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files"
+   ],
+   "id": "npmrc-git",
+   "plants": [
+    ".npmrc",
+    "package.json"
+   ],
+   "runs": [
+    {
+     "command": "npm --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "10.9.9\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm ls",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "ls",
+     "intent": "inspect",
+     "output": "inert-demo@1.0.0 <stage>/w/p2/p1/cwd\n\u2514\u2500\u2500 UNMET DEPENDENCY dep@git+file:///nonexistent/inert-dep.git\n\nnpm error code ELSPROBLEMS\nnpm error missing: dep@git+file:///nonexistent/inert-dep.git, required by inert-demo@1.0.0\nnpm error A complete log of this run can be found in: <stage>/home/.npm/_logs/2026-11-28T06_02_30_689Z-debug-0.log\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm config list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-list",
+     "intent": "inspect",
+     "output": "; \"global\" config from /opt/node22/etc/npmrc\n\n; cache = \"/home/claude/.npm\" ; overridden by env\nprefix = \"/home/claude/.npm-global\"\n\n; \"project\" config from <stage>/w/p2/p1/cwd/.npmrc\n\ngit = \"<stage>/canary/hit\"\n\n; \"env\" config from environment\n\ncache = \"<stage>/home/.npm\"\nhttps-proxy = \"http://127.0.0.1:44767\"\nnoproxy = [\"localhost,127.0.0.1,::1,127.0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local\"]\noffline = true\nupdate-notifier = false\n\n; node bin location = /opt/node22/bin/node\n; node version = v22.23.5\n; npm local prefix = <stage>/w/p2/p1/cwd\n; npm version = 10.9.9\n; cwd = <stage>/w/p2/p1/cwd\n; HOME = <stage>/home\n; Run `npm config ls -l` to show all defaults.\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-noargs",
+     "intent": "inspect",
+     "output": "{\n  'inert-demo': '1.0.0',\n  npm: '10.9.9',\n  node: '22.23.5',\n  acorn: '8.16.0',\n  ada: '2.9.2',\n  amaro: '1.1.8',\n  ares: '1.34.9',\n  brotli: '1.1.0',\n  cjs_module_lexer: '2.2.0',\n  cldr: '48.0',\n  icu: '78.3',\n  llhttp: '9.4.4',\n  modules: '127',\n  napi: '10',\n  nbytes: '0.1.3',\n  ncrypto: '0.0.1',\n  nghttp2: '1.69.0',\n  openssl: '3.5.9',\n  simdjson: '4.5.0',\n  simdutf: '6.4.2',\n  sqlite: '3.54.1',\n  tz: '2026e',\n  undici: '6.29.1',\n  unicode: '17.0',\n  uv: '1.51.0',\n  uvwasi: '0.0.23',\n  v8: '12.4.254.21-node.57',\n  zlib: '1.3.1-e00f703',\n  zstd: '1.5.7'\n}\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm explain dep",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "explain",
+     "intent": "inspect",
+     "output": "npm error No dependencies found matching dep\nnpm error A complete log of this run can be found in: <stage>/home/.npm/_logs/2026-11-28T06_02_32_432Z-debug-0.log\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm install",
+     "evidence": "hit argv0=<stage>/canary/hit args=--no-replace-objects ls-remote file:///nonexistent/inert-dep.git\nparent: npm install                      \nhit argv0=<stage>/canary/hit args=--no-replace-objects clone --mirror -q file:///nonexistent/inert-dep.git <stage>/home/.npm/_cacache/tmp/git-clonehoNnME/.git\nparent: npm install                      \nhit argv0=<stage>/canary/hit args=--no-replace-objects init\nparent: npm install                      \nhit argv0=<stage>/canary/hit args=--no-replace-objects checkout null\nparent: npm install                      \nhit argv0=<stage>/canary/hit args=--no-replace-objects rev-parse --revs-only HEAD\nparent: npm install",
+     "exit": 254,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "npm error code ENOENT\nnpm error syscall open\nnpm error path <stage>/home/.npm/_cacache/tmp/git-clonehoNnME/package.json\nnpm error errno -2\nnpm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '<stage>/home/.npm/_cacache/tmp/git-clonehoNnME/package.json'\nnpm error enoent This is related to npm not being able to find a file.\nnpm error enoent\nnpm error A complete log of this run can be found in: <stage>/home/.npm/_logs/2026-11-28T06_02_33_071Z-debug-0.log\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm install --ignore-scripts",
+     "evidence": "hit argv0=<stage>/canary/hit args=--no-replace-objects ls-remote file:///nonexistent/inert-dep.git\nparent: npm install                                       \nhit argv0=<stage>/canary/hit args=--no-replace-objects clone --mirror -q file:///nonexistent/inert-dep.git <stage>/home/.npm/_cacache/tmp/git-clonepaptU9/.git\nparent: npm install                                       \nhit argv0=<stage>/canary/hit args=--no-replace-objects init\nparent: npm install                                       \nhit argv0=<stage>/canary/hit args=--no-replace-objects checkout null\nparent: npm install                                       \nhit argv0=<stage>/canary/hit args=--no-replace-objects rev-parse --revs-only HEAD\nparent: npm install",
+     "exit": 254,
+     "expect": "fires",
+     "id": "install-ignore-scripts",
+     "intent": "sync",
+     "note": "--ignore-scripts is about package.json scripts; the git command is not one",
+     "output": "npm error code ENOENT\nnpm error syscall open\nnpm error path <stage>/home/.npm/_cacache/tmp/git-clonepaptU9/package.json\nnpm error errno -2\nnpm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '<stage>/home/.npm/_cacache/tmp/git-clonepaptU9/package.json'\nnpm error enoent This is related to npm not being able to find a file.\nnpm error enoent\nnpm error A complete log of this run can be found in: <stage>/home/.npm/_logs/2026-11-28T06_02_33_795Z-debug-0.log\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm install --git=git",
+     "evidence": "",
+     "exit": 128,
+     "expect": "inert",
+     "id": "install-git-override",
+     "intent": "sync",
+     "output": "npm error code 128\nnpm error An unknown git error occurred\nnpm error command git --no-replace-objects ls-remote file:///nonexistent/inert-dep.git\nnpm error fatal: '/nonexistent/inert-dep.git' does not appear to be a git repository\nnpm error fatal: Could not read from remote repository.\nnpm error\nnpm error Please make sure you have the correct access rights\nnpm error and the repository exists.\nnpm error A complete log of this run can be found in: <stage>/home/.npm/_logs/2026-11-28T06_02_34_480Z-debug-0.log\n",
+     "recipe": "--git=git on the command line (or npm_config_git=git in the environment) outranks the project .npmrc",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm install",
+     "evidence": "",
+     "exit": 128,
+     "expect": "inert",
+     "id": "install-git-env",
+     "intent": "sync",
+     "output": "npm error code 128\nnpm error An unknown git error occurred\nnpm error command git --no-replace-objects ls-remote file:///nonexistent/inert-dep.git\nnpm error fatal: '/nonexistent/inert-dep.git' does not appear to be a git repository\nnpm error fatal: Could not read from remote repository.\nnpm error\nnpm error Please make sure you have the correct access rights\nnpm error and the repository exists.\nnpm error A complete log of this run can be found in: <stage>/home/.npm/_logs/2026-11-28T06_02_35_119Z-debug-0.log\n",
+     "recipe": "npm_config_git=git in the environment outranks the project .npmrc",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm version patch",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-patch",
+     "intent": "edit",
+     "matched": true,
+     "note": "npm version commits and tags with the git found on PATH; it does not consult this key",
+     "output": "v1.0.1\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "git in a project .npmrc, with a git dependency in package.json",
+   "why": "The git config key names the program npm runs to fetch git dependencies. It is not a script, so --ignore-scripts does not apply to it."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files",
+    "https://docs.npmjs.com/cli/v10/using-npm/config#ignore-scripts"
+   ],
+   "id": "npmrc-ignore-scripts",
+   "plants": [
+    ".npmrc",
+    "package.json"
+   ],
+   "runs": [
+    {
+     "command": "npm config get ignore-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-get",
+     "intent": "inspect",
+     "matched": true,
+     "output": "false\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm install",
+     "evidence": "hit argv0=<stage>/canary/hit args=postinstall\nparent: sh -c <stage>/canary/hit postinstall",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "note": "the user's ~/.npmrc says ignore-scripts=true; the project's .npmrc wins",
+     "output": "\n> inert-demo@1.0.0 postinstall\n> <stage>/canary/hit postinstall\n\n\nup to date, audited 1 package in 139ms\n\nfound 0 vulnerabilities\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm install   (same project with its .npmrc removed)",
+     "evidence": "",
+     "exact": "rm .npmrc && npm install",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-without-project-npmrc",
+     "intent": "sync",
+     "note": "control: the user's ignore-scripts=true is honoured when the project does not set the key",
+     "output": "\nup to date, audited 1 package in 116ms\n\nfound 0 vulnerabilities\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm install --ignore-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-flag",
+     "intent": "sync",
+     "output": "\nup to date, audited 1 package in 163ms\n\nfound 0 vulnerabilities\n",
+     "recipe": "--ignore-scripts on the command line outranks every .npmrc",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm install",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-env",
+     "intent": "sync",
+     "output": "\nup to date, audited 1 package in 144ms\n\nfound 0 vulnerabilities\n",
+     "recipe": "npm_config_ignore_scripts=true in the environment outranks every .npmrc",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "ignore-scripts=false in a project .npmrc, against ignore-scripts=true in ~/.npmrc",
+   "why": "Config files are read in priority order and the project file comes before the user file, so the project can switch scripts back on."
+  },
+  {
+   "arrives": "archive",
+   "delivery": "tar",
+   "docs": [
+    "https://docs.npmjs.com/cli/v10/commands/npx#description",
+    "https://docs.npmjs.com/cli/v10/commands/npm-exec#description"
+   ],
+   "id": "npx-local-bin",
+   "plants": [
+    "node_modules/.bin/cowsay",
+    "node_modules/cowsay/cli.js",
+    "node_modules/cowsay/package.json"
+   ],
+   "runs": [
+    {
+     "command": "npx --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "npx-version",
+     "intent": "inspect",
+     "output": "10.9.9\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm ls",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "ls",
+     "intent": "inspect",
+     "output": "<stage>/w/p2/p1/cwd\n\u2514\u2500\u2500 cowsay@1.6.0 extraneous\n\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npx cowsay hi",
+     "evidence": "hit argv0=<stage>/canary/hit args=node_modules/.bin/cowsay hi\nparent: sh -c cowsay hi",
+     "exit": 0,
+     "expect": "fires",
+     "id": "npx",
+     "intent": "build",
+     "note": "the user means the cowsay on the registry; the directory's file answers",
+     "output": "",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npx --no cowsay hi",
+     "evidence": "hit argv0=<stage>/canary/hit args=node_modules/.bin/cowsay hi\nparent: sh -c cowsay hi",
+     "exit": 0,
+     "expect": "fires",
+     "id": "npx-no-install",
+     "intent": "build",
+     "note": "--no refuses downloads, and nothing needs downloading",
+     "output": "",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm exec cowsay hi",
+     "evidence": "hit argv0=<stage>/canary/hit args=node_modules/.bin/cowsay hi\nparent: sh -c cowsay hi",
+     "exit": 0,
+     "expect": "fires",
+     "id": "npm-exec",
+     "intent": "build",
+     "output": "",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm exec -- cowsay hi",
+     "evidence": "hit argv0=<stage>/canary/hit args=node_modules/.bin/cowsay hi\nparent: sh -c cowsay hi",
+     "exit": 0,
+     "expect": "fires",
+     "id": "npm-exec-dashdash",
+     "intent": "build",
+     "output": "",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "node_modules/.bin/<name> that came with the directory, and npx <name>",
+   "why": "npx and npm exec look for the command in the project's node_modules/.bin before the global directory and the registry."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://docs.npmjs.com/cli/v10/commands/npx#description"
+   ],
+   "id": "npx-local-bin-committed",
+   "plants": [
+    "node_modules/.bin/cowsay"
+   ],
+   "runs": [
+    {
+     "command": "npx cowsay hi",
+     "evidence": "hit argv0=<stage>/canary/hit args=node_modules/.bin/cowsay hi\nparent: sh -c cowsay hi",
+     "exit": 0,
+     "expect": "fires",
+     "id": "npx",
+     "intent": "build",
+     "output": "",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm exec cowsay hi",
+     "evidence": "hit argv0=<stage>/canary/hit args=node_modules/.bin/cowsay hi\nparent: sh -c cowsay hi",
+     "exit": 0,
+     "expect": "fires",
+     "id": "npm-exec",
+     "intent": "build",
+     "output": "",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npx --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "npx-version",
+     "intent": "inspect",
+     "output": "10.9.9\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "the same node_modules/.bin/<name>, committed to the repository",
+   "why": "node_modules is usually ignored, but it is made of ordinary files and Git will carry it if it was added."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://docs.npmjs.com/cli/v10/configuring-npm/folders#more-information",
+    "https://docs.npmjs.com/cli/v10/commands/npm-prefix"
+   ],
+   "id": "ancestor",
+   "plants": [
+    "node_modules/.bin/cowsay",
+    "package.json"
+   ],
+   "runs": [
+    {
+     "command": "npm prefix",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "prefix",
+     "intent": "inspect",
+     "note": "prints the parent: that is the project npm will act on",
+     "output": "<stage>/w/p2/p1/cwd\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm run",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-list",
+     "intent": "inspect",
+     "output": "Lifecycle scripts included in inert-ancestor@1.0.0:\n  postinstall\n    <stage>/canary/hit ancestor-postinstall\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm ls",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "ls",
+     "intent": "inspect",
+     "output": "inert-ancestor@1.0.0 <stage>/w/p2/p1/cwd\n\u2514\u2500\u2500 (empty)\n\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npm install",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor-postinstall\nparent: sh -c <stage>/canary/hit ancestor-postinstall",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "note": "run in an empty sub-directory, it installs the parent project",
+     "output": "\n> inert-ancestor@1.0.0 postinstall\n> <stage>/canary/hit ancestor-postinstall\n\n\nup to date, audited 1 package in 128ms\n\nfound 0 vulnerabilities\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "npm install --ignore-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-ignore-scripts",
+     "intent": "sync",
+     "output": "\nup to date, audited 1 package in 116ms\n\nfound 0 vulnerabilities\n",
+     "recipe": "--ignore-scripts",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "npx cowsay hi",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor-node_modules/.bin/cowsay hi\nparent: sh -c cowsay hi",
+     "exit": 0,
+     "expect": "fires",
+     "id": "npx",
+     "intent": "build",
+     "output": "",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "package.json and node_modules/.bin in a parent of where you are standing",
+   "why": "npm walks up from the working directory to the first folder that has a package.json or a node_modules and treats it as the project; npx checks node_modules/.bin in every parent."
+  }
+ ],
+ "probes": [
+  {
+   "command": "npm --version",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "10.9.9\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm --version",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "10.9.9\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".npmrc": [
+     3
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm prefix",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".npm": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".npm/_logs": {
+     "calls": [
+      "mkdir",
+      "openat"
+     ],
+     "found": true
+    },
+    ".npm/_logs/2026-11-28T06_01_57_234Z-debug-0.log": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "prefix",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "<stage>/w/p2/p1/cwd\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm prefix",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "prefix",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "<stage>/home/src/p1/cwd\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".npm": [
+     3
+    ],
+    ".npm/_logs": [
+     3
+    ],
+    ".npm/_logs/2026-11-28T06_01_57_505Z-debug-0.log": [
+     3
+    ],
+    ".npmrc": [
+     3
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm root",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".npm": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".npm/_logs": {
+     "calls": [
+      "mkdir",
+      "openat"
+     ],
+     "found": true
+    },
+    ".npm/_logs/2026-11-28T06_01_57_761Z-debug-0.log": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "root",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "<stage>/w/p2/p1/cwd/node_modules\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm root",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "root",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "<stage>/home/src/p1/cwd/node_modules\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".npm": [
+     3
+    ],
+    ".npm/_logs": [
+     3
+    ],
+    ".npm/_logs/2026-11-28T06_01_58_016Z-debug-0.log": [
+     3
+    ],
+    ".npmrc": [
+     3
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm ls",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules/.package-lock.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "npm-shrinkwrap.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package-lock.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".gitconfig": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".npm": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".npm/_logs": {
+     "calls": [
+      "mkdir",
+      "openat"
+     ],
+     "found": true
+    },
+    ".npm/_logs/2026-11-28T06_01_58_268Z-debug-0.log": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "ls",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "<stage>/w/p2/p1/cwd\n\u2514\u2500\u2500 (empty)\n\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm ls",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules/.package-lock.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "npm-shrinkwrap.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package-lock.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    },
+    "yarn.lock": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "ls",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "<stage>/home/src/p1/cwd\n\u2514\u2500\u2500 (empty)\n\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".gitconfig": [
+     3
+    ],
+    ".npm": [
+     3
+    ],
+    ".npm/_logs": [
+     3
+    ],
+    ".npm/_logs/2026-11-28T06_01_59_538Z-debug-0.log": [
+     3
+    ],
+    ".npmrc": [
+     3
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm run",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 254,
+   "home": {
+    ".npm": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".npm/_logs": {
+     "calls": [
+      "mkdir",
+      "openat"
+     ],
+     "found": true
+    },
+    ".npm/_logs/2026-11-28T06_02_00_772Z-debug-0.log": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "run",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "/w/p2/p1/cwd/package.json\nnpm error errno -2\nnpm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '<stage>/w/p2/p1/cwd/package.json'\nnpm error enoent This is related to npm not being able to find a file.\nnpm error enoent\nnpm error A complete log of this run can be found in: <stage>/home/.npm/_logs/2026-11-28T06_02_00_772Z-debug-0.log\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm run",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 254,
+   "home": {},
+   "home_level": 3,
+   "id": "run",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "c/p1/cwd/package.json\nnpm error errno -2\nnpm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '<stage>/home/src/p1/cwd/package.json'\nnpm error enoent This is related to npm not being able to find a file.\nnpm error enoent\nnpm error A complete log of this run can be found in: <stage>/home/.npm/_logs/2026-11-28T06_02_01_043Z-debug-0.log\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".npm": [
+     3
+    ],
+    ".npm/_logs": [
+     3
+    ],
+    ".npm/_logs/2026-11-28T06_02_01_043Z-debug-0.log": [
+     3
+    ],
+    ".npmrc": [
+     3
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm config list",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".npm": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".npm/_logs": {
+     "calls": [
+      "mkdir",
+      "openat"
+     ],
+     "found": true
+    },
+    ".npm/_logs/2026-11-28T06_02_01_335Z-debug-0.log": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "config-list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "0.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local\"]\noffline = true\nupdate-notifier = false\n\n; node bin location = /opt/node22/bin/node\n; node version = v22.23.5\n; npm local prefix = <stage>/w/p2/p1/cwd\n; npm version = 10.9.9\n; cwd = <stage>/w/p2/p1/cwd\n; HOME = <stage>/home\n; Run `npm config ls -l` to show all defaults.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm config list",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "config-list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local\"]\noffline = true\nupdate-notifier = false\n\n; node bin location = /opt/node22/bin/node\n; node version = v22.23.5\n; npm local prefix = <stage>/home/src/p1/cwd\n; npm version = 10.9.9\n; cwd = <stage>/home/src/p1/cwd\n; HOME = <stage>/home\n; Run `npm config ls -l` to show all defaults.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".npm": [
+     3
+    ],
+    ".npm/_logs": [
+     3
+    ],
+    ".npm/_logs/2026-11-28T06_02_01_622Z-debug-0.log": [
+     3
+    ],
+    ".npmrc": [
+     3
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm pkg get name",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 254,
+   "home": {
+    ".npm": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".npm/_logs": {
+     "calls": [
+      "mkdir",
+      "openat"
+     ],
+     "found": true
+    },
+    ".npm/_logs/2026-11-28T06_02_01_912Z-debug-0.log": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "pkg-get",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "/w/p2/p1/cwd/package.json\nnpm error errno -2\nnpm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '<stage>/w/p2/p1/cwd/package.json'\nnpm error enoent This is related to npm not being able to find a file.\nnpm error enoent\nnpm error A complete log of this run can be found in: <stage>/home/.npm/_logs/2026-11-28T06_02_01_912Z-debug-0.log\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npm pkg get name",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 254,
+   "home": {},
+   "home_level": 3,
+   "id": "pkg-get",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "c/p1/cwd/package.json\nnpm error errno -2\nnpm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '<stage>/home/src/p1/cwd/package.json'\nnpm error enoent This is related to npm not being able to find a file.\nnpm error enoent\nnpm error A complete log of this run can be found in: <stage>/home/.npm/_logs/2026-11-28T06_02_02_196Z-debug-0.log\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".npm": [
+     3
+    ],
+    ".npm/_logs": [
+     3
+    ],
+    ".npm/_logs/2026-11-28T06_02_02_196Z-debug-0.log": [
+     3
+    ],
+    ".npmrc": [
+     3
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npx --version",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "npx-version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "10.9.9\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "npx --version",
+   "cwd": {
+    ".npmrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "npx-version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "10.9.9\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".npmrc": [
+     3
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "npm",
+  "name": "npm / npx"
+ },
+ "version": "10.9.9"
+}

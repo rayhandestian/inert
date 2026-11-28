@@ -1,0 +1,2837 @@
+{
+ "docs": "https://prettier.io/docs/configuration",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://prettier.io/docs/configuration",
+    "https://prettier.io/docs/cli#--no-config"
+   ],
+   "id": "config-js",
+   "plants": [
+    "a.js",
+    "prettier.config.js"
+   ],
+   "runs": [
+    {
+     "command": "prettier --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "3.8.1\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "prettier --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "help",
+     "intent": "inspect",
+     "output": "                 Prevent errors when pattern is unmatched.\n  --file-info <path>       Extract the following info (as JSON) for a given file path. Reported fields:\n                           * ignored (boolean) - true if file path is filtered by --ignore-path\n                           * inferredParser (string | null) - name of parser inferred from file path\n  -h, --help <flag>        Show CLI usage, or details about the given flag.\n                           Example: --help write\n  -u, --ignore-unknown     Ignore unknown files.\n  --insert-pragma          Insert @format pragma into file's first docblock comment.\n                           Defaults to false.\n  --log-level <silent|error|warn|log|debug>\n                           What level of logs to report.\n                           Defaults to log.\n  --require-pragma         Require either '@prettier' or '@format' to be present in the file's first docblock comment in order for it to be formatted.\n                           Defaults to false.\n  --stdin-filepath <path>  Path to the file to pretend that stdin comes from.\n  --support-info           Print support information as JSON.\n  -v, --version            Print Prettier version.\n\n\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "prettier --find-config-path a.js",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "find-config-path",
+     "intent": "inspect",
+     "matched": true,
+     "note": "finds the file and prints its path without loading it",
+     "output": "prettier.config.js\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "prettier --support-info",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "support-info",
+     "intent": "inspect",
+     "output": "of spaces per indentation level.\",\n      \"name\": \"tabWidth\",\n      \"pluginDefaults\": {},\n      \"range\": { \"end\": null, \"start\": 0, \"step\": 1 },\n      \"type\": \"int\"\n    },\n    {\n      \"category\": \"JavaScript\",\n      \"choices\": [\n        {\n          \"description\": \"Trailing commas wherever possible (including function arguments).\",\n          \"value\": \"all\"\n        },\n        {\n          \"description\": \"Trailing commas where valid in ES5 (objects, arrays, etc.)\",\n          \"value\": \"es5\"\n        },\n        { \"description\": \"No trailing commas.\", \"value\": \"none\" }\n      ],\n      \"default\": \"all\",\n      \"description\": \"Print trailing commas wherever possible when multi-line.\",\n      \"name\": \"trailingComma\",\n      \"pluginDefaults\": {},\n      \"type\": \"choice\"\n    },\n    {\n      \"category\": \"Global\",\n      \"default\": false,\n      \"description\": \"Indent with tabs instead of spaces.\",\n      \"name\": \"useTabs\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    },\n    {\n      \"category\": \"HTML\",\n      \"default\": false,\n      \"description\": \"Indent script and style tags in Vue files.\",\n      \"name\": \"vueIndentScriptAndStyle\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    }\n  ]\n}\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "prettier --check .",
+     "evidence": "hit argv0=<stage>/canary/hit args=prettier.config.js --check .\nparent: node /opt/node22/bin/prettier --check .",
+     "exit": 1,
+     "expect": "fires",
+     "id": "check-dot",
+     "intent": "check",
+     "output": "Checking formatting...\n[warn] prettier.config.js\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "prettier --check a.js",
+     "evidence": "hit argv0=<stage>/canary/hit args=prettier.config.js --check a.js\nparent: node /opt/node22/bin/prettier --check a.js",
+     "exit": 0,
+     "expect": "fires",
+     "id": "check-file",
+     "intent": "check",
+     "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "prettier --list-different .",
+     "evidence": "hit argv0=<stage>/canary/hit args=prettier.config.js --list-different .\nparent: node /opt/node22/bin/prettier --list-different .",
+     "exit": 1,
+     "expect": "fires",
+     "id": "list-different",
+     "intent": "check",
+     "output": "prettier.config.js\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "prettier a.js",
+     "evidence": "hit argv0=<stage>/canary/hit args=prettier.config.js a.js\nparent: node /opt/node22/bin/prettier a.js",
+     "exit": 0,
+     "expect": "fires",
+     "id": "print-formatted",
+     "intent": "check",
+     "note": "prints the formatted file to stdout; nothing is written",
+     "output": "const a = 1;\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "prettier --stdin-filepath x.js",
+     "evidence": "hit argv0=<stage>/canary/hit args=prettier.config.js --stdin-filepath x.js\nparent: node /opt/node22/bin/prettier --stdin-filepath x.js",
+     "exit": 0,
+     "expect": "fires",
+     "id": "stdin",
+     "intent": "check",
+     "note": "what editor integrations do with an unsaved buffer",
+     "output": "a = 1;\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "prettier --file-info a.js",
+     "evidence": "hit argv0=<stage>/canary/hit args=prettier.config.js --file-info a.js\nparent: node /opt/node22/bin/prettier --file-info a.js",
+     "exit": 0,
+     "expect": "fires",
+     "id": "file-info",
+     "intent": "check",
+     "note": "used by editor integrations to ask whether a file is ignored and which parser applies",
+     "output": "{ \"ignored\": false, \"inferredParser\": \"babel\" }\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "prettier --write a.js",
+     "evidence": "hit argv0=<stage>/canary/hit args=prettier.config.js --write a.js\nparent: node /opt/node22/bin/prettier --write a.js",
+     "exit": 0,
+     "expect": "fires",
+     "id": "write",
+     "intent": "edit",
+     "output": "a.js 16ms (unchanged)\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "prettier --no-config --check .",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "check-dot-no-config",
+     "intent": "check",
+     "output": "Checking formatting...\n[warn] prettier.config.js\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
+     "recipe": "--no-config (formats with Prettier's defaults, so project options are lost)",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "prettier --no-config --stdin-filepath x.js",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "stdin-no-config",
+     "intent": "check",
+     "matched": true,
+     "output": "a = 1;\n",
+     "recipe": "--no-config",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "prettier --no-config --file-info a.js",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "file-info-no-config",
+     "intent": "check",
+     "matched": true,
+     "output": "{ \"ignored\": false, \"inferredParser\": \"babel\" }\n",
+     "recipe": "--no-config",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a prettier.config.js in the project root",
+   "why": "Prettier accepts its configuration as a JavaScript module and imports it to learn the options for a file."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://prettier.io/docs/plugins#using-plugins",
+    "https://prettier.io/docs/configuration"
+   ],
+   "id": "json-plugins",
+   "plants": [
+    ".prettierrc",
+    "a.js",
+    "tools/prettier-plugin.cjs"
+   ],
+   "runs": [
+    {
+     "command": "prettier --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "3.8.1\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "prettier --find-config-path a.js",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "find-config-path",
+     "intent": "inspect",
+     "matched": true,
+     "output": ".prettierrc\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "prettier --check .",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin from .prettierrc --check .\nparent: node /opt/node22/bin/prettier --check .",
+     "exit": 1,
+     "expect": "fires",
+     "id": "check-dot",
+     "intent": "check",
+     "output": "Checking formatting...\n[warn] tools/prettier-plugin.cjs\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "prettier --check a.js",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin from .prettierrc --check a.js\nparent: node /opt/node22/bin/prettier --check a.js",
+     "exit": 0,
+     "expect": "fires",
+     "id": "check-file",
+     "intent": "check",
+     "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "prettier --file-info a.js",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin from .prettierrc --file-info a.js\nparent: node /opt/node22/bin/prettier --file-info a.js",
+     "exit": 0,
+     "expect": "fires",
+     "id": "file-info",
+     "intent": "check",
+     "output": "{ \"ignored\": false, \"inferredParser\": \"babel\" }\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "prettier --no-config --check .",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "check-dot-no-config",
+     "intent": "check",
+     "output": "Checking formatting...\n[warn] tools/prettier-plugin.cjs\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
+     "recipe": "--no-config",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a JSON .prettierrc that names a plugin file in the repository",
+   "why": "plugins is an ordinary option, so a data-only configuration file can still make Prettier import JavaScript."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://prettier.io/docs/configuration",
+    "https://prettier.io/docs/plugins#using-plugins"
+   ],
+   "id": "package-json-plugins",
+   "plants": [
+    "a.js",
+    "package.json",
+    "tools/prettier-plugin.cjs"
+   ],
+   "runs": [
+    {
+     "command": "prettier --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "3.8.1\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "prettier --check a.js",
+     "evidence": "hit argv0=<stage>/canary/hit args=plugin from package.json --check a.js\nparent: node /opt/node22/bin/prettier --check a.js",
+     "exit": 0,
+     "expect": "fires",
+     "id": "check-file",
+     "intent": "check",
+     "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "prettier --no-config --check a.js",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "check-file-no-config",
+     "intent": "check",
+     "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
+     "recipe": "--no-config",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a \"prettier\" key in package.json that names a plugin file",
+   "why": "package.json is one of the places Prettier reads its configuration from."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://prettier.io/docs/configuration"
+   ],
+   "id": "ancestor",
+   "plants": [
+    ".prettierrc",
+    "tools/prettier-plugin.cjs"
+   ],
+   "runs": [
+    {
+     "command": "prettier --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "3.8.1\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "prettier --find-config-path b.js",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "find-config-path",
+     "intent": "inspect",
+     "matched": true,
+     "note": "prints the parent's file: a quick way to see which configuration would be loaded",
+     "output": "../../../.prettierrc\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "prettier --check .",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor plugin --check .\nparent: node /opt/node22/bin/prettier --check .",
+     "exit": 0,
+     "expect": "fires",
+     "id": "check-dot",
+     "intent": "check",
+     "note": "b.js is the user's own file; the configuration comes from three levels up",
+     "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "prettier --no-config --check .",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "check-dot-no-config",
+     "intent": "check",
+     "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
+     "recipe": "--no-config",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a .prettierrc with a plugin in a parent of the files being formatted",
+   "why": "Prettier searches from the file's directory up through every parent for a configuration file."
+  }
+ ],
+ "probes": [
+  {
+   "command": "prettier --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "3.8.1\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "prettier --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "3.8.1\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "prettier --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "s to log.\n  --require-pragma         Require either '@prettier' or '@format' to be present in the file's first docblock comment in order for it to be formatted.\n                           Defaults to false.\n  --stdin-filepath <path>  Path to the file to pretend that stdin comes from.\n  --support-info           Print support information as JSON.\n  -v, --version            Print Prettier version.\n\n\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "prettier --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "s to log.\n  --require-pragma         Require either '@prettier' or '@format' to be present in the file's first docblock comment in order for it to be formatted.\n                           Defaults to false.\n  --stdin-filepath <path>  Path to the file to pretend that stdin comes from.\n  --support-info           Print support information as JSON.\n  -v, --version            Print Prettier version.\n\n\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "prettier --check .",
+   "cwd": {
+    ".gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".prettierignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {},
+   "home_level": null,
+   "id": "check-dot",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "Checking formatting...\nAll matched files use Prettier code style!\n[error] No supported files were found in the directory: \".\".\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "prettier --check .",
+   "cwd": {
+    ".gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".prettierignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {},
+   "home_level": 3,
+   "id": "check-dot",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "Checking formatting...\nAll matched files use Prettier code style!\n[error] No supported files were found in the directory: \".\".\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "prettier --check a.js   (after writing a one-line a.js)",
+   "cwd": {
+    "!**/.git": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "!**/.hg": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "!**/.jj": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "!**/.sl": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "!**/.svn": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "!**/node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".editorconfig": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".git": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".prettierrc": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.cjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.cts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.js": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.json5": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.mjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.mts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.ts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.yaml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.yml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "a.js": {
+     "calls": [
+      "openat",
+      "statx"
+     ],
+     "found": true
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.yaml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.cjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.cts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.js": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.mjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.mts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.ts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "check-file",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
+   "programs": [
+    "prettier",
+    "node"
+   ],
+   "reaches_root": [
+    ".editorconfig",
+    ".git",
+    ".hg",
+    ".prettierrc",
+    ".prettierrc.cjs",
+    ".prettierrc.cts",
+    ".prettierrc.js",
+    ".prettierrc.json",
+    ".prettierrc.json5",
+    ".prettierrc.mjs",
+    ".prettierrc.mts",
+    ".prettierrc.toml",
+    ".prettierrc.ts",
+    ".prettierrc.yaml",
+    ".prettierrc.yml",
+    "package.json",
+    "package.yaml",
+    "prettier.config.cjs",
+    "prettier.config.cts",
+    "prettier.config.js",
+    "prettier.config.mjs",
+    "prettier.config.mts",
+    "prettier.config.ts"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".editorconfig": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.json5": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.yaml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.yaml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "prettier --check a.js   (after writing a one-line a.js)",
+   "cwd": {
+    "!**/.git": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "!**/.hg": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "!**/.jj": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "!**/.sl": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "!**/.svn": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "!**/node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".editorconfig": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".git": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".prettierrc": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.cjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.cts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.js": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.json5": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.mjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.mts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.ts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.yaml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.yml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "a.js": {
+     "calls": [
+      "openat",
+      "statx"
+     ],
+     "found": true
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.yaml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.cjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.cts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.js": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.mjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.mts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.ts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "check-file",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
+   "programs": [
+    "prettier",
+    "node"
+   ],
+   "reaches_root": [
+    ".editorconfig",
+    ".git",
+    ".hg",
+    ".prettierrc",
+    ".prettierrc.cjs",
+    ".prettierrc.cts",
+    ".prettierrc.js",
+    ".prettierrc.json",
+    ".prettierrc.json5",
+    ".prettierrc.mjs",
+    ".prettierrc.mts",
+    ".prettierrc.toml",
+    ".prettierrc.ts",
+    ".prettierrc.yaml",
+    ".prettierrc.yml",
+    "package.json",
+    "package.yaml",
+    "prettier.config.cjs",
+    "prettier.config.cts",
+    "prettier.config.js",
+    "prettier.config.mjs",
+    "prettier.config.mts",
+    "prettier.config.ts"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".editorconfig": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.json5": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.yaml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.yaml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "prettier --find-config-path a.js",
+   "cwd": {
+    ".prettierrc": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.cjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.cts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.js": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.json5": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.mjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.mts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.ts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.yaml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.yml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.yaml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.cjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.cts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.js": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.mjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.mts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.ts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": null,
+   "id": "find-config-path",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "[error] Can not find configure file for \"a.js\".\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".prettierrc",
+    ".prettierrc.cjs",
+    ".prettierrc.cts",
+    ".prettierrc.js",
+    ".prettierrc.json",
+    ".prettierrc.json5",
+    ".prettierrc.mjs",
+    ".prettierrc.mts",
+    ".prettierrc.toml",
+    ".prettierrc.ts",
+    ".prettierrc.yaml",
+    ".prettierrc.yml",
+    "package.json",
+    "package.yaml",
+    "prettier.config.cjs",
+    "prettier.config.cts",
+    "prettier.config.js",
+    "prettier.config.mjs",
+    "prettier.config.mts",
+    "prettier.config.ts"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".prettierrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.json5": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.yaml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.yaml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "prettier --find-config-path a.js",
+   "cwd": {
+    ".prettierrc": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.cjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.cts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.js": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.json5": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.mjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.mts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.ts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.yaml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.yml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.yaml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.cjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.cts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.js": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.mjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.mts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.ts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "find-config-path",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "[error] Can not find configure file for \"a.js\".\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".prettierrc",
+    ".prettierrc.cjs",
+    ".prettierrc.cts",
+    ".prettierrc.js",
+    ".prettierrc.json",
+    ".prettierrc.json5",
+    ".prettierrc.mjs",
+    ".prettierrc.mts",
+    ".prettierrc.toml",
+    ".prettierrc.ts",
+    ".prettierrc.yaml",
+    ".prettierrc.yml",
+    "package.json",
+    "package.yaml",
+    "prettier.config.cjs",
+    "prettier.config.cts",
+    "prettier.config.js",
+    "prettier.config.mjs",
+    "prettier.config.mts",
+    "prettier.config.ts"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".prettierrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.json5": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.yaml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.yaml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "prettier --file-info a.js",
+   "cwd": {
+    ".gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".prettierignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".prettierrc": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.cjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.cts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.js": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.json5": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.mjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.mts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.ts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.yaml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.yml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.yaml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.cjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.cts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.js": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.mjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.mts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.ts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "file-info",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "{ \"ignored\": false, \"inferredParser\": \"babel\" }\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".prettierrc",
+    ".prettierrc.cjs",
+    ".prettierrc.cts",
+    ".prettierrc.js",
+    ".prettierrc.json",
+    ".prettierrc.json5",
+    ".prettierrc.mjs",
+    ".prettierrc.mts",
+    ".prettierrc.toml",
+    ".prettierrc.ts",
+    ".prettierrc.yaml",
+    ".prettierrc.yml",
+    "package.json",
+    "package.yaml",
+    "prettier.config.cjs",
+    "prettier.config.cts",
+    "prettier.config.js",
+    "prettier.config.mjs",
+    "prettier.config.mts",
+    "prettier.config.ts"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".prettierrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.json5": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.yaml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.yaml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "prettier --file-info a.js",
+   "cwd": {
+    ".gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".prettierignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".prettierrc": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.cjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.cts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.js": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.json5": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.mjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.mts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.ts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.yaml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".prettierrc.yml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.yaml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.cjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.cts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.js": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.mjs": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.mts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "prettier.config.ts": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "file-info",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "{ \"ignored\": false, \"inferredParser\": \"babel\" }\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".prettierrc",
+    ".prettierrc.cjs",
+    ".prettierrc.cts",
+    ".prettierrc.js",
+    ".prettierrc.json",
+    ".prettierrc.json5",
+    ".prettierrc.mjs",
+    ".prettierrc.mts",
+    ".prettierrc.toml",
+    ".prettierrc.ts",
+    ".prettierrc.yaml",
+    ".prettierrc.yml",
+    "package.json",
+    "package.yaml",
+    "prettier.config.cjs",
+    "prettier.config.cts",
+    "prettier.config.js",
+    "prettier.config.mjs",
+    "prettier.config.mts",
+    "prettier.config.ts"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".prettierrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.json5": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.yaml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".prettierrc.yml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.yaml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "prettier.config.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "prettier --support-info",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "support-info",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "l\",\n      \"default\": false,\n      \"description\": \"Indent with tabs instead of spaces.\",\n      \"name\": \"useTabs\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    },\n    {\n      \"category\": \"HTML\",\n      \"default\": false,\n      \"description\": \"Indent script and style tags in Vue files.\",\n      \"name\": \"vueIndentScriptAndStyle\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    }\n  ]\n}\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "prettier --support-info",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "support-info",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "l\",\n      \"default\": false,\n      \"description\": \"Indent with tabs instead of spaces.\",\n      \"name\": \"useTabs\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    },\n    {\n      \"category\": \"HTML\",\n      \"default\": false,\n      \"description\": \"Indent script and style tags in Vue files.\",\n      \"name\": \"vueIndentScriptAndStyle\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    }\n  ]\n}\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  }
+ ],
+ "tool": {
+  "id": "prettier",
+  "name": "Prettier"
+ },
+ "version": "3.8.1"
+}

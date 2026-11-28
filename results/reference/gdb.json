@@ -1,0 +1,167 @@
+{
+ "docs": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Auto_002dloading-safe-path.html",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Auto_002dloading-safe-path.html",
+    "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Initialization-Files.html"
+   ],
+   "id": "gdbinit",
+   "plants": [
+    ".gdbinit"
+   ],
+   "runs": [
+    {
+     "command": "gdb -batch",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "batch",
+     "intent": "inspect",
+     "matched": true,
+     "output": "warning: File \"<stage>/w/p2/p1/cwd/.gdbinit\" auto-loading has been declined by your `auto-load safe-path' set to \"$debugdir:$datadir/auto-load\".\nTo enable execution of this file add\n\tadd-auto-load-safe-path <stage>/w/p2/p1/cwd/.gdbinit\nline to your configuration file \"<stage>/home/.config/gdb/gdbinit\".\nTo completely disable this security protection add\n\tset auto-load safe-path /\nline to your configuration file \"<stage>/home/.config/gdb/gdbinit\".\nFor more information about this security protection see the\n\"Auto-loading safe path\" section in the GDB manual.  E.g., run from the shell:\n\tinfo \"(gdb)Auto-loading safe path\"\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "gdb -iex 'set auto-load safe-path /' -batch",
+     "evidence": "hit argv0=<stage>/canary/hit args=gdbinit\nparent: gdb -iex set auto-load safe-path / -batch",
+     "exit": 0,
+     "expect": "fires",
+     "id": "after-safe-path",
+     "intent": "build",
+     "note": "the gate, opened on purpose",
+     "output": "",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a .gdbinit file",
+   "why": "GDB would run the commands in ./.gdbinit at start-up, but only if the file is inside its auto-load safe path. By default it is not, and GDB says so."
+  }
+ ],
+ "probes": [
+  {
+   "command": "gdb -batch",
+   "cwd": {
+    ".gdbinit": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/gdb/gdbearlyinit": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/gdb/gdbinit": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".gdbearlyinit": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".gdbinit": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".local/lib/python3.12/site-packages": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".terminfo": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "batch",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [
+    "iconv"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "gdb -batch",
+   "cwd": {
+    ".gdbinit": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "batch",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [
+    "iconv"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/gdb/gdbearlyinit": [
+     3
+    ],
+    ".config/gdb/gdbinit": [
+     3
+    ],
+    ".gdbearlyinit": [
+     3
+    ],
+    ".gdbinit": [
+     3
+    ],
+    ".local/lib/python3.12/site-packages": [
+     3
+    ],
+    ".terminfo": [
+     3
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "gdb",
+  "name": "GDB"
+ },
+ "version": "GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1"
+}

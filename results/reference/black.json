@@ -1,0 +1,915 @@
+{
+ "docs": "https://black.readthedocs.io/en/stable/usage_and_configuration/the_basics.html",
+ "labs": [],
+ "probes": [
+  {
+   "command": "black --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache/black/26.5.1/Grammar3.13.18.final.0.pickle": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/tmpatf8hkdl": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/tmppggz8ewu": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "black, 26.5.1 (compiled: yes)\nPython (CPython) 3.13.18\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "black --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "black, 26.5.1 (compiled: yes)\nPython (CPython) 3.13.18\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache/black/26.5.1/Grammar3.13.18.final.0.pickle": [
+     3
+    ],
+    ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
+     3
+    ],
+    ".cache/black/26.5.1/tmp39475z7x": [
+     3
+    ],
+    ".cache/black/26.5.1/tmp4vy0m849": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "black --check .",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".gitignore": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache/black/26.5.1/Grammar3.13.18.final.0.pickle": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/tmp033tieuh": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/tmp6st1xf94": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    ".config/black": {
+     "calls": [
+      "lstat",
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "check",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "No Python files are present to be formatted. Nothing to do \ud83d\ude34\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".gitignore",
+    ".hg",
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitignore": [
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "black --check .",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".gitignore": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "check",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "No Python files are present to be formatted. Nothing to do \ud83d\ude34\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".gitignore",
+    ".hg",
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache/black/26.5.1/Grammar3.13.18.final.0.pickle": [
+     3
+    ],
+    ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
+     3
+    ],
+    ".cache/black/26.5.1/tmpcnbxac39": [
+     3
+    ],
+    ".cache/black/26.5.1/tmpw7wr6e28": [
+     3
+    ],
+    ".config": [
+     3
+    ],
+    ".config/black": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitignore": [
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "black --diff .",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".gitignore": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache/black/26.5.1/Grammar3.13.18.final.0.pickle": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/tmp993kme12": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/tmplxqggfha": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    ".config/black": {
+     "calls": [
+      "lstat",
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "diff",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "No Python files are present to be formatted. Nothing to do \ud83d\ude34\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".gitignore",
+    ".hg",
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitignore": [
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "black --diff .",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".gitignore": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "diff",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "No Python files are present to be formatted. Nothing to do \ud83d\ude34\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".gitignore",
+    ".hg",
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache/black/26.5.1/Grammar3.13.18.final.0.pickle": [
+     3
+    ],
+    ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
+     3
+    ],
+    ".cache/black/26.5.1/tmp214npub2": [
+     3
+    ],
+    ".cache/black/26.5.1/tmphzbi1691": [
+     3
+    ],
+    ".config": [
+     3
+    ],
+    ".config/black": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitignore": [
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "echo 'x = 1' | black --check -",
+   "cwd": {
+    "-": {
+     "calls": [
+      "lstat",
+      "stat"
+     ],
+     "found": false
+    },
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache/black/26.5.1/Grammar3.13.18.final.0.pickle": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/tmp57cbi3pa": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/tmpndv6yds2": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    ".config/black": {
+     "calls": [
+      "lstat",
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "check-stdin",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "All done! \u2728 \ud83c\udf70 \u2728\n1 file would be left unchanged.\n",
+   "programs": [
+    "black"
+   ],
+   "reaches_root": [
+    ".git",
+    ".hg",
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "echo 'x = 1' | black --check -",
+   "cwd": {
+    "-": {
+     "calls": [
+      "lstat",
+      "stat"
+     ],
+     "found": false
+    },
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "check-stdin",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "All done! \u2728 \ud83c\udf70 \u2728\n1 file would be left unchanged.\n",
+   "programs": [
+    "black"
+   ],
+   "reaches_root": [
+    ".git",
+    ".hg",
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache/black/26.5.1/Grammar3.13.18.final.0.pickle": [
+     3
+    ],
+    ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
+     3
+    ],
+    ".cache/black/26.5.1/tmp4eyg58r8": [
+     3
+    ],
+    ".cache/black/26.5.1/tmp8ua73dy6": [
+     3
+    ],
+    ".config": [
+     3
+    ],
+    ".config/black": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "black --check --verbose .",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".gitignore": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache/black/26.5.1/Grammar3.13.18.final.0.pickle": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/tmphb0ic21q": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/black/26.5.1/tmpi12b7uc6": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    ".config/black": {
+     "calls": [
+      "lstat",
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "check-verbose",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "Identified `/` as project root containing a file system root.\nFound input source directory: \"<stage>/w/p2/p1/cwd\"\nNo Python files are present to be formatted. Nothing to do \ud83d\ude34\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".gitignore",
+    ".hg",
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitignore": [
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "black --check --verbose .",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".gitignore": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "check-verbose",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "Identified `/` as project root containing a file system root.\nFound input source directory: \"<stage>/home/src/p1/cwd\"\nNo Python files are present to be formatted. Nothing to do \ud83d\ude34\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".gitignore",
+    ".hg",
+    "pyproject.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache/black/26.5.1/Grammar3.13.18.final.0.pickle": [
+     3
+    ],
+    ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
+     3
+    ],
+    ".cache/black/26.5.1/tmpa2tlfugg": [
+     3
+    ],
+    ".cache/black/26.5.1/tmprxhtyy05": [
+     3
+    ],
+    ".config": [
+     3
+    ],
+    ".config/black": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitignore": [
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "black",
+  "name": "Black"
+ },
+ "version": "black, 26.5.1 (compiled: yes)"
+}

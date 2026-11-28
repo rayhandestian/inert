@@ -1,0 +1,11 @@
+{
+ "when": "2026-11-28T05:52:21Z",
+ "system": "Linux",
+ "release": "6.18.44-fc-v880",
+ "machine": "x86_64",
+ "python": "3.13.18",
+ "inert": "0.1.0",
+ "uid_is_root": true,
+ "sandbox": true,
+ "os": "Ubuntu 24.04.5 LTS"
+}

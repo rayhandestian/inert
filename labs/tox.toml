@@ -5,7 +5,7 @@
 [tool]
 id = "tox"
 name = "tox"
-version = ["sh", "-c", "cd / && tox --version 2>/dev/null"]
+version = ["sh", "-c", "cd / && tox --version 2>/dev/null | tail -1"]
 requires = ["tox"]
 docs = "https://tox.wiki/en/latest/"
 notes = "Installed with `uv tool install tox` (tox 4). Not measured: `requires =` in [tox] makes any tox command build a provisioning environment and install from the package index, which needs the network."

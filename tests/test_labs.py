@@ -555,3 +555,28 @@ def test_placeholders_are_expanded_in_stdin(tmp_path):
         stdin = "home is {{HOME}}\\n"
     """)
     assert r["runs"][0]["output"] == "home is <stage>/home\n"
+
+
+def test_displayed_commands_use_readable_quotes_and_named_placeholders(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "display"
+        title = "t"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "single-quotes"
+        intent = "inspect"
+        argv = ["echo", "require('./x').y"]
+        [[lab.run]]
+        id = "placeholders"
+        intent = "inspect"
+        argv = ["ls", "{{HOME}}/a b", "{{ROOT}}"]
+        [[lab.run]]
+        id = "plain"
+        intent = "inspect"
+        argv = ["echo", "it's", "$x"]
+    """)
+    shown = [x["command"] for x in r["runs"]]
+    assert shown[0] == '''echo "require('./x').y"'''
+    assert shown[1] == "ls '$HOME/a b' <dir>"
+    assert shown[2] == """echo "it's" '$x'"""

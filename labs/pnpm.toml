@@ -143,6 +143,7 @@ intent = "inspect"
 expect = "fires"
 argv = ["pnpm", "--ignore-pnpmfile", "--version"]
 note = "the install flag is accepted here and has no effect"
+recipe = "--ignore-pnpmfile on a command other than install"
 
 [[lab.run]]
 id = "ls-config-flag"

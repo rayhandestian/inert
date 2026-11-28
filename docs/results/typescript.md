@@ -1,0 +1,39 @@
+# TypeScript (tsc)
+
+Measured version: `Version 7.0.2`
+
+Documentation: <https://www.typescriptlang.org/tsconfig/>
+
+Generated from `labs/typescript.toml` by `python3 -m inert report`. Do not edit by hand.
+
+## What it looks for in an empty directory
+
+Traced with `strace`: `tsc --version`, `tsc --help`, `tsc`, `tsc --showConfig`, `tsc --noEmit -p .`, `tsc -b`.
+
+| name | also searched in | by |
+|---|---|---|
+| `tsconfig.json` | every parent, up to `/` | `tsc`, `tsc --showConfig`, `tsc --noEmit -p .`, `tsc -b` |
+
+## Labs
+
+### <a id="tsconfig-plugins"></a>a tsconfig.json that names a language-service plugin and extends a package, both in node_modules
+
+compilerOptions.plugins lists JavaScript modules for the editor's language service; tsc ignores it. extends is resolved through node_modules but only JSON is read.
+
+Arrives by a fresh `git clone` (delivered with git clone).
+
+Documented: <https://www.typescriptlang.org/tsconfig/#plugins> · <https://www.typescriptlang.org/tsconfig/#extends> · <https://github.com/microsoft/TypeScript/wiki/Writing-a-Language-Service-Plugin>
+
+| command | intent | verdict |  |
+|---|---|---|---|
+| `tsc --version` | inspect | inert |  |
+| `tsc --showConfig` | check | inert | strict comes from the extended package, so the tsconfig and its extends were read; tool printed its refusal |
+| `tsc --noEmit` | check | inert |  |
+| `tsc -p .` | check | inert |  |
+| `tsc --listFilesOnly` | check | inert | tool printed its refusal |
+| `tsc -b --verbose` | build | inert |  |
+| `tsc --showConfig (TypeScript 6.0.2, the JavaScript implementation)` | check | inert | tool printed its refusal |
+| `tsc --noEmit (TypeScript 6.0.2, the JavaScript implementation)` | check | inert |  |
+| `tsc -b --verbose (TypeScript 6.0.2, the JavaScript implementation)` | build | inert |  |
+| `tsserver (an editor opening a.ts)` | check | inert | by default tsserver resolves plugins next to its own typescript package, not in the project; its log says so; tool printed its refusal |
+| `tsserver --allowLocalPluginLoads (an editor opening a.ts)` | check | **fires** | control: the gate, opened. With this flag tsserver also resolves plugins from the project's node_modules; tool printed its refusal |

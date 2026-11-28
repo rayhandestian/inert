@@ -1,0 +1,454 @@
+{
+ "docs": "https://www.gnu.org/software/make/manual/make.html",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://www.gnu.org/software/make/manual/html_node/Shell-Function.html",
+    "https://www.gnu.org/software/make/manual/html_node/Instead-of-Execution.html"
+   ],
+   "id": "shell-function",
+   "plants": [
+    "Makefile"
+   ],
+   "runs": [
+    {
+     "command": "make --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "make -n",
+     "evidence": "hit argv0=<stage>/canary/hit args=makefile-read\nparent: make -n",
+     "exit": 0,
+     "expect": "fires",
+     "id": "dry-run",
+     "intent": "inspect",
+     "note": "\"print the commands, don't run them\"",
+     "output": "echo building\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "make --dry-run all",
+     "evidence": "hit argv0=<stage>/canary/hit args=makefile-read\nparent: make --dry-run all",
+     "exit": 0,
+     "expect": "fires",
+     "id": "dry-run-target",
+     "intent": "inspect",
+     "output": "echo building\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "make -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=makefile-read\nparent: make -q",
+     "exit": 1,
+     "expect": "fires",
+     "id": "question",
+     "intent": "inspect",
+     "note": "\"is anything out of date?\"",
+     "output": "",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "make -pn",
+     "evidence": "hit argv0=<stage>/canary/hit args=makefile-read\nparent: make -pn",
+     "exit": 0,
+     "expect": "fires",
+     "id": "print-database",
+     "intent": "inspect",
+     "note": "how scripts and completions list targets",
+     "output": "odification time never checked.\n#  File has not been updated.\n\n# Not a target:\n.cc.o:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(COMPILE.cc) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.F.f:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(PREPROCESS.F) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.w.c:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(CTANGLE) $< - $@\n\n# files hash-table stats:\n# Load=74/1024=7%, Rehash=0, Collisions=112/1479=8%\n# VPATH Search Paths\n\n# No 'vpath' search paths.\n\n# No general ('VPATH' variable) search path.\n\n# strcache buffers: 1 (0) / strings = 241 / storage = 2462 B / avg = 10 B\n# current buf: size = 8162 B / used = 2462 B / count = 241 / avg = 10 B\n\n# strcache performance: lookups = 432 / hit rate = 44%\n# hash-table stats:\n# Load=241/8192=3%, Rehash=0, Collisions=5/432=1%\n# Finished Make data base on Sat Nov 28 06:00:41 2026\n\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "make",
+     "evidence": "hit argv0=<stage>/canary/hit args=makefile-read\nparent: make",
+     "exit": 0,
+     "expect": "fires",
+     "id": "build",
+     "intent": "build",
+     "output": "building\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a Makefile with a $(shell \u2026) in a variable assignment",
+   "why": "`:=` assignments and $(shell \u2026) are evaluated while Make reads the Makefile. -n only stops recipes from running."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://www.gnu.org/software/make/manual/html_node/Instead-of-Execution.html"
+   ],
+   "id": "plus-recipe",
+   "plants": [
+    "Makefile"
+   ],
+   "runs": [
+    {
+     "command": "make -n",
+     "evidence": "hit argv0=<stage>/canary/hit args=plus-line\nparent: make -n",
+     "exit": 0,
+     "expect": "fires",
+     "id": "dry-run",
+     "intent": "inspect",
+     "output": "<stage>/canary/hit plus-line\necho building\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "make -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=plus-line\nparent: make -q",
+     "exit": 1,
+     "expect": "fires",
+     "id": "question",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "make -pn",
+     "evidence": "hit argv0=<stage>/canary/hit args=plus-line\nparent: make -pn",
+     "exit": 0,
+     "expect": "fires",
+     "id": "print-database",
+     "intent": "inspect",
+     "output": "odification time never checked.\n#  File has not been updated.\n\n# Not a target:\n.cc.o:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(COMPILE.cc) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.F.f:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(PREPROCESS.F) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.w.c:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(CTANGLE) $< - $@\n\n# files hash-table stats:\n# Load=74/1024=7%, Rehash=0, Collisions=112/1479=8%\n# VPATH Search Paths\n\n# No 'vpath' search paths.\n\n# No general ('VPATH' variable) search path.\n\n# strcache buffers: 1 (0) / strings = 241 / storage = 2462 B / avg = 10 B\n# current buf: size = 8162 B / used = 2462 B / count = 241 / avg = 10 B\n\n# strcache performance: lookups = 432 / hit rate = 44%\n# hash-table stats:\n# Load=241/8192=3%, Rehash=0, Collisions=5/432=1%\n# Finished Make data base on Sat Nov 28 06:00:43 2026\n\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "make --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a Makefile recipe line that starts with +",
+   "why": "Recipe lines marked with + (or that mention $(MAKE)) are run even under -n, -q and -t, so that recursive makes can be previewed."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://www.gnu.org/software/make/manual/html_node/Makefile-Names.html"
+   ],
+   "id": "makefile-in-parent",
+   "plants": [
+    "Makefile"
+   ],
+   "runs": [
+    {
+     "command": "make -n",
+     "evidence": "",
+     "exit": 2,
+     "expect": "inert",
+     "id": "dry-run-in-subdir",
+     "intent": "inspect",
+     "matched": true,
+     "output": "make: *** No targets specified and no makefile found.  Stop.\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "cd .. && make -n",
+     "evidence": "hit argv0=<stage>/canary/hit args=makefile-read\nparent: make -n",
+     "exit": 0,
+     "expect": "fires",
+     "id": "control-in-root",
+     "intent": "build",
+     "note": "control: the same file fires where it is",
+     "output": "echo building\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a Makefile in the parent directory",
+   "why": "Make reads GNUmakefile, makefile or Makefile from the working directory only. It does not search upward."
+  }
+ ],
+ "probes": [
+  {
+   "command": "make --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "make --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "make -n",
+   "cwd": {
+    "GNUmakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "Makefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "RCS": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "SCCS": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "makefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {},
+   "home_level": null,
+   "id": "dry-run",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "make: *** No targets specified and no makefile found.  Stop.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "make -n",
+   "cwd": {
+    "GNUmakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "Makefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "RCS": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "SCCS": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "makefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {},
+   "home_level": 3,
+   "id": "dry-run",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "make: *** No targets specified and no makefile found.  Stop.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "make -q",
+   "cwd": {
+    "GNUmakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "Makefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "RCS": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "SCCS": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "makefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {},
+   "home_level": null,
+   "id": "question",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "make: *** No targets specified and no makefile found.  Stop.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "make -q",
+   "cwd": {
+    "GNUmakefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "Makefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "RCS": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "SCCS": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "makefile": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {},
+   "home_level": 3,
+   "id": "question",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "make: *** No targets specified and no makefile found.  Stop.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  }
+ ],
+ "tool": {
+  "id": "make",
+  "name": "GNU Make"
+ },
+ "version": "GNU Make 4.3"
+}

@@ -1,0 +1,1054 @@
+{
+ "docs": "https://docs.astral.sh/ruff/configuration/",
+ "labs": [],
+ "probes": [
+  {
+   "command": "ruff --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ruff 0.16.9\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "ruff --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "ruff 0.16.9\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "ruff check --no-cache .",
+   "cwd": {
+    ".ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/git/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/git/ignore": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/ruff/.ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/ruff/pyproject.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/ruff/ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".gitconfig": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "check",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "All checks passed!\nwarning: No Python files found under the given path(s)\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".git/info/exclude",
+    ".gitignore",
+    ".ignore",
+    ".jj",
+    ".ruff.toml",
+    "pyproject.toml",
+    "ruff.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/info/exclude": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitignore": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".ignore": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".jj": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "ruff check --no-cache .",
+   "cwd": {
+    ".ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "check",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "All checks passed!\nwarning: No Python files found under the given path(s)\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".git/info/exclude",
+    ".gitignore",
+    ".ignore",
+    ".jj",
+    ".ruff.toml",
+    "pyproject.toml",
+    "ruff.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/git/config": [
+     3
+    ],
+    ".config/git/ignore": [
+     3
+    ],
+    ".config/ruff/.ruff.toml": [
+     3
+    ],
+    ".config/ruff/pyproject.toml": [
+     3
+    ],
+    ".config/ruff/ruff.toml": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/info/exclude": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitconfig": [
+     3
+    ],
+    ".gitignore": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".ignore": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".jj": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "ruff format --check --no-cache .",
+   "cwd": {
+    ".ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/git/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/git/ignore": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/ruff/.ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/ruff/pyproject.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/ruff/ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".gitconfig": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "format-check",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "warning: No Python files found under the given path(s)\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".git/info/exclude",
+    ".gitignore",
+    ".ignore",
+    ".jj",
+    ".ruff.toml",
+    "pyproject.toml",
+    "ruff.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/info/exclude": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitignore": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".ignore": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".jj": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "ruff format --check --no-cache .",
+   "cwd": {
+    ".ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "format-check",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "warning: No Python files found under the given path(s)\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".git/info/exclude",
+    ".gitignore",
+    ".ignore",
+    ".jj",
+    ".ruff.toml",
+    "pyproject.toml",
+    "ruff.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/git/config": [
+     3
+    ],
+    ".config/git/ignore": [
+     3
+    ],
+    ".config/ruff/.ruff.toml": [
+     3
+    ],
+    ".config/ruff/pyproject.toml": [
+     3
+    ],
+    ".config/ruff/ruff.toml": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/info/exclude": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitconfig": [
+     3
+    ],
+    ".gitignore": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".ignore": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".jj": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "ruff check --show-settings --no-cache .",
+   "cwd": {
+    ".ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {
+    ".config/git/config": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/git/ignore": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/ruff/.ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/ruff/pyproject.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/ruff/ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".gitconfig": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "show-settings",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "ruff failed\n  Cause: No files found under the given path\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".git/info/exclude",
+    ".gitignore",
+    ".ignore",
+    ".jj",
+    ".ruff.toml",
+    "pyproject.toml",
+    "ruff.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/info/exclude": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitignore": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".ignore": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".jj": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "ruff check --show-settings --no-cache .",
+   "cwd": {
+    ".ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {},
+   "home_level": 3,
+   "id": "show-settings",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "ruff failed\n  Cause: No files found under the given path\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".git/info/exclude",
+    ".gitignore",
+    ".ignore",
+    ".jj",
+    ".ruff.toml",
+    "pyproject.toml",
+    "ruff.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/git/config": [
+     3
+    ],
+    ".config/git/ignore": [
+     3
+    ],
+    ".config/ruff/.ruff.toml": [
+     3
+    ],
+    ".config/ruff/pyproject.toml": [
+     3
+    ],
+    ".config/ruff/ruff.toml": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/info/exclude": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitconfig": [
+     3
+    ],
+    ".gitignore": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".ignore": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".jj": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "echo 'x = 1' | ruff check --no-cache -",
+   "cwd": {
+    "-": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/ruff/.ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/ruff/pyproject.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".config/ruff/ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "check-stdin",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "All checks passed!\n",
+   "programs": [
+    "ruff"
+   ],
+   "reaches_root": [
+    ".ruff.toml",
+    "pyproject.toml",
+    "ruff.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "echo 'x = 1' | ruff check --no-cache -",
+   "cwd": {
+    "-": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "ruff.toml": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "check-stdin",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "All checks passed!\n",
+   "programs": [
+    "ruff"
+   ],
+   "reaches_root": [
+    ".ruff.toml",
+    "pyproject.toml",
+    "ruff.toml"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/ruff/.ruff.toml": [
+     3
+    ],
+    ".config/ruff/pyproject.toml": [
+     3
+    ],
+    ".config/ruff/ruff.toml": [
+     3
+    ],
+    ".ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "ruff.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "ruff",
+  "name": "Ruff"
+ },
+ "version": "ruff 0.16.9"
+}

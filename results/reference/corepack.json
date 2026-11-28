@@ -1,0 +1,608 @@
+{
+ "docs": "https://github.com/nodejs/corepack#readme",
+ "labs": [],
+ "probes": [
+  {
+   "command": "corepack --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "0.36.0\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "corepack --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "0.36.0\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "corepack yarn --version",
+   "cwd": {
+    ".corepack.env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".cache/node/corepack/lastKnownGood.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "yarn-version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Network access disabled by the environment; can't reach npm repository https://registry.npmjs.org\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".corepack.env",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".corepack.env": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "corepack yarn --version",
+   "cwd": {
+    ".corepack.env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "yarn-version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Network access disabled by the environment; can't reach npm repository https://registry.npmjs.org\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".corepack.env",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache/node/corepack/lastKnownGood.json": [
+     3
+    ],
+    ".corepack.env": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "corepack pnpm --version",
+   "cwd": {
+    ".corepack.env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".cache/node/corepack/lastKnownGood.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "pnpm-version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Network access disabled by the environment; can't reach npm repository https://registry.npmjs.org\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".corepack.env",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".corepack.env": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "corepack pnpm --version",
+   "cwd": {
+    ".corepack.env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "pnpm-version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Network access disabled by the environment; can't reach npm repository https://registry.npmjs.org\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    ".corepack.env",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache/node/corepack/lastKnownGood.json": [
+     3
+    ],
+    ".corepack.env": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn --version   (through the shim that `corepack enable` installs)",
+   "cwd": {
+    ".corepack.env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".cache/node/corepack/lastKnownGood.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "yarn-shim",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Network access disabled by the environment; can't reach npm repository https://registry.npmjs.org\n",
+   "programs": [
+    "readlink",
+    "dirname",
+    "node"
+   ],
+   "reaches_root": [
+    ".corepack.env",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".corepack.env": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "yarn --version   (through the shim that `corepack enable` installs)",
+   "cwd": {
+    ".corepack.env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "yarn-shim",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Network access disabled by the environment; can't reach npm repository https://registry.npmjs.org\n",
+   "programs": [
+    "readlink",
+    "dirname",
+    "node"
+   ],
+   "reaches_root": [
+    ".corepack.env",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache/node/corepack/lastKnownGood.json": [
+     3
+    ],
+    ".corepack.env": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "corepack yarn --version   (after writing a package.json with packageManager: yarn@4.19.0)",
+   "cwd": {
+    ".corepack.env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "statx"
+     ],
+     "found": true
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".cache": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/node": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/node/corepack": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/node/corepack/v1": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/node/corepack/v1/corepack-29707-33633515.98654": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/node/corepack/v1/yarn": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".cache/node/corepack/v1/yarn/4.19.0/.corepack": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "yarn-version-pinned",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Network access disabled by the environment; can't reach https://repo.yarnpkg.com/4.19.0/packages/yarnpkg-cli/bin/yarn.js\n",
+   "programs": [
+    "corepack",
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "corepack yarn --version   (after writing a package.json with packageManager: yarn@4.19.0)",
+   "cwd": {
+    ".corepack.env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "statx"
+     ],
+     "found": true
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "yarn-version-pinned",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Network access disabled by the environment; can't reach https://repo.yarnpkg.com/4.19.0/packages/yarnpkg-cli/bin/yarn.js\n",
+   "programs": [
+    "corepack",
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/node": [
+     3
+    ],
+    ".cache/node/corepack": [
+     3
+    ],
+    ".cache/node/corepack/v1": [
+     3
+    ],
+    ".cache/node/corepack/v1/corepack-29766-853cff46.ef27f": [
+     3
+    ],
+    ".cache/node/corepack/v1/yarn": [
+     3
+    ],
+    ".cache/node/corepack/v1/yarn/4.19.0/.corepack": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "corepack pnpm --version   (in a project whose packageManager is yarn)",
+   "cwd": {
+    ".corepack.env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "statx"
+     ],
+     "found": true
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": null,
+   "id": "pnpm-in-yarn-project",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "This project is configured to use yarn because <stage>/w/p2/p1/cwd/package.json has a \"packageManager\" field\n",
+   "programs": [
+    "corepack",
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "corepack pnpm --version   (in a project whose packageManager is yarn)",
+   "cwd": {
+    ".corepack.env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat",
+      "statx"
+     ],
+     "found": true
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "pnpm-in-yarn-project",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "This project is configured to use yarn because <stage>/home/src/p1/cwd/package.json has a \"packageManager\" field\n",
+   "programs": [
+    "corepack",
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  }
+ ],
+ "tool": {
+  "id": "corepack",
+  "name": "Corepack"
+ },
+ "version": "0.36.0"
+}

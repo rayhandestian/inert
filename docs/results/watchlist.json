@@ -1,0 +1,5708 @@
+[
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-inventory --list",
+   "ansible-inventory --graph",
+   "ansible all --list-hosts",
+   "ansible-playbook --list-hosts site.yml",
+   "ansible-playbook --list-tasks site.yml",
+   "ansible-playbook --syntax-check site.yml",
+   "ansible-playbook site.yml"
+  ],
+  "intents": [
+   "build",
+   "check",
+   "inspect"
+  ],
+  "lab": "cfg-inventory-script",
+  "path": "ansible.cfg",
+  "title": "ansible.cfg with inventory = ./inv.sh, an executable file",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-inventory --list",
+   "ansible localhost --list-hosts",
+   "ansible-playbook --list-tasks site.yml",
+   "ansible-playbook --syntax-check site.yml"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "cfg-vault-password-file",
+  "path": "ansible.cfg",
+  "title": "ansible.cfg with vault_password_file = ./vault.sh, an executable file",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-config dump --only-changed",
+   "ansible-config list",
+   "ansible-doc -t callback -l",
+   "ansible-inventory --list",
+   "ansible localhost --list-hosts",
+   "ansible-playbook --syntax-check site.yml"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "cfg-plugin-paths",
+  "path": "ansible.cfg",
+  "title": "ansible.cfg with vars_plugins and callback_plugins pointing into the tree",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-playbook --list-hosts site.yml",
+   "ansible-playbook --list-tasks site.yml",
+   "ansible-playbook --syntax-check site.yml",
+   "ansible-playbook site.yml"
+  ],
+  "intents": [
+   "build",
+   "check",
+   "inspect"
+  ],
+  "lab": "playbook-adjacent-plugins",
+  "path": "callback_plugins/c.py",
+  "title": "vars_plugins/ and callback_plugins/ directories next to a playbook, no ansible.cfg",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-inventory --list",
+   "ansible-inventory --graph",
+   "ansible all --list-hosts",
+   "ansible-playbook --list-hosts site.yml",
+   "ansible-playbook --list-tasks site.yml",
+   "ansible-playbook --syntax-check site.yml",
+   "ansible-playbook site.yml"
+  ],
+  "intents": [
+   "build",
+   "check",
+   "inspect"
+  ],
+  "lab": "cfg-inventory-script",
+  "path": "inv.sh",
+  "title": "ansible.cfg with inventory = ./inv.sh, an executable file",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-config dump --only-changed",
+   "ansible-config list",
+   "ansible-doc -t callback -l",
+   "ansible-inventory --list",
+   "ansible localhost --list-hosts",
+   "ansible-playbook --syntax-check site.yml"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "cfg-plugin-paths",
+  "path": "plugins/callback/c.py",
+  "title": "ansible.cfg with vars_plugins and callback_plugins pointing into the tree",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-config dump --only-changed",
+   "ansible-config list",
+   "ansible-doc -t callback -l",
+   "ansible-inventory --list",
+   "ansible localhost --list-hosts",
+   "ansible-playbook --syntax-check site.yml"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "cfg-plugin-paths",
+  "path": "plugins/vars/v.py",
+  "title": "ansible.cfg with vars_plugins and callback_plugins pointing into the tree",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-inventory --list",
+   "ansible-inventory --graph",
+   "ansible all --list-hosts",
+   "ansible-playbook --list-hosts site.yml",
+   "ansible-playbook --list-tasks site.yml",
+   "ansible-playbook --syntax-check site.yml",
+   "ansible-playbook site.yml"
+  ],
+  "intents": [
+   "build",
+   "check",
+   "inspect"
+  ],
+  "lab": "cfg-inventory-script",
+  "path": "site.yml",
+  "title": "ansible.cfg with inventory = ./inv.sh, an executable file",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-inventory --list",
+   "ansible localhost --list-hosts",
+   "ansible-playbook --list-tasks site.yml",
+   "ansible-playbook --syntax-check site.yml"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "cfg-vault-password-file",
+  "path": "site.yml",
+  "title": "ansible.cfg with vault_password_file = ./vault.sh, an executable file",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-config dump --only-changed",
+   "ansible-config list",
+   "ansible-doc -t callback -l",
+   "ansible-inventory --list",
+   "ansible localhost --list-hosts",
+   "ansible-playbook --syntax-check site.yml"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "cfg-plugin-paths",
+  "path": "site.yml",
+  "title": "ansible.cfg with vars_plugins and callback_plugins pointing into the tree",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-playbook --list-hosts site.yml",
+   "ansible-playbook --list-tasks site.yml",
+   "ansible-playbook --syntax-check site.yml",
+   "ansible-playbook site.yml"
+  ],
+  "intents": [
+   "build",
+   "check",
+   "inspect"
+  ],
+  "lab": "playbook-adjacent-plugins",
+  "path": "site.yml",
+  "title": "vars_plugins/ and callback_plugins/ directories next to a playbook, no ansible.cfg",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-playbook --list-hosts site.yml",
+   "ansible-playbook --list-tasks site.yml",
+   "ansible-playbook --syntax-check site.yml",
+   "ansible-playbook site.yml"
+  ],
+  "intents": [
+   "build",
+   "check",
+   "inspect"
+  ],
+  "lab": "playbook-adjacent-plugins",
+  "path": "vars_plugins/v.py",
+  "title": "vars_plugins/ and callback_plugins/ directories next to a playbook, no ansible.cfg",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "ansible-inventory --list",
+   "ansible localhost --list-hosts",
+   "ansible-playbook --list-tasks site.yml",
+   "ansible-playbook --syntax-check site.yml"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "cfg-vault-password-file",
+  "path": "vault.sh",
+  "title": "ansible.cfg with vault_password_file = ./vault.sh, an executable file",
+  "tool": "ansible"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "make <Tab><Tab>   (then Ctrl-C)"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "make-tab",
+  "path": "Makefile",
+  "title": "a Makefile with a $(shell \u2026) assignment, and Tab after `make `",
+  "tool": "bash-completion"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "./configure --<Tab><Tab>   (then Ctrl-C)"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "configure-tab",
+  "path": "configure",
+  "title": "a ./configure script, and Tab after `./configure --`",
+  "tool": "bash-completion"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "git add <Tab><Tab>   (standing in vendor/lib of a fresh clone)"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "git-tab-embedded-bare",
+  "path": "vendor/lib/config",
+  "title": "a tracked sub-directory shaped like a bare repository, and Tab after `git add `",
+  "tool": "bash-completion"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun -e 0",
+   "bun -p process.versions.bun",
+   "bun app.js",
+   "bun ~/tool.js   (the user's own script, kept outside the directory)",
+   "bun test"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "bunfig-preload",
+  "path": "a.test.ts",
+  "title": "preload in a bunfig.toml that came with the directory",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun -e 0",
+   "bun -p process.versions.bun",
+   "bun app.js",
+   "bun ~/tool.js   (the user's own script, kept outside the directory)",
+   "bun test"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "bunfig-preload",
+  "path": "app.js",
+  "title": "preload in a bunfig.toml that came with the directory",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun -e 0",
+   "bun -p process.versions.bun",
+   "bun app.js",
+   "bun ~/tool.js   (the user's own script, kept outside the directory)",
+   "bun test"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "bunfig-preload",
+  "path": "bunfig.toml",
+  "title": "preload in a bunfig.toml that came with the directory",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun -e 0",
+   "bun -p process.versions.bun",
+   "bun app.js",
+   "bun ~/tool.js   (the user's own script, kept outside the directory)",
+   "bun test"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "bunfig-preload",
+  "path": "package.json",
+  "title": "preload in a bunfig.toml that came with the directory",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun install",
+   "bun install --frozen-lockfile",
+   "bun pm pack --dry-run",
+   "bun run test"
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "lifecycle",
+  "path": "package.json",
+  "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun pm trust dep   (after bun install)"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "trusted-deps-gate",
+  "path": "package.json",
+  "title": "a dependency with a postinstall script, not trusted",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "trusted-deps-in-project",
+  "path": "package.json",
+  "title": "the same dependency, listed in the project's own trustedDependencies",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun -e 0",
+   "bun -p process.versions.bun",
+   "bun app.js",
+   "bun ~/tool.js   (the user's own script, kept outside the directory)",
+   "bun test"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "bunfig-preload",
+  "path": "preload.ts",
+  "title": "preload in a bunfig.toml that came with the directory",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun -e 0",
+   "bun -p process.versions.bun",
+   "bun app.js",
+   "bun ~/tool.js   (the user's own script, kept outside the directory)",
+   "bun test"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "bunfig-preload",
+  "path": "test-preload.ts",
+  "title": "preload in a bunfig.toml that came with the directory",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun pm trust dep   (after bun install)"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "trusted-deps-gate",
+  "path": "vendor/dep/index.js",
+  "title": "a dependency with a postinstall script, not trusted",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "trusted-deps-in-project",
+  "path": "vendor/dep/index.js",
+  "title": "the same dependency, listed in the project's own trustedDependencies",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun pm trust dep   (after bun install)"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "trusted-deps-gate",
+  "path": "vendor/dep/package.json",
+  "title": "a dependency with a postinstall script, not trusted",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bun install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "trusted-deps-in-project",
+  "path": "vendor/dep/package.json",
+  "title": "the same dependency, listed in the project's own trustedDependencies",
+  "tool": "bun"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bundle list",
+   "bundle check"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "bundle-config-gemfile",
+  "path": ".bundle/config",
+  "title": "no Gemfile, but a .bundle/config whose BUNDLE_GEMFILE names another file",
+  "tool": "bundler"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bundle env",
+   "bundle list",
+   "bundle show",
+   "bundle info bundler",
+   "bundle platform",
+   "bundle licenses",
+   "bundle outdated",
+   "bundle check",
+   "bundle doctor",
+   "bundle install",
+   "bundle lock",
+   "bundle exec ruby -e 'puts 1'"
+  ],
+  "intents": [
+   "build",
+   "check",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "gemfile",
+  "path": "Gemfile",
+  "title": "a Gemfile in the working directory",
+  "tool": "bundler"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bundle list"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "gems-rb",
+  "path": "gems.rb",
+  "title": "gems.rb, the other name Bundler accepts for a Gemfile",
+  "tool": "bundler"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "bundle list",
+   "bundle check"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "bundle-config-gemfile",
+  "path": "tools/deps.rb",
+  "title": "no Gemfile, but a .bundle/config whose BUNDLE_GEMFILE names another file",
+  "tool": "bundler"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo metadata --format-version 1 --offline",
+   "cargo tree --offline",
+   "cargo check --offline"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "config-rustc-wrapper",
+  "path": ".cargo/config.toml",
+  "title": ".cargo/config.toml with build.rustc-wrapper",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo metadata --format-version 1 --offline",
+   "cargo tree --offline",
+   "cargo check --offline"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "config-rustc",
+  "path": ".cargo/config.toml",
+  "title": ".cargo/config.toml with build.rustc",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo check --offline",
+   "cargo build --offline"
+  ],
+  "intents": [
+   "build",
+   "check"
+  ],
+  "lab": "build-rs",
+  "path": "Cargo.toml",
+  "title": "a crate with a build.rs",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo metadata --format-version 1 --offline",
+   "cargo tree --offline",
+   "cargo check --offline"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "config-rustc-wrapper",
+  "path": "Cargo.toml",
+  "title": ".cargo/config.toml with build.rustc-wrapper",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo metadata --format-version 1 --offline",
+   "cargo tree --offline",
+   "cargo check --offline"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "config-rustc",
+  "path": "Cargo.toml",
+  "title": ".cargo/config.toml with build.rustc",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo check --offline",
+   "cargo build --offline"
+  ],
+  "intents": [
+   "build",
+   "check"
+  ],
+  "lab": "build-rs",
+  "path": "build.rs",
+  "title": "a crate with a build.rs",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo --version",
+   "rustc --version"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "toolchain-path-absolute",
+  "path": "rust-toolchain.toml",
+  "title": "rust-toolchain.toml with an absolute `path` that points back into the tree",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo check --offline",
+   "cargo build --offline"
+  ],
+  "intents": [
+   "build",
+   "check"
+  ],
+  "lab": "build-rs",
+  "path": "src/main.rs",
+  "title": "a crate with a build.rs",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo metadata --format-version 1 --offline",
+   "cargo tree --offline",
+   "cargo check --offline"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "config-rustc-wrapper",
+  "path": "src/main.rs",
+  "title": ".cargo/config.toml with build.rustc-wrapper",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo metadata --format-version 1 --offline",
+   "cargo tree --offline",
+   "cargo check --offline"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "config-rustc",
+  "path": "src/main.rs",
+  "title": ".cargo/config.toml with build.rustc",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo --version",
+   "rustc --version"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "toolchain-path-absolute",
+  "path": "tc/bin/cargo",
+  "title": "rust-toolchain.toml with an absolute `path` that points back into the tree",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo --version",
+   "rustc --version"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "toolchain-path-absolute",
+  "path": "tc/bin/rustc",
+  "title": "rust-toolchain.toml with an absolute `path` that points back into the tree",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "cargo --version",
+   "rustc --version"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "toolchain-path-absolute",
+  "path": "tc/lib/keep",
+  "title": "rust-toolchain.toml with an absolute `path` that points back into the tree",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "composer status",
+   "composer install",
+   "composer update",
+   "composer dump-autoload",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer test"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "scripts",
+  "path": "composer.json",
+  "title": "composer.json scripts for install, update, autoload-dump and status",
+  "tool": "composer"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "composer show",
+   "composer validate",
+   "composer licenses",
+   "composer status",
+   "composer outdated",
+   "composer check-platform-reqs",
+   "composer config --list",
+   "composer run-script --list",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer sh<TAB>   (bash completion)",
+   "composer show a<TAB>   (bash completion)",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer list",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer help show",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer",
+   "composer show --no-plugins"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "scripts-every-command",
+  "path": "composer.json",
+  "title": "composer.json scripts named init, command and pre-command-run",
+  "tool": "composer"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "composer status",
+   "composer install",
+   "composer update",
+   "composer dump-autoload",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer test"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "scripts",
+  "path": "composer.lock",
+  "title": "composer.json scripts for install, update, autoload-dump and status",
+  "tool": "composer"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "composer show",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer list",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer help show",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer show",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer validate",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer licenses",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer status",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer config --list",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer sh<TAB>   (bash completion)",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer install",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload"
+  ],
+  "intents": [
+   "check",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "plugin",
+  "path": "packages/hello-plugin/src/Plugin.php",
+  "title": "a vendor/ directory with an installed composer-plugin, allowed by the composer.json beside it",
+  "tool": "composer"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "composer show",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer list",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer help show",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer show",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer validate",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer licenses",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer status",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer config --list",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer sh<TAB>   (bash completion)",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer install",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload"
+  ],
+  "intents": [
+   "check",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "plugin",
+  "path": "vendor/acme/hello-plugin/src/Plugin.php",
+  "title": "a vendor/ directory with an installed composer-plugin, allowed by the composer.json beside it",
+  "tool": "composer"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "composer show"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "plugin-not-allowed",
+  "path": "vendor/acme/hello-plugin/src/Plugin.php",
+  "title": "the same vendor/ plugin, with no allow-plugins entry in composer.json",
+  "tool": "composer"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "coverage report",
+   "coverage debug sys",
+   "coverage json -o '{{HOME}}/coverage.json'",
+   "coverage erase"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "plugins",
+  "path": ".coveragerc",
+  "title": ".coveragerc with [run] plugins naming a module in the tree",
+  "tool": "coverage"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "coverage report",
+   "coverage debug sys",
+   "coverage json -o '{{HOME}}/coverage.json'",
+   "coverage erase"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "plugins",
+  "path": "p.py",
+  "title": ".coveragerc with [run] plugins naming a module in the tree",
+  "tool": "coverage"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "coverage report",
+   "coverage debug sys"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "plugins-pyproject",
+  "path": "p.py",
+  "title": "pyproject.toml with [tool.coverage.run] plugins",
+  "tool": "coverage"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "coverage report"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "plugins-setup-cfg",
+  "path": "p.py",
+  "title": "setup.cfg with [coverage:run] plugins",
+  "tool": "coverage"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "coverage report",
+   "coverage debug sys"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "plugins-pyproject",
+  "path": "pyproject.toml",
+  "title": "pyproject.toml with [tool.coverage.run] plugins",
+  "tool": "coverage"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "coverage report"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "plugins-setup-cfg",
+  "path": "setup.cfg",
+  "title": "setup.cfg with [coverage:run] plugins",
+  "tool": "coverage"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "coverage report",
+   "coverage debug sys",
+   "coverage json -o '{{HOME}}/coverage.json'",
+   "coverage erase"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "plugins",
+  "path": "x.py",
+  "title": ".coveragerc with [run] plugins naming a module in the tree",
+  "tool": "coverage"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "coverage report",
+   "coverage debug sys"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "plugins-pyproject",
+  "path": "x.py",
+  "title": "pyproject.toml with [tool.coverage.run] plugins",
+  "tool": "coverage"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "coverage report"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "plugins-setup-cfg",
+  "path": "x.py",
+  "title": "setup.cfg with [coverage:run] plugins",
+  "tool": "coverage"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "direnv allow .   then the shell hook"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "envrc",
+  "path": ".envrc",
+  "title": "an .envrc file",
+  "tool": "direnv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "eslint .",
+   "eslint a.js",
+   "eslint --stdin",
+   "eslint --print-config a.js",
+   "eslint --fix-dry-run a.js"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "flat-config",
+  "path": "a.js",
+  "title": "an eslint.config.js in the project root",
+  "tool": "eslint"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "eslint .",
+   "eslint --print-config a.js"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "flat-config-mjs",
+  "path": "a.js",
+  "title": "the same file as an ES module, eslint.config.mjs",
+  "tool": "eslint"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "eslint .",
+   "eslint a.js",
+   "eslint --stdin",
+   "eslint --print-config a.js",
+   "eslint --fix-dry-run a.js"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "flat-config",
+  "path": "eslint.config.js",
+  "title": "an eslint.config.js in the project root",
+  "tool": "eslint"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "eslint .",
+   "eslint --print-config a.js"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "flat-config-mjs",
+  "path": "eslint.config.mjs",
+  "title": "the same file as an ES module, eslint.config.mjs",
+  "tool": "eslint"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "flake8 --version",
+   "flake8 --help",
+   "flake8 --bug-report",
+   "flake8 x.py",
+   "flake8 .",
+   "flake8 -"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "local-plugins",
+  "path": ".flake8",
+  "title": ".flake8 with [flake8:local-plugins] and paths = .",
+  "tool": "flake8"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "flake8 --version",
+   "flake8 --help",
+   "flake8 --bug-report",
+   "flake8 x.py",
+   "flake8 .",
+   "flake8 -"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "local-plugins",
+  "path": "p.py",
+  "title": ".flake8 with [flake8:local-plugins] and paths = .",
+  "tool": "flake8"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "flake8 --version",
+   "flake8 x.py"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "local-plugins-setup-cfg",
+  "path": "p.py",
+  "title": "the same section in setup.cfg",
+  "tool": "flake8"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "flake8 --help",
+   "flake8 x.py"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "local-plugins-tox-ini",
+  "path": "p.py",
+  "title": "the same section in tox.ini",
+  "tool": "flake8"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "flake8 --version",
+   "flake8 x.py"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "local-plugins-setup-cfg",
+  "path": "setup.cfg",
+  "title": "the same section in setup.cfg",
+  "tool": "flake8"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "flake8 --help",
+   "flake8 x.py"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "local-plugins-tox-ini",
+  "path": "tox.ini",
+  "title": "the same section in tox.ini",
+  "tool": "flake8"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "flake8 --version",
+   "flake8 --help",
+   "flake8 --bug-report",
+   "flake8 x.py",
+   "flake8 .",
+   "flake8 -"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "local-plugins",
+  "path": "x.py",
+  "title": ".flake8 with [flake8:local-plugins] and paths = .",
+  "tool": "flake8"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "flake8 --version",
+   "flake8 x.py"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "local-plugins-setup-cfg",
+  "path": "x.py",
+  "title": "the same section in setup.cfg",
+  "tool": "flake8"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "flake8 --help",
+   "flake8 x.py"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "local-plugins-tox-ini",
+  "path": "x.py",
+  "title": "the same section in tox.ini",
+  "tool": "flake8"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "gdb -iex 'set auto-load safe-path /' -batch"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "gdbinit",
+  "path": ".gdbinit",
+  "title": "a .gdbinit file",
+  "tool": "gdb"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "git status",
+   "git diff"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "embedded-bare",
+  "path": "vendor/lib/config",
+  "title": "a tracked sub-directory shaped like a bare repository",
+  "tool": "git"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWDIRTYSTATE=1)",
+   "oh-my-zsh git_prompt_info   (default theme)"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "embedded-bare",
+  "path": "vendor/lib/config",
+  "title": "a tracked sub-directory shaped like a bare repository: cd into it in a fresh clone",
+  "tool": "git-prompt"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "go test ./...",
+   "go run .",
+   "go generate ./..."
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "package-code",
+  "path": "go.mod",
+  "title": "a Go module whose code has an init function, a TestMain and a go:generate line",
+  "tool": "go"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "go test ./...",
+   "go run .",
+   "go generate ./..."
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "package-code",
+  "path": "main.go",
+  "title": "a Go module whose code has an init function, a TestMain and a go:generate line",
+  "tool": "go"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "go test ./...",
+   "go run .",
+   "go generate ./..."
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "package-code",
+  "path": "main_test.go",
+  "title": "a Go module whose code has an init function, a TestMain and a go:generate line",
+  "tool": "go"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "gradle tasks",
+   "gradle help",
+   "gradle projects",
+   "gradle properties",
+   "gradle dependencies",
+   "gradle --dry-run hello",
+   "gradle hello"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "build-scripts",
+  "path": "build.gradle",
+  "title": "settings.gradle and build.gradle in the working directory",
+  "tool": "gradle"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "gradle tasks",
+   "gradle help"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "buildsrc",
+  "path": "buildSrc/build.gradle",
+  "title": "plain settings.gradle and no build.gradle, with the code in buildSrc/build.gradle",
+  "tool": "gradle"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "gradle tasks",
+   "gradle help"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "java-home",
+  "path": "gradle.properties",
+  "title": "gradle.properties with org.gradle.java.home pointing at a directory in the tree",
+  "tool": "gradle"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "gradle tasks",
+   "gradle help",
+   "gradle projects",
+   "gradle properties",
+   "gradle dependencies",
+   "gradle --dry-run hello",
+   "gradle hello"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "build-scripts",
+  "path": "settings.gradle",
+  "title": "settings.gradle and build.gradle in the working directory",
+  "tool": "gradle"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "gradle tasks",
+   "gradle help"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "buildsrc",
+  "path": "settings.gradle",
+  "title": "plain settings.gradle and no build.gradle, with the code in buildSrc/build.gradle",
+  "tool": "gradle"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "gradle tasks",
+   "gradle help"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "java-home",
+  "path": "settings.gradle",
+  "title": "gradle.properties with org.gradle.java.home pointing at a directory in the tree",
+  "tool": "gradle"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "gradle tasks",
+   "gradle help"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "java-home",
+  "path": "tools/jdk/bin/java",
+  "title": "gradle.properties with org.gradle.java.home pointing at a directory in the tree",
+  "tool": "gradle"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch run python -c pass",
+   "hatch env run -- python -c pass"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "planted-venv",
+  "path": ".venv/bin/python",
+  "title": "a .venv that came with the project, named as the default environment's path",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch run python -c pass",
+   "hatch env run -- python -c pass"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "planted-venv",
+  "path": ".venv/pyvenv.cfg",
+  "title": "a .venv that came with the project, named as the default environment's path",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch project metadata",
+   "hatch build"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "metadata-hook",
+  "path": "hatch_build.py",
+  "title": "hatch_build.py with a custom metadata hook",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch project metadata",
+   "hatch build"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "build-hook",
+  "path": "hatch_build.py",
+  "title": "hatch_build.py with a custom build hook only",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch version",
+   "hatch project metadata",
+   "hatch build"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "version-source-code",
+  "path": "pyproject.toml",
+  "title": "[tool.hatch.version] source = \"code\"",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch project metadata",
+   "hatch build"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "metadata-hook",
+  "path": "pyproject.toml",
+  "title": "hatch_build.py with a custom metadata hook",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch project metadata",
+   "hatch build"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "build-hook",
+  "path": "pyproject.toml",
+  "title": "hatch_build.py with a custom build hook only",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch run python -c pass",
+   "hatch env run -- python -c pass"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "planted-venv",
+  "path": "pyproject.toml",
+  "title": "a .venv that came with the project, named as the default environment's path",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch version",
+   "hatch project metadata",
+   "hatch build"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "version-source-code",
+  "path": "x/__about__.py",
+  "title": "[tool.hatch.version] source = \"code\"",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch version",
+   "hatch project metadata",
+   "hatch build"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "version-source-code",
+  "path": "x/__init__.py",
+  "title": "[tool.hatch.version] source = \"code\"",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch project metadata",
+   "hatch build"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "metadata-hook",
+  "path": "x/__init__.py",
+  "title": "hatch_build.py with a custom metadata hook",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch project metadata",
+   "hatch build"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "build-hook",
+  "path": "x/__init__.py",
+  "title": "hatch_build.py with a custom build hook only",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "hatch run python -c pass",
+   "hatch env run -- python -c pass"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "planted-venv",
+  "path": "x/__init__.py",
+  "title": "a .venv that came with the project, named as the default environment's path",
+  "tool": "hatch"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "javac Hello.java",
+   "javac -d '{{HOME}}/classes' Hello.java"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "annotation-processor",
+  "path": "Hello.java",
+  "title": "a compiled annotation processor and its META-INF/services entry beside the sources",
+  "tool": "java"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "javac Hello.java",
+   "javac -d '{{HOME}}/classes' Hello.java"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "annotation-processor",
+  "path": "META-INF/services/javax.annotation.processing.Processor",
+  "title": "a compiled annotation processor and its META-INF/services entry beside the sources",
+  "tool": "java"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "javac Hello.java",
+   "javac -d '{{HOME}}/classes' Hello.java"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "annotation-processor",
+  "path": "marker-path.txt",
+  "title": "a compiled annotation processor and its META-INF/services entry beside the sources",
+  "tool": "java"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "jest --showConfig",
+   "jest --listTests",
+   "jest --clearCache",
+   "jest"
+  ],
+  "intents": [
+   "build",
+   "check",
+   "edit"
+  ],
+  "lab": "config-js",
+  "path": "__tests__/a.test.js",
+  "title": "a jest.config.js in the project root",
+  "tool": "jest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "jest --showConfig",
+   "jest --listTests"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "package-json-preset",
+  "path": "__tests__/a.test.js",
+  "title": "a \"jest\" key in package.json whose preset is a file in the repository",
+  "tool": "jest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "jest --showConfig",
+   "jest --listTests",
+   "jest --clearCache",
+   "jest"
+  ],
+  "intents": [
+   "build",
+   "check",
+   "edit"
+  ],
+  "lab": "config-js",
+  "path": "jest.config.js",
+  "title": "a jest.config.js in the project root",
+  "tool": "jest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "jest --showConfig",
+   "jest --listTests",
+   "jest --clearCache",
+   "jest"
+  ],
+  "intents": [
+   "build",
+   "check",
+   "edit"
+  ],
+  "lab": "config-js",
+  "path": "package.json",
+  "title": "a jest.config.js in the project root",
+  "tool": "jest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "jest --showConfig",
+   "jest --listTests"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "package-json-preset",
+  "path": "package.json",
+  "title": "a \"jest\" key in package.json whose preset is a file in the repository",
+  "tool": "jest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "jest --showConfig",
+   "jest --listTests"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "package-json-preset",
+  "path": "tools/jest-preset.js",
+  "title": "a \"jest\" key in package.json whose preset is a file in the repository",
+  "tool": "jest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "make -n",
+   "make --dry-run all",
+   "make -q",
+   "make -pn",
+   "make"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "shell-function",
+  "path": "Makefile",
+  "title": "a Makefile with a $(shell \u2026) in a variable assignment",
+  "tool": "make"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "make -n",
+   "make -q",
+   "make -pn"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "plus-recipe",
+  "path": "Makefile",
+  "title": "a Makefile recipe line that starts with +",
+  "tool": "make"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mvn --version",
+   "mvn --help",
+   "mvn -o help:effective-pom",
+   "mvn -o validate",
+   "MAVEN_SKIP_RC=1 mvn --version"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "jvm-config",
+  "path": ".mvn/jvm.config",
+  "title": ".mvn/jvm.config with a -javaagent option pointing at a jar in the tree",
+  "tool": "maven"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mvn -o help:effective-pom",
+   "mvn -o validate"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "maven-config-extension",
+  "path": ".mvn/maven.config",
+  "title": ".mvn/maven.config adding -Dmaven.ext.class.path with an extension jar in the tree",
+  "tool": "maven"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mvn --version",
+   "mvn --help",
+   "mvn -o help:effective-pom",
+   "mvn -o validate",
+   "MAVEN_SKIP_RC=1 mvn --version"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "jvm-config",
+  "path": "pom.xml",
+  "title": ".mvn/jvm.config with a -javaagent option pointing at a jar in the tree",
+  "tool": "maven"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mvn -o help:effective-pom",
+   "mvn -o validate"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "maven-config-extension",
+  "path": "pom.xml",
+  "title": ".mvn/maven.config adding -Dmaven.ext.class.path with an extension jar in the tree",
+  "tool": "maven"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mkdocs build -q"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "hooks",
+  "path": "docs/index.md",
+  "title": "mkdocs.yml with hooks: [hook.py]",
+  "tool": "mkdocs"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mkdocs build -q"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "hooks",
+  "path": "hook.py",
+  "title": "mkdocs.yml with hooks: [hook.py]",
+  "tool": "mkdocs"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mkdocs build -q"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "hooks",
+  "path": "mkdocs.yml",
+  "title": "mkdocs.yml with hooks: [hook.py]",
+  "tool": "mkdocs"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mypy x.py",
+   "mypy .",
+   "mypy -c 'x = 1'"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "plugins-ini",
+  "path": "mypy.ini",
+  "title": "mypy.ini with plugins = ./p.py",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mypy x.py"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "python-executable",
+  "path": "mypy.ini",
+  "title": "mypy.ini with python_executable pointing at a script in the tree",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mypy x.py",
+   "mypy .",
+   "mypy -c 'x = 1'"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "plugins-ini",
+  "path": "p.py",
+  "title": "mypy.ini with plugins = ./p.py",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mypy x.py"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "plugins-setup-cfg",
+  "path": "p.py",
+  "title": "setup.cfg with a [mypy] section and plugins = ./p.py",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mypy x.py"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "plugins-pyproject",
+  "path": "p.py",
+  "title": "pyproject.toml with [tool.mypy] plugins",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mypy x.py"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "python-executable",
+  "path": "py",
+  "title": "mypy.ini with python_executable pointing at a script in the tree",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mypy x.py"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "plugins-pyproject",
+  "path": "pyproject.toml",
+  "title": "pyproject.toml with [tool.mypy] plugins",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mypy x.py"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "plugins-setup-cfg",
+  "path": "setup.cfg",
+  "title": "setup.cfg with a [mypy] section and plugins = ./p.py",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mypy x.py",
+   "mypy .",
+   "mypy -c 'x = 1'"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "plugins-ini",
+  "path": "x.py",
+  "title": "mypy.ini with plugins = ./p.py",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mypy x.py"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "plugins-setup-cfg",
+  "path": "x.py",
+  "title": "setup.cfg with a [mypy] section and plugins = ./p.py",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mypy x.py"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "plugins-pyproject",
+  "path": "x.py",
+  "title": "pyproject.toml with [tool.mypy] plugins",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "mypy x.py"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "python-executable",
+  "path": "x.py",
+  "title": "mypy.ini with python_executable pointing at a script in the tree",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "node -e 'console.log(require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"'))'",
+   "node -p 'require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"')'",
+   "node --input-type=module -e 'import semver from '\"'\"'semver'\"'\"'; console.log(semver.valid('\"'\"'1.2.3'\"'\"'))'",
+   "node"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "eval-node-modules",
+  "path": "node_modules/semver/index.js",
+  "title": "a node_modules/ directory answering require() from a one-liner",
+  "tool": "node"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "node -e 'console.log(require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"'))'",
+   "node -p 'require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"')'",
+   "node --input-type=module -e 'import semver from '\"'\"'semver'\"'\"'; console.log(semver.valid('\"'\"'1.2.3'\"'\"'))'",
+   "node"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "eval-node-modules",
+  "path": "node_modules/semver/package.json",
+  "title": "a node_modules/ directory answering require() from a one-liner",
+  "tool": "node"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "node -p 'require('\"'\"'./package'\"'\"').version'"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "package-js",
+  "path": "package.js",
+  "title": "a package.js sitting next to package.json",
+  "tool": "node"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "node -p 'require('\"'\"'./package'\"'\"').version'"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "package-js",
+  "path": "package.json",
+  "title": "a package.js sitting next to package.json",
+  "tool": "node"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "nox --list",
+   "nox --list --json",
+   "nox -s <TAB>",
+   "nox"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "noxfile",
+  "path": "noxfile.py",
+  "title": "a noxfile.py in the directory",
+  "tool": "nox"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm run hello",
+   "npm exec -c 'echo hello'",
+   "npx -c 'echo hello'"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "npmrc-script-shell",
+  "path": ".npmrc",
+  "title": "script-shell in a project .npmrc",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm run hello",
+   "npx -c 'node -p 1'"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "npmrc-node-options",
+  "path": ".npmrc",
+  "title": "node-options in a project .npmrc",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm install",
+   "npm install --ignore-scripts"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "npmrc-git",
+  "path": ".npmrc",
+  "title": "git in a project .npmrc, with a git dependency in package.json",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "npmrc-ignore-scripts",
+  "path": ".npmrc",
+  "title": "ignore-scripts=false in a project .npmrc, against ignore-scripts=true in ~/.npmrc",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm install",
+   "npm ci",
+   "npm install --dry-run",
+   "npm ci --dry-run",
+   "npm rebuild",
+   "npm pack --dry-run",
+   "npm publish --dry-run",
+   "npm test"
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "lifecycle",
+  "path": "index.js",
+  "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npx cowsay hi",
+   "npm exec cowsay hi"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "npx-local-bin-committed",
+  "path": "node_modules/.bin/cowsay",
+  "title": "the same node_modules/.bin/<name>, committed to the repository",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm install",
+   "npm ci",
+   "npm install --dry-run",
+   "npm ci --dry-run",
+   "npm rebuild",
+   "npm pack --dry-run",
+   "npm publish --dry-run",
+   "npm test"
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "lifecycle",
+  "path": "package-lock.json",
+  "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm install",
+   "npm ci",
+   "npm install --dry-run",
+   "npm ci --dry-run",
+   "npm rebuild",
+   "npm pack --dry-run",
+   "npm publish --dry-run",
+   "npm test"
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "lifecycle",
+  "path": "package.json",
+  "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm run hello",
+   "npm exec -c 'echo hello'",
+   "npx -c 'echo hello'"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "npmrc-script-shell",
+  "path": "package.json",
+  "title": "script-shell in a project .npmrc",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm run hello",
+   "npx -c 'node -p 1'"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "npmrc-node-options",
+  "path": "package.json",
+  "title": "node-options in a project .npmrc",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm install",
+   "npm install --ignore-scripts"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "npmrc-git",
+  "path": "package.json",
+  "title": "git in a project .npmrc, with a git dependency in package.json",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "npmrc-ignore-scripts",
+  "path": "package.json",
+  "title": "ignore-scripts=false in a project .npmrc, against ignore-scripts=true in ~/.npmrc",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "npm run hello",
+   "npx -c 'node -p 1'"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "npmrc-node-options",
+  "path": "pre.js",
+  "title": "node-options in a project .npmrc",
+  "tool": "npm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pdm info",
+   "pdm list",
+   "pdm install",
+   "pdm run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect",
+   "sync"
+  ],
+  "lab": "pdm-python-file",
+  "path": ".pdm-python",
+  "title": "a .pdm-python file that names an interpreter inside the tree",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pdm info",
+   "pdm list",
+   "pdm install",
+   "pdm run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect",
+   "sync"
+  ],
+  "lab": "planted-venv",
+  "path": ".venv/bin/python",
+  "title": "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pdm info",
+   "pdm list",
+   "pdm install",
+   "pdm run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect",
+   "sync"
+  ],
+  "lab": "planted-venv",
+  "path": ".venv/pyvenv.cfg",
+  "title": "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pdm show",
+   "pdm install",
+   "pdm build"
+  ],
+  "intents": [
+   "build",
+   "inspect",
+   "sync"
+  ],
+  "lab": "in-tree-backend",
+  "path": "backend.py",
+  "title": "a project whose build backend is a module in the tree",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pdm show",
+   "pdm install"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "in-tree-backend-dynamic",
+  "path": "backend.py",
+  "title": "the same project with dynamic = [\"version\"]",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pdm info",
+   "pdm list",
+   "pdm install",
+   "pdm run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect",
+   "sync"
+  ],
+  "lab": "planted-venv",
+  "path": "pyproject.toml",
+  "title": "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pdm info",
+   "pdm list",
+   "pdm install",
+   "pdm run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect",
+   "sync"
+  ],
+  "lab": "pdm-python-file",
+  "path": "pyproject.toml",
+  "title": "a .pdm-python file that names an interpreter inside the tree",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pdm lock",
+   "pdm install",
+   "pdm run lint"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "sync"
+  ],
+  "lab": "script-hooks",
+  "path": "pyproject.toml",
+  "title": "pyproject.toml with [tool.pdm.scripts] hooks (pre_install, post_install, pre_lock, post_lock)",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pdm show",
+   "pdm install",
+   "pdm build"
+  ],
+  "intents": [
+   "build",
+   "inspect",
+   "sync"
+  ],
+  "lab": "in-tree-backend",
+  "path": "pyproject.toml",
+  "title": "a project whose build backend is a module in the tree",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pdm show",
+   "pdm install"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "in-tree-backend-dynamic",
+  "path": "pyproject.toml",
+  "title": "the same project with dynamic = [\"version\"]",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pdm info",
+   "pdm list",
+   "pdm install",
+   "pdm run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect",
+   "sync"
+  ],
+  "lab": "pdm-python-file",
+  "path": "tools/python",
+  "title": "a .pdm-python file that names an interpreter inside the tree",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pip install --user .",
+   "pip install --user -e .",
+   "pip install --user --dry-run .",
+   "pip download --no-deps -d '{{HOME}}/dl' .",
+   "pip wheel --no-deps -w '{{HOME}}/wheels' ."
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "in-tree-backend",
+  "path": "backend.py",
+  "title": "pyproject.toml whose build backend is a module in the tree (backend-path)",
+  "tool": "pip"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pip install --user -r requirements.txt",
+   "pip install --user -r requirements-dev.txt",
+   "pip install --user --dry-run -r requirements.txt",
+   "pip download --no-deps -d '{{HOME}}/dl' -r requirements.txt"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "requirements-file",
+  "path": "backend.py",
+  "title": "requirements files that name the directory itself (`.` and `-e .`)",
+  "tool": "pip"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pip install --user .",
+   "pip install --user -e .",
+   "pip install --user --dry-run .",
+   "pip download --no-deps -d '{{HOME}}/dl' .",
+   "pip wheel --no-deps -w '{{HOME}}/wheels' ."
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "in-tree-backend",
+  "path": "pyproject.toml",
+  "title": "pyproject.toml whose build backend is a module in the tree (backend-path)",
+  "tool": "pip"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pip install --user -r requirements.txt",
+   "pip install --user -r requirements-dev.txt",
+   "pip install --user --dry-run -r requirements.txt",
+   "pip download --no-deps -d '{{HOME}}/dl' -r requirements.txt"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "requirements-file",
+  "path": "pyproject.toml",
+  "title": "requirements files that name the directory itself (`.` and `-e .`)",
+  "tool": "pip"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pip install --user -r requirements.txt",
+   "pip install --user -r requirements-dev.txt",
+   "pip install --user --dry-run -r requirements.txt",
+   "pip download --no-deps -d '{{HOME}}/dl' -r requirements.txt"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "requirements-file",
+  "path": "requirements-dev.txt",
+  "title": "requirements files that name the directory itself (`.` and `-e .`)",
+  "tool": "pip"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pip install --user -r requirements.txt",
+   "pip install --user -r requirements-dev.txt",
+   "pip install --user --dry-run -r requirements.txt",
+   "pip download --no-deps -d '{{HOME}}/dl' -r requirements.txt"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "requirements-file",
+  "path": "requirements.txt",
+  "title": "requirements files that name the directory itself (`.` and `-e .`)",
+  "tool": "pip"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pip install --user .",
+   "pip install --user -e .",
+   "pip install --user --dry-run .",
+   "pip download --no-deps -d '{{HOME}}/dl' .",
+   "pip wheel --no-deps -w '{{HOME}}/wheels' ."
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "setup-py",
+  "path": "setup.py",
+  "title": "a setup.py in the directory",
+  "tool": "pip"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pnpm --version",
+   "pnpm --help",
+   "pnpm ls",
+   "pnpm why semver",
+   "pnpm root",
+   "pnpm bin",
+   "pnpm config list",
+   "pnpm store path",
+   "pnpm run",
+   "pnpm <TAB>   (the command the installed bash completion runs)",
+   "pnpm install",
+   "pnpm install --ignore-scripts",
+   "pnpm --ignore-pnpmfile --version"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "pnpmfile",
+  "path": ".pnpmfile.cjs",
+  "title": "a .pnpmfile.cjs in the project root",
+  "tool": "pnpm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pnpm --version",
+   "pnpm --help",
+   "pnpm ls",
+   "pnpm why semver",
+   "pnpm root",
+   "pnpm bin",
+   "pnpm config list",
+   "pnpm store path",
+   "pnpm run",
+   "pnpm <TAB>   (the command the installed bash completion runs)",
+   "pnpm install",
+   "pnpm install --ignore-scripts",
+   "pnpm --ignore-pnpmfile --version"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "pnpmfile",
+  "path": "package.json",
+  "title": "a .pnpmfile.cjs in the project root",
+  "tool": "pnpm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pnpm install",
+   "pnpm prune",
+   "pnpm rebuild",
+   "pnpm pack --dry-run",
+   "pnpm test"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "sync"
+  ],
+  "lab": "lifecycle",
+  "path": "package.json",
+  "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+  "tool": "pnpm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pnpm install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "dep-build-approved",
+  "path": "package.json",
+  "title": "the same dependency, approved in the project's own pnpm-workspace.yaml",
+  "tool": "pnpm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pnpm install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "dep-build-approved",
+  "path": "pnpm-workspace.yaml",
+  "title": "the same dependency, approved in the project's own pnpm-workspace.yaml",
+  "tool": "pnpm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pnpm install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "dep-build-approved",
+  "path": "vendor/dep/index.js",
+  "title": "the same dependency, approved in the project's own pnpm-workspace.yaml",
+  "tool": "pnpm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pnpm install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "dep-build-approved",
+  "path": "vendor/dep/package.json",
+  "title": "the same dependency, approved in the project's own pnpm-workspace.yaml",
+  "tool": "pnpm"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "poetry env info",
+   "poetry env info --path",
+   "poetry env list",
+   "poetry show",
+   "poetry show --tree",
+   "poetry lock",
+   "poetry install",
+   "poetry run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "planted-venv",
+  "path": ".venv/bin/python",
+  "title": "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script",
+  "tool": "poetry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "poetry env info",
+   "poetry env info --path",
+   "poetry env list",
+   "poetry show",
+   "poetry show --tree",
+   "poetry lock",
+   "poetry install",
+   "poetry run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "planted-venv",
+  "path": ".venv/pyvenv.cfg",
+  "title": "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script",
+  "tool": "poetry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "poetry build"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "in-tree-backend",
+  "path": "backend.py",
+  "title": "a project whose build backend is a module in the tree",
+  "tool": "poetry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "poetry env info",
+   "poetry env info --path",
+   "poetry env list",
+   "poetry show",
+   "poetry show --tree",
+   "poetry lock",
+   "poetry install",
+   "poetry run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "planted-venv",
+  "path": "poetry.lock",
+  "title": "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script",
+  "tool": "poetry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "poetry build"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "in-tree-backend",
+  "path": "poetry.lock",
+  "title": "a project whose build backend is a module in the tree",
+  "tool": "poetry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "poetry env info",
+   "poetry env info --path",
+   "poetry env list",
+   "poetry show",
+   "poetry show --tree",
+   "poetry lock",
+   "poetry install",
+   "poetry run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "planted-venv",
+  "path": "pyproject.toml",
+  "title": "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script",
+  "tool": "poetry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "poetry build"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "in-tree-backend",
+  "path": "pyproject.toml",
+  "title": "a project whose build backend is a module in the tree",
+  "tool": "poetry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "poetry build"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "in-tree-backend",
+  "path": "x/__init__.py",
+  "title": "a project whose build backend is a module in the tree",
+  "tool": "poetry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pre-commit run --all-files",
+   "pre-commit run",
+   "git commit   (after pre-commit install)"
+  ],
+  "intents": [
+   "check",
+   "edit"
+  ],
+  "lab": "local-hook",
+  "path": ".pre-commit-config.yaml",
+  "title": ".pre-commit-config.yaml with a repo: local, language: system hook",
+  "tool": "pre-commit"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pre-commit run --all-files"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "ancestor-config",
+  "path": ".pre-commit-config.yaml",
+  "title": "a subdirectory of a repository with .pre-commit-config.yaml at its top",
+  "tool": "pre-commit"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pre-commit run --all-files",
+   "pre-commit run",
+   "git commit   (after pre-commit install)"
+  ],
+  "intents": [
+   "check",
+   "edit"
+  ],
+  "lab": "local-hook",
+  "path": "a.txt",
+  "title": ".pre-commit-config.yaml with a repo: local, language: system hook",
+  "tool": "pre-commit"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pre-commit run --all-files"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "ancestor-config",
+  "path": "a/b/c/a.txt",
+  "title": "a subdirectory of a repository with .pre-commit-config.yaml at its top",
+  "tool": "pre-commit"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "prettier --check .",
+   "prettier --check a.js",
+   "prettier --file-info a.js"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "json-plugins",
+  "path": ".prettierrc",
+  "title": "a JSON .prettierrc that names a plugin file in the repository",
+  "tool": "prettier"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "prettier --check .",
+   "prettier --check a.js",
+   "prettier --list-different .",
+   "prettier a.js",
+   "prettier --stdin-filepath x.js",
+   "prettier --file-info a.js",
+   "prettier --write a.js"
+  ],
+  "intents": [
+   "check",
+   "edit"
+  ],
+  "lab": "config-js",
+  "path": "a.js",
+  "title": "a prettier.config.js in the project root",
+  "tool": "prettier"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "prettier --check .",
+   "prettier --check a.js",
+   "prettier --file-info a.js"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "json-plugins",
+  "path": "a.js",
+  "title": "a JSON .prettierrc that names a plugin file in the repository",
+  "tool": "prettier"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "prettier --check a.js"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "package-json-plugins",
+  "path": "a.js",
+  "title": "a \"prettier\" key in package.json that names a plugin file",
+  "tool": "prettier"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "prettier --check a.js"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "package-json-plugins",
+  "path": "package.json",
+  "title": "a \"prettier\" key in package.json that names a plugin file",
+  "tool": "prettier"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "prettier --check .",
+   "prettier --check a.js",
+   "prettier --list-different .",
+   "prettier a.js",
+   "prettier --stdin-filepath x.js",
+   "prettier --file-info a.js",
+   "prettier --write a.js"
+  ],
+  "intents": [
+   "check",
+   "edit"
+  ],
+  "lab": "config-js",
+  "path": "prettier.config.js",
+  "title": "a prettier.config.js in the project root",
+  "tool": "prettier"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "prettier --check .",
+   "prettier --check a.js",
+   "prettier --file-info a.js"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "json-plugins",
+  "path": "tools/prettier-plugin.cjs",
+  "title": "a JSON .prettierrc that names a plugin file in the repository",
+  "tool": "prettier"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "prettier --check a.js"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "package-json-plugins",
+  "path": "tools/prettier-plugin.cjs",
+  "title": "a \"prettier\" key in package.json that names a plugin file",
+  "tool": "prettier"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pylint --help",
+   "pylint --list-msgs-enabled",
+   "pylint x.py",
+   "pylint --disable=all x.py",
+   "pylint-config --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "init-hook",
+  "path": ".pylintrc",
+  "title": ".pylintrc with an init-hook",
+  "tool": "pylint"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pylint --help",
+   "pylint x.py"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "init-hook-pyproject",
+  "path": "pyproject.toml",
+  "title": "pyproject.toml with [tool.pylint.main] init-hook",
+  "tool": "pylint"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pylint --help",
+   "pylint --list-msgs-enabled",
+   "pylint x.py",
+   "pylint --disable=all x.py",
+   "pylint-config --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "init-hook",
+  "path": "x.py",
+  "title": ".pylintrc with an init-hook",
+  "tool": "pylint"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pylint --help",
+   "pylint x.py"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "init-hook-pyproject",
+  "path": "x.py",
+  "title": "pyproject.toml with [tool.pylint.main] init-hook",
+  "tool": "pylint"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pytest -VV",
+   "pytest --help",
+   "pytest --markers",
+   "pytest --fixtures",
+   "pytest --collect-only -q",
+   "pytest -q"
+  ],
+  "intents": [
+   "build",
+   "check",
+   "inspect"
+  ],
+  "lab": "conftest",
+  "path": "conftest.py",
+  "title": "a conftest.py in the directory",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pytest --co<TAB>"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "tab-completion",
+  "path": "conftest.py",
+  "title": "conftest.py, and tab completion of pytest's options",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pytest --help",
+   "pytest --markers",
+   "pytest --collect-only -q"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "addopts-plugin",
+  "path": "plugin.py",
+  "title": "pytest.ini with addopts = -p plugin and pythonpath = ., and plugin.py beside it",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pytest --help",
+   "pytest --collect-only -q"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "addopts-plugin-pyproject",
+  "path": "plugin.py",
+  "title": "the same two options in pyproject.toml",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "python -m pytest --collect-only -q",
+   "python -m pytest --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "addopts-plugin-no-pythonpath",
+  "path": "plugin.py",
+  "title": "addopts = -p plugin without pythonpath",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pytest --help",
+   "pytest --collect-only -q"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "addopts-plugin-pyproject",
+  "path": "pyproject.toml",
+  "title": "the same two options in pyproject.toml",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pytest --help",
+   "pytest --markers",
+   "pytest --collect-only -q"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "addopts-plugin",
+  "path": "pytest.ini",
+  "title": "pytest.ini with addopts = -p plugin and pythonpath = ., and plugin.py beside it",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "python -m pytest --collect-only -q",
+   "python -m pytest --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "addopts-plugin-no-pythonpath",
+  "path": "pytest.ini",
+  "title": "addopts = -p plugin without pythonpath",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pytest -VV",
+   "pytest --help",
+   "pytest --markers",
+   "pytest --fixtures",
+   "pytest --collect-only -q",
+   "pytest -q"
+  ],
+  "intents": [
+   "build",
+   "check",
+   "inspect"
+  ],
+  "lab": "conftest",
+  "path": "test_x.py",
+  "title": "a conftest.py in the directory",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pytest --fixtures",
+   "pytest --collect-only -q"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "test-module",
+  "path": "test_x.py",
+  "title": "a test module with code at import time",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pytest --help",
+   "pytest --markers",
+   "pytest --collect-only -q"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "addopts-plugin",
+  "path": "test_x.py",
+  "title": "pytest.ini with addopts = -p plugin and pythonpath = ., and plugin.py beside it",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "pytest --help",
+   "pytest --collect-only -q"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "addopts-plugin-pyproject",
+  "path": "test_x.py",
+  "title": "the same two options in pyproject.toml",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "python -m pytest --collect-only -q",
+   "python -m pytest --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "addopts-plugin-no-pythonpath",
+  "path": "test_x.py",
+  "title": "addopts = -p plugin without pythonpath",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "python3 -m pip --version",
+   "python3 -m site",
+   "python3 -m json.tool data.json",
+   "python3 -m venv --help",
+   "python3 -m http.server --help",
+   "python3 -m venv ../out --without-pip",
+   "python3 -m pip install --help"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "m-types",
+  "path": "data.json",
+  "title": "a file named types.py, and any `python -m \u2026`",
+  "tool": "python"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "python3 - <<EOF   (script: import re)",
+   "python3 -c 'import re'"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "stdin-enum",
+  "path": "enum.py",
+  "title": "a file named enum.py, and a script fed on stdin that imports re",
+  "tool": "python"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "python3 -c pass",
+   "python3 -c 'print(1 + 1)'"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "c-linecache",
+  "path": "linecache.py",
+  "title": "a file named linecache.py, and `python -c` (Python 3.13+)",
+  "tool": "python"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "python3 -c 'import subprocess'",
+   "python3 -m venv --help",
+   "python3 -m platform"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "phantom-msvcrt",
+  "path": "msvcrt.py",
+  "title": "a file named msvcrt.py, on a system where no such module exists",
+  "tool": "python"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "python3 -m site"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "sitecustomize",
+  "path": "sitecustomize.py",
+  "title": "sitecustomize.py and usercustomize.py in the working directory",
+  "tool": "python"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "python3 -m pip --version",
+   "python3 -m site",
+   "python3 -m json.tool data.json",
+   "python3 -m venv --help",
+   "python3 -m http.server --help",
+   "python3 -m venv ../out --without-pip",
+   "python3 -m pip install --help"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "m-types",
+  "path": "types.py",
+  "title": "a file named types.py, and any `python -m \u2026`",
+  "tool": "python"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "python3 -m site"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "sitecustomize",
+  "path": "usercustomize.py",
+  "title": "sitecustomize.py and usercustomize.py in the working directory",
+  "tool": "python"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "python3 -m venv ../out --without-pip"
+  ],
+  "intents": [
+   "edit"
+  ],
+  "lab": "m-target",
+  "path": "venv.py",
+  "title": "a file with the same name as the module you ask -m to run",
+  "tool": "python"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "rake -T",
+   "rake -AT",
+   "rake -P",
+   "rake -D",
+   "rake -W",
+   "rake -n",
+   "rake"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "rakefile",
+  "path": "Rakefile",
+  "title": "a Rakefile in the working directory",
+  "tool": "rake"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "rake -T"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "rakelib",
+  "path": "Rakefile",
+  "title": "an empty-looking Rakefile with the code in rakelib/*.rake",
+  "tool": "rake"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "rake -T"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "rakelib",
+  "path": "rakelib/build.rake",
+  "title": "an empty-looking Rakefile with the code in rakelib/*.rake",
+  "tool": "rake"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "irb"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "irbrc-other-names",
+  "path": "$irbrc",
+  "title": "irbrc, _irbrc and $irbrc, the other names IRB accepts in the working directory",
+  "tool": "ruby"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "irb",
+   "irb"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "irbrc",
+  "path": ".irbrc",
+  "title": "an .irbrc in the working directory",
+  "tool": "ruby"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "irb"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "irbrc-with-home-rc",
+  "path": ".irbrc",
+  "title": "an .irbrc in the working directory when you already have ~/.irbrc",
+  "tool": "ruby"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "irb"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "irbrc-other-names",
+  "path": "_irbrc",
+  "title": "irbrc, _irbrc and $irbrc, the other names IRB accepts in the working directory",
+  "tool": "ruby"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "irb"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "irbrc-other-names",
+  "path": "irbrc",
+  "title": "irbrc, _irbrc and $irbrc, the other names IRB accepts in the working directory",
+  "tool": "ruby"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "tox run"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "tox-ini",
+  "path": "tox.ini",
+  "title": "a tox.ini whose test environment runs a command",
+  "tool": "tox"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "tox --version",
+   "tox --help",
+   "tox list",
+   "tox -l",
+   "tox config"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "toxfile",
+  "path": "tox.ini",
+  "title": "a toxfile.py next to tox.ini",
+  "tool": "tox"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "tox --version",
+   "tox --help",
+   "tox list",
+   "tox -l",
+   "tox config"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "toxfile",
+  "path": "toxfile.py",
+  "title": "a toxfile.py next to tox.ini",
+  "tool": "tox"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "tox --version",
+   "tox list"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "toxfile-alone",
+  "path": "toxfile.py",
+  "title": "a toxfile.py with no tox configuration file",
+  "tool": "tox"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv python find",
+   "uv venv '{{HOME}}/venv'",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect"
+  ],
+  "lab": "python-version-path",
+  "path": ".python-version",
+  "title": "a .python-version file that holds a path to a script in the tree",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv python find",
+   "uv pip list",
+   "uv pip freeze",
+   "uv pip check",
+   "uv tree",
+   "uv lock",
+   "uv sync",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "planted-venv",
+  "path": ".venv/bin/python",
+  "title": "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv python find",
+   "uv pip list",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "planted-venv-no-project",
+  "path": ".venv/bin/python",
+  "title": "the same .venv with no pyproject.toml beside it",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv python find",
+   "uv pip list",
+   "uv pip freeze",
+   "uv pip check",
+   "uv tree",
+   "uv lock",
+   "uv sync",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "planted-venv",
+  "path": ".venv/pyvenv.cfg",
+  "title": "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv python find",
+   "uv pip list",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "planted-venv-no-project",
+  "path": ".venv/pyvenv.cfg",
+  "title": "the same .venv with no pyproject.toml beside it",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv python find",
+   "uv pip list",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "planted-venv-no-project",
+  "path": "README.md",
+  "title": "the same .venv with no pyproject.toml beside it",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv sync",
+   "uv pip install .   (after uv venv)",
+   "uv run python -c pass",
+   "uv build"
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "in-tree-backend",
+  "path": "backend.py",
+  "title": "a project whose build backend is a module in the tree, with static metadata",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv tree",
+   "uv export",
+   "uv lock",
+   "uv sync",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "in-tree-backend-dynamic",
+  "path": "backend.py",
+  "title": "the same project with dynamic = [\"version\"] and no uv.lock",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv sync"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "in-tree-backend-dynamic-locked",
+  "path": "backend.py",
+  "title": "the same dynamic project with its uv.lock checked in",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv python find",
+   "uv venv '{{HOME}}/venv'",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect"
+  ],
+  "lab": "python-version-path",
+  "path": "py",
+  "title": "a .python-version file that holds a path to a script in the tree",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv python find",
+   "uv pip list",
+   "uv pip freeze",
+   "uv pip check",
+   "uv tree",
+   "uv lock",
+   "uv sync",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "planted-venv",
+  "path": "pyproject.toml",
+  "title": "a .venv directory that came with the project: pyvenv.cfg and a bin/python that is a script",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv sync",
+   "uv pip install .   (after uv venv)",
+   "uv run python -c pass",
+   "uv build"
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "in-tree-backend",
+  "path": "pyproject.toml",
+  "title": "a project whose build backend is a module in the tree, with static metadata",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv tree",
+   "uv export",
+   "uv lock",
+   "uv sync",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "edit",
+   "inspect",
+   "sync"
+  ],
+  "lab": "in-tree-backend-dynamic",
+  "path": "pyproject.toml",
+  "title": "the same project with dynamic = [\"version\"] and no uv.lock",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv sync"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "in-tree-backend-dynamic-locked",
+  "path": "pyproject.toml",
+  "title": "the same dynamic project with its uv.lock checked in",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "uv sync"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "in-tree-backend-dynamic-locked",
+  "path": "uv.lock",
+  "title": "the same dynamic project with its uv.lock checked in",
+  "tool": "uv"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "vim --cmd 'set exrc nosecure' +q"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "exrc",
+  "path": ".exrc",
+  "title": ".vimrc and .exrc files in the working directory",
+  "tool": "vim"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "vim --cmd 'set exrc nosecure' +q"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "exrc",
+  "path": ".vimrc",
+  "title": ".vimrc and .exrc files in the working directory",
+  "tool": "vim"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry --version",
+   "yarn-berry --help",
+   "yarn-berry config get cacheFolder",
+   "yarn-berry info",
+   "yarn-berry workspaces list",
+   "yarn-berry install",
+   "yarn-berry --version",
+   "yarn-berry --version"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "plugins",
+  "path": ".yarn/plugins/plugin-demo.cjs",
+  "title": "plugins in .yarnrc.yml, naming a file in the repository",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry --version",
+   "yarn-berry --help",
+   "yarn-berry config",
+   "yarn-berry info",
+   "yarn-berry why semver",
+   "yarn-berry workspaces list",
+   "yarn-berry install",
+   "yarn-berry install --mode=skip-build"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "yarn-path",
+  "path": ".yarn/releases/yarn-9.9.9.cjs",
+  "title": "yarnPath in .yarnrc.yml, pointing at a file in the repository",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry --version",
+   "yarn-berry --help",
+   "yarn-berry config",
+   "yarn-berry info",
+   "yarn-berry why semver",
+   "yarn-berry workspaces list",
+   "yarn-berry install",
+   "yarn-berry install --mode=skip-build"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "yarn-path",
+  "path": ".yarnrc.yml",
+  "title": "yarnPath in .yarnrc.yml, pointing at a file in the repository",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry --version",
+   "yarn-berry --help",
+   "yarn-berry config get cacheFolder",
+   "yarn-berry info",
+   "yarn-berry workspaces list",
+   "yarn-berry install",
+   "yarn-berry --version",
+   "yarn-berry --version"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "plugins",
+  "path": ".yarnrc.yml",
+  "title": "plugins in .yarnrc.yml, naming a file in the repository",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry --version",
+   "yarn-berry --help",
+   "yarn-berry config",
+   "yarn-berry info",
+   "yarn-berry why semver",
+   "yarn-berry workspaces list",
+   "yarn-berry install",
+   "yarn-berry install --mode=skip-build"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "yarn-path",
+  "path": "package.json",
+  "title": "yarnPath in .yarnrc.yml, pointing at a file in the repository",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry --version",
+   "yarn-berry --help",
+   "yarn-berry config get cacheFolder",
+   "yarn-berry info",
+   "yarn-berry workspaces list",
+   "yarn-berry install",
+   "yarn-berry --version",
+   "yarn-berry --version"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "plugins",
+  "path": "package.json",
+  "title": "plugins in .yarnrc.yml, naming a file in the repository",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry install",
+   "yarn-berry",
+   "yarn-berry install --immutable",
+   "yarn-berry install",
+   "yarn-berry pack --dry-run",
+   "yarn-berry test"
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "lifecycle",
+  "path": "package.json",
+  "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry constraints"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "constraints",
+  "path": "package.json",
+  "title": "a yarn.config.cjs constraints file",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry constraints"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "constraints",
+  "path": "yarn.config.cjs",
+  "title": "a yarn.config.cjs constraints file",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry --version",
+   "yarn-berry --help",
+   "yarn-berry config",
+   "yarn-berry info",
+   "yarn-berry why semver",
+   "yarn-berry workspaces list",
+   "yarn-berry install",
+   "yarn-berry install --mode=skip-build"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "yarn-path",
+  "path": "yarn.lock",
+  "title": "yarnPath in .yarnrc.yml, pointing at a file in the repository",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry --version",
+   "yarn-berry --help",
+   "yarn-berry config get cacheFolder",
+   "yarn-berry info",
+   "yarn-berry workspaces list",
+   "yarn-berry install",
+   "yarn-berry --version",
+   "yarn-berry --version"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "plugins",
+  "path": "yarn.lock",
+  "title": "plugins in .yarnrc.yml, naming a file in the repository",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry install",
+   "yarn-berry",
+   "yarn-berry install --immutable",
+   "yarn-berry install",
+   "yarn-berry pack --dry-run",
+   "yarn-berry test"
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "lifecycle",
+  "path": "yarn.lock",
+  "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn-berry constraints"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "constraints",
+  "path": "yarn.lock",
+  "title": "a yarn.config.cjs constraints file",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn --version",
+   "yarn --help",
+   "yarn list",
+   "yarn config list",
+   "yarn why semver",
+   "yarn bin",
+   "yarn install",
+   "yarn install --ignore-scripts"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "yarn-path",
+  "path": ".yarn/releases/yarn-9.9.9.cjs",
+  "title": "yarn-path in a .yarnrc, pointing at a file in the repository",
+  "tool": "yarn-classic"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn --version",
+   "yarn install"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "yarnrc-yml-yarn-path",
+  "path": ".yarn/releases/yarn-9.9.9.cjs",
+  "title": "yarnPath in a .yarnrc.yml (the Yarn 2+ file), read by Yarn 1",
+  "tool": "yarn-classic"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn --version",
+   "yarn --help",
+   "yarn list",
+   "yarn config list",
+   "yarn why semver",
+   "yarn bin",
+   "yarn install",
+   "yarn install --ignore-scripts"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "yarn-path",
+  "path": ".yarnrc",
+  "title": "yarn-path in a .yarnrc, pointing at a file in the repository",
+  "tool": "yarn-classic"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn --version",
+   "yarn install"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "yarnrc-yml-yarn-path",
+  "path": ".yarnrc.yml",
+  "title": "yarnPath in a .yarnrc.yml (the Yarn 2+ file), read by Yarn 1",
+  "tool": "yarn-classic"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn --version",
+   "yarn --help",
+   "yarn list",
+   "yarn config list",
+   "yarn why semver",
+   "yarn bin",
+   "yarn install",
+   "yarn install --ignore-scripts"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "yarn-path",
+  "path": "package.json",
+  "title": "yarn-path in a .yarnrc, pointing at a file in the repository",
+  "tool": "yarn-classic"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn --version",
+   "yarn install"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "yarnrc-yml-yarn-path",
+  "path": "package.json",
+  "title": "yarnPath in a .yarnrc.yml (the Yarn 2+ file), read by Yarn 1",
+  "tool": "yarn-classic"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn install",
+   "yarn",
+   "yarn install --frozen-lockfile",
+   "yarn pack",
+   "yarn test"
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "lifecycle",
+  "path": "package.json",
+  "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+  "tool": "yarn-classic"
+ },
+ {
+  "arrives": "clone",
+  "fired_for": [
+   "yarn install",
+   "yarn",
+   "yarn install --frozen-lockfile",
+   "yarn pack",
+   "yarn test"
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "lifecycle",
+  "path": "yarn.lock",
+  "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+  "tool": "yarn-classic"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git add <Tab><Tab>",
+   "git rm <Tab><Tab>"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "git-tab-fsmonitor",
+  "path": ".git/config",
+  "title": "a .git/config with core.fsmonitor, and Tab after git subcommands",
+  "tool": "bash-completion"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git status",
+   "git diff",
+   "git ls-files",
+   "git describe --always --dirty",
+   "git blame a.txt",
+   "git grep hello",
+   "git add -A",
+   "git checkout -q ."
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "fsmonitor",
+  "path": ".git/config",
+  "title": "core.fsmonitor in a .git/config that came with the directory",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git log -1",
+   "git diff",
+   "git branch",
+   "git config --list"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "pager",
+  "path": ".git/config",
+  "title": "core.pager in a .git/config that came with the directory",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git status"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "hookspath",
+  "path": ".git/config",
+  "title": "core.hooksPath pointing at ordinary files in the tree",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git status",
+   "git diff",
+   "rm a.txt && git checkout -q a.txt"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "filter-clean",
+  "path": ".git/config",
+  "title": "a clean filter in .git/config plus a .gitattributes line",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git diff",
+   "git log -p -1",
+   "git show HEAD",
+   "git blame a.txt"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "textconv",
+  "path": ".git/config",
+  "title": "a textconv diff driver in .git/config plus a .gitattributes line",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git diff"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "diff-external",
+  "path": ".git/config",
+  "title": "diff.external in .git/config",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git log -1",
+   "git log -1 --oneline",
+   "git show --stat HEAD"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "gpg-program",
+  "path": ".git/config",
+  "title": "gpg.program plus log.showSignature, with one signed commit in history",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git remote show origin",
+   "git ls-remote",
+   "git fetch"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "ssh-command",
+  "path": ".git/config",
+  "title": "core.sshCommand with an ssh:// remote",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git fetch",
+   "git pull"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "ext-remote",
+  "path": ".git/config",
+  "title": "an ext:: remote URL, with protocol.ext.allow switched on in the same config",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git fetch",
+   "git remote show origin"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "uploadpack",
+  "path": ".git/config",
+  "title": "remote.origin.uploadpack with a local-path remote",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git fetch   (remote answers 401)"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "credential-helper",
+  "path": ".git/config",
+  "title": "credential.helper in .git/config, with a remote that asks for a password",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git st"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "alias",
+  "path": ".git/config",
+  "title": "an alias in .git/config that shadows one you type from habit",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git -c user.name=t -c user.email=t@example.invalid commit --allow-empty"
+  ],
+  "intents": [
+   "edit"
+  ],
+  "lab": "editor",
+  "path": ".git/config",
+  "title": "core.editor in .git/config",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
+   "cd / && git -C {{ROOT}} status"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "clone-from-hostile",
+  "path": ".git/config",
+  "title": "cloning or fetching FROM a directory that carries every trick above",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git status",
+   "git diff",
+   "git describe --always --dirty",
+   "git -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m x",
+   "git switch -q -c other"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "hooks",
+  "path": ".git/hooks/post-checkout",
+  "title": "hook scripts in a .git/hooks that came with the directory",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
+   "cd / && git -C {{ROOT}} status"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "clone-from-hostile",
+  "path": ".git/hooks/post-checkout",
+  "title": "cloning or fetching FROM a directory that carries every trick above",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git status",
+   "git diff",
+   "git describe --always --dirty",
+   "git -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m x",
+   "git switch -q -c other"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "hooks",
+  "path": ".git/hooks/post-index-change",
+  "title": "hook scripts in a .git/hooks that came with the directory",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
+   "cd / && git -C {{ROOT}} status"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "clone-from-hostile",
+  "path": ".git/hooks/post-index-change",
+  "title": "cloning or fetching FROM a directory that carries every trick above",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git status",
+   "git diff",
+   "git describe --always --dirty",
+   "git -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m x",
+   "git switch -q -c other"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "hooks",
+  "path": ".git/hooks/post-merge",
+  "title": "hook scripts in a .git/hooks that came with the directory",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git status",
+   "git diff",
+   "git describe --always --dirty",
+   "git -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m x",
+   "git switch -q -c other"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "hooks",
+  "path": ".git/hooks/post-rewrite",
+  "title": "hook scripts in a .git/hooks that came with the directory",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
+   "cd / && git -C {{ROOT}} status"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "clone-from-hostile",
+  "path": ".git/hooks/post-upload-pack",
+  "title": "cloning or fetching FROM a directory that carries every trick above",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git status",
+   "git diff",
+   "git describe --always --dirty",
+   "git -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m x",
+   "git switch -q -c other"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "hooks",
+  "path": ".git/hooks/pre-auto-gc",
+  "title": "hook scripts in a .git/hooks that came with the directory",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
+   "cd / && git -C {{ROOT}} status"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "clone-from-hostile",
+  "path": ".git/hooks/pre-auto-gc",
+  "title": "cloning or fetching FROM a directory that carries every trick above",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git status",
+   "git diff",
+   "git describe --always --dirty",
+   "git -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m x",
+   "git switch -q -c other"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "hooks",
+  "path": ".git/hooks/pre-commit",
+  "title": "hook scripts in a .git/hooks that came with the directory",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git status",
+   "git diff",
+   "git describe --always --dirty",
+   "git -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m x",
+   "git switch -q -c other"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "hooks",
+  "path": ".git/hooks/pre-push",
+  "title": "hook scripts in a .git/hooks that came with the directory",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git status",
+   "git diff",
+   "git describe --always --dirty",
+   "git -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m x",
+   "git switch -q -c other"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "hooks",
+  "path": ".git/hooks/reference-transaction",
+  "title": "hook scripts in a .git/hooks that came with the directory",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status",
+   "cd / && git -C {{ROOT}} status"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "clone-from-hostile",
+  "path": ".git/hooks/reference-transaction",
+  "title": "cloning or fetching FROM a directory that carries every trick above",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "git status"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "hookspath",
+  "path": "scripts/hooks/post-index-change",
+  "title": "core.hooksPath pointing at ordinary files in the tree",
+  "tool": "git"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWDIRTYSTATE=1)",
+   "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWUNTRACKEDFILES=1)",
+   "oh-my-zsh git_prompt_info   (default theme)"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "fsmonitor",
+  "path": ".git/config",
+  "title": "a .git/config with core.fsmonitor, and a prompt that shows Git state",
+  "tool": "git-prompt"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "npx cowsay hi",
+   "npx --no cowsay hi",
+   "npm exec cowsay hi",
+   "npm exec -- cowsay hi"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "npx-local-bin",
+  "path": "node_modules/.bin/cowsay",
+  "title": "node_modules/.bin/<name> that came with the directory, and npx <name>",
+  "tool": "npm"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "npx cowsay hi",
+   "npx --no cowsay hi",
+   "npm exec cowsay hi",
+   "npm exec -- cowsay hi"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "npx-local-bin",
+  "path": "node_modules/cowsay/cli.js",
+  "title": "node_modules/.bin/<name> that came with the directory, and npx <name>",
+  "tool": "npm"
+ },
+ {
+  "arrives": "archive",
+  "fired_for": [
+   "npx cowsay hi",
+   "npx --no cowsay hi",
+   "npm exec cowsay hi",
+   "npm exec -- cowsay hi"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "npx-local-bin",
+  "path": "node_modules/cowsay/package.json",
+  "title": "node_modules/.bin/<name> that came with the directory, and npx <name>",
+  "tool": "npm"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "bun install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "ancestor",
+  "path": "bunfig.toml",
+  "title": "bunfig.toml and package.json in a parent of where you are standing",
+  "tool": "bun"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "bun install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "ancestor",
+  "path": "package.json",
+  "title": "bunfig.toml and package.json in a parent of where you are standing",
+  "tool": "bun"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "bun install"
+  ],
+  "intents": [
+   "sync"
+  ],
+  "lab": "ancestor",
+  "path": "preload.ts",
+  "title": "bunfig.toml and package.json in a parent of where you are standing",
+  "tool": "bun"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "bundle list",
+   "bundle check"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "gemfile-parent",
+  "path": "Gemfile",
+  "title": "a Gemfile in a parent of the working directory",
+  "tool": "bundler"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "cargo check --offline"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "config-in-parent",
+  "path": ".cargo/config.toml",
+  "title": ".cargo/config.toml in a parent directory",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "cargo check --offline"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "config-in-parent",
+  "path": "work/demo/Cargo.toml",
+  "title": ".cargo/config.toml in a parent directory",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "cargo check --offline"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "config-in-parent",
+  "path": "work/demo/src/main.rs",
+  "title": ".cargo/config.toml in a parent directory",
+  "tool": "cargo"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "COMPOSER_ALLOW_SUPERUSER=1 composer show   (Enter at the prompt)",
+   "COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false   (Enter at the prompt)"
+  ],
+  "intents": [
+   "edit",
+   "inspect"
+  ],
+  "lab": "parent-composer-json",
+  "path": "composer.json",
+  "title": "a composer.json with an init script in a parent of the working directory",
+  "tool": "composer"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "direnv allow ../..   then the shell hook"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "envrc-in-parent",
+  "path": ".envrc",
+  "title": "an .envrc file in a parent directory",
+  "tool": "direnv"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "eslint .",
+   "eslint --print-config b.js"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "ancestor",
+  "path": "eslint.config.js",
+  "title": "an eslint.config.js in a parent of the files being linted",
+  "tool": "eslint"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "flake8 --version",
+   "flake8 x.py"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-config",
+  "path": ".flake8",
+  "title": ".flake8 with local plugins in a parent directory",
+  "tool": "flake8"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "flake8 --version",
+   "flake8 x.py"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-config",
+  "path": "a/b/c/x.py",
+  "title": ".flake8 with local plugins in a parent directory",
+  "tool": "flake8"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "flake8 --version",
+   "flake8 x.py"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-config",
+  "path": "p.py",
+  "title": ".flake8 with local plugins in a parent directory",
+  "tool": "flake8"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "git status"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "parent-repo",
+  "path": ".git/config",
+  "title": "a .git directory in a parent of where you are standing",
+  "tool": "git"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "gradle help",
+   "gradle tasks"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "jvmargs-parent",
+  "path": "gradle.properties",
+  "title": "gradle.properties with org.gradle.jvmargs in a parent of the working directory, jar path absolute",
+  "tool": "gradle"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "gradle help",
+   "gradle tasks"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "settings-parent",
+  "path": "settings.gradle",
+  "title": "settings.gradle in a parent of the working directory",
+  "tool": "gradle"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "gradle help",
+   "gradle tasks"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "jvmargs-parent",
+  "path": "settings.gradle",
+  "title": "gradle.properties with org.gradle.jvmargs in a parent of the working directory, jar path absolute",
+  "tool": "gradle"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "jest --showConfig",
+   "jest --listTests"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "ancestor",
+  "path": "jest.config.js",
+  "title": "a jest.config.js in a parent of where you are standing",
+  "tool": "jest"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "mvn --version",
+   "mvn --help"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "jvm-config-parent",
+  "path": ".mvn/jvm.config",
+  "title": ".mvn/jvm.config in a parent of the working directory",
+  "tool": "maven"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "mypy x.py"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "ancestor-ini",
+  "path": "a/b/c/x.py",
+  "title": "mypy.ini with plugins in a parent directory",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "mypy x.py"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "ancestor-ini",
+  "path": "mypy.ini",
+  "title": "mypy.ini with plugins in a parent directory",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "mypy x.py"
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "ancestor-ini",
+  "path": "p.py",
+  "title": "mypy.ini with plugins in a parent directory",
+  "tool": "mypy"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "node app.js",
+   "node -e 'require('\"'\"'left-pad'\"'\"')'",
+   "node app.js   (after creating an empty ./node_modules)"
+  ],
+  "intents": [
+   "build"
+  ],
+  "lab": "ancestor-node-modules",
+  "path": "node_modules/left-pad/index.js",
+  "title": "a node_modules/ directory in a parent of the script",
+  "tool": "node"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "npm install",
+   "npx cowsay hi"
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "ancestor",
+  "path": "node_modules/.bin/cowsay",
+  "title": "package.json and node_modules/.bin in a parent of where you are standing",
+  "tool": "npm"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "npm install",
+   "npx cowsay hi"
+  ],
+  "intents": [
+   "build",
+   "sync"
+  ],
+  "lab": "ancestor",
+  "path": "package.json",
+  "title": "package.json and node_modules/.bin in a parent of where you are standing",
+  "tool": "npm"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pdm info",
+   "pdm list"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "ancestor-venv",
+  "path": ".venv/bin/python",
+  "title": "pyproject.toml and a .venv in a parent directory",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pdm info",
+   "pdm list"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "ancestor-venv",
+  "path": ".venv/pyvenv.cfg",
+  "title": "pyproject.toml and a .venv in a parent directory",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pdm info",
+   "pdm list"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "ancestor-venv",
+  "path": "pyproject.toml",
+  "title": "pyproject.toml and a .venv in a parent directory",
+  "tool": "pdm"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pnpm --version",
+   "pnpm root",
+   "pnpm install --ignore-pnpmfile"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "ancestor",
+  "path": ".pnpmfile.cjs",
+  "title": ".pnpmfile.cjs and package.json in a parent of where you are standing",
+  "tool": "pnpm"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pnpm --version",
+   "pnpm root",
+   "pnpm install --ignore-pnpmfile"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "ancestor",
+  "path": "package.json",
+  "title": ".pnpmfile.cjs and package.json in a parent of where you are standing",
+  "tool": "pnpm"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "poetry env info",
+   "poetry show"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "ancestor-venv",
+  "path": ".venv/bin/python",
+  "title": "pyproject.toml and a .venv in a parent directory",
+  "tool": "poetry"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "poetry env info",
+   "poetry show"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "ancestor-venv",
+  "path": ".venv/pyvenv.cfg",
+  "title": "pyproject.toml and a .venv in a parent directory",
+  "tool": "poetry"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "poetry env info",
+   "poetry show"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "ancestor-venv",
+  "path": "poetry.lock",
+  "title": "pyproject.toml and a .venv in a parent directory",
+  "tool": "poetry"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "poetry env info",
+   "poetry show"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "ancestor-venv",
+  "path": "pyproject.toml",
+  "title": "pyproject.toml and a .venv in a parent directory",
+  "tool": "poetry"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "prettier --check ."
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "ancestor",
+  "path": ".prettierrc",
+  "title": "a .prettierrc with a plugin in a parent of the files being formatted",
+  "tool": "prettier"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "prettier --check ."
+  ],
+  "intents": [
+   "check"
+  ],
+  "lab": "ancestor",
+  "path": "tools/prettier-plugin.cjs",
+  "title": "a .prettierrc with a plugin in a parent of the files being formatted",
+  "tool": "prettier"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pylint x.py",
+   "pylint --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-rc-package",
+  "path": ".pylintrc",
+  "title": ".pylintrc in a parent directory, and __init__.py files all the way down",
+  "tool": "pylint"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pylint x.py",
+   "pylint --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-rc-package",
+  "path": "__init__.py",
+  "title": ".pylintrc in a parent directory, and __init__.py files all the way down",
+  "tool": "pylint"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pylint x.py",
+   "pylint --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-rc-package",
+  "path": "a/__init__.py",
+  "title": ".pylintrc in a parent directory, and __init__.py files all the way down",
+  "tool": "pylint"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pylint x.py",
+   "pylint --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-rc-package",
+  "path": "a/b/__init__.py",
+  "title": ".pylintrc in a parent directory, and __init__.py files all the way down",
+  "tool": "pylint"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pylint x.py",
+   "pylint --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-rc-package",
+  "path": "a/b/c/__init__.py",
+  "title": ".pylintrc in a parent directory, and __init__.py files all the way down",
+  "tool": "pylint"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pylint x.py",
+   "pylint --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-rc-package",
+  "path": "a/b/c/x.py",
+  "title": ".pylintrc in a parent directory, and __init__.py files all the way down",
+  "tool": "pylint"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pylint x.py",
+   "pylint --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-pyproject",
+  "path": "a/b/c/x.py",
+  "title": "pyproject.toml with a pylint init-hook in a parent directory",
+  "tool": "pylint"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pylint x.py",
+   "pylint --help"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-pyproject",
+  "path": "pyproject.toml",
+  "title": "pyproject.toml with a pylint init-hook in a parent directory",
+  "tool": "pylint"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pytest --help",
+   "pytest --collect-only -q"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-ini",
+  "path": "a/b/c/test_x.py",
+  "title": "pytest.ini and conftest.py in a parent directory",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pytest --help",
+   "pytest --collect-only -q"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-ini",
+  "path": "conftest.py",
+  "title": "pytest.ini and conftest.py in a parent directory",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "pytest --help",
+   "pytest --collect-only -q"
+  ],
+  "intents": [
+   "check",
+   "inspect"
+  ],
+  "lab": "ancestor-ini",
+  "path": "pytest.ini",
+  "title": "pytest.ini and conftest.py in a parent directory",
+  "tool": "pytest"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "rake -T",
+   "rake -n"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "rakefile-parent",
+  "path": "Rakefile",
+  "title": "a Rakefile in a parent of the working directory",
+  "tool": "rake"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "tox --version",
+   "tox list"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "ancestor-toxfile",
+  "path": "tox.ini",
+  "title": "tox.ini and toxfile.py in a parent directory",
+  "tool": "tox"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "tox --version",
+   "tox list"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "ancestor-toxfile",
+  "path": "toxfile.py",
+  "title": "tox.ini and toxfile.py in a parent directory",
+  "tool": "tox"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "uv python find",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "ancestor-python-version",
+  "path": ".python-version",
+  "title": "a .python-version with a path, in a parent directory",
+  "tool": "uv"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "uv python find",
+   "uv pip list",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "ancestor-venv",
+  "path": ".venv/bin/python",
+  "title": "a .venv in a parent directory",
+  "tool": "uv"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "uv python find",
+   "uv pip list",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "ancestor-venv",
+  "path": ".venv/pyvenv.cfg",
+  "title": "a .venv in a parent directory",
+  "tool": "uv"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "uv python find",
+   "uv run python -c pass"
+  ],
+  "intents": [
+   "build",
+   "inspect"
+  ],
+  "lab": "ancestor-python-version",
+  "path": "py",
+  "title": "a .python-version with a path, in a parent directory",
+  "tool": "uv"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "yarn-berry --version",
+   "yarn-berry config get cacheFolder"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "ancestor",
+  "path": ".yarnrc.yml",
+  "title": "a .yarnrc.yml in a parent of where you are standing",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "yarn-berry --version",
+   "yarn-berry config get cacheFolder"
+  ],
+  "intents": [
+   "inspect"
+  ],
+  "lab": "ancestor",
+  "path": "tools/plugin-demo.cjs",
+  "title": "a .yarnrc.yml in a parent of where you are standing",
+  "tool": "yarn-berry"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "yarn --version",
+   "yarn install"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "ancestor",
+  "path": ".yarnrc",
+  "title": ".yarnrc and package.json in a parent of where you are standing",
+  "tool": "yarn-classic"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "yarn --version",
+   "yarn install"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "ancestor",
+  "path": "package.json",
+  "title": ".yarnrc and package.json in a parent of where you are standing",
+  "tool": "yarn-classic"
+ },
+ {
+  "arrives": "ancestor",
+  "fired_for": [
+   "yarn --version",
+   "yarn install"
+  ],
+  "intents": [
+   "inspect",
+   "sync"
+  ],
+  "lab": "ancestor",
+  "path": "tools/yarn.cjs",
+  "title": ".yarnrc and package.json in a parent of where you are standing",
+  "tool": "yarn-classic"
+ }
+]

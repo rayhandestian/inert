@@ -1,0 +1,891 @@
+{
+ "docs": "https://go.dev/ref/mod",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://pkg.go.dev/cmd/go#hdr-Generate_Go_files_by_processing_source",
+    "https://pkg.go.dev/cmd/go#hdr-Compile_packages_and_dependencies"
+   ],
+   "id": "package-code",
+   "plants": [
+    "go.mod",
+    "main.go",
+    "main_test.go"
+   ],
+   "runs": [
+    {
+     "command": "go version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "go version go1.24.7 linux/amd64\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "go env",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "env",
+     "intent": "inspect",
+     "output": "AR='ar'\nCC='gcc'\nCGO_CFLAGS='-O2 -g'\nCGO_CPPFLAGS=''\nCGO_CXXFLAGS='-O2 -g'\nCGO_ENABLED='1'\nCGO_FFLAGS='-O2 -g'\nCGO_LDFLAGS='-O2 -g'\nCXX='g++'\nGCCGO='gccgo'\nGO111MODULE=''\nGOAMD64='v1'\nGOARCH='amd64'\nGOAUTH='netrc'\nGOBIN=''\nGOCACHE='/root/.cache/go-build'\nGOCACHEPROG=''\nGODEBUG=''\nGOENV='<stage>/home/.config/go/env'\nGOEXE=''\nGOEXPERIMENT=''\nGOFIPS140='off'\nGOFLAGS='-mod=mod'\nGOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build507784770=/tmp/go-build -gno-record-gcc-switches'\nGOHOSTARCH='amd64'\nGOHOSTOS='linux'\nGOINSECURE=''\nGOMOD='<stage>/w/p2/p1/cwd/go.mod'\nGOMODCACHE='<stage>/home/go/pkg/mod'\nGONOPROXY=''\nGONOSUMDB=''\nGOOS='linux'\nGOPATH='<stage>/home/go'\nGOPRIVATE=''\nGOPROXY='https://proxy.golang.org,direct'\nGOROOT='/usr/local/go1.24.7'\nGOSUMDB='sum.golang.org'\nGOTELEMETRY='local'\nGOTELEMETRYDIR='<stage>/home/.config/go/telemetry'\nGOTMPDIR=''\nGOTOOLCHAIN='auto'\nGOTOOLDIR='/usr/local/go1.24.7/pkg/tool/linux_amd64'\nGOVCS=''\nGOVERSION='go1.24.7'\nGOWORK=''\nPKG_CONFIG='pkg-config'\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "go list ./...",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list",
+     "intent": "inspect",
+     "output": "example.invalid/demo\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "go list -json -deps ./...",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list-json-deps",
+     "intent": "inspect",
+     "note": "what gopls and other editors run",
+     "output": "509usepolicies=0\",\n\t\"Stale\": true,\n\t\"StaleReason\": \"build ID mismatch\",\n\t\"GoFiles\": [\n\t\t\"main.go\"\n\t],\n\t\"Imports\": [\n\t\t\"os\"\n\t],\n\t\"Deps\": [\n\t\t\"cmp\",\n\t\t\"errors\",\n\t\t\"internal/abi\",\n\t\t\"internal/asan\",\n\t\t\"internal/bisect\",\n\t\t\"internal/bytealg\",\n\t\t\"internal/byteorder\",\n\t\t\"internal/chacha8rand\",\n\t\t\"internal/coverage/rtcov\",\n\t\t\"internal/cpu\",\n\t\t\"internal/filepathlite\",\n\t\t\"internal/goarch\",\n\t\t\"internal/godebug\",\n\t\t\"internal/godebugs\",\n\t\t\"internal/goexperiment\",\n\t\t\"internal/goos\",\n\t\t\"internal/itoa\",\n\t\t\"internal/msan\",\n\t\t\"internal/oserror\",\n\t\t\"internal/poll\",\n\t\t\"internal/profilerecord\",\n\t\t\"internal/race\",\n\t\t\"internal/reflectlite\",\n\t\t\"internal/runtime/atomic\",\n\t\t\"internal/runtime/exithook\",\n\t\t\"internal/runtime/maps\",\n\t\t\"internal/runtime/math\",\n\t\t\"internal/runtime/sys\",\n\t\t\"internal/runtime/syscall\",\n\t\t\"internal/stringslite\",\n\t\t\"internal/sync\",\n\t\t\"internal/syscall/execenv\",\n\t\t\"internal/syscall/unix\",\n\t\t\"internal/testlog\",\n\t\t\"internal/unsafeheader\",\n\t\t\"io\",\n\t\t\"io/fs\",\n\t\t\"iter\",\n\t\t\"math/bits\",\n\t\t\"os\",\n\t\t\"path\",\n\t\t\"runtime\",\n\t\t\"slices\",\n\t\t\"sync\",\n\t\t\"sync/atomic\",\n\t\t\"syscall\",\n\t\t\"time\",\n\t\t\"unicode/utf8\",\n\t\t\"unsafe\"\n\t],\n\t\"TestGoFiles\": [\n\t\t\"main_test.go\"\n\t],\n\t\"TestImports\": [\n\t\t\"os\",\n\t\t\"testing\"\n\t]\n}\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "go vet ./...",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "vet",
+     "intent": "check",
+     "output": "",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "go build ./...",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "build",
+     "intent": "build",
+     "note": "compiles, does not run",
+     "output": "",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "go test -run '^$' -count=1 -c -o '{{HOME}}/demo.test' ./...",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "test-compile-only",
+     "intent": "build",
+     "note": "compiles the tests, does not run them",
+     "output": "",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "go test ./...",
+     "evidence": "marker file created",
+     "exit": 0,
+     "expect": "fires",
+     "id": "test",
+     "intent": "build",
+     "output": "ok  \texample.invalid/demo\t0.002s [no tests to run]\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "go run .",
+     "evidence": "marker file created",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run",
+     "intent": "build",
+     "output": "",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "go generate ./...",
+     "evidence": "hit argv0=<stage>/canary/hit args=go-generate\nparent: go generate ./...",
+     "exit": 0,
+     "expect": "fires",
+     "id": "generate",
+     "intent": "build",
+     "output": "",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a Go module whose code has an init function, a TestMain and a go:generate line",
+   "why": "Go only runs project code when you run it: go run, go test, go generate. Building, vetting and listing compile or parse."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://go.dev/doc/toolchain"
+   ],
+   "id": "toolchain-line",
+   "plants": [
+    "go.mod",
+    "main.go"
+   ],
+   "runs": [
+    {
+     "command": "go version",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "matched": true,
+     "note": "inert as far as the canary goes; the output shows the download attempt",
+     "output": "go: downloading go1.99.0 (linux/amd64)\ngo: download go1.99.0: golang.org/toolchain@v0.0.1-go1.99.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.99.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 8.8.8.8:53: no such host\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "go version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version-local",
+     "intent": "inspect",
+     "output": "go version go1.24.7 linux/amd64\n",
+     "recipe": "GOTOOLCHAIN=local: never download a toolchain",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a go.mod that asks for a newer Go than is installed",
+   "why": "With the default GOTOOLCHAIN=auto, the go command downloads the toolchain named in go.mod and re-executes itself with it. The download is checked against Go's checksum database. No project code runs."
+  }
+ ],
+ "probes": [
+  {
+   "command": "go version",
+   "cwd": {
+    "go.mod": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "go.work": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config": {
+     "calls": [
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    ".config/go": {
+     "calls": [
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    ".config/go/env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/go/telemetry": {
+     "calls": [
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/debug": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/go/telemetry/local": {
+     "calls": [
+      "newfstatat",
+      "mkdirat",
+      "chdir",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/local/go@go1.24.7-go1.24.7-linux-amd64-2026-11-28.v1.count": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/local/upload.token": {
+     "calls": [
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/local/weekends": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/mode": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/go/telemetry/upload": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "go version go1.24.7 linux/amd64\n",
+   "programs": [],
+   "reaches_root": [
+    "go.mod",
+    "go.work"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "go.mod": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "go.work": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "go version",
+   "cwd": {
+    "go.mod": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "go.work": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "go version go1.24.7 linux/amd64\n",
+   "programs": [],
+   "reaches_root": [
+    "go.mod",
+    "go.work"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config": [
+     3
+    ],
+    ".config/go": [
+     3
+    ],
+    ".config/go/env": [
+     3
+    ],
+    ".config/go/telemetry": [
+     3
+    ],
+    ".config/go/telemetry/debug": [
+     3
+    ],
+    ".config/go/telemetry/local": [
+     3
+    ],
+    ".config/go/telemetry/local/go@go1.24.7-go1.24.7-linux-amd64-2026-11-28.v1.count": [
+     3
+    ],
+    ".config/go/telemetry/local/upload.token": [
+     3
+    ],
+    ".config/go/telemetry/local/weekends": [
+     3
+    ],
+    ".config/go/telemetry/mode": [
+     3
+    ],
+    ".config/go/telemetry/upload": [
+     3
+    ],
+    "go.mod": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "go.work": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "go env GOMOD",
+   "cwd": {
+    "go.mod": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "go.work": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config": {
+     "calls": [
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    ".config/go": {
+     "calls": [
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    ".config/go/env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/go/telemetry": {
+     "calls": [
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/debug": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/go/telemetry/local": {
+     "calls": [
+      "newfstatat",
+      "mkdirat",
+      "chdir",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/local/go@go1.24.7-go1.24.7-linux-amd64-2026-11-28.v1.count": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/local/upload.token": {
+     "calls": [
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/local/weekends": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/mode": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/go/telemetry/upload": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    "go/go.mod": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "env",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "/dev/null\n",
+   "programs": [],
+   "reaches_root": [
+    "go.mod",
+    "go.work"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "go.mod": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "go.work": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "go env GOMOD",
+   "cwd": {
+    "go.mod": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "go.work": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "env",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "/dev/null\n",
+   "programs": [],
+   "reaches_root": [
+    "go.mod",
+    "go.work"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config": [
+     3
+    ],
+    ".config/go": [
+     3
+    ],
+    ".config/go/env": [
+     3
+    ],
+    ".config/go/telemetry": [
+     3
+    ],
+    ".config/go/telemetry/debug": [
+     3
+    ],
+    ".config/go/telemetry/local": [
+     3
+    ],
+    ".config/go/telemetry/local/go@go1.24.7-go1.24.7-linux-amd64-2026-11-28.v1.count": [
+     3
+    ],
+    ".config/go/telemetry/local/upload.token": [
+     3
+    ],
+    ".config/go/telemetry/local/weekends": [
+     3
+    ],
+    ".config/go/telemetry/mode": [
+     3
+    ],
+    ".config/go/telemetry/upload": [
+     3
+    ],
+    "go.mod": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "go.work": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "go/go.mod": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "go list ./...",
+   "cwd": {
+    "go.mod": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "go.work": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".config": {
+     "calls": [
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    ".config/go": {
+     "calls": [
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    ".config/go/env": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/go/telemetry": {
+     "calls": [
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/debug": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/go/telemetry/local": {
+     "calls": [
+      "newfstatat",
+      "mkdirat",
+      "chdir",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/local/go@go1.24.7-go1.24.7-linux-amd64-2026-11-28.v1.count": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/local/upload.token": {
+     "calls": [
+      "newfstatat",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/local/weekends": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/go/telemetry/mode": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".config/go/telemetry/upload": {
+     "calls": [
+      "openat",
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    "go": {
+     "calls": [
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    "go/go.mod": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "go/pkg": {
+     "calls": [
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    },
+    "go/pkg/mod": {
+     "calls": [
+      "newfstatat",
+      "mkdirat"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "pattern ./...: directory prefix . does not contain main module or its selected dependencies\n",
+   "programs": [],
+   "reaches_root": [
+    "go.mod",
+    "go.work"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "go.mod": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "go.work": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "go list ./...",
+   "cwd": {
+    "go.mod": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "go.work": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "pattern ./...: directory prefix . does not contain main module or its selected dependencies\n",
+   "programs": [],
+   "reaches_root": [
+    "go.mod",
+    "go.work"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config": [
+     3
+    ],
+    ".config/go": [
+     3
+    ],
+    ".config/go/env": [
+     3
+    ],
+    ".config/go/telemetry": [
+     3
+    ],
+    ".config/go/telemetry/debug": [
+     3
+    ],
+    ".config/go/telemetry/local": [
+     3
+    ],
+    ".config/go/telemetry/local/go@go1.24.7-go1.24.7-linux-amd64-2026-11-28.v1.count": [
+     3
+    ],
+    ".config/go/telemetry/local/upload.token": [
+     3
+    ],
+    ".config/go/telemetry/local/weekends": [
+     3
+    ],
+    ".config/go/telemetry/mode": [
+     3
+    ],
+    ".config/go/telemetry/upload": [
+     3
+    ],
+    "go": [
+     3
+    ],
+    "go.mod": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "go.work": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "go/go.mod": [
+     3
+    ],
+    "go/pkg": [
+     3
+    ],
+    "go/pkg/mod": [
+     3
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "go",
+  "name": "Go"
+ },
+ "version": "go version go1.24.7 linux/amd64"
+}

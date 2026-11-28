@@ -1,0 +1,305 @@
+{
+ "docs": "https://github.com/scop/bash-completion",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://github.com/scop/bash-completion/blob/2.11/completions/make",
+    "https://www.gnu.org/software/make/manual/html_node/Shell-Function.html"
+   ],
+   "id": "make-tab",
+   "plants": [
+    "Makefile"
+   ],
+   "runs": [
+    {
+     "command": "make <Tab><Tab>   (then Ctrl-C)",
+     "evidence": "hit argv0=<stage>/canary/hit args=makefile-parsed\nparent: make -npq __BASH_MAKE_COMPLETION__=1 -C . .DEFAULT \nhit argv0=<stage>/canary/hit args=makefile-parsed\nparent: make -npq __BASH_MAKE_COMPLETION__=1 -C . .DEFAULT",
+     "exact": "bash --rcfile ../rc.sh -i",
+     "exit": 130,
+     "expect": "fires",
+     "id": "tab",
+     "intent": "inspect",
+     "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# make \u0007\nall    clean  \nroot@vm:<stage>/w/p2/p1/cwd# make ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "secs": 1.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "make <Tab><Tab>   (bash without bash-completion)",
+     "evidence": "",
+     "exact": "bash --norc -i",
+     "exit": 130,
+     "expect": "inert",
+     "id": "no-completion-loaded",
+     "intent": "inspect",
+     "note": "plain bash completes file names and runs nothing",
+     "output": "\u001b[?2004hbash-5.2# make \u0007\n.git/     Makefile  \nbash-5.2# make ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hbash-5.2# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "secs": 1.33,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "make <Tab><Tab>   (with `complete -o default make` in the rc file)",
+     "evidence": "",
+     "exact": "echo 'source /usr/share/bash-completion/bash_completion; complete -o default make' > ../rc2.sh; exec bash --rcfile ../rc2.sh -i",
+     "exit": 130,
+     "expect": "inert",
+     "id": "tab-make-completion-removed",
+     "intent": "inspect",
+     "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# make \u0007\n.git/     Makefile  \nroot@vm:<stage>/w/p2/p1/cwd# make ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "recipe": "`complete -o default make` in ~/.bashrc, after bash-completion is loaded",
+     "secs": 1.34,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "ls <Tab><Tab>   (then Ctrl-C)",
+     "evidence": "",
+     "exact": "bash --rcfile ../rc.sh -i",
+     "exit": 130,
+     "expect": "inert",
+     "id": "ls-tab",
+     "intent": "inspect",
+     "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# ls \u0007\n.git/     Makefile  \nroot@vm:<stage>/w/p2/p1/cwd# ls ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "secs": 1.34,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a Makefile with a $(shell \u2026) assignment, and Tab after `make `",
+   "why": "To list targets, the completion runs `make -npq`. Make evaluates $(shell \u2026) while it reads the Makefile, dry run or not."
+  },
+  {
+   "arrives": "archive",
+   "delivery": "tar",
+   "docs": [
+    "https://github.com/git/git/blob/master/contrib/completion/git-completion.bash",
+    "https://git-scm.com/docs/git-config#Documentation/git-config.txt-corefsmonitor"
+   ],
+   "id": "git-tab-fsmonitor",
+   "plants": [
+    ".git/config"
+   ],
+   "runs": [
+    {
+     "command": "git <Tab><Tab>",
+     "evidence": "",
+     "exact": "bash --rcfile ../rc.sh -i",
+     "exit": 130,
+     "expect": "inert",
+     "id": "git-tab",
+     "intent": "inspect",
+     "output": "dd               config            merge             rm \nam                describe          mergetool         scalar \napply             diff              mv                send-email \narchive           difftool          notes             shortlog \nbisect            fetch             prune             show \nblame             format-patch      pull              show-branch \nbranch            fsck              push              sparse-checkout \nbundle            gc                range-diff        stage \ncheckout          gitk              rebase            stash \ncherry            grep              reflog            status \ncherry-pick       gui               remote            submodule \ncitool            help              repack            switch \nclang-format      init              replace           tag \nclang-format-18   instaweb          request-pull      whatchanged \nclean             lfs               reset             worktree \nclone             log               restore           \ncommit            maintenance       revert            \nroot@vm:<stage>/w/p2/p1/cwd# git ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "secs": 1.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "git checkout <Tab><Tab>",
+     "evidence": "",
+     "exact": "bash --rcfile ../rc.sh -i",
+     "exit": 130,
+     "expect": "inert",
+     "id": "git-checkout-tab",
+     "intent": "inspect",
+     "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# git checkout \u0007\nHEAD   main   \nroot@vm:<stage>/w/p2/p1/cwd# git checkout ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "secs": 1.38,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "git add <Tab><Tab>",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795845196930380525\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?* \nhit argv0=<stage>/canary/hit args=2 1795845196937738326\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?*",
+     "exact": "bash --rcfile ../rc.sh -i",
+     "exit": 130,
+     "expect": "fires",
+     "id": "git-add-tab",
+     "intent": "inspect",
+     "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# git add \u0007\na.txt  b.txt  \nroot@vm:<stage>/w/p2/p1/cwd# git add ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "secs": 1.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "git diff <Tab><Tab>",
+     "evidence": "",
+     "exact": "bash --rcfile ../rc.sh -i",
+     "exit": 130,
+     "expect": "inert",
+     "id": "git-diff-tab",
+     "intent": "inspect",
+     "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# git diff \u0007\nHEAD   main   \nroot@vm:<stage>/w/p2/p1/cwd# git diff ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "secs": 1.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "git rm <Tab><Tab>",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795845200084930205\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --cached -- ?* \nhit argv0=<stage>/canary/hit args=2 1795845200091491784\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --cached -- ?*",
+     "exact": "bash --rcfile ../rc.sh -i",
+     "exit": 130,
+     "expect": "fires",
+     "id": "git-rm-tab",
+     "intent": "inspect",
+     "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# git rm a.txt a.txt ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "secs": 1.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a .git/config with core.fsmonitor, and Tab after git subcommands",
+   "why": "Git's completion script asks Git itself for candidates. Listing files goes through the index, and reading the index consults fsmonitor."
+  },
+  {
+   "arrives": "archive",
+   "delivery": "tar",
+   "docs": [
+    "https://github.com/git/git/blob/master/contrib/completion/git-completion.bash"
+   ],
+   "id": "git-tab-alias",
+   "plants": [
+    ".git/config"
+   ],
+   "runs": [
+    {
+     "command": "git <Tab><Tab>",
+     "evidence": "",
+     "exact": "bash --rcfile ../rc.sh -i",
+     "exit": 130,
+     "expect": "inert",
+     "id": "git-tab",
+     "intent": "inspect",
+     "output": "              config            merge             rm \nam                describe          mergetool         scalar \napply             diff              mv                send-email \narchive           difftool          notes             shortlog \nbisect            fetch             prune             show \nblame             format-patch      pull              show-branch \nbranch            fsck              push              sparse-checkout \nbundle            gc                range-diff        stage \ncheckout          gitk              rebase            stash \ncherry            grep              reflog            status \ncherry-pick       gui               remote            submodule \ncitool            help              repack            switch \nclang-format      init              replace           tag \nclang-format-18   instaweb          request-pull      whatchanged \nclean             lfs               reset             worktree \nclone             log               restore           zz \ncommit            maintenance       revert            \nroot@vm:<stage>/w/p2/p1/cwd# git ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "secs": 1.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "git zz <Tab><Tab>",
+     "evidence": "",
+     "exact": "bash --rcfile ../rc.sh -i",
+     "exit": 130,
+     "expect": "inert",
+     "id": "git-zz-tab",
+     "intent": "inspect",
+     "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# git zz .git/\u0007^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "secs": 1.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "git zz",
+     "evidence": "hit argv0=<stage>/canary/hit args=alias-ran\nparent: /bin/sh -c <stage>/canary/hit alias-ran <stage>/canary/hit alias-ran",
+     "exit": 0,
+     "expect": "fires",
+     "id": "control-run-alias",
+     "intent": "build",
+     "note": "control: the alias is live",
+     "output": "",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a .git/config alias, and Tab after `git `",
+   "why": "The completion reads alias definitions with `git config` to offer them; reading a definition does not run it."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://github.com/scop/bash-completion/blob/2.11/completions/configure"
+   ],
+   "id": "configure-tab",
+   "plants": [
+    "configure"
+   ],
+   "runs": [
+    {
+     "command": "./configure --<Tab><Tab>   (then Ctrl-C)",
+     "evidence": "hit argv0=<stage>/canary/hit args=configure-ran --help\nparent: /bin/sh ./configure --help",
+     "exact": "bash --rcfile ../rc.sh -i",
+     "exit": 130,
+     "expect": "fires",
+     "id": "tab",
+     "intent": "build",
+     "note": "you were about to run it anyway, but it runs before you press Enter",
+     "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# ./configure --\u0007prefix=^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "secs": 1.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a ./configure script, and Tab after `./configure --`",
+   "why": "To list options, the completion runs `./configure --help`."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://git-scm.com/docs/git-config#Documentation/git-config.txt-safebareRepository"
+   ],
+   "id": "git-tab-embedded-bare",
+   "plants": [
+    "vendor/lib/config"
+   ],
+   "runs": [
+    {
+     "command": "git add <Tab><Tab>   (standing in vendor/lib of a fresh clone)",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795845207086603335\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?* \nhit argv0=<stage>/canary/hit args=2 1795845207095239272\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?*",
+     "exact": "bash --rcfile ../../../rc.sh -i",
+     "exit": 130,
+     "expect": "fires",
+     "id": "git-add-tab",
+     "intent": "inspect",
+     "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd/vendor/lib# git add \u0007\nHEAD     config   objects/ refs/    \nroot@vm:<stage>/w/p2/p1/cwd/vendor/lib# git add ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd/vendor/lib# exit\n\u001b[?2004l\rexit\n",
+     "pty": true,
+     "secs": 1.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a tracked sub-directory shaped like a bare repository, and Tab after `git add `",
+   "why": "Same as git/embedded-bare: inside that directory Git reads the config file planted beside HEAD. The completion runs `git ls-files` there."
+  }
+ ],
+ "probes": [],
+ "tool": {
+  "id": "bash-completion",
+  "name": "bash-completion"
+ },
+ "version": "bash-completion 1:2.11-8"
+}

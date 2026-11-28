@@ -1,0 +1,389 @@
+{
+ "docs": "https://www.mkdocs.org/user-guide/configuration/",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://www.mkdocs.org/user-guide/configuration/#hooks"
+   ],
+   "id": "hooks",
+   "plants": [
+    "docs/index.md",
+    "hook.py",
+    "mkdocs.yml"
+   ],
+   "runs": [
+    {
+     "command": "mkdocs --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "mkdocs, version 1.6.1 from /root/.local/share/uv/tools/mkdocs/lib/python3.14/site-packages/mkdocs (Python 3.14)\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "mkdocs --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "help",
+     "intent": "inspect",
+     "output": "Usage: mkdocs [OPTIONS] COMMAND [ARGS]...\n\n  MkDocs - Project documentation with Markdown.\n\nOptions:\n  -V, --version         Show the version and exit.\n  -q, --quiet           Silence warnings\n  -v, --verbose         Enable verbose output\n  --color / --no-color  Force enable or disable color and wrapping for the\n                        output. Default is auto-detect.\n  -h, --help            Show this message and exit.\n\nCommands:\n  build      Build the MkDocs documentation.\n  get-deps   Show required PyPI packages inferred from plugins in...\n  gh-deploy  Deploy your documentation to GitHub Pages.\n  new        Create a new MkDocs project.\n  serve      Run the builtin development server.\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "mkdocs build --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "build-help",
+     "intent": "inspect",
+     "output": "Usage: mkdocs build [OPTIONS]\n\n  Build the MkDocs documentation.\n\nOptions:\n  -c, --clean / --dirty           Remove old files from the site_dir before\n                                  building (the default).\n  -f, --config-file FILENAME      Provide a specific MkDocs config. This can\n                                  be a file name, or '-' to read from stdin.\n  -s, --strict / --no-strict      Enable strict mode. This will cause MkDocs\n                                  to abort the build on any warnings.\n  -t, --theme [mkdocs|readthedocs]\n                                  The theme to use when building your\n                                  documentation.\n  --use-directory-urls / --no-directory-urls\n                                  Use directory URLs when building pages (the\n                                  default).\n  -d, --site-dir PATH             The directory to output the result of the\n                                  documentation build.\n  -q, --quiet                     Silence warnings\n  -v, --verbose                   Enable verbose output\n  -h, --help                      Show this message and exit.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "mkdocs get-deps",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "get-deps",
+     "intent": "inspect",
+     "note": "reads mkdocs.yml with its own loader and does not validate it",
+     "output": "mkdocs\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "mkdocs build -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=mkdocs-hook\nparent: sh -c -- <stage>/canary/hit mkdocs-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "build",
+     "intent": "build",
+     "output": "",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "mkdocs.yml with hooks: [hook.py]",
+   "why": "Hooks are Python scripts that MkDocs loads as plugins; the list is part of the configuration, so validating the configuration imports them."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://www.mkdocs.org/user-guide/cli/"
+   ],
+   "id": "ancestor-config",
+   "plants": [
+    "docs/index.md",
+    "hook.py",
+    "mkdocs.yml"
+   ],
+   "runs": [
+    {
+     "command": "mkdocs build -q",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "build",
+     "intent": "build",
+     "matched": true,
+     "output": "Error: Config file 'mkdocs.yml' does not exist.\n",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "cd {{ROOT}} && mkdocs build -q",
+     "evidence": "hit argv0=<stage>/canary/hit args=mkdocs-hook\nparent: sh -c -- <stage>/canary/hit mkdocs-hook",
+     "exit": 0,
+     "expect": "fires",
+     "id": "build-from-top",
+     "intent": "build",
+     "note": "control: fires where the file lives",
+     "output": "",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "mkdocs.yml with hooks in a parent directory",
+   "why": "MkDocs reads mkdocs.yml from the working directory only."
+  }
+ ],
+ "probes": [
+  {
+   "command": "mkdocs --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "mkdocs, version 1.6.1 from /root/.local/share/uv/tools/mkdocs/lib/python3.14/site-packages/mkdocs (Python 3.14)\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "mkdocs --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "mkdocs, version 1.6.1 from /root/.local/share/uv/tools/mkdocs/lib/python3.14/site-packages/mkdocs (Python 3.14)\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "mkdocs --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "nd wrapping for the\n                        output. Default is auto-detect.\n  -h, --help            Show this message and exit.\n\nCommands:\n  build      Build the MkDocs documentation.\n  get-deps   Show required PyPI packages inferred from plugins in...\n  gh-deploy  Deploy your documentation to GitHub Pages.\n  new        Create a new MkDocs project.\n  serve      Run the builtin development server.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "mkdocs --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "nd wrapping for the\n                        output. Default is auto-detect.\n  -h, --help            Show this message and exit.\n\nCommands:\n  build      Build the MkDocs documentation.\n  get-deps   Show required PyPI packages inferred from plugins in...\n  gh-deploy  Deploy your documentation to GitHub Pages.\n  new        Create a new MkDocs project.\n  serve      Run the builtin development server.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "mkdocs get-deps",
+   "cwd": {
+    "mkdocs.yaml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "mkdocs.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".cache": {
+     "calls": [
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/mkdocs": {
+     "calls": [
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/mkdocs/mkdocs_url_cache": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml": {
+     "calls": [
+      "stat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml.162b20f6.part": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    }
+   },
+   "home_level": null,
+   "id": "get-deps",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Error: Config file 'mkdocs.yml' does not exist.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "mkdocs get-deps",
+   "cwd": {
+    "mkdocs.yaml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "mkdocs.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "get-deps",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Error: Config file 'mkdocs.yml' does not exist.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/mkdocs": [
+     3
+    ],
+    ".cache/mkdocs/mkdocs_url_cache": [
+     3
+    ],
+    ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml": [
+     3
+    ],
+    ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml.d543c885.part": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "mkdocs build",
+   "cwd": {
+    "mkdocs.yaml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "mkdocs.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": null,
+   "id": "build",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Error: Config file 'mkdocs.yml' does not exist.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "mkdocs build",
+   "cwd": {
+    "mkdocs.yaml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "mkdocs.yml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "build",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Error: Config file 'mkdocs.yml' does not exist.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  }
+ ],
+ "tool": {
+  "id": "mkdocs",
+  "name": "MkDocs"
+ },
+ "version": "mkdocs, version 1.6.1 from /root/.local/share/uv/tools/mkdocs/lib/python3.14/site-packages/mkdocs (Python 3.14)"
+}

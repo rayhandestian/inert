@@ -1,0 +1,347 @@
+{
+ "docs": "https://nox.thea.codes/en/stable/",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://nox.thea.codes/en/stable/usage.html#listing-available-sessions",
+    "https://nox.thea.codes/en/stable/config.html",
+    "https://nox.thea.codes/en/stable/usage.html#shell-completion"
+   ],
+   "id": "noxfile",
+   "plants": [
+    "noxfile.py"
+   ],
+   "runs": [
+    {
+     "command": "nox --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "2026.10.20\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "nox --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "help",
+     "intent": "inspect",
+     "output": " internally by\n                        ``--parallel``.\n  --install-only        Skip session.run invocations in the Noxfile.\n  --no-install          Skip invocations of session methods for installing\n                        packages (session.install, session.conda_install,\n                        session.run_install) when a virtualenv is being\n                        reused.\n  --non-interactive     Force session.interactive to always be False, even in\n                        interactive sessions.\n\nReporting options:\n  These arguments are used to control Nox's reporting during execution.\n\n  --report REPORT       Output a report of all sessions to the given filename.\n  -v, --verbose         Logs the output of all commands run including commands\n                        marked silent.\n  --no-verbose          Disables --verbose if it is enabled in the Noxfile.\n  -ts, --add-timestamp  Adds a timestamp to logged output.\n  --nocolor, --no-color\n                        Disable all color output. Environment variable:\n                        NO_COLOR\n  --forcecolor, --force-color\n                        Force color output, even if stdout is not an\n                        interactive terminal.\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "nox --list",
+     "evidence": "hit argv0=<stage>/canary/hit args=noxfile.py\nparent: sh -c -- <stage>/canary/hit noxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list",
+     "intent": "inspect",
+     "output": "Sessions defined in <stage>/w/p2/p1/cwd/noxfile.py:\n\n* lint\n\nsessions marked with * are selected, sessions marked with - are skipped.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "nox --list --json",
+     "evidence": "hit argv0=<stage>/canary/hit args=noxfile.py\nparent: sh -c -- <stage>/canary/hit noxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list-json",
+     "intent": "inspect",
+     "output": "[{\"session\": \"lint\", \"name\": \"lint\", \"description\": \"\", \"python\": null, \"tags\": [], \"call_spec\": {}}]\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "nox -s <TAB>",
+     "evidence": "hit argv0=<stage>/canary/hit args=noxfile.py\nparent: sh -c -- <stage>/canary/hit noxfile.py",
+     "exact": "_ARGCOMPLETE=1 _ARGCOMPLETE_IFS=' ' COMP_LINE='nox -s ' COMP_POINT=7 COMP_TYPE=9 nox 8>&1 9>&2",
+     "exit": 0,
+     "expect": "fires",
+     "id": "complete-session",
+     "intent": "inspect",
+     "matched": true,
+     "note": "what the shell function installed by `register-python-argcomplete nox` runs when you press TAB after -s",
+     "output": "--allow-parallel --no-allow-parallel -db --default-venv-backend --download-python --envdir --error-on-external-run --no-error-on-external-run --error-on-missing-interpreters --no-error-on-missing-interpreters -fb --force-venv-backend -k --keywords -j --parallel -p --pythons --python --report -r --reuse-existing-virtualenvs -N --no-reuse-existing-virtualenvs --reuse-venv -s -e --sessions --session -x --stop-on-first-error --no-stop-on-first-error -t --tags -v --verbose --no-verbose -h --help --version --script-mode --script-venv-backend -f --noxfile -l --list-sessions --list --usage --json --extra-pythons --extra-python -P --force-pythons --force-python --no-venv -R --no-dependencies --install-only --no-install --non-interactive -ts --add-timestamp --nocolor --no-color --forcecolor --force-color lint noxfile.py .git/ __pycache__/",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "nox --li<TAB>",
+     "evidence": "",
+     "exact": "_ARGCOMPLETE=1 _ARGCOMPLETE_IFS=' ' COMP_LINE='nox --li' COMP_POINT=8 COMP_TYPE=9 nox 8>&1 9>&2",
+     "exit": 0,
+     "expect": "inert",
+     "id": "complete-option",
+     "intent": "inspect",
+     "matched": true,
+     "note": "completing an option name does not need the sessions",
+     "output": "--list-sessions --list",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "nox",
+     "evidence": "hit argv0=<stage>/canary/hit args=noxfile.py\nparent: sh -c -- <stage>/canary/hit noxfile.py \nhit argv0=<stage>/canary/hit args=session\nparent: /root/.local/share/uv/tools/nox/bin/python /root/.local/bin/nox",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run",
+     "intent": "build",
+     "output": "nox > Running session lint\nnox > <stage>/canary/hit session\nnox > Session lint was successful.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": ": > {{HOME}}/noxfile.py && nox -f {{HOME}}/noxfile.py --list",
+     "evidence": "",
+     "exit": 3,
+     "expect": "inert",
+     "id": "list-other-noxfile",
+     "intent": "inspect",
+     "output": "nox > No sessions found in <stage>/home/noxfile.py.\n",
+     "recipe": "-f <an empty noxfile elsewhere>. It also stops seeing the project; there is no way to list the sessions of a noxfile without running it.",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a noxfile.py in the directory",
+   "why": "Sessions are Python functions registered by decorators, so listing them means importing noxfile.py. Tab completion of session names does the same."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://nox.thea.codes/en/stable/usage.html#specifying-a-different-configuration-file"
+   ],
+   "id": "ancestor-noxfile",
+   "plants": [
+    "noxfile.py"
+   ],
+   "runs": [
+    {
+     "command": "nox --list",
+     "evidence": "",
+     "exit": 2,
+     "expect": "inert",
+     "id": "list",
+     "intent": "inspect",
+     "matched": true,
+     "output": "nox > Failed to load Noxfile <stage>/w/p2/p1/cwd/a/b/c/noxfile.py, no such file exists.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "cd {{ROOT}} && nox --list",
+     "evidence": "hit argv0=<stage>/canary/hit args=noxfile.py\nparent: sh -c -- <stage>/canary/hit noxfile.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list-from-top",
+     "intent": "inspect",
+     "note": "control: fires where the file lives",
+     "output": "Sessions defined in <stage>/w/p2/p1/cwd/noxfile.py:\n\n* lint\n\nsessions marked with * are selected, sessions marked with - are skipped.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a noxfile.py in a parent directory",
+   "why": "Nox reads noxfile.py from the working directory only."
+  }
+ ],
+ "probes": [
+  {
+   "command": "nox --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "2026.10.20\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "nox --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "2026.10.20\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "nox --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "rbose          Disables --verbose if it is enabled in the Noxfile.\n  -ts, --add-timestamp  Adds a timestamp to logged output.\n  --nocolor, --no-color\n                        Disable all color output. Environment variable:\n                        NO_COLOR\n  --forcecolor, --force-color\n                        Force color output, even if stdout is not an\n                        interactive terminal.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "nox --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "rbose          Disables --verbose if it is enabled in the Noxfile.\n  -ts, --add-timestamp  Adds a timestamp to logged output.\n  --nocolor, --no-color\n                        Disable all color output. Environment variable:\n                        NO_COLOR\n  --forcecolor, --force-color\n                        Force color output, even if stdout is not an\n                        interactive terminal.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "nox --list",
+   "cwd": {
+    "noxfile.py": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {},
+   "home_level": null,
+   "id": "list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "nox > Failed to load Noxfile <stage>/w/p2/p1/cwd/noxfile.py, no such file exists.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "nox --list",
+   "cwd": {
+    "noxfile.py": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {},
+   "home_level": 3,
+   "id": "list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "nox > Failed to load Noxfile <stage>/home/src/p1/cwd/noxfile.py, no such file exists.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "nox --li<TAB>",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "complete-option",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "--list-sessions --list",
+   "programs": [
+    "nox"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "nox --li<TAB>",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "complete-option",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "--list-sessions --list",
+   "programs": [
+    "nox"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  }
+ ],
+ "tool": {
+  "id": "nox",
+  "name": "Nox"
+ },
+ "version": "2026.10.20"
+}

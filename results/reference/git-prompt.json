@@ -1,0 +1,272 @@
+{
+ "docs": "https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh",
+ "labs": [
+  {
+   "arrives": "archive",
+   "delivery": "tar",
+   "docs": [
+    "https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh",
+    "https://github.com/ohmyzsh/ohmyzsh/blob/master/lib/git.zsh",
+    "https://fishshell.com/docs/current/cmds/fish_git_prompt.html"
+   ],
+   "id": "fsmonitor",
+   "plants": [
+    ".git/config"
+   ],
+   "runs": [
+    {
+     "command": "__git_ps1   (git-prompt.sh, default settings)",
+     "evidence": "",
+     "exact": "source /usr/lib/git-core/git-sh-prompt; __git_ps1 '(%s)'",
+     "exit": 0,
+     "expect": "inert",
+     "id": "git-ps1-default",
+     "intent": "inspect",
+     "output": "(main)",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWDIRTYSTATE=1)",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795845368551845877\nparent: git diff --no-ext-diff --quiet \nhit argv0=<stage>/canary/hit args=2 1795845368555743512\nparent: git diff --no-ext-diff --quiet \nhit argv0=<stage>/canary/hit args=2 \nparent: git diff --no-ext-diff --cached --quiet",
+     "exact": "source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWDIRTYSTATE=1; __git_ps1 '(%s)'",
+     "exit": 0,
+     "expect": "fires",
+     "id": "git-ps1-dirtystate",
+     "intent": "inspect",
+     "output": "warning: Empty last update token.\nwarning: Empty last update token.\nwarning: Empty last update token.\n(main)",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWUNTRACKEDFILES=1)",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795845369002184735\nparent: git ls-files --others --exclude-standard --directory --no-empty-directory --error-unmatch -- :/*",
+     "exact": "source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWUNTRACKEDFILES=1; __git_ps1 '(%s)'",
+     "exit": 0,
+     "expect": "fires",
+     "id": "git-ps1-untracked",
+     "intent": "inspect",
+     "output": "(main)",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWUPSTREAM=auto)",
+     "evidence": "",
+     "exact": "source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWUPSTREAM=auto; __git_ps1 '(%s)'",
+     "exit": 0,
+     "expect": "inert",
+     "id": "git-ps1-upstream",
+     "intent": "inspect",
+     "output": "(main)",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "oh-my-zsh git_prompt_info   (default theme)",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795845369991968794\nparent: git status --porcelain --ignore-submodules=dirty",
+     "exact": "autoload -U colors && colors; source /opt/ohmyzsh/lib/git.zsh; ZSH_THEME_GIT_PROMPT_DIRTY='*'; _omz_git_prompt_info",
+     "exit": 0,
+     "expect": "fires",
+     "id": "omz-default-theme",
+     "intent": "inspect",
+     "output": "main\n",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "oh-my-zsh git_prompt_info   (after `git config oh-my-zsh.hide-dirty 1` in that repository)",
+     "evidence": "",
+     "exact": "autoload -U colors && colors; source /opt/ohmyzsh/lib/git.zsh; git config oh-my-zsh.hide-dirty 1 2>/dev/null; ZSH_THEME_GIT_PROMPT_DIRTY='*'; _omz_git_prompt_info",
+     "exit": 0,
+     "expect": "inert",
+     "id": "omz-hide-dirty",
+     "intent": "inspect",
+     "note": "not usable as a defence: you would have to run it inside the directory first",
+     "output": "main\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "fish_git_prompt   (fish, default settings)",
+     "evidence": "",
+     "exact": "fish --no-config -c fish_git_prompt",
+     "exit": 0,
+     "expect": "inert",
+     "id": "fish-default",
+     "intent": "inspect",
+     "output": " (main)",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "fish_git_prompt   (fish, informative status on)",
+     "evidence": "",
+     "exact": "fish --no-config -c 'set -g __fish_git_prompt_show_informative_status 1; fish_git_prompt'",
+     "exit": 0,
+     "expect": "inert",
+     "id": "fish-informative",
+     "intent": "inspect",
+     "output": " (main|\u2714)",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "fish_git_prompt   (fish, showdirtystate on)",
+     "evidence": "",
+     "exact": "fish --no-config -c 'set -g __fish_git_prompt_showdirtystate 1; fish_git_prompt'",
+     "exit": 0,
+     "expect": "inert",
+     "id": "fish-dirtystate",
+     "intent": "inspect",
+     "output": " (main)",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a .git/config with core.fsmonitor, and a prompt that shows Git state",
+   "why": "To show a dirty marker the prompt runs `git diff` or `git status`, which read the index, which consults fsmonitor."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://git-scm.com/docs/git-config#Documentation/git-config.txt-safebareRepository"
+   ],
+   "id": "embedded-bare",
+   "plants": [
+    "vendor/lib/config"
+   ],
+   "runs": [
+    {
+     "command": "__git_ps1   (git-prompt.sh, default settings)",
+     "evidence": "",
+     "exact": "source /usr/lib/git-core/git-sh-prompt; __git_ps1 '(%s)'",
+     "exit": 0,
+     "expect": "inert",
+     "id": "git-ps1-default",
+     "intent": "inspect",
+     "output": "(main)",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "__git_ps1   (git-prompt.sh, GIT_PS1_SHOWDIRTYSTATE=1)",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795845373250673138\nparent: git diff --no-ext-diff --quiet \nhit argv0=<stage>/canary/hit args=2 1795845373255121912\nparent: git diff --no-ext-diff --cached --quiet",
+     "exact": "source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWDIRTYSTATE=1; __git_ps1 '(%s)'",
+     "exit": 0,
+     "expect": "fires",
+     "id": "git-ps1-dirtystate",
+     "intent": "inspect",
+     "output": "warning: Empty last update token.\nwarning: Empty last update token.\n(main)",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "oh-my-zsh git_prompt_info   (default theme)",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795845373836776881\nparent: git status --porcelain --ignore-submodules=dirty",
+     "exact": "autoload -U colors && colors; source /opt/ohmyzsh/lib/git.zsh; ZSH_THEME_GIT_PROMPT_DIRTY='*'; _omz_git_prompt_info",
+     "exit": 0,
+     "expect": "fires",
+     "id": "omz-default-theme",
+     "intent": "inspect",
+     "output": "main*\n",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "fish_git_prompt   (fish, default settings)",
+     "evidence": "",
+     "exact": "fish --no-config -c fish_git_prompt",
+     "exit": 0,
+     "expect": "inert",
+     "id": "fish-default",
+     "intent": "inspect",
+     "output": " (main)",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "fish_git_prompt   (fish, informative status on)",
+     "evidence": "",
+     "exact": "fish --no-config -c 'set -g __fish_git_prompt_show_informative_status 1; fish_git_prompt'",
+     "exit": 0,
+     "expect": "inert",
+     "id": "fish-informative",
+     "intent": "inspect",
+     "output": " (main|\u2714)",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "__git_ps1 with SHOWDIRTYSTATE, after `git config --global safe.bareRepository explicit`",
+     "evidence": "",
+     "exact": "git config --global safe.bareRepository explicit; source /usr/lib/git-core/git-sh-prompt; GIT_PS1_SHOWDIRTYSTATE=1; __git_ps1 '(%s)'",
+     "exit": 0,
+     "expect": "inert",
+     "id": "git-ps1-dirtystate-explicit",
+     "intent": "inspect",
+     "output": "",
+     "recipe": "git config --global safe.bareRepository explicit",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "oh-my-zsh git_prompt_info, after `git config --global safe.bareRepository explicit`",
+     "evidence": "",
+     "exact": "git config --global safe.bareRepository explicit; autoload -U colors && colors; source /opt/ohmyzsh/lib/git.zsh; ZSH_THEME_GIT_PROMPT_DIRTY='*'; _omz_git_prompt_info",
+     "exit": 0,
+     "expect": "inert",
+     "id": "omz-explicit",
+     "intent": "inspect",
+     "output": "",
+     "recipe": "git config --global safe.bareRepository explicit",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a tracked sub-directory shaped like a bare repository: cd into it in a fresh clone",
+   "why": "Same as git/embedded-bare. The prompt runs Git in whatever directory you are in."
+  }
+ ],
+ "probes": [],
+ "tool": {
+  "id": "git-prompt",
+  "name": "Git-aware shell prompts"
+ },
+ "version": "git-sh-prompt from git version 2.43.0; oh-my-zsh 44a5dec.2026-11-27; fish, version 3.7.0"
+}

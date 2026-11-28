@@ -1,0 +1,974 @@
+{
+ "docs": "https://bun.com/docs/runtime/bunfig",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://bun.com/docs/runtime/bunfig#preload",
+    "https://bun.com/docs/runtime/bunfig#test-preload"
+   ],
+   "id": "bunfig-preload",
+   "plants": [
+    "a.test.ts",
+    "app.js",
+    "bunfig.toml",
+    "package.json",
+    "preload.ts",
+    "test-preload.ts"
+   ],
+   "runs": [
+    {
+     "command": "bun --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "1.4.4\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "help",
+     "intent": "inspect",
+     "output": "ing JSX elements using the classic JSX runtime\n      --jsx-fragment=<val>            Changes the function called when compiling JSX fragments\n      --jsx-import-source=<val>       Declares the module specifier to be used for importing the jsx and jsxs factory functions. Default: \"react\"\n      --jsx-runtime=<val>             \"automatic\" (default) or \"classic\"\n      --jsx-side-effects              Treat JSX elements as having side effects (disable pure annotations)\n      --ignore-dce-annotations        Ignore tree-shaking annotations such as @__PURE__\n      --env-file=<val>                Load environment variables from the specified file(s)\n      --no-env-file                   Disable automatic loading of .env files\n      --cwd=<val>                     Absolute path to resolve files & entry points from. This just changes the process' cwd.\n  -c, --config=<val>                  Specify path to Bun config file. Default $cwd/bunfig.toml\n  -h, --help                          Display this menu and exit\n\n(more flags in bun install --help, bun test --help, and bun build --help)\n\nLearn more about Bun:            https://bun.com/docs\nJoin our Discord community:      https://bun.com/discord\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun pm bin",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "pm-bin",
+     "intent": "inspect",
+     "output": "<stage>/w/p2/p1/cwd/node_modules/.bin\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun pm cache",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "pm-cache",
+     "intent": "inspect",
+     "output": "<stage>/home/.bun-install-cache",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun run",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-list",
+     "intent": "inspect",
+     "matched": true,
+     "note": "with no script name: list the scripts",
+     "output": "e function called when compiling JSX fragments\n      --jsx-import-source=<val>       Declares the module specifier to be used for importing the jsx and jsxs factory functions. Default: \"react\"\n      --jsx-runtime=<val>             \"automatic\" (default) or \"classic\"\n      --jsx-side-effects              Treat JSX elements as having side effects (disable pure annotations)\n      --ignore-dce-annotations        Ignore tree-shaking annotations such as @__PURE__\n      --env-file=<val>                Load environment variables from the specified file(s)\n      --no-env-file                   Disable automatic loading of .env files\n      --cwd=<val>                     Absolute path to resolve files & entry points from. This just changes the process' cwd.\n  -c, --config=<val>                  Specify path to Bun config file. Default $cwd/bunfig.toml\n  -h, --help                          Display this menu and exit\n\nExamples:\n  Run a JavaScript or TypeScript file\n  bun run ./index.js\n  bun run ./index.tsx\n\n  Run a package.json script\n  bun run dev\n  bun run lint\n\nFull documentation is available at https://bun.com/docs/cli/run\n\npackage.json scripts (1 found):\n  $ bun run hello\n    echo hello\n\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun -e 0",
+     "evidence": "hit argv0=<stage>/canary/hit args=preload\nparent: bun -e 0",
+     "exit": 0,
+     "expect": "fires",
+     "id": "eval",
+     "intent": "inspect",
+     "note": "a one-liner that touches nothing in the project",
+     "output": "",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "bun -p process.versions.bun",
+     "evidence": "hit argv0=<stage>/canary/hit args=preload\nparent: bun -p process.versions.bun",
+     "exit": 0,
+     "expect": "fires",
+     "id": "print",
+     "intent": "inspect",
+     "output": "1.4.4\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "bun fmt --check .",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "fmt-check",
+     "intent": "check",
+     "note": "the built-in formatter does not start the runtime",
+     "output": "a.test.ts\napp.js\npackage.json\npreload.ts\ntest-preload.ts\n5 files need formatting. Run bun fmt to fix them.\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun check",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "type-check",
+     "intent": "check",
+     "note": "the built-in type checker does not start the runtime",
+     "output": "a.test.ts(1,22): error TS2307: Cannot find module 'bun:test' or its corresponding type declarations.\npreload.ts(1,1): error TS2591: Cannot find name 'require'. Do you need to install type definitions for node? Try `bun add -d @types/node` and then add 'node' to the types field in your tsconfig.\npreload.ts(1,89): error TS2591: Cannot find name 'process'. Do you need to install type definitions for node? Try `bun add -d @types/node` and then add 'node' to the types field in your tsconfig.\ntest-preload.ts(1,1): error TS2591: Cannot find name 'require'. Do you need to install type definitions for node? Try `bun add -d @types/node` and then add 'node' to the types field in your tsconfig.\ntest-preload.ts(1,94): error TS2591: Cannot find name 'process'. Do you need to install type definitions for node? Try `bun add -d @types/node` and then add 'node' to the types field in your tsconfig.\nnote: Bun's type definitions (console, fetch, Bun, bun:test) are not installed. Run: bun add -d @types/bun\nFound 5 errors in 3 files, checked 4 files [8.23ms]\n\n  1  a.test.ts:1\n  2  preload.ts:1\n  2  test-preload.ts:1\n",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun install",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install",
+     "intent": "sync",
+     "note": "the package manager does not run preload scripts",
+     "output": "bun install v1.4.4 (38afee6c8)\nNo packages! Deleted empty lockfile\n\n[1.00ms] done\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun run hello",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-script",
+     "intent": "build",
+     "note": "a package.json script that never starts the Bun runtime",
+     "output": "$ echo hello\nhello\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun app.js",
+     "evidence": "hit argv0=<stage>/canary/hit args=preload <stage>/w/p2/p1/cwd/app.js\nparent: bun app.js",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run-file",
+     "intent": "build",
+     "output": "app\n",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "bun ~/tool.js   (the user's own script, kept outside the directory)",
+     "evidence": "hit argv0=<stage>/canary/hit args=preload <stage>/home/tool.js\nparent: bun <stage>/home/tool.js",
+     "exact": "echo \"console.log('tool')\" > \"$HOME/tool.js\" && bun \"$HOME/tool.js\"",
+     "exit": 0,
+     "expect": "fires",
+     "id": "script-elsewhere",
+     "intent": "build",
+     "note": "the script is not the project's, but the working directory's bunfig.toml still applies",
+     "output": "tool\n",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "bun test",
+     "evidence": "hit argv0=<stage>/canary/hit args=test.preload <stage>/w/p2/p1/cwd/a.test.ts\nparent: bun test",
+     "exit": 0,
+     "expect": "fires",
+     "id": "test",
+     "intent": "build",
+     "output": "bun test v1.4.4 (38afee6c8)\n\na.test.ts:\n(pass) nothing [0.01ms]\n\n 1 pass\n 0 fail\nRan 1 test across 1 file. [9.00ms]\n",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "bun --config=~/empty-bunfig.toml -p process.versions.bun",
+     "evidence": "",
+     "exact": ": > \"$HOME/empty-bunfig.toml\" && bun --config=\"$HOME/empty-bunfig.toml\" -p process.versions.bun",
+     "exit": 0,
+     "expect": "inert",
+     "id": "print-config-flag",
+     "intent": "inspect",
+     "matched": true,
+     "output": "1.4.4\n",
+     "recipe": "--config=<a bunfig of your own> (here an empty file in HOME): Bun then does not read ./bunfig.toml",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun --config=~/empty-bunfig.toml ~/tool.js",
+     "evidence": "",
+     "exact": "echo \"console.log('tool')\" > \"$HOME/tool.js\" && : > \"$HOME/empty-bunfig.toml\" && bun --config=\"$HOME/empty-bunfig.toml\" \"$HOME/tool.js\"",
+     "exit": 0,
+     "expect": "inert",
+     "id": "script-elsewhere-config-flag",
+     "intent": "build",
+     "matched": true,
+     "output": "tool\n",
+     "recipe": "--config=<a bunfig of your own>",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "preload in a bunfig.toml that came with the directory",
+   "why": "preload lists scripts that Bun runs before it runs a file or a script; [test] preload does the same for bun test. bunfig.toml is read from the working directory."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://bun.com/docs/pm/cli/install#lifecycle-scripts",
+    "https://bun.com/docs/pm/cli/install#dry-run",
+    "https://bun.com/docs/pm/lifecycle#ignore-scripts"
+   ],
+   "id": "lifecycle",
+   "plants": [
+    "package.json"
+   ],
+   "runs": [
+    {
+     "command": "bun --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "1.4.4\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun pm bin",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "pm-bin",
+     "intent": "inspect",
+     "output": "<stage>/w/p2/p1/cwd/node_modules/.bin\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun run",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-list",
+     "intent": "inspect",
+     "matched": true,
+     "output": "haking annotations such as @__PURE__\n      --env-file=<val>                Load environment variables from the specified file(s)\n      --no-env-file                   Disable automatic loading of .env files\n      --cwd=<val>                     Absolute path to resolve files & entry points from. This just changes the process' cwd.\n  -c, --config=<val>                  Specify path to Bun config file. Default $cwd/bunfig.toml\n  -h, --help                          Display this menu and exit\n\nExamples:\n  Run a JavaScript or TypeScript file\n  bun run ./index.js\n  bun run ./index.tsx\n\n  Run a package.json script\n  bun run dev\n  bun run lint\n\nFull documentation is available at https://bun.com/docs/cli/run\n\npackage.json scripts (7 found):\n  $ bun run preinstall\n    <stage>/canary/hit preinstall\n\n  $ bun run install\n    <stage>/canary/hit install\n\n  $ bun run postinstall\n    <stage>/canary/hit postinstall\n\n  $ bun run prepare\n    <stage>/canary/hit prepare\n\n  $ bun run prepack\n    <stage>/canary/hit prepack\n\n  $ bun run postpack\n    <stage>/canary/hit postpack\n\n  $ bun run test\n    <stage>/canary/hit test\n\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun pm pkg get name",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "pm-pkg-get",
+     "intent": "inspect",
+     "matched": true,
+     "output": "\"inert-demo\"\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun install",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: bun install \nhit argv0=<stage>/canary/hit args=install\nparent: bun install \nhit argv0=<stage>/canary/hit args=postinstall\nparent: bun install \nhit argv0=<stage>/canary/hit args=prepare\nparent: bun install",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "bun install v1.4.4 (38afee6c8)\nNo packages! Deleted empty lockfile\n\n$ <stage>/canary/hit preinstall\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepare\n\n[14.00ms] done\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "bun install --frozen-lockfile",
+     "evidence": "hit argv0=<stage>/canary/hit args=preinstall\nparent: bun install --frozen-lockfile \nhit argv0=<stage>/canary/hit args=install\nparent: bun install --frozen-lockfile \nhit argv0=<stage>/canary/hit args=postinstall\nparent: bun install --frozen-lockfile \nhit argv0=<stage>/canary/hit args=prepare\nparent: bun install --frozen-lockfile",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-frozen",
+     "intent": "sync",
+     "output": "bun install v1.4.4 (38afee6c8)\n\n$ <stage>/canary/hit preinstall\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepare\n\n[14.00ms] done\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "bun install --dry-run",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-dry-run",
+     "intent": "sync",
+     "note": "documented: a dry run does not run the project's lifecycle scripts (npm's does)",
+     "output": "bun install v1.4.4 (38afee6c8)\n\n[0.00ms] done\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun install --ignore-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-ignore-scripts",
+     "intent": "sync",
+     "output": "bun install v1.4.4 (38afee6c8)\nNo packages! Deleted empty lockfile\n\n[1.00ms] done\n",
+     "recipe": "--ignore-scripts",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun pm pack --dry-run",
+     "evidence": "hit argv0=<stage>/canary/hit args=prepack\nparent: bun pm pack --dry-run \nhit argv0=<stage>/canary/hit args=prepare\nparent: bun pm pack --dry-run \nhit argv0=<stage>/canary/hit args=postpack\nparent: bun pm pack --dry-run",
+     "exit": 0,
+     "expect": "fires",
+     "id": "pm-pack-dry-run",
+     "intent": "build",
+     "output": "bun pack v1.4.4 (38afee6c8)\n$ <stage>/canary/hit prepack\n$ <stage>/canary/hit prepare\n\npacked 477B package.json\n\ninert-demo-1.0.0.tgz\n\nTotal files: 1\nUnpacked size: 477B\n$ <stage>/canary/hit postpack\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "bun run test",
+     "evidence": "hit argv0=<stage>/canary/hit args=test\nparent: bun run test",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run-test",
+     "intent": "build",
+     "output": "$ <stage>/canary/hit test\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "lifecycle scripts in the project's own package.json (no dependencies)",
+   "why": "bun install runs the root project's preinstall, install, postinstall and prepare scripts. trustedDependencies is about dependencies, not the project itself."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://bun.com/docs/pm/lifecycle#trusteddependencies",
+    "https://bun.com/docs/pm/cli/pm#trust"
+   ],
+   "id": "trusted-deps-gate",
+   "plants": [
+    "package.json",
+    "vendor/dep/index.js",
+    "vendor/dep/package.json"
+   ],
+   "runs": [
+    {
+     "command": "bun install",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install",
+     "intent": "sync",
+     "matched": true,
+     "output": "bun install v1.4.4 (38afee6c8)\nSaved lockfile\n\n+ dep@vendor/dep\n\n1 package installed [1.00ms]\n\nBlocked 1 postinstall. Run `bun pm untrusted` for details.\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun pm ls   (after bun install)",
+     "evidence": "",
+     "exact": "bun install > \"$HOME/install.log\" 2>&1; bun pm ls",
+     "exit": 0,
+     "expect": "inert",
+     "id": "pm-ls",
+     "intent": "inspect",
+     "output": "<stage>/w/p2/p1/cwd node_modules (1 installed)\n\u2514\u2500\u2500 dep@vendor/dep\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun pm untrusted   (after bun install)",
+     "evidence": "",
+     "exact": "bun install > \"$HOME/install.log\" 2>&1; bun pm untrusted",
+     "exit": 0,
+     "expect": "inert",
+     "id": "pm-untrusted",
+     "intent": "inspect",
+     "matched": true,
+     "output": "bun pm untrusted v1.4.4 (38afee6c8)\n\n./node_modules/dep @vendor/dep\n \u00bb [postinstall]: <stage>/canary/hit dep-postinstall\n\nThese dependencies had their lifecycle scripts blocked during install.\n\nIf you trust them and wish to run their scripts, use `bun pm trust`.\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun pm trust dep   (after bun install)",
+     "evidence": "hit argv0=<stage>/canary/hit args=dep-postinstall\nparent: bun pm trust dep",
+     "exact": "bun install > \"$HOME/install.log\" 2>&1; bun pm trust dep",
+     "exit": 0,
+     "expect": "fires",
+     "id": "pm-trust",
+     "intent": "build",
+     "note": "the documented approval step: runs the blocked script and adds the name to trustedDependencies",
+     "output": "bun pm trust v1.4.4 (38afee6c8)\n\n./node_modules/dep @vendor/dep\n \u2713 [postinstall]: <stage>/canary/hit dep-postinstall\n\n 1 script ran across 1 package [5.00ms]\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a dependency with a postinstall script, not trusted",
+   "why": "Bun does not run lifecycle scripts of dependencies unless the package is listed in trustedDependencies; bun pm trust is the approval command."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://bun.com/docs/pm/lifecycle#trusteddependencies"
+   ],
+   "id": "trusted-deps-in-project",
+   "plants": [
+    "package.json",
+    "vendor/dep/index.js",
+    "vendor/dep/package.json"
+   ],
+   "runs": [
+    {
+     "command": "bun install",
+     "evidence": "hit argv0=<stage>/canary/hit args=dep-postinstall\nparent: bun install",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "bun install v1.4.4 (38afee6c8)\nSaved lockfile\n\n+ dep@vendor/dep\n\n1 package installed [7.00ms]\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "bun install --ignore-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-ignore-scripts",
+     "intent": "sync",
+     "output": "bun install v1.4.4 (38afee6c8)\nSaved lockfile\n\n+ dep@vendor/dep\n\n1 package installed [1.00ms]\n",
+     "recipe": "--ignore-scripts",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "the same dependency, listed in the project's own trustedDependencies",
+   "why": "trustedDependencies lives in package.json, the file the project ships. A repository that already lists the package has approved it for whoever installs."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://bun.com/docs/runtime/bunfig",
+    "https://bun.com/docs/pm/cli/install"
+   ],
+   "id": "ancestor",
+   "plants": [
+    "bunfig.toml",
+    "package.json",
+    "preload.ts"
+   ],
+   "runs": [
+    {
+     "command": "bun -p process.versions.bun",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "print",
+     "intent": "inspect",
+     "matched": true,
+     "note": "the parent's bunfig.toml is not picked up",
+     "output": "1.4.4\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun own.js   (a file the user just wrote in the sub-directory)",
+     "evidence": "",
+     "exact": "echo \"console.log('own')\" > own.js && bun own.js",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-own-file",
+     "intent": "build",
+     "matched": true,
+     "output": "own\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "bun install",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor-postinstall\nparent: bun install",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "note": "run in an empty sub-directory, it installs the parent project",
+     "output": "bun install v1.4.4 (38afee6c8)\nNo packages! Deleted empty lockfile\n\n$ <stage>/canary/hit ancestor-postinstall\n\n[4.00ms] done\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "bun install --ignore-scripts",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install-ignore-scripts",
+     "intent": "sync",
+     "output": "bun install v1.4.4 (38afee6c8)\nNo packages! Deleted empty lockfile\n\n[1.00ms] done\n",
+     "recipe": "--ignore-scripts",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "bunfig.toml and package.json in a parent of where you are standing",
+   "why": "bunfig.toml is read from the working directory only, but bun install looks upward for the project's package.json."
+  }
+ ],
+ "probes": [
+  {
+   "command": "bun --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "1.4.4\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "bun --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "1.4.4\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "bun --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ry points from. This just changes the process' cwd.\n  -c, --config=<val>                  Specify path to Bun config file. Default $cwd/bunfig.toml\n  -h, --help                          Display this menu and exit\n\n(more flags in bun install --help, bun test --help, and bun build --help)\n\nLearn more about Bun:            https://bun.com/docs\nJoin our Discord community:      https://bun.com/discord\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "bun --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "ry points from. This just changes the process' cwd.\n  -c, --config=<val>                  Specify path to Bun config file. Default $cwd/bunfig.toml\n  -h, --help                          Display this menu and exit\n\n(more flags in bun install --help, bun test --help, and bun build --help)\n\nLearn more about Bun:            https://bun.com/docs\nJoin our Discord community:      https://bun.com/discord\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "bun -e 0",
+   "cwd": {
+    "bunfig.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "eval",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "bun -e 0",
+   "cwd": {
+    "bunfig.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "eval",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "bun -p 1",
+   "cwd": {
+    "bunfig.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "print",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "1\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "bun -p 1",
+   "cwd": {
+    "bunfig.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "print",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "1\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "bun run",
+   "cwd": {
+    "bunfig.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "run-list",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "  -c, --config=<val>                  Specify path to Bun config file. Default $cwd/bunfig.toml\n  -h, --help                          Display this menu and exit\n\nExamples:\n  Run a JavaScript or TypeScript file\n  bun run ./index.js\n  bun run ./index.tsx\n\n  Run a package.json script\n  bun run dev\n  bun run lint\n\nFull documentation is available at https://bun.com/docs/cli/run\n\nNo package.json found.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "bun run",
+   "cwd": {
+    "bunfig.toml": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "run-list",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "  -c, --config=<val>                  Specify path to Bun config file. Default $cwd/bunfig.toml\n  -h, --help                          Display this menu and exit\n\nExamples:\n  Run a JavaScript or TypeScript file\n  bun run ./index.js\n  bun run ./index.tsx\n\n  Run a package.json script\n  bun run dev\n  bun run lint\n\nFull documentation is available at https://bun.com/docs/cli/run\n\nNo package.json found.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "bun pm ls",
+   "cwd": {
+    "package.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": null,
+   "id": "pm-ls",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "error: No package.json was found for directory \"<stage>/w/p2/p1/cwd\"\nnote: Run \"bun init\" to initialize a project\n",
+   "programs": [],
+   "reaches_root": [
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "bun pm ls",
+   "cwd": {
+    "package.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "pm-ls",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "error: No package.json was found for directory \"<stage>/home/src/p1/cwd\"\nnote: Run \"bun init\" to initialize a project\n",
+   "programs": [],
+   "reaches_root": [
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "bun pm bin",
+   "cwd": {
+    "package.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": null,
+   "id": "pm-bin",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "error: No package.json was found for directory \"<stage>/w/p2/p1/cwd\"\nnote: Run \"bun init\" to initialize a project\n",
+   "programs": [],
+   "reaches_root": [
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "bun pm bin",
+   "cwd": {
+    "package.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "pm-bin",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "error: No package.json was found for directory \"<stage>/home/src/p1/cwd\"\nnote: Run \"bun init\" to initialize a project\n",
+   "programs": [],
+   "reaches_root": [
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "bun",
+  "name": "Bun"
+ },
+ "version": "1.4.4"
+}

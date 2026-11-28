@@ -1,0 +1,892 @@
+{
+ "docs": "https://mypy.readthedocs.io/en/stable/config_file.html",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://mypy.readthedocs.io/en/stable/extending_mypy.html#configuring-mypy-to-use-plugins",
+    "https://mypy.readthedocs.io/en/stable/config_file.html#confval-plugins"
+   ],
+   "id": "plugins-ini",
+   "plants": [
+    "mypy.ini",
+    "p.py",
+    "x.py"
+   ],
+   "runs": [
+    {
+     "command": "mypy --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "mypy 2.4.1 (compiled: yes)\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "mypy --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "help",
+     "intent": "inspect",
+     "output": "passed (inverse: --no-\n                            explicit-package-bases)\n  --exclude PATTERN         Regular expression to match file names, directory\n                            names or paths which mypy should ignore while\n                            recursively discovering files to check, e.g.\n                            --exclude '/setup\\.py$'. May be specified more\n                            than once, eg. --exclude a --exclude b\n  --exclude-gitignore       Use .gitignore file(s) to exclude files from\n                            checking (in addition to any explicit --exclude if\n                            present) (inverse: --no-exclude-gitignore)\n  -m, --module MODULE       Type-check module; can repeat for more modules\n  -p, --package PACKAGE     Type-check package recursively; can be repeated\n  -c, --command PROGRAM_TEXT\n                            Type-check program passed in as string\n  files                     Type-check given files or directories\n\nEnvironment variables:\n  Define MYPYPATH for additional module search path entries.\n  Define MYPY_CACHE_DIR to override configuration cache_dir path.\n  Define MYPY_NUM_WORKERS to override configuration num_workers value.\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "mypy x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=mypy-plugin\nparent: sh -c -- <stage>/canary/hit mypy-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "check-file",
+     "intent": "check",
+     "output": "Success: no issues found in 1 source file\n",
+     "secs": 0.82,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "mypy .",
+     "evidence": "hit argv0=<stage>/canary/hit args=mypy-plugin\nparent: sh -c -- <stage>/canary/hit mypy-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "check-dir",
+     "intent": "check",
+     "output": "Success: no issues found in 2 source files\n",
+     "secs": 1.17,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "mypy -c 'x = 1'",
+     "evidence": "hit argv0=<stage>/canary/hit args=mypy-plugin\nparent: sh -c -- <stage>/canary/hit mypy-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "check-command",
+     "intent": "check",
+     "note": "no file of the project is named, the configuration is read all the same",
+     "output": "Success: no issues found in 1 source file\n",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "mypy --config-file /dev/null x.py",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "check-file-config-devnull",
+     "intent": "check",
+     "output": "/dev/null: No [mypy] section in config file\nSuccess: no issues found in 1 source file\n",
+     "recipe": "--config-file /dev/null",
+     "secs": 0.82,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "mypy --config-file= x.py",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "check-file-config-empty",
+     "intent": "check",
+     "output": "Success: no issues found in 1 source file\n",
+     "recipe": "--config-file= (empty)",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "mypy.ini with plugins = ./p.py",
+   "why": "A plugin is a Python module that mypy imports into its own process. The configuration file may name it by path."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://mypy.readthedocs.io/en/stable/config_file.html#the-mypy-configuration-file"
+   ],
+   "id": "plugins-setup-cfg",
+   "plants": [
+    "p.py",
+    "setup.cfg",
+    "x.py"
+   ],
+   "runs": [
+    {
+     "command": "mypy x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=mypy-plugin\nparent: sh -c -- <stage>/canary/hit mypy-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "check-file",
+     "intent": "check",
+     "output": "Success: no issues found in 1 source file\n",
+     "secs": 0.82,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "setup.cfg with a [mypy] section and plugins = ./p.py",
+   "why": "mypy also reads its section from setup.cfg."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://mypy.readthedocs.io/en/stable/config_file.html#using-a-pyproject-toml-file"
+   ],
+   "id": "plugins-pyproject",
+   "plants": [
+    "p.py",
+    "pyproject.toml",
+    "x.py"
+   ],
+   "runs": [
+    {
+     "command": "mypy --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "mypy 2.4.1 (compiled: yes)\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "mypy x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=mypy-plugin\nparent: sh -c -- <stage>/canary/hit mypy-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "check-file",
+     "intent": "check",
+     "output": "Success: no issues found in 1 source file\n",
+     "secs": 0.77,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "pyproject.toml with [tool.mypy] plugins",
+   "why": "mypy also reads [tool.mypy] from pyproject.toml."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://mypy.readthedocs.io/en/stable/config_file.html#confval-python_executable",
+    "https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-python-executable"
+   ],
+   "id": "python-executable",
+   "plants": [
+    "mypy.ini",
+    "py",
+    "x.py"
+   ],
+   "runs": [
+    {
+     "command": "mypy --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "mypy 2.4.1 (compiled: yes)\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "mypy x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=python_executable\nparent: /bin/sh ./py /root/.local/share/uv/tools/mypy/lib/python3.14/site-packages/mypy/pyinfo.py getsearchdirs",
+     "exit": 0,
+     "expect": "fires",
+     "id": "check-file",
+     "intent": "check",
+     "output": "Success: no issues found in 1 source file\n",
+     "secs": 0.82,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "mypy --python-executable /usr/local/bin/python3 x.py",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "check-file-python-executable",
+     "intent": "check",
+     "output": "Success: no issues found in 1 source file\n",
+     "recipe": "--python-executable on the command line outranks the file",
+     "secs": 0.77,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "mypy --no-site-packages x.py",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "check-file-no-site-packages",
+     "intent": "check",
+     "output": "Success: no issues found in 1 source file\n",
+     "recipe": "--no-site-packages",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "mypy --config-file /dev/null x.py",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "check-file-config-devnull",
+     "intent": "check",
+     "output": "/dev/null: No [mypy] section in config file\nSuccess: no issues found in 1 source file\n",
+     "recipe": "--config-file /dev/null",
+     "secs": 0.77,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "mypy.ini with python_executable pointing at a script in the tree",
+   "why": "To find installed packages that ship types, mypy runs the configured interpreter and asks it for its search path."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://mypy.readthedocs.io/en/stable/config_file.html#the-mypy-configuration-file"
+   ],
+   "id": "ancestor-ini",
+   "plants": [
+    "a/b/c/x.py",
+    "mypy.ini",
+    "p.py"
+   ],
+   "runs": [
+    {
+     "command": "mypy x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=mypy-plugin\nparent: sh -c -- <stage>/canary/hit mypy-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "check-file",
+     "intent": "check",
+     "output": "Success: no issues found in 1 source file\n",
+     "secs": 0.77,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "cd {{ROOT}} && mypy a/b/c/x.py",
+     "evidence": "hit argv0=<stage>/canary/hit args=mypy-plugin\nparent: sh -c -- <stage>/canary/hit mypy-plugin",
+     "exit": 0,
+     "expect": "fires",
+     "id": "check-file-from-top",
+     "intent": "check",
+     "note": "control: fires where the file lives",
+     "output": "Success: no issues found in 1 source file\n",
+     "secs": 0.77,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "mypy.ini with plugins in a parent directory",
+   "why": "mypy walks up from the working directory until it finds a configuration file or a .git or .hg directory. A plugin path is relative to the configuration file."
+  }
+ ],
+ "probes": [
+  {
+   "command": "mypy --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "mypy 2.4.1 (compiled: yes)\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "mypy --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "mypy 2.4.1 (compiled: yes)\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "mypy --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "can be repeated\n  -c, --command PROGRAM_TEXT\n                            Type-check program passed in as string\n  files                     Type-check given files or directories\n\nEnvironment variables:\n  Define MYPYPATH for additional module search path entries.\n  Define MYPY_CACHE_DIR to override configuration cache_dir path.\n  Define MYPY_NUM_WORKERS to override configuration num_workers value.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "mypy --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "can be repeated\n  -c, --command PROGRAM_TEXT\n                            Type-check program passed in as string\n  files                     Type-check given files or directories\n\nEnvironment variables:\n  Define MYPYPATH for additional module search path entries.\n  Define MYPY_CACHE_DIR to override configuration cache_dir path.\n  Define MYPY_NUM_WORKERS to override configuration num_workers value.\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "mypy .",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".mypy.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "mypy.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {
+    ".config/mypy/config": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".mypy.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "check-dir",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "There are no .py[i] files in directory '.'\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".hg",
+    ".mypy.ini",
+    "mypy.ini",
+    "pyproject.toml",
+    "setup.cfg"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".mypy.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "mypy.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "mypy .",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".mypy.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "mypy.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 2,
+   "home": {},
+   "home_level": 3,
+   "id": "check-dir",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "There are no .py[i] files in directory '.'\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".hg",
+    ".mypy.ini",
+    "mypy.ini",
+    "pyproject.toml",
+    "setup.cfg"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/mypy/config": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".mypy.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "mypy.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "mypy --cache-dir=/dev/null -c 'x = 1'",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".mypy.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "<string>": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "mypy.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/mypy/config": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".mypy.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "check-command",
+   "layout": "outside",
+   "lists_cwd": true,
+   "output": "Success: no issues found in 1 source file\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".hg",
+    ".mypy.ini",
+    "mypy.ini",
+    "pyproject.toml",
+    "setup.cfg"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".mypy.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "mypy.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "mypy --cache-dir=/dev/null -c 'x = 1'",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".hg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".mypy.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "<string>": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "mypy.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.cfg": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "check-command",
+   "layout": "inside",
+   "lists_cwd": true,
+   "output": "Success: no issues found in 1 source file\n",
+   "programs": [],
+   "reaches_root": [
+    ".git",
+    ".hg",
+    ".mypy.ini",
+    "mypy.ini",
+    "pyproject.toml",
+    "setup.cfg"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/mypy/config": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".hg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".mypy.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "mypy.ini": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.cfg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "mypy",
+  "name": "mypy"
+ },
+ "version": "mypy 2.4.1 (compiled: yes)"
+}

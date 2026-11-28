@@ -1,0 +1,867 @@
+{
+ "docs": "https://pip.pypa.io/en/stable/",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://pip.pypa.io/en/stable/reference/build-system/",
+    "https://pip.pypa.io/en/stable/cli/pip_install/"
+   ],
+   "id": "setup-py",
+   "plants": [
+    "setup.py"
+   ],
+   "runs": [
+    {
+     "command": "pip --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pip list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list",
+     "intent": "inspect",
+     "output": "Package            Version\n------------------ ---------------\nargcomplete        3.1.4\nblinker            1.7.0\nclick              8.1.6\ncolorama           0.4.6\ncryptography       41.0.7\ndbus-python        1.3.2\ndistro             1.9.0\nhttplib2           0.20.4\nlaunchpadlib       1.11.0\nlazr.restfulclient 0.14.6\nlazr.uri           1.0.6\noauthlib           3.2.2\npackaging          24.0\npip                26.2.1.post1\npipx               1.4.3\nplatformdirs       4.2.0\nPyGObject          3.48.2\nPyJWT              2.7.0\npyparsing          3.1.1\npython-apt         2.7.7+ubuntu5.3\nPyYAML             6.0.1\nsetuptools         68.1.2\nsix                1.16.0\ntoml               0.10.2\nuserpath           1.9.1\nwadllib            1.3.6\nwheel              0.42.0\nxmltodict          0.13.0\nyq                 3.1.0\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pip freeze",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "freeze",
+     "intent": "inspect",
+     "output": "argcomplete==3.1.4\nblinker==1.7.0\nclick==8.1.6\ncolorama==0.4.6\ncryptography==41.0.7\ndbus-python==1.3.2\ndistro==1.9.0\nhttplib2==0.20.4\nlaunchpadlib==1.11.0\nlazr.restfulclient==0.14.6\nlazr.uri==1.0.6\noauthlib==3.2.2\npackaging==24.0\npipx==1.4.3\nplatformdirs==4.2.0\nPyGObject==3.48.2\nPyJWT==2.7.0\npyparsing==3.1.1\npython-apt==2.7.7+ubuntu5.3\nPyYAML==6.0.1\nsetuptools==68.1.2\nsix==1.16.0\ntoml==0.10.2\nuserpath==1.9.1\nwadllib==1.3.6\nwheel==0.42.0\nxmltodict==0.13.0\nyq==3.1.0\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pip check",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "check",
+     "intent": "inspect",
+     "output": "PyYAML 6.0.1 is not supported on this platform\ncryptography 41.0.7 is not supported on this platform\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pip config list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-list",
+     "intent": "inspect",
+     "output": "install.compile='false'\n:env:.cert='/root/.ccr/ca-bundle.crt'\n:env:.disable-pip-version-check='1'\n:env:.find-links='/opt/inert-wheels'\n:env:.no-index='1'\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pip install --user .",
+     "evidence": "hit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py \nhit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py \nhit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "ild dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=825 sha256=c1f037ff800c6a7eb09090a3544d4e9d8dfbe535345086f58e92deeebee2dff2\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-vihk6zuw/wheels/18/18/11/624769322624752fafc41e7e85b7d59ce0fc9f019b1f7fb0fc\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "secs": 1.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip install --user -e .",
+     "evidence": "hit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py \nhit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py \nhit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-editable",
+     "intent": "sync",
+     "output": " build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building editable for x (pyproject.toml): started\n  Building editable for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-0.editable-py3-none-any.whl size=2411 sha256=7bf73f7c92e805bb7b9334f31c2c43bfbeac8ba43c51d17c62c1b9bed0cc1382\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-a7cpr9mx/wheels/5c/86/77/4369bb22f7f5c0d28c9cc1fe72b09e6f45824b76edbf733a5e\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "secs": 1.82,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip install --user --dry-run .",
+     "evidence": "hit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py \nhit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-dry-run",
+     "intent": "sync",
+     "note": "nothing is installed, but pip has to ask the project for its metadata",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nWould install x-0\n",
+     "secs": 1.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip download --no-deps -d '{{HOME}}/dl' .",
+     "evidence": "hit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py \nhit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "download",
+     "intent": "sync",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nSuccessfully downloaded x\n",
+     "secs": 1.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip wheel --no-deps -w '{{HOME}}/wheels' .",
+     "evidence": "hit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py \nhit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py \nhit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "wheel",
+     "intent": "build",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=825 sha256=8cb6575f8d3e7811109c09a45610fcc99aafb45b056045bfe3f0ccee4189df9b\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-wsw5edh7/wheels/b7/ff/98/ef45fc2de9827c5b830d0af806b24fa24a9199cc4a23028b94\nSuccessfully built x\n",
+     "secs": 1.82,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip install --user --only-binary :all: .",
+     "evidence": "hit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py \nhit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py \nhit argv0=<stage>/canary/hit args=setup.py\nparent: sh -c -- <stage>/canary/hit setup.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-only-binary",
+     "intent": "sync",
+     "note": "applies to packages from an index, not to a directory you name",
+     "output": "ild dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=825 sha256=7f32059c93618204114c7797c99f8243d188fbf952f0a2d0381498d56cd52543\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-n92yrw8o/wheels/be/a0/89/4d04c5adb856bd19d5576ba9f7bd747133135f0712651118fe\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "recipe": "--only-binary :all:",
+     "secs": 1.77,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a setup.py in the directory",
+   "why": "A project without pyproject.toml is built with setuptools, which executes setup.py. pip does that in an isolated build environment for every command that needs the project's metadata or a wheel."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://pip.pypa.io/en/stable/reference/build-system/",
+    "https://peps.python.org/pep-0517/#in-tree-build-backends"
+   ],
+   "id": "in-tree-backend",
+   "plants": [
+    "backend.py",
+    "pyproject.toml"
+   ],
+   "runs": [
+    {
+     "command": "pip --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pip list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list",
+     "intent": "inspect",
+     "output": "Package            Version\n------------------ ---------------\nargcomplete        3.1.4\nblinker            1.7.0\nclick              8.1.6\ncolorama           0.4.6\ncryptography       41.0.7\ndbus-python        1.3.2\ndistro             1.9.0\nhttplib2           0.20.4\nlaunchpadlib       1.11.0\nlazr.restfulclient 0.14.6\nlazr.uri           1.0.6\noauthlib           3.2.2\npackaging          24.0\npip                26.2.1.post1\npipx               1.4.3\nplatformdirs       4.2.0\nPyGObject          3.48.2\nPyJWT              2.7.0\npyparsing          3.1.1\npython-apt         2.7.7+ubuntu5.3\nPyYAML             6.0.1\nsetuptools         68.1.2\nsix                1.16.0\ntoml               0.10.2\nuserpath           1.9.1\nwadllib            1.3.6\nwheel              0.42.0\nxmltodict          0.13.0\nyq                 3.1.0\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pip freeze",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "freeze",
+     "intent": "inspect",
+     "output": "argcomplete==3.1.4\nblinker==1.7.0\nclick==8.1.6\ncolorama==0.4.6\ncryptography==41.0.7\ndbus-python==1.3.2\ndistro==1.9.0\nhttplib2==0.20.4\nlaunchpadlib==1.11.0\nlazr.restfulclient==0.14.6\nlazr.uri==1.0.6\noauthlib==3.2.2\npackaging==24.0\npipx==1.4.3\nplatformdirs==4.2.0\nPyGObject==3.48.2\nPyJWT==2.7.0\npyparsing==3.1.1\npython-apt==2.7.7+ubuntu5.3\nPyYAML==6.0.1\nsetuptools==68.1.2\nsix==1.16.0\ntoml==0.10.2\nuserpath==1.9.1\nwadllib==1.3.6\nwheel==0.42.0\nxmltodict==0.13.0\nyq==3.1.0\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pip check",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "check",
+     "intent": "inspect",
+     "output": "PyYAML 6.0.1 is not supported on this platform\ncryptography 41.0.7 is not supported on this platform\n",
+     "secs": 0.47,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pip config list",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "config-list",
+     "intent": "inspect",
+     "output": "install.compile='false'\n:env:.cert='/root/.ccr/ca-bundle.crt'\n:env:.disable-pip-version-check='1'\n:env:.find-links='/opt/inert-wheels'\n:env:.no-index='1'\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pip install --user .",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install",
+     "intent": "sync",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=3ef2c3f6a74bcac669138672026cd83cbc1c1f127d36bfe41295e6f1137d9d8d\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-qz61pn34/wheels/4a/23/65/e17d40ed45a715e3b130db18b97a547e1763cb09b9f0767ac6\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip install --user -e .",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-editable",
+     "intent": "sync",
+     "output": "end supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building editable for x (pyproject.toml): started\n  Building editable for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=6f1e53b4fdb5dd774ba3dcf5bbce14afecddd23c5cf7659294ecccc0427b4682\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-0fad9mo9/wheels/75/42/0e/8fca4ac06ca7e73d96dd87bce8d234dbc43a52a46226f97e70\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "secs": 0.82,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip install --user --dry-run .",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-dry-run",
+     "intent": "sync",
+     "note": "nothing is installed, but pip has to ask the project for its metadata",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nWould install x-0\n",
+     "secs": 0.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip download --no-deps -d '{{HOME}}/dl' .",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "download",
+     "intent": "sync",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nSuccessfully downloaded x\n",
+     "secs": 0.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip wheel --no-deps -w '{{HOME}}/wheels' .",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "wheel",
+     "intent": "build",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=ba257850cd4ab723dbe90844da38164db782e17fb7853900f7fba6628b7a2e49\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-bk3bvn7y/wheels/fb/43/a9/156df9b282670b5d8a9a351638e7c8aabf40569dd44ef8ec80\nSuccessfully built x\n",
+     "secs": 0.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip install --user --only-binary :all: .",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-only-binary",
+     "intent": "sync",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=c852db5d5ded842c2cc16ebe6ed9ab741b4a20eb07f98d3f2cb74447e932fdd9\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-df8tqnwu/wheels/7e/58/c1/c62413c484e52f89cfe51e06b47013bcc21311856888158357\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "recipe": "--only-binary :all:",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip install --user --no-build-isolation .",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-no-build-isolation",
+     "intent": "sync",
+     "note": "not a mitigation: the backend runs in your own environment instead of a temporary one",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=c852db5d5ded842c2cc16ebe6ed9ab741b4a20eb07f98d3f2cb74447e932fdd9\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-qrq471no/wheels/fa/0a/6a/85c0b0977c3784d23e4d796ec0db4f9dddaffe1fca3309b2c0\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "recipe": "--no-build-isolation",
+     "secs": 0.67,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "pyproject.toml whose build backend is a module in the tree (backend-path)",
+   "why": "PEP 517 lets a project name any importable object as its build backend, and backend-path makes pip import it from the source tree itself."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://pip.pypa.io/en/stable/reference/requirements-file-format/",
+    "https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
+   ],
+   "id": "requirements-file",
+   "plants": [
+    "backend.py",
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt"
+   ],
+   "runs": [
+    {
+     "command": "pip install --user -r requirements.txt",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-r",
+     "intent": "sync",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=d038957d5f3b36064e05fb8b56349b4a2f8d329a0540714da861253101b4bb28\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-h84mrmuj/wheels/75/76/e4/249893a760815a4ebb24eadbf945ce494edfacbf8941c8930a\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip install --user -r requirements-dev.txt",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-r-editable",
+     "intent": "sync",
+     "output": "end supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building editable for x (pyproject.toml): started\n  Building editable for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=d038957d5f3b36064e05fb8b56349b4a2f8d329a0540714da861253101b4bb28\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-wnv05m4t/wheels/37/60/d6/1fa50436f03069e44344f06c210fc9ddadcb3f52054d1f2628\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "secs": 0.82,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip install --user --dry-run -r requirements.txt",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-r-dry-run",
+     "intent": "sync",
+     "note": "nothing is installed, but pip has to ask the project for its metadata",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nWould install x-0\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip download --no-deps -d '{{HOME}}/dl' -r requirements.txt",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "download-r",
+     "intent": "sync",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nSuccessfully downloaded x\n",
+     "secs": 0.62,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip install --user --only-binary :all: -r requirements.txt",
+     "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
+     "exit": 0,
+     "expect": "fires",
+     "id": "install-r-only-binary",
+     "intent": "sync",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=9452fbe1d07d2dad7157543c375298001ea836da4a3e48042e297da5742c7683\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-3f26mlxl/wheels/e8/08/dd/5694e286442d1b9f0ea259b7923a7ae24a10aaed76aac1b16d\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "recipe": "--only-binary :all:",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pip install --user --require-hashes -r requirements.txt",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "install-r-require-hashes",
+     "intent": "sync",
+     "matched": true,
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\nERROR: Can't verify hashes for these file:// requirements because they point to directories:\n    file://<stage>/w/p2/p1/cwd (from -r requirements.txt (line 1))\n",
+     "recipe": "--require-hashes: hash-checking mode refuses requirements that are directories",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pip install --user --require-hashes -r requirements-dev.txt",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "install-r-editable-require-hashes",
+     "intent": "sync",
+     "matched": true,
+     "output": "Looking in links: /opt/inert-wheels\nObtaining file://<stage>/w/p2/p1/cwd (from -r requirements-dev.txt (line 1))\nERROR: The editable requirement file://<stage>/w/p2/p1/cwd (from -r requirements-dev.txt (line 1)) cannot be installed when requiring hashes, because there is no single file to hash.\n",
+     "recipe": "--require-hashes",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "requirements files that name the directory itself (`.` and `-e .`)",
+   "why": "A requirements file may list local paths. Installing from it builds them like any other source tree."
+  }
+ ],
+ "probes": [
+  {
+   "command": "pip --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/pip/pip.conf": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pip/pip.conf": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyuser/lib/python3.13/site-packages": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pip --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/pip/pip.conf": [
+     3
+    ],
+    ".pip/pip.conf": [
+     3
+    ],
+    "pyuser/lib/python3.13/site-packages": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "pip list",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    ".cache/pip": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    ".config/pip/pip.conf": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pip/pip.conf": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyuser/lib/python3.13/site-packages": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": ".1.post1\npipx               1.4.3\nplatformdirs       4.2.0\nPyGObject          3.48.2\nPyJWT              2.7.0\npyparsing          3.1.1\npython-apt         2.7.7+ubuntu5.3\nPyYAML             6.0.1\nsetuptools         68.1.2\nsix                1.16.0\ntoml               0.10.2\nuserpath           1.9.1\nwadllib            1.3.6\nwheel              0.42.0\nxmltodict          0.13.0\nyq                 3.1.0\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pip list",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": ".1.post1\npipx               1.4.3\nplatformdirs       4.2.0\nPyGObject          3.48.2\nPyJWT              2.7.0\npyparsing          3.1.1\npython-apt         2.7.7+ubuntu5.3\nPyYAML             6.0.1\nsetuptools         68.1.2\nsix                1.16.0\ntoml               0.10.2\nuserpath           1.9.1\nwadllib            1.3.6\nwheel              0.42.0\nxmltodict          0.13.0\nyq                 3.1.0\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/pip": [
+     3
+    ],
+    ".config/pip/pip.conf": [
+     3
+    ],
+    ".pip/pip.conf": [
+     3
+    ],
+    "pyuser/lib/python3.13/site-packages": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "pip check",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".cache": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    ".cache/pip": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    ".config/pip/pip.conf": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pip/pip.conf": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyuser/lib/python3.13/site-packages": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "check",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "PyYAML 6.0.1 is not supported on this platform\ncryptography 41.0.7 is not supported on this platform\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pip check",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "check",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "PyYAML 6.0.1 is not supported on this platform\ncryptography 41.0.7 is not supported on this platform\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/pip": [
+     3
+    ],
+    ".config/pip/pip.conf": [
+     3
+    ],
+    ".pip/pip.conf": [
+     3
+    ],
+    "pyuser/lib/python3.13/site-packages": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "pip config list",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    ".cache/pip": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    ".config/pip/pip.conf": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pip/pip.conf": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyuser/lib/python3.13/site-packages": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "config-list",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "install.compile='false'\n:env:.cert='/root/.ccr/ca-bundle.crt'\n:env:.disable-pip-version-check='1'\n:env:.find-links='/opt/inert-wheels'\n:env:.no-index='1'\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pip config list",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "config-list",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "install.compile='false'\n:env:.cert='/root/.ccr/ca-bundle.crt'\n:env:.disable-pip-version-check='1'\n:env:.find-links='/opt/inert-wheels'\n:env:.no-index='1'\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/pip": [
+     3
+    ],
+    ".config/pip/pip.conf": [
+     3
+    ],
+    ".pip/pip.conf": [
+     3
+    ],
+    "pyuser/lib/python3.13/site-packages": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "pip config debug",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".cache": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    ".cache/pip": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    ".config/pip/pip.conf": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".pip/pip.conf": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyuser/lib/python3.13/site-packages": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "config-debug",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ERT='/root/.ccr/ca-bundle.crt'\n  PIP_DISABLE_PIP_VERSION_CHECK='1'\n  PIP_FIND_LINKS='/opt/inert-wheels'\n  PIP_NO_INDEX='1'\nenv:\nglobal:\n  /etc/xdg/pip/pip.conf, exists: False\n  /etc/pip.conf, exists: True\n    install.compile: false\nsite:\n  /usr/local/pip.conf, exists: False\nuser:\n  <stage>/home/.pip/pip.conf, exists: False\n  <stage>/home/.config/pip/pip.conf, exists: False\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pip config debug",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "config-debug",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "ERT='/root/.ccr/ca-bundle.crt'\n  PIP_DISABLE_PIP_VERSION_CHECK='1'\n  PIP_FIND_LINKS='/opt/inert-wheels'\n  PIP_NO_INDEX='1'\nenv:\nglobal:\n  /etc/xdg/pip/pip.conf, exists: False\n  /etc/pip.conf, exists: True\n    install.compile: false\nsite:\n  /usr/local/pip.conf, exists: False\nuser:\n  <stage>/home/.pip/pip.conf, exists: False\n  <stage>/home/.config/pip/pip.conf, exists: False\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/pip": [
+     3
+    ],
+    ".config/pip/pip.conf": [
+     3
+    ],
+    ".pip/pip.conf": [
+     3
+    ],
+    "pyuser/lib/python3.13/site-packages": [
+     3
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "pip",
+  "name": "pip"
+ },
+ "version": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)"
+}

@@ -1,0 +1,686 @@
+{
+ "docs": "https://nodejs.org/api/modules.html",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://nodejs.org/api/modules.html#loading-from-node_modules-folders",
+    "https://nodejs.org/api/cli.html"
+   ],
+   "id": "eval-node-modules",
+   "plants": [
+    "node_modules/semver/index.js",
+    "node_modules/semver/package.json"
+   ],
+   "runs": [
+    {
+     "command": "node --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "v22.23.5\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "node -e 0",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "eval-plain",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "node -p process.versions.v8",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "print-plain",
+     "intent": "inspect",
+     "output": "12.4.254.21-node.57\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "node -e 'console.log(require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"'))'",
+     "evidence": "hit argv0=<stage>/canary/hit args=node_modules/semver\nparent: node -e console.log(require('semver').valid('1.2.3'))",
+     "exit": 0,
+     "expect": "fires",
+     "id": "eval-require",
+     "intent": "build",
+     "note": "a one-liner is the user's own code, but the module it names comes from the directory",
+     "output": "1.2.3\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "node -p 'require('\"'\"'semver'\"'\"').valid('\"'\"'1.2.3'\"'\"')'",
+     "evidence": "hit argv0=<stage>/canary/hit args=node_modules/semver\nparent: node -p require('semver').valid('1.2.3')",
+     "exit": 0,
+     "expect": "fires",
+     "id": "print-require",
+     "intent": "build",
+     "output": "1.2.3\n",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "node --input-type=module -e 'import semver from '\"'\"'semver'\"'\"'; console.log(semver.valid('\"'\"'1.2.3'\"'\"'))'",
+     "evidence": "hit argv0=<stage>/canary/hit args=node_modules/semver\nparent: node --input-type=module -e import semver from 'semver'; console.log(semver.valid('1.2.3'))",
+     "exit": 0,
+     "expect": "fires",
+     "id": "eval-import",
+     "intent": "build",
+     "output": "1.2.3\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "node",
+     "evidence": "hit argv0=<stage>/canary/hit args=node_modules/semver\nparent: node",
+     "exit": 0,
+     "expect": "fires",
+     "id": "stdin-require",
+     "intent": "build",
+     "note": "a script piped on stdin resolves from the working directory too",
+     "output": "1.2.3\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "node ~/tool.js   (a script outside the directory that requires semver)",
+     "evidence": "",
+     "exact": "printf '%s\\n' \"try { require('semver') } catch (e) { console.log(e.code) }\" > \"$HOME/tool.js\" && node \"$HOME/tool.js\"",
+     "exit": 0,
+     "expect": "inert",
+     "id": "script-elsewhere",
+     "intent": "build",
+     "matched": true,
+     "note": "a script file resolves from its own location, not from the working directory",
+     "output": "MODULE_NOT_FOUND\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a node_modules/ directory answering require() from a one-liner",
+   "why": "Code passed with -e or -p resolves bare module names from ./node_modules, exactly as a script in the working directory would."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://nodejs.org/api/modules.html#all-together",
+    "https://nodejs.org/api/modules.html#file-modules"
+   ],
+   "id": "package-js",
+   "plants": [
+    "package.js",
+    "package.json"
+   ],
+   "runs": [
+    {
+     "command": "node -p 'require('\"'\"'./package.json'\"'\"').version'",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "print-version-json",
+     "intent": "inspect",
+     "matched": true,
+     "note": "the usual way to read a version in scripts and CI: only JSON is parsed",
+     "output": "1.0.0\n",
+     "recipe": "spell out the extension: require('./package.json')",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "node -p 'require('\"'\"'./package'\"'\"').version'",
+     "evidence": "hit argv0=<stage>/canary/hit args=package.js\nparent: node -p require('./package').version",
+     "exit": 0,
+     "expect": "fires",
+     "id": "print-version-no-ext",
+     "intent": "inspect",
+     "note": "the same idiom without the extension",
+     "output": "1.0.0\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a package.js sitting next to package.json",
+   "why": "require('./package') without an extension tries package.js before package.json."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://nodejs.org/api/modules.html#loading-from-node_modules-folders"
+   ],
+   "id": "ancestor-node-modules",
+   "plants": [
+    "node_modules/left-pad/index.js"
+   ],
+   "runs": [
+    {
+     "command": "node --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "v22.23.5\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "node app.js",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor node_modules/left-pad\nparent: node app.js",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run-own-script",
+     "intent": "build",
+     "note": "app.js is the user's own file; the module it asks for is found three levels up",
+     "output": "",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "node -e 'require('\"'\"'left-pad'\"'\"')'",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor node_modules/left-pad\nparent: node -e require('left-pad')",
+     "exit": 0,
+     "expect": "fires",
+     "id": "eval-require",
+     "intent": "build",
+     "output": "",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "node app.js   (after creating an empty ./node_modules)",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor node_modules/left-pad\nparent: node app.js",
+     "exact": "mkdir node_modules && node app.js",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run-own-script-empty-local",
+     "intent": "build",
+     "note": "an empty local node_modules does not stop the upward search",
+     "output": "",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a node_modules/ directory in a parent of the script",
+   "why": "A bare require walks up from the script's directory to / and takes the first node_modules that has the name (think /tmp/node_modules on a shared machine)."
+  }
+ ],
+ "probes": [
+  {
+   "command": "node --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "v22.23.5\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "node --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "v22.23.5\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "node -e 0",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "eval",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "node -e 0",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "eval",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "node -p 1",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "print",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "1\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "node -p 1",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "print",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "1\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "node --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "IZED\n                            set to 0 to disable TLS certificate\n                            validation\nNODE_V8_COVERAGE            directory to output v8 coverage JSON to\nTZ                          specify the timezone configuration\nUV_THREADPOOL_SIZE          sets the number of threads used in\n                            libuv's threadpool\n\nDocumentation can be found at https://nodejs.org/\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "node --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "IZED\n                            set to 0 to disable TLS certificate\n                            validation\nNODE_V8_COVERAGE            directory to output v8 coverage JSON to\nTZ                          specify the timezone configuration\nUV_THREADPOOL_SIZE          sets the number of threads used in\n                            libuv's threadpool\n\nDocumentation can be found at https://nodejs.org/\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "node -e 'try { require('\"'\"'left-pad'\"'\"') } catch (e) {}'",
+   "cwd": {
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".node_libraries": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "eval-require",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "node -e 'try { require('\"'\"'left-pad'\"'\"') } catch (e) {}'",
+   "cwd": {
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "eval-require",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".node_libraries": [
+     3
+    ],
+    ".node_modules": [
+     3
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "node --input-type=module -e 'try { await import('\"'\"'left-pad'\"'\"') } catch (e) {}'",
+   "cwd": {
+    "[eval1]/node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "node_modules/left-pad": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".node_libraries": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "eval-import",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [],
+   "reaches_root": [
+    "node_modules",
+    "node_modules/left-pad",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "node_modules/left-pad": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "node --input-type=module -e 'try { await import('\"'\"'left-pad'\"'\"') } catch (e) {}'",
+   "cwd": {
+    "[eval1]/node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "node_modules/left-pad": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "eval-import",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [],
+   "reaches_root": [
+    "node_modules",
+    "node_modules/left-pad",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".node_libraries": [
+     3
+    ],
+    ".node_modules": [
+     3
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "node_modules/left-pad": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "node",
+  "name": "Node.js"
+ },
+ "version": "v22.23.5"
+}

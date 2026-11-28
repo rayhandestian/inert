@@ -146,6 +146,27 @@ def load_tool(path: str) -> dict:
 
 # ---------------------------------------------------------------- running
 
+_SHOWN = {"{{HOME}}": "$HOME", "{{REAL_HOME}}": "~", "{{ROOT}}": "<dir>", "{{CWD}}": "<cwd>",
+          "{{CANARY}}": "<canary>", "{{MARKER}}": "<marker>"}
+_SAFE_ARG = re.compile(r"^[A-Za-z0-9_@%+=:,./<>-]+$")
+
+
+def display(text: str) -> str:
+    """A command as shown in tables: placeholders by name, not by the path of one particular run."""
+    for k, v in _SHOWN.items():
+        text = text.replace(k, v)
+    return text
+
+
+def _quote(arg: str) -> str:
+    """Quote one argument for display the way a person would type it."""
+    if arg and _SAFE_ARG.match(arg):
+        return arg
+    if "'" in arg and not re.search(r'["$`\\!]', arg):
+        return '"%s"' % arg
+    return shlex.quote(arg)
+
+
 def _command(spec: dict, stage: Stage, cwd: str, fixture: str) -> list:
     if "argv" in spec:
         return [stage.expand(a, cwd, fixture) for a in spec["argv"]]
@@ -418,7 +439,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
     for run in lab["run"]:
         if only and run["id"] != only:
             continue
-        exact = run.get("sh") or shlex.join(run["argv"])
+        exact = display(run.get("sh")) if "sh" in run else " ".join(_quote(display(a)) for a in run["argv"])
         rr = {"id": run["id"], "intent": run["intent"], "expect": run.get("expect"),
               "command": run.get("label", exact)}
         if "label" in run:
@@ -521,7 +542,8 @@ def run_probe(doc: dict, probe: dict, layout: str = "outside", real_home: bool =
     if layout not in LAYOUTS:
         raise LabError("layout must be one of %s" % ", ".join(LAYOUTS))
     res = {"id": probe["id"], "layout": layout,
-           "command": probe.get("label") or probe.get("sh") or shlex.join(probe["argv"])}
+           "command": probe.get("label") or (display(probe["sh"]) if "sh" in probe
+                                             else " ".join(_quote(display(a)) for a in probe["argv"]))}
     miss = _missing(tool, probe) or (None if shutil.which("strace") else "strace")
     if miss:
         res.update(status="skipped", skip_reason="%s not found on PATH" % miss)

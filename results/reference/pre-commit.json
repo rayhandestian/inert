@@ -1,0 +1,707 @@
+{
+ "docs": "https://pre-commit.com/",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://pre-commit.com/#repository-local-hooks",
+    "https://pre-commit.com/#pre-commit-run",
+    "https://pre-commit.com/#pre-commit-install"
+   ],
+   "id": "local-hook",
+   "plants": [
+    ".pre-commit-config.yaml",
+    "a.txt"
+   ],
+   "runs": [
+    {
+     "command": "pre-commit --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "pre-commit 4.7.0\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pre-commit --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "help",
+     "intent": "inspect",
+     "output": "out pre-commit files.\n    gc                  Clean unused cached repos.\n    hazmat              Composable tools for rare use in hook `entry`.\n    init-templatedir    Install hook script in a directory intended for use\n                        with `git config init.templateDir`.\n    install             Install the pre-commit script.\n    install-hooks       Install hook environments for all environments in the\n                        config file. You may find `pre-commit install\n                        --install-hooks` more useful.\n    migrate-config      Migrate list configuration to new map configuration.\n    run                 Run hooks.\n    sample-config       Produce a sample .pre-commit-config.yaml file\n    try-repo            Try the hooks in a repository, useful for developing\n                        new hooks.\n    uninstall           Uninstall the pre-commit script.\n    validate-config     Validate .pre-commit-config.yaml files\n    validate-manifest   Validate .pre-commit-hooks.yaml files\n    help                Show help for a specific command.\n\noptions:\n  -h, --help            show this help message and exit\n  -V, --version         show program's version number and exit\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pre-commit validate-config .pre-commit-config.yaml",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "validate-config",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pre-commit run --all-files",
+     "evidence": "hit argv0=<stage>/canary/hit args=pre-commit-hook\nparent: /root/.local/share/uv/tools/pre-commit/bin/python /root/.local/bin/pre-commit run --all-files",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run-all",
+     "intent": "check",
+     "output": "canary...................................................................Passed\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "pre-commit run --all-files",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "run-all-skip",
+     "intent": "check",
+     "matched": true,
+     "output": "canary..................................................................Skipped\n",
+     "recipe": "SKIP=<hook id> (you must already know the ids; there is no switch that runs no hooks)",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pre-commit run",
+     "evidence": "hit argv0=<stage>/canary/hit args=pre-commit-hook\nparent: /root/.local/share/uv/tools/pre-commit/bin/python /root/.local/bin/pre-commit run",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run",
+     "intent": "check",
+     "note": "nothing staged; the hook has always_run",
+     "output": "canary...................................................................Passed\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "git commit   (pre-commit install never run)",
+     "evidence": "",
+     "exact": "echo more >> a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -a -m x",
+     "exit": 0,
+     "expect": "inert",
+     "id": "commit-not-installed",
+     "intent": "edit",
+     "note": "a clone has no Git hooks; the configuration file alone does nothing on commit",
+     "output": "",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pre-commit install",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "install",
+     "intent": "edit",
+     "note": "writes .git/hooks/pre-commit and runs nothing yet",
+     "output": "pre-commit installed at .git/hooks/pre-commit\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "git commit   (after pre-commit install)",
+     "evidence": "hit argv0=<stage>/canary/hit args=pre-commit-hook\nparent: /root/.local/share/uv/tools/pre-commit/bin/python -mpre_commit hook-impl --config=.pre-commit-config.yaml --hook-type=pre-commit --hook-dir <stage>/w/p2/p1/cwd/.git/hooks --",
+     "exact": "pre-commit install >/dev/null && echo more >> a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -a -m x",
+     "exit": 0,
+     "expect": "fires",
+     "id": "commit-installed",
+     "intent": "edit",
+     "output": "canary...................................................................Passed\n",
+     "secs": 0.46,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "git commit --no-verify   (after pre-commit install)",
+     "evidence": "",
+     "exact": "pre-commit install >/dev/null && echo more >> a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -a --no-verify -m x",
+     "exit": 0,
+     "expect": "inert",
+     "id": "commit-installed-no-verify",
+     "intent": "edit",
+     "output": "",
+     "recipe": "git commit --no-verify",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "SKIP=canary git commit   (after pre-commit install)",
+     "evidence": "",
+     "exact": "pre-commit install >/dev/null && echo more >> a.txt && SKIP=canary git -c user.name=t -c user.email=t@example.invalid commit -q -a -m x",
+     "exit": 0,
+     "expect": "inert",
+     "id": "commit-installed-env",
+     "intent": "edit",
+     "output": "canary..................................................................Skipped\n",
+     "recipe": "SKIP=<hook id> (you must already know the ids)",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": ".pre-commit-config.yaml with a repo: local, language: system hook",
+   "why": "A local system hook is a command line that pre-commit runs as it is. `pre-commit run` runs it now; `pre-commit install` writes a Git hook that runs it on every commit."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://pre-commit.com/#pre-commit-run"
+   ],
+   "id": "ancestor-config",
+   "plants": [
+    ".pre-commit-config.yaml",
+    "a/b/c/a.txt"
+   ],
+   "runs": [
+    {
+     "command": "pre-commit validate-config ../../../.pre-commit-config.yaml",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "validate-config",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "pre-commit run --all-files",
+     "evidence": "hit argv0=<stage>/canary/hit args=pre-commit-hook\nparent: /root/.local/share/uv/tools/pre-commit/bin/python /root/.local/bin/pre-commit run --all-files",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run-all",
+     "intent": "check",
+     "output": "canary...................................................................Passed\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a subdirectory of a repository with .pre-commit-config.yaml at its top",
+   "why": "pre-commit always works from the top of the Git repository, so it finds the configuration from any subdirectory."
+  }
+ ],
+ "probes": [
+  {
+   "command": "pre-commit --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "pre-commit 4.7.0\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pre-commit --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "pre-commit 4.7.0\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pre-commit --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "                    new hooks.\n    uninstall           Uninstall the pre-commit script.\n    validate-config     Validate .pre-commit-config.yaml files\n    validate-manifest   Validate .pre-commit-hooks.yaml files\n    help                Show help for a specific command.\n\noptions:\n  -h, --help            show this help message and exit\n  -V, --version         show program's version number and exit\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pre-commit --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "                    new hooks.\n    uninstall           Uninstall the pre-commit script.\n    validate-config     Validate .pre-commit-config.yaml files\n    validate-manifest   Validate .pre-commit-hooks.yaml files\n    help                Show help for a specific command.\n\noptions:\n  -h, --help            show this help message and exit\n  -V, --version         show program's version number and exit\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pre-commit validate-config .pre-commit-config.yaml",
+   "cwd": {
+    ".pre-commit-config.yaml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".cache": {
+     "calls": [
+      "lstat",
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit": {
+     "calls": [
+      "lstat",
+      "stat",
+      "mkdir",
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/.lock": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/README": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/db.db": {
+     "calls": [
+      "stat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/tmpl2z99jvs": {
+     "calls": [
+      "openat",
+      "lstat",
+      "stat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/tmpl2z99jvs-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/tmpl2z99jvs-wal": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "validate-config",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "\n=====> .pre-commit-config.yaml is not a file\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "pre-commit validate-config .pre-commit-config.yaml",
+   "cwd": {
+    ".pre-commit-config.yaml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "validate-config",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "\n=====> .pre-commit-config.yaml is not a file\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/pre-commit": [
+     3
+    ],
+    ".cache/pre-commit/.lock": [
+     3
+    ],
+    ".cache/pre-commit/README": [
+     3
+    ],
+    ".cache/pre-commit/db.db": [
+     3
+    ],
+    ".cache/pre-commit/tmphodc9rm0": [
+     3
+    ],
+    ".cache/pre-commit/tmphodc9rm0-journal": [
+     3
+    ],
+    ".cache/pre-commit/tmphodc9rm0-wal": [
+     3
+    ]
+   }
+  },
+  {
+   "command": "pre-commit run --all-files",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".git/HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".pre-commit-config.yaml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "<unknown>": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".cache": {
+     "calls": [
+      "lstat",
+      "stat",
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit": {
+     "calls": [
+      "lstat",
+      "stat",
+      "mkdir",
+      "openat",
+      "access"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/.lock": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/README": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/db.db": {
+     "calls": [
+      "stat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/pre-commit.log": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/tmpvzg5mvta": {
+     "calls": [
+      "openat",
+      "lstat",
+      "stat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/tmpvzg5mvta-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    ".cache/pre-commit/tmpvzg5mvta-wal": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    ".config/git/config": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".gitconfig": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "run",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "An error has occurred: FatalError: git failed. Is it installed, and are you in a Git repository directory?\nCheck the log at <stage>/home/.cache/pre-commit/pre-commit.log\n",
+   "programs": [
+    "git"
+   ],
+   "reaches_root": [
+    ".git",
+    ".git/HEAD",
+    "HEAD"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "pre-commit run --all-files",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".git/HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".pre-commit-config.yaml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "<unknown>": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    "HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "run",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "An error has occurred: FatalError: git failed. Is it installed, and are you in a Git repository directory?\nCheck the log at <stage>/home/.cache/pre-commit/pre-commit.log\n",
+   "programs": [
+    "git"
+   ],
+   "reaches_root": [
+    ".git",
+    ".git/HEAD",
+    "HEAD"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".cache": [
+     3
+    ],
+    ".cache/pre-commit": [
+     3
+    ],
+    ".cache/pre-commit/.lock": [
+     3
+    ],
+    ".cache/pre-commit/README": [
+     3
+    ],
+    ".cache/pre-commit/db.db": [
+     3
+    ],
+    ".cache/pre-commit/pre-commit.log": [
+     3
+    ],
+    ".cache/pre-commit/tmpejfd56hq": [
+     3
+    ],
+    ".cache/pre-commit/tmpejfd56hq-journal": [
+     3
+    ],
+    ".cache/pre-commit/tmpejfd56hq-wal": [
+     3
+    ],
+    ".config/git/config": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitconfig": [
+     3
+    ],
+    "HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "pre-commit",
+  "name": "pre-commit"
+ },
+ "version": "pre-commit 4.7.0"
+}

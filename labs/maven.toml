@@ -120,6 +120,7 @@ argv = ["mvn", "--version"]
 env = { MAVEN_SKIP_RC = "1" }
 timeout = 300
 note = "MAVEN_SKIP_RC is about mavenrc files; .mvn/jvm.config is still read"
+recipe = "MAVEN_SKIP_RC=1"
 
 [[lab.run]]
 id = "version-file-elsewhere"

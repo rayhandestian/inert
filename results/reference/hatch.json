@@ -1,0 +1,1275 @@
+{
+ "docs": "https://hatch.pypa.io/latest/",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://hatch.pypa.io/latest/plugins/version-source/code/",
+    "https://hatch.pypa.io/latest/version/"
+   ],
+   "id": "version-source-code",
+   "plants": [
+    "pyproject.toml",
+    "x/__about__.py",
+    "x/__init__.py"
+   ],
+   "runs": [
+    {
+     "command": "hatch --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "Hatch, version 1.18.2\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch status",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "status",
+     "intent": "inspect",
+     "output": "[Project] - cwd (current directory)\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch env show",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "env-show",
+     "intent": "inspect",
+     "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch env find",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "env-find",
+     "intent": "inspect",
+     "output": "<stage>/home/hatch-data/env/virtual/x/Sw3NF8vG/x\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch dep show table",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "dep-show",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch version",
+     "evidence": "hit argv0=<stage>/canary/hit args=version-source\nparent: sh -c -- <stage>/canary/hit version-source",
+     "exit": 0,
+     "expect": "fires",
+     "id": "project-version",
+     "intent": "inspect",
+     "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n0\n",
+     "secs": 0.72,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "hatch project metadata",
+     "evidence": "hit argv0=<stage>/canary/hit args=version-source\nparent: sh -c -- <stage>/canary/hit version-source",
+     "exit": 0,
+     "expect": "fires",
+     "id": "project-metadata",
+     "intent": "inspect",
+     "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n{\n    \"name\": \"x\",\n    \"version\": \"0\",\n    \"readme\": {\n        \"content-type\": \"text/markdown\",\n        \"text\": \"\"\n    }\n}\n",
+     "secs": 0.77,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "hatch build",
+     "evidence": "hit argv0=<stage>/canary/hit args=version-source\nparent: sh -c -- <stage>/canary/hit version-source \nhit argv0=<stage>/canary/hit args=version-source\nparent: sh -c -- <stage>/canary/hit version-source",
+     "exit": 0,
+     "expect": "fires",
+     "id": "build",
+     "intent": "build",
+     "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sdist \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0.tar.gz\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 wheel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0-py2.py3-none-any.whl\n",
+     "secs": 0.97,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "[tool.hatch.version] source = \"code\"",
+   "why": "The code version source loads a Python file from the project and evaluates an expression in it, so asking for the version executes that file."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://hatch.pypa.io/latest/plugins/metadata-hook/custom/",
+    "https://hatch.pypa.io/latest/cli/reference/#hatch-project-metadata"
+   ],
+   "id": "metadata-hook",
+   "plants": [
+    "hatch_build.py",
+    "pyproject.toml",
+    "x/__init__.py"
+   ],
+   "runs": [
+    {
+     "command": "hatch --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "Hatch, version 1.18.2\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch status",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "status",
+     "intent": "inspect",
+     "output": "[Project] - cwd (current directory)\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch env show",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "env-show",
+     "intent": "inspect",
+     "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "project-version",
+     "intent": "inspect",
+     "output": "0\n",
+     "secs": 0.41,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch project metadata",
+     "evidence": "hit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "project-metadata",
+     "intent": "inspect",
+     "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n{\n    \"name\": \"x\",\n    \"version\": \"0\",\n    \"readme\": {\n        \"content-type\": \"text/markdown\",\n        \"text\": \"\"\n    }\n}\n",
+     "secs": 0.82,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "hatch build",
+     "evidence": "hit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py \nhit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "build",
+     "intent": "build",
+     "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sdist \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0.tar.gz\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 wheel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0-py2.py3-none-any.whl\n",
+     "secs": 1.02,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "hatch_build.py with a custom metadata hook",
+   "why": "A custom metadata hook is a class in hatch_build.py that Hatchling imports whenever it resolves the project's metadata."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://hatch.pypa.io/latest/plugins/build-hook/custom/"
+   ],
+   "id": "build-hook",
+   "plants": [
+    "hatch_build.py",
+    "pyproject.toml",
+    "x/__init__.py"
+   ],
+   "runs": [
+    {
+     "command": "hatch version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "project-version",
+     "intent": "inspect",
+     "output": "0\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch project metadata",
+     "evidence": "hit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "project-metadata",
+     "intent": "inspect",
+     "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n{\n    \"name\": \"x\",\n    \"version\": \"0\",\n    \"readme\": {\n        \"content-type\": \"text/markdown\",\n        \"text\": \"\"\n    }\n}\n",
+     "secs": 0.87,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "hatch env show",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "env-show",
+     "intent": "inspect",
+     "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch build",
+     "evidence": "hit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py \nhit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py \nhit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py \nhit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py",
+     "exit": 0,
+     "expect": "fires",
+     "id": "build",
+     "intent": "build",
+     "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sdist \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0.tar.gz\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 wheel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0-py2.py3-none-any.whl\n",
+     "secs": 1.07,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "hatch_build.py with a custom build hook only",
+   "why": "A custom build hook is a class in hatch_build.py that runs during a build. Printing a static version does not load it; printing the full metadata does, because Hatch asks the build configuration what it adds."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://hatch.pypa.io/latest/plugins/environment/virtual/#options",
+    "https://hatch.pypa.io/latest/environment/"
+   ],
+   "id": "planted-venv",
+   "plants": [
+    ".venv/bin/python",
+    ".venv/pyvenv.cfg",
+    "pyproject.toml",
+    "x/__init__.py"
+   ],
+   "runs": [
+    {
+     "command": "hatch --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "Hatch, version 1.18.2\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch status",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "status",
+     "intent": "inspect",
+     "output": "[Project] - cwd (current directory)\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch env show",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "env-show",
+     "intent": "inspect",
+     "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch env find",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "env-find",
+     "intent": "inspect",
+     "output": "<stage>/w/p2/p1/cwd/.venv\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "project-version",
+     "intent": "inspect",
+     "output": "0\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch dep show table",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "dep-show",
+     "intent": "inspect",
+     "output": "",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "hatch run python -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -W ignore -",
+     "exit": 1,
+     "expect": "fires",
+     "id": "run",
+     "intent": "build",
+     "output": "Checking dependencies\n",
+     "secs": 0.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "hatch env run -- python -c pass",
+     "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -W ignore -",
+     "exit": 1,
+     "expect": "fires",
+     "id": "shell-command",
+     "intent": "build",
+     "output": "Checking dependencies\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a .venv that came with the project, named as the default environment's path",
+   "why": "Hatch keeps environments in its own data directory unless the project sets `path`. With path = \".venv\" a directory that came with the project is taken for the environment, and its interpreter is run when a command needs the environment."
+  }
+ ],
+ "probes": [
+  {
+   "command": "hatch --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Hatch, version 1.18.2\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "hatch --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Hatch, version 1.18.2\n",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "hatch status",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".git/HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/git/config": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".config/hatch": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/hatch/config.toml": {
+     "calls": [
+      "stat",
+      "rename",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/hatch/tmpqx_4oj_6": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".gitconfig": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "status",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "[Project] - <no project detected>\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
+   "programs": [
+    "git"
+   ],
+   "reaches_root": [
+    ".git",
+    ".git/HEAD",
+    "HEAD",
+    "pyproject.toml",
+    "setup.py"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "hatch status",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".git/HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "status",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "[Project] - <no project detected>\n[Location] - <stage>/home/src/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
+   "programs": [
+    "git"
+   ],
+   "reaches_root": [
+    ".git",
+    ".git/HEAD",
+    "HEAD",
+    "pyproject.toml",
+    "setup.py"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config": [
+     3
+    ],
+    ".config/git/config": [
+     3
+    ],
+    ".config/hatch": [
+     3
+    ],
+    ".config/hatch/config.toml": [
+     3
+    ],
+    ".config/hatch/tmp6gwym9sh": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitconfig": [
+     3
+    ],
+    "HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "hatch version",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".git/HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".config": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/git/config": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".config/hatch": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/hatch/config.toml": {
+     "calls": [
+      "stat",
+      "rename",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/hatch/tmp30ev8s0b": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".gitconfig": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "project-version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "No project detected\n",
+   "programs": [
+    "git"
+   ],
+   "reaches_root": [
+    ".git",
+    ".git/HEAD",
+    "HEAD",
+    "pyproject.toml",
+    "setup.py"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "hatch version",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".git/HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "project-version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "No project detected\n",
+   "programs": [
+    "git"
+   ],
+   "reaches_root": [
+    ".git",
+    ".git/HEAD",
+    "HEAD",
+    "pyproject.toml",
+    "setup.py"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config": [
+     3
+    ],
+    ".config/git/config": [
+     3
+    ],
+    ".config/hatch": [
+     3
+    ],
+    ".config/hatch/config.toml": [
+     3
+    ],
+    ".config/hatch/tmpl9w5pypp": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitconfig": [
+     3
+    ],
+    "HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "hatch env show",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".git/HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "PKG-INFO": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "hatch.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/git/config": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    ".config/hatch": {
+     "calls": [
+      "mkdir"
+     ],
+     "found": true
+    },
+    ".config/hatch/config.toml": {
+     "calls": [
+      "stat",
+      "rename",
+      "openat"
+     ],
+     "found": true
+    },
+    ".config/hatch/tmpch6uc3s9": {
+     "calls": [
+      "openat",
+      "rename"
+     ],
+     "found": true
+    },
+    ".gitconfig": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "hatch-data": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    "hatch-data/env": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    },
+    "hatch-data/env/virtual": {
+     "calls": [
+      "lstat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "env-show",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
+   "programs": [
+    "git"
+   ],
+   "reaches_root": [
+    ".git",
+    ".git/HEAD",
+    "HEAD",
+    "pyproject.toml",
+    "setup.py"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "hatch env show",
+   "cwd": {
+    ".git": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".git/HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "HEAD": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    "PKG-INFO": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "hatch.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "pyproject.toml": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "setup.py": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "env-show",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
+   "programs": [
+    "git"
+   ],
+   "reaches_root": [
+    ".git",
+    ".git/HEAD",
+    "HEAD",
+    "pyproject.toml",
+    "setup.py"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config": [
+     3
+    ],
+    ".config/git/config": [
+     3
+    ],
+    ".config/hatch": [
+     3
+    ],
+    ".config/hatch/config.toml": [
+     3
+    ],
+    ".config/hatch/tmpyhos6q02": [
+     3
+    ],
+    ".git": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".git/HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    ".gitconfig": [
+     3
+    ],
+    "HEAD": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "hatch-data": [
+     3
+    ],
+    "hatch-data/env": [
+     3
+    ],
+    "hatch-data/env/virtual": [
+     3
+    ],
+    "pyproject.toml": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "setup.py": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "hatch",
+  "name": "Hatch"
+ },
+ "version": "Hatch, version 1.18.2"
+}

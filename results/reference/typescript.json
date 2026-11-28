@@ -1,0 +1,532 @@
+{
+ "docs": "https://www.typescriptlang.org/tsconfig/",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://www.typescriptlang.org/tsconfig/#plugins",
+    "https://www.typescriptlang.org/tsconfig/#extends",
+    "https://github.com/microsoft/TypeScript/wiki/Writing-a-Language-Service-Plugin"
+   ],
+   "id": "tsconfig-plugins",
+   "plants": [
+    "a.ts",
+    "node_modules/ts-plugin-demo/index.js",
+    "node_modules/ts-plugin-demo/package.json",
+    "node_modules/tsconfig-demo/index.js",
+    "node_modules/tsconfig-demo/package.json",
+    "node_modules/tsconfig-demo/tsconfig.json",
+    "tsconfig.json"
+   ],
+   "runs": [
+    {
+     "command": "tsc --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "Version 7.0.2\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tsc --showConfig",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "show-config",
+     "intent": "check",
+     "matched": true,
+     "note": "strict comes from the extended package, so the tsconfig and its extends were read",
+     "output": "{\n    \"compilerOptions\": {\n        \"noEmit\": true,\n        \"strict\": true\n    },\n    \"files\": [\n        \"./a.ts\"\n    ]\n}",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tsc --noEmit",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "no-emit",
+     "intent": "check",
+     "output": "",
+     "secs": 0.52,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tsc -p .",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "project",
+     "intent": "check",
+     "output": "",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tsc --listFilesOnly",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list-files",
+     "intent": "check",
+     "matched": true,
+     "output": "ative-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.promise.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.regexp.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.sharedmemory.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.string.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.collection.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.float16.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.intl.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.iterator.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.promise.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.regexp.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.legacy.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.full.d.ts\n<stage>/w/p2/p1/cwd/a.ts\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tsc -b --verbose",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "build-mode",
+     "intent": "build",
+     "output": "06:08:27 AM - Projects in this build: \r\n    * tsconfig.json\n\n06:08:27 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n06:08:27 AM - Building project 'tsconfig.json'...\n\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tsc --showConfig   (TypeScript 6.0.2, the JavaScript implementation)",
+     "evidence": "",
+     "exact": "/opt/node22/bin/tsc --showConfig",
+     "exit": 0,
+     "expect": "inert",
+     "id": "js-show-config",
+     "intent": "check",
+     "matched": true,
+     "output": "{\n    \"compilerOptions\": {\n        \"strict\": true,\n        \"noEmit\": true,\n        \"plugins\": [\n            {\n                \"name\": \"ts-plugin-demo\"\n            }\n        ]\n    },\n    \"files\": [\n        \"./a.ts\"\n    ]\n}\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tsc --noEmit   (TypeScript 6.0.2, the JavaScript implementation)",
+     "evidence": "",
+     "exact": "/opt/node22/bin/tsc --noEmit",
+     "exit": 0,
+     "expect": "inert",
+     "id": "js-no-emit",
+     "intent": "check",
+     "output": "",
+     "secs": 1.53,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tsc -b --verbose   (TypeScript 6.0.2, the JavaScript implementation)",
+     "evidence": "",
+     "exact": "/opt/node22/bin/tsc -b --verbose",
+     "exit": 0,
+     "expect": "inert",
+     "id": "js-build-mode",
+     "intent": "build",
+     "output": "6:08:30 AM - Projects in this build: \r\n    * tsconfig.json\n\n6:08:30 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n6:08:30 AM - Building project '<stage>/w/p2/p1/cwd/tsconfig.json'...\n\n",
+     "secs": 1.42,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tsserver   (an editor opening a.ts)",
+     "evidence": "",
+     "exact": "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --logVerbosity verbose --logFile \"$HOME/tsserver.log\" > \"$HOME/tsserver.out\"; grep -E \"Enabling plugin|Couldn't find\" \"$HOME/tsserver.log\"",
+     "exit": 0,
+     "expect": "inert",
+     "id": "tsserver-default",
+     "intent": "check",
+     "matched": true,
+     "note": "by default tsserver resolves plugins next to its own typescript package, not in the project; its log says so",
+     "output": "Info 15   [06:08:32.642] Enabling plugin ts-plugin-demo from candidate paths: /opt/npm-tools/node_modules/typescript/lib/typescript.js/../../..\nInfo 18   [06:08:32.651] Couldn't find ts-plugin-demo\n",
+     "secs": 0.92,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "tsserver --allowLocalPluginLoads   (an editor opening a.ts)",
+     "evidence": "hit argv0=<stage>/canary/hit args=ts-plugin-demo /home/claude/.npm-global/bin/tsserver --disableAutomaticTypingAcquisition --allowLocalPluginLoads\nparent: node /home/claude/.npm-global/bin/tsserver --disableAutomaticTypingAcquisition --allowLocalPluginLoads",
+     "exact": "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --allowLocalPluginLoads",
+     "exit": 0,
+     "expect": "fires",
+     "id": "tsserver-allow-local-plugins",
+     "intent": "check",
+     "matched": true,
+     "note": "control: the gate, opened. With this flag tsserver also resolves plugins from the project's node_modules",
+     "output": "Content-Length: 223\r\n\r\n{\"seq\":0,\"type\":\"event\",\"event\":\"projectLoadingStart\",\"body\":{\"projectName\":\"<stage>/w/p2/p1/cwd/tsconfig.json\",\"reason\":\"Creating possible configured project for <stage>/w/p2/p1/cwd/a.ts to open\"}}\n",
+     "secs": 0.97,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "a tsconfig.json that names a language-service plugin and extends a package, both in node_modules",
+   "why": "compilerOptions.plugins lists JavaScript modules for the editor's language service; tsc ignores it. extends is resolved through node_modules but only JSON is read."
+  }
+ ],
+ "probes": [
+  {
+   "command": "tsc --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "Version 7.0.2\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "tsc --version",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "Version 7.0.2\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "tsc --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ecking options.\ntype: boolean\ndefault: true\n\n--types\nSpecify type package names to be included without being referenced in a source file.\n\n--esModuleInterop\nEmit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility.\ntype: boolean\ndefault: true\n\nYou can learn about all of the compiler options at https://aka.ms/tsc\n\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "tsc --help",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "ecking options.\ntype: boolean\ndefault: true\n\n--types\nSpecify type package names to be included without being referenced in a source file.\n\n--esModuleInterop\nEmit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility.\ntype: boolean\ndefault: true\n\nYou can learn about all of the compiler options at https://aka.ms/tsc\n\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "tsc",
+   "cwd": {
+    "tsconfig.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": null,
+   "id": "bare",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ecking options.\ntype: boolean\ndefault: true\n\n--types\nSpecify type package names to be included without being referenced in a source file.\n\n--esModuleInterop\nEmit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility.\ntype: boolean\ndefault: true\n\nYou can learn about all of the compiler options at https://aka.ms/tsc\n\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "tsconfig.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "tsconfig.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "tsc",
+   "cwd": {
+    "tsconfig.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "bare",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "ecking options.\ntype: boolean\ndefault: true\n\n--types\nSpecify type package names to be included without being referenced in a source file.\n\n--esModuleInterop\nEmit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility.\ntype: boolean\ndefault: true\n\nYou can learn about all of the compiler options at https://aka.ms/tsc\n\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "tsconfig.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "tsconfig.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "tsc --showConfig",
+   "cwd": {
+    "tsconfig.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": null,
+   "id": "show-config",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "error TS5081: Cannot find a tsconfig.json file at the current directory: <stage>/w/p2/p1/cwd.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "tsconfig.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "tsconfig.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "tsc --showConfig",
+   "cwd": {
+    "tsconfig.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "show-config",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "error TS5081: Cannot find a tsconfig.json file at the current directory: <stage>/home/src/p1/cwd.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "tsconfig.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "tsconfig.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "tsc --noEmit -p .",
+   "cwd": {
+    "tsconfig.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": null,
+   "id": "no-emit",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "error TS5081: Cannot find a tsconfig.json file at the current directory: <stage>/w/p2/p1/cwd/tsconfig.json.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "tsc --noEmit -p .",
+   "cwd": {
+    "tsconfig.json": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "no-emit",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "error TS5081: Cannot find a tsconfig.json file at the current directory: <stage>/home/src/p1/cwd/tsconfig.json.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "tsc -b",
+   "cwd": {
+    "tsconfig.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": null,
+   "id": "build",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "error TS6053: File '<stage>/w/p2/p1/cwd/tsconfig.json' not found.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "tsc -b",
+   "cwd": {
+    "tsconfig.json": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "build",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "error TS6053: File '<stage>/home/src/p1/cwd/tsconfig.json' not found.\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  }
+ ],
+ "tool": {
+  "id": "typescript",
+  "name": "TypeScript (tsc)"
+ },
+ "version": "Version 7.0.2"
+}

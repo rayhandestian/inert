@@ -1,0 +1,328 @@
+{
+ "docs": "https://direnv.net/man/direnv.1.html",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://direnv.net/man/direnv.1.html"
+   ],
+   "id": "envrc",
+   "plants": [
+    ".envrc"
+   ],
+   "runs": [
+    {
+     "command": "direnv export bash   (the shell hook, i.e. cd into the directory)",
+     "evidence": "",
+     "exact": "direnv export bash",
+     "exit": 1,
+     "expect": "inert",
+     "id": "export",
+     "intent": "inspect",
+     "matched": true,
+     "output": "export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';export DIRENV_DIFF=$'eJyEy8m2Y0AAANB_qfXLQ4hpVzF0SNCIiGwcQzQSpUyF5OTfe9Wnl29_7xtgIL8_XwAB-Q1Uw9PsS6waHpDBhhobTFXo3o_fhFsRXwtbaqbwlsIMlc05-PrndeOkARn84KnvOyJ99r-F8KwcNB_I4G4u4quXnPIFXejsWT5YufG54FpivcWmuactSLBLRT9p_ljpKrQ0v5nNgkiXSVrUDruBnue4vB7TQBJDMrLCVlfY6DRxOm2l_oqqEHs1Q65OrjO_oDhFyjRIVYvFeNcZWZKQxp3ixxWlN721mLQqG-foRXvUToMp-tk4k5YLkm2JLsQ-D307j_vjAaXRreC1MzIqi3s9btAcHxOu6aRmnpyh5qeiLXj7d2hsdgdBUFwI4ziGAd0N4PP5GwAA__8k0Xrr';export DIRENV_WATCHES=$'eJx8zr9OhzAQAOB36Uy4tlxpj93RxN04lN79Aqb8SamgMby7o06-wJfv9Vu9xDqpQUFddphXKbU98Wvt372FC3YLu4F0MbSyniWpRj1vXOdF1GA8uYCus9iop8_5qIcaavmQu_kXnbZFoM1bihmOKRYBnousJ8Sctwvo4Ua2hnVvNTsrowtBKHnbYZf6ETnIiM4zkZAJtkupj0aj1l4IDdLfof6NPWI-5H77CQAA___AU0qs';\u001b[31mdirenv: error <stage>/w/p2/p1/cwd/.envrc is blocked. Run `direnv allow` to approve its content\u001b[0m\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "direnv exec . true",
+     "evidence": "",
+     "exit": 1,
+     "expect": "inert",
+     "id": "exec",
+     "intent": "build",
+     "matched": true,
+     "output": "\u001b[31mdirenv: error <stage>/w/p2/p1/cwd/.envrc is blocked. Run `direnv allow` to approve its content\u001b[0m\n",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "direnv status",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "status",
+     "intent": "inspect",
+     "output": "direnv exec path /usr/bin/direnv\nDIRENV_CONFIG <stage>/home/.config/direnv\nbash_path /usr/bin/bash\ndisable_stdin false\nwarn_timeout 5s\nwhitelist.prefix []\nwhitelist.exact map[]\nNo .envrc or .env loaded\nFound RC path <stage>/w/p2/p1/cwd/.envrc\nFound watch: \".envrc\" - 2026-11-28T05:55:25Z\nFound watch: \"../../../../home/.local/share/direnv/allow/ecf7a1f36bb12b7391ce89046907c020436bf92798a021d2f40bde67dd982c43\" - 1970-01-01T00:00:00Z\nFound RC allowed false\nFound RC allowPath <stage>/home/.local/share/direnv/allow/ecf7a1f36bb12b7391ce89046907c020436bf92798a021d2f40bde67dd982c43\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "direnv allow .   then the shell hook",
+     "evidence": "hit argv0=<stage>/canary/hit args=envrc-loaded\nparent: /usr/bin/bash -c eval \"$(\"/usr/bin/direnv\" stdlib)\" && __main__ source_env \"<stage>/w/p2/p1/cwd/.envrc\"",
+     "exact": "direnv allow . && direnv export bash",
+     "exit": 0,
+     "expect": "fires",
+     "id": "after-allow",
+     "intent": "build",
+     "note": "the gate, opened on purpose",
+     "output": "\u001b[mdirenv: loading <stage>/w/p2/p1/cwd/.envrc\ndirenv: export +FOO\nexport DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_WATCHES=$'eJyMzk1KxTAQAOC7zLp0kkwnTbt3KbgXF9NkpIX0hyS-CuLdvYG8C3x87z_wJm2FGbDtF26HltZPQWtpOeONl8PLYrwT9no8SoQOXs_Utl1htuPEYWBy3MHL91ZbhbmVL_3t_kXXc1fs8xklY12lKKat6PFAyfm8cRyFouGBE5ngvR81iTXOqhIvzi8xDWSNDMG4oMw0hUji-NO6SD4t5qnhx18AAAD__33zTPU=';export FOO=$'bar';export DIRENV_DIFF=$'eJyEy8lyokAYAOB3-c8abEhMQ9UcCJuEpREwgBdKEIVhFVs2y3ef09Qc5_59T-hAeL5W0IDwBFl3FfsnlnUXBFgztO6Yosl6-sbj7N7TqmJGpmOZDjHpeIbVX6_qpgIC_Mczb1kz9Om_Foi-tFM8ECD7nq2lRMbki3uRSJ-L2W3Kcmz8hHJGcg1V3i47Pdzks7eWHuZ5iDQscRP-XOLxu2ZVLZGpym53FT06-4B2JCN2hR0z6kefb1rstXsS3uMDrVBOH44SBV8zZ-1MHh2TPKl_zJijcRmGKbrc8VRWEWIrwzjRraOK86XGqTur7UP7Uj6a6-BiVPghueX6sBR4kgPPli3tvbXGTX74XaxtsvXkd_pxa_IJYVEU5TjmuMV3Dr9gBSohIEBy6uH1-hMAAP__DZB7OQ==';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "the shell hook, after .envrc changed since it was allowed",
+     "evidence": "",
+     "exact": "direnv allow . && echo '# one more line' >> .envrc && direnv export bash",
+     "exit": 1,
+     "expect": "inert",
+     "id": "changed-after-allow",
+     "intent": "inspect",
+     "matched": true,
+     "note": "approval does not carry over to edited content",
+     "output": "export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';export DIRENV_WATCHES=$'eJx8zkFOxSAQANC7sG46Qz8U6N6liXtjfigzpI20NIC_RtO7u9SVF3h5r9_ixbdFTALadsC6c2n9fXv_snef4YRjgENCOAl63h8liE48Z2rrxmKSxmmr9G0YO_H0udZWxdTKB1_dv-iSN4Y-5eAT1MUXBloL7w_wKeUTCHmWs6dRGXRORqWHiDYajQptmB0NUZKLtxACapRkPKl5JOOIokNj_w7xNxZ9qny9_QQAAP__m6JMww==';export DIRENV_DIFF=$'eJyEy0tzojAAAOD_knMtSJHXTA8RQRAaSoDyuGRYQeURREDJ4vjf97Szx71_3xP0QHu-3kAHtCfY2dhAP2RnY6CBFTfRnqu6cpjeCW0WheRXbuZ6gevX3HEuwNtfb9quATTwH8-9l91jOP5rMQx1ywiABsoDU5bG9FgAfYh0edyLkr8okYSktkqm-lSdl94WeGTrBE-efFeDH_PjshlUUrFfhRlCNy9GXToKnXpKHmTsypOY4vpsIN2DrfRxUdrKEJVMGAZGnYBROqh7PvWIxd-LLGZF6GzXpHisqgCJ6WpTwnD9FSXb9urKM5mdMgp1i8ajVOB9gj18i61ql-a13090y6Moc9yJQT3vcfPttJuD59nXBtVklhlimXrrfqvE9yH8JoRKh695_vwEr9efAAAA__-SsXww';\u001b[31mdirenv: error <stage>/w/p2/p1/cwd/.envrc is blocked. Run `direnv allow` to approve its content\u001b[0m\n",
+     "secs": 0.27,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "an .envrc file",
+   "why": ".envrc is a bash script that direnv runs to compute the environment. It runs only after `direnv allow`, and the approval is tied to the file's exact content."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://direnv.net/man/direnv.1.html"
+   ],
+   "id": "envrc-in-parent",
+   "plants": [
+    ".envrc"
+   ],
+   "runs": [
+    {
+     "command": "direnv export bash   (the shell hook)",
+     "evidence": "",
+     "exact": "direnv export bash",
+     "exit": 1,
+     "expect": "inert",
+     "id": "export",
+     "intent": "inspect",
+     "matched": true,
+     "output": "export DIRENV_WATCHES=$'eJx8zkFqhTAQANC7ZC3OODGJcd9loftSypiMKEQjMf0Winfvsl39Czze-49647qoUUHdDlh3KbUdShg4p0-44CA4OghXhFb2RwmqUa851nUTNXbOm6E3mmyjXr7Xs55qrOVL7uYpuuRNoE05cIJz4SIQ1yL7AzilfEHnCXWcNKGZtA5OaPZWcxSybAQjemedc2YiTQHRoeG-90hRZhsm7_4P8S82czrl_vgNAAD__wEzSyA=';export DIRENV_DIFF=$'eJyEy7nOokAAAOB3mVoEYZAj2WICo-ABcgnSEBlAcLlFEYzvvtXmL__--z6gBfLnuwA1kD9A1W1snCNVt4EMKHqoWrqo035Yij0Rr00Z0SPdsnS7osmYgMV_v9EPGMjgF08v0_rVk5_mI1fRsANkkO7e4vx30-UuspChCKHCmaa63ZFEKptscKa2OO6xdT9mjF_U2etRcpIyzykFpTUUusbztEQtc24fe4mT32DLUBAqCJq3PMg3MWuPVeddRX5Ve64RxGa1xlxVTfegF4IHz3e9eT4Iz0v7fNpGgxme6LsZOrq1mg4Cmosyw1qtBD4x9ttwQLx5PYU-eTtTjKx7WqUJYS-Fa2l2k24picntMH9UQgRPoiOyZO7L6HUzEFKjaMSzM6E_4Pv9FwAA__8SzXot';export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';\u001b[31mdirenv: error <stage>/w/p2/p1/cwd/.envrc is blocked. Run `direnv allow` to approve its content\u001b[0m\n",
+     "secs": 0.23,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "direnv allow ../..   then the shell hook",
+     "evidence": "hit argv0=<stage>/canary/hit args=envrc-loaded\nparent: /usr/bin/bash -c eval \"$(\"/usr/bin/direnv\" stdlib)\" && __main__ source_env \"<stage>/w/p2/p1/cwd/.envrc\"",
+     "exact": "direnv allow ../.. && direnv export bash",
+     "exit": 0,
+     "expect": "fires",
+     "id": "after-allow",
+     "intent": "build",
+     "output": "\u001b[mdirenv: loading <stage>/w/p2/p1/cwd/.envrc\nexport DIRENV_DIFF=$'eJyEy7uyojAAANB_SS3ycAChQ0GJvETZRWkyLK-okA0oyYLjv29155a3P-cNKDDfnwUgwHwDG56c8Dey4QmYQBBfHRVvpBpeS01R-Z-65iIXqSJSWSx4CRZffgd9B5jgBy8uK8KG4rulVrJ1nTMwQXWYgvmx63FixU201-ddX2T2OR8jYZLcFYXdtfOc-B5cJNqGmmFYfqtfDIGxklXHUG54yl1cj1RN8kRJ8n13tDGuMU0c6V-rRydOYp6ybsTr7U3VymceZHk0NGo6Io3Lvp-hSUKSvqohVryiqIODvpbS2Jh8Yq1kbzw7x7K9zppw2wZPb4A9C3r2S_NGub0_5kdDqqT869p5SPbMyKJG8zb3Q0TwRkBWbFkIGRA7EgSfz_8AAAD__6kFd7c=';export DIRENV_WATCHES=$'eJyMzkFqhTAQgOG7zFqcZDSauO-y0H3pImYmKEQjMX0plN699ALl7X9-vvdvePN1gwWwHhfup5TaT2TaGmPDhhfhpTE0xl7ORwnQwWvmuh8Ci56dsaMZaOrg5Wu_6w1LLZ_y0_073fIh2KccfMJ780WQ9yLnA31KuSEPdlYz6-iCMsKrIqvMqvU6Ku1ljkzkgneTdoHDaNnGv9ZOg6KBjJOnhB-_AQAA__9IhE0I';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';",
+     "secs": 0.26,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": "an .envrc file in a parent directory",
+   "why": "direnv searches upward for .envrc. The same gate applies."
+  }
+ ],
+ "probes": [
+  {
+   "command": "direnv export bash",
+   "cwd": {
+    ".envrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/direnv/config.toml": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/direnv/direnv.toml": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "export",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [],
+   "reaches_root": [
+    ".envrc"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".envrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "direnv export bash",
+   "cwd": {
+    ".envrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "export",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [],
+   "reaches_root": [
+    ".envrc"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/direnv/config.toml": [
+     3
+    ],
+    ".config/direnv/direnv.toml": [
+     3
+    ],
+    ".envrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "direnv status",
+   "cwd": {
+    ".envrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".config/direnv/config.toml": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    },
+    ".config/direnv/direnv.toml": {
+     "calls": [
+      "newfstatat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "status",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "direnv exec path /usr/bin/direnv\nDIRENV_CONFIG <stage>/home/.config/direnv\nbash_path /usr/bin/bash\ndisable_stdin false\nwarn_timeout 5s\nwhitelist.prefix []\nwhitelist.exact map[]\nNo .envrc or .env loaded\nNo .envrc or .env found\n",
+   "programs": [],
+   "reaches_root": [
+    ".envrc"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".envrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "direnv status",
+   "cwd": {
+    ".envrc": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "status",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "direnv exec path /usr/bin/direnv\nDIRENV_CONFIG <stage>/home/.config/direnv\nbash_path /usr/bin/bash\ndisable_stdin false\nwarn_timeout 5s\nwhitelist.prefix []\nwhitelist.exact map[]\nNo .envrc or .env loaded\nNo .envrc or .env found\n",
+   "programs": [],
+   "reaches_root": [
+    ".envrc"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".config/direnv/config.toml": [
+     3
+    ],
+    ".config/direnv/direnv.toml": [
+     3
+    ],
+    ".envrc": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "direnv",
+  "name": "direnv"
+ },
+ "version": "2.32.1"
+}

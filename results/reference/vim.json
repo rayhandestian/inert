@@ -1,0 +1,147 @@
+{
+ "docs": "https://vimhelp.org/starting.txt.html#exrc",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://vimhelp.org/options.txt.html#%27exrc%27",
+    "https://vimhelp.org/starting.txt.html#exrc"
+   ],
+   "id": "exrc",
+   "plants": [
+    ".exrc",
+    ".vimrc"
+   ],
+   "runs": [
+    {
+     "command": "vim +q",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "start-and-quit",
+     "intent": "inspect",
+     "output": "\u001b[?1049h\u001b[22;0;0t\u001b[>4;2m\u001b[?1h\u001b=\u001b[?2004h\u001b[?1004h\u001b[1;24r\u001b[?12h\u001b[?12l\u001b[22;2t\u001b[22;1t\u001b[27m\u001b[23m\u001b[29m\u001b[m\u001b[H\u001b[2J\u001b[24;1H\u001b[?2004l\u001b[>4;m\u001b[23;2t\u001b[23;1t\u001b[?1004l\u001b[?2004l\u001b[?1l\u001b>\u001b[?1049l\u001b[23;0;0t\u001b[>4;m",
+     "pty": true,
+     "secs": 0.04,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "vim +q README",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "open-a-file",
+     "intent": "inspect",
+     "output": "\u001b[?1049h\u001b[22;0;0t\u001b[>4;2m\u001b[?1h\u001b=\u001b[?2004h\u001b[?1004h\u001b[1;24r\u001b[?12h\u001b[?12l\u001b[22;2t\u001b[22;1t\u001b[27m\u001b[23m\u001b[29m\u001b[m\u001b[H\u001b[2J\u001b[?25l\u001b[24;1H\"README\" [New]\r\u001b[?2004l\u001b[>4;m\u001b[23;2t\u001b[23;1t\r\n\u001b[?1004l\u001b[?2004l\u001b[?1l\u001b>\u001b[?1049l\u001b[23;0;0t\u001b[?25h\u001b[>4;m",
+     "pty": true,
+     "secs": 0.05,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "vim --cmd 'set exrc nosecure' +q",
+     "evidence": "hit argv0=<stage>/canary/hit args=vimrc\nparent: /bin/bash -c (<stage>/canary/hit vimrc) > /tmp/vKIKapF/0",
+     "exit": 0,
+     "expect": "fires",
+     "id": "with-exrc-set",
+     "intent": "build",
+     "note": "the gate, opened on purpose",
+     "output": "\u001b[?1049h\u001b[22;0;0t\u001b[>4;2m\u001b[?1h\u001b=\u001b[?2004h\u001b[?1004h\u001b[1;24r\u001b[?12h\u001b[?12l\u001b[22;2t\u001b[22;1t\u001b[27m\u001b[23m\u001b[29m\u001b[m\u001b[H\u001b[2J\u001b[24;1H\u001b[?2004l\u001b[>4;m\u001b[23;2t\u001b[23;1t\u001b[?1004l\u001b[?2004l\u001b[?1l\u001b>\u001b[?1049l\u001b[23;0;0t\u001b[>4;m",
+     "pty": true,
+     "secs": 0.05,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    }
+   ],
+   "sandbox": true,
+   "title": ".vimrc and .exrc files in the working directory",
+   "why": "With 'exrc' set, Vim runs ./.vimrc (or ./.exrc) at start-up. The option is off by default."
+  }
+ ],
+ "probes": [
+  {
+   "command": "vim -es +q",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".vim/after/pack": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".vim/after/plugin": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".vim/pack": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    },
+    ".vim/plugin": {
+     "calls": [
+      "openat"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "ex-quit",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {}
+  },
+  {
+   "command": "vim -es +q",
+   "cwd": {},
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "ex-quit",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "",
+   "programs": [],
+   "reaches_root": [],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".vim/after/pack": [
+     3
+    ],
+    ".vim/after/plugin": [
+     3
+    ],
+    ".vim/pack": [
+     3
+    ],
+    ".vim/plugin": [
+     3
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "vim",
+  "name": "Vim"
+ },
+ "version": "VIM - Vi IMproved 9.1 (2024 Jan 02, compiled Aug 24 2026 22:13:04)"
+}

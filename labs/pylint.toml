@@ -73,6 +73,7 @@ intent = "check"
 expect = "fires"
 argv = ["pylint", "--disable=all", "x.py"]
 note = "switching every check off does not stop the hook"
+recipe = "--disable=all"
 
 [[lab.run]]
 id = "pylint-config-help"

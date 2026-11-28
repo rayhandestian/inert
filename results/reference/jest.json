@@ -1,0 +1,1212 @@
+{
+ "docs": "https://jestjs.io/docs/configuration",
+ "labs": [
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://jestjs.io/docs/configuration",
+    "https://jestjs.io/docs/cli#--showconfig",
+    "https://jestjs.io/docs/cli#--listtests",
+    "https://jestjs.io/docs/cli#--configpath"
+   ],
+   "id": "config-js",
+   "plants": [
+    "__tests__/a.test.js",
+    "jest.config.js",
+    "package.json"
+   ],
+   "runs": [
+    {
+     "command": "jest --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "30.5.2\n",
+     "secs": 0.32,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jest --help",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "help",
+     "intent": "inspect",
+     "output": "              option.                            [boolean]\n      --watchPathIgnorePatterns     An array of regexp pattern strings that are\n                                    matched against all paths before trigger\n                                    test re-run in watch mode. If the test path\n                                    matches any of the patterns, it will be\n                                    skipped.                             [array]\n      --watchman                    Whether to use watchman for file crawling.\n                                    Disable using --no-watchman.       [boolean]\n      --workerGracefulExitTimeout   Timeout in milliseconds for worker processes\n                                    to exit gracefully after tests complete.\n                                    Workers that do not exit in time are\n                                    force-killed. Default: 500.         [number]\n      --workerThreads               Whether to use worker threads for\n                                    parallelization. Child processes are used by\n                                    default.                           [boolean]\n\nDocumentation: https://jestjs.io/docs/cli\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jest --showConfig",
+     "evidence": "hit argv0=<stage>/canary/hit args=jest.config.js --showConfig\nparent: node /home/claude/.npm-global/bin/jest --showConfig",
+     "exit": 0,
+     "expect": "fires",
+     "id": "show-config",
+     "intent": "check",
+     "note": "prints the resolved configuration and exits; no test is run",
+     "output": "  \"detectOpenHandles\": false,\n    \"errorOnDeprecated\": false,\n    \"expand\": false,\n    \"findRelatedTests\": false,\n    \"forceExit\": false,\n    \"json\": false,\n    \"lastCommit\": false,\n    \"listTests\": false,\n    \"logHeapUsage\": false,\n    \"maxConcurrency\": 5,\n    \"maxWorkers\": 1,\n    \"noStackTrace\": false,\n    \"nonFlagArgs\": [],\n    \"notify\": false,\n    \"notifyMode\": \"failure-change\",\n    \"onlyChanged\": false,\n    \"onlyFailures\": false,\n    \"openHandlesTimeout\": 1000,\n    \"passWithNoTests\": false,\n    \"projects\": [],\n    \"rootDir\": \"<stage>/w/p2/p1/cwd\",\n    \"runInBand\": false,\n    \"runTestsByPath\": false,\n    \"seed\": -1936740005,\n    \"skipFilter\": false,\n    \"snapshotFormat\": {\n      \"escapeString\": false,\n      \"printBasicPrototype\": false\n    },\n    \"testFailureExitCode\": 1,\n    \"testPathPatterns\": [],\n    \"testSequencer\": \"/home/claude/.npm-global/lib/node_modules/jest/node_modules/@jest/test-sequencer/build/index.js\",\n    \"updateSnapshot\": \"new\",\n    \"useStderr\": false,\n    \"waitForUnhandledRejections\": false,\n    \"watch\": false,\n    \"watchAll\": false,\n    \"watchman\": true,\n    \"workerGracefulExitTimeout\": 500,\n    \"workerThreads\": false\n  },\n  \"version\": \"30.5.2\"\n}\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "jest --listTests",
+     "evidence": "hit argv0=<stage>/canary/hit args=jest.config.js --listTests\nparent: node /home/claude/.npm-global/bin/jest --listTests",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list-tests",
+     "intent": "check",
+     "matched": true,
+     "note": "test discovery: the canary log shows the config file ran and the test file did not",
+     "output": "<stage>/w/p2/p1/cwd/__tests__/a.test.js\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "jest --clearCache",
+     "evidence": "hit argv0=<stage>/canary/hit args=jest.config.js --clearCache\nparent: node /home/claude/.npm-global/bin/jest --clearCache",
+     "exit": 0,
+     "expect": "fires",
+     "id": "clear-cache",
+     "intent": "edit",
+     "output": "Cleared <stage>/home/jest_0\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "jest",
+     "evidence": "hit argv0=<stage>/canary/hit args=jest.config.js\nparent: node /home/claude/.npm-global/bin/jest \nhit argv0=<stage>/canary/hit args=the test file itself\nparent: node /home/claude/.npm-global/bin/jest",
+     "exit": 0,
+     "expect": "fires",
+     "id": "run-tests",
+     "intent": "build",
+     "output": "PASS __tests__/a.test.js\n  \u2713 nothing (1 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        0.204 s\nRan all test suites.\n",
+     "secs": 0.57,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "jest --config '{}' --showConfig",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "show-config-inline",
+     "intent": "check",
+     "matched": true,
+     "output": "    \"detectOpenHandles\": false,\n    \"errorOnDeprecated\": false,\n    \"expand\": false,\n    \"findRelatedTests\": false,\n    \"forceExit\": false,\n    \"json\": false,\n    \"lastCommit\": false,\n    \"listTests\": false,\n    \"logHeapUsage\": false,\n    \"maxConcurrency\": 5,\n    \"maxWorkers\": 1,\n    \"noStackTrace\": false,\n    \"nonFlagArgs\": [],\n    \"notify\": false,\n    \"notifyMode\": \"failure-change\",\n    \"onlyChanged\": false,\n    \"onlyFailures\": false,\n    \"openHandlesTimeout\": 1000,\n    \"passWithNoTests\": false,\n    \"projects\": [],\n    \"rootDir\": \"<stage>/w/p2/p1/cwd\",\n    \"runInBand\": false,\n    \"runTestsByPath\": false,\n    \"seed\": 605650848,\n    \"skipFilter\": false,\n    \"snapshotFormat\": {\n      \"escapeString\": false,\n      \"printBasicPrototype\": false\n    },\n    \"testFailureExitCode\": 1,\n    \"testPathPatterns\": [],\n    \"testSequencer\": \"/home/claude/.npm-global/lib/node_modules/jest/node_modules/@jest/test-sequencer/build/index.js\",\n    \"updateSnapshot\": \"new\",\n    \"useStderr\": false,\n    \"waitForUnhandledRejections\": false,\n    \"watch\": false,\n    \"watchAll\": false,\n    \"watchman\": true,\n    \"workerGracefulExitTimeout\": 500,\n    \"workerThreads\": false\n  },\n  \"version\": \"30.5.2\"\n}\n",
+     "recipe": "--config '{}' (an inline JSON configuration replaces the project's; its settings are lost)",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jest --config '{}' --listTests",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list-tests-inline",
+     "intent": "check",
+     "matched": true,
+     "output": "<stage>/w/p2/p1/cwd/__tests__/a.test.js\n",
+     "recipe": "--config '{}'",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a jest.config.js in the project root",
+   "why": "jest.config.js is a JavaScript module that exports the configuration; Jest loads it before it does anything that depends on the project."
+  },
+  {
+   "arrives": "clone",
+   "delivery": "git clone",
+   "docs": [
+    "https://jestjs.io/docs/configuration#preset-string"
+   ],
+   "id": "package-json-preset",
+   "plants": [
+    "__tests__/a.test.js",
+    "package.json",
+    "tools/jest-preset.js"
+   ],
+   "runs": [
+    {
+     "command": "jest --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "30.5.2\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jest --showConfig",
+     "evidence": "hit argv0=<stage>/canary/hit args=jest-preset.js --showConfig\nparent: node /home/claude/.npm-global/bin/jest --showConfig",
+     "exit": 0,
+     "expect": "fires",
+     "id": "show-config",
+     "intent": "check",
+     "output": "    \"detectOpenHandles\": false,\n    \"errorOnDeprecated\": false,\n    \"expand\": false,\n    \"findRelatedTests\": false,\n    \"forceExit\": false,\n    \"json\": false,\n    \"lastCommit\": false,\n    \"listTests\": false,\n    \"logHeapUsage\": false,\n    \"maxConcurrency\": 5,\n    \"maxWorkers\": 1,\n    \"noStackTrace\": false,\n    \"nonFlagArgs\": [],\n    \"notify\": false,\n    \"notifyMode\": \"failure-change\",\n    \"onlyChanged\": false,\n    \"onlyFailures\": false,\n    \"openHandlesTimeout\": 1000,\n    \"passWithNoTests\": false,\n    \"projects\": [],\n    \"rootDir\": \"<stage>/w/p2/p1/cwd\",\n    \"runInBand\": false,\n    \"runTestsByPath\": false,\n    \"seed\": 183853180,\n    \"skipFilter\": false,\n    \"snapshotFormat\": {\n      \"escapeString\": false,\n      \"printBasicPrototype\": false\n    },\n    \"testFailureExitCode\": 1,\n    \"testPathPatterns\": [],\n    \"testSequencer\": \"/home/claude/.npm-global/lib/node_modules/jest/node_modules/@jest/test-sequencer/build/index.js\",\n    \"updateSnapshot\": \"new\",\n    \"useStderr\": false,\n    \"waitForUnhandledRejections\": false,\n    \"watch\": false,\n    \"watchAll\": false,\n    \"watchman\": true,\n    \"workerGracefulExitTimeout\": 500,\n    \"workerThreads\": false\n  },\n  \"version\": \"30.5.2\"\n}\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "jest --listTests",
+     "evidence": "hit argv0=<stage>/canary/hit args=jest-preset.js --listTests\nparent: node /home/claude/.npm-global/bin/jest --listTests",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list-tests",
+     "intent": "check",
+     "matched": true,
+     "output": "<stage>/w/p2/p1/cwd/__tests__/a.test.js\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "jest --config '{}' --listTests",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list-tests-inline",
+     "intent": "check",
+     "matched": true,
+     "output": "<stage>/w/p2/p1/cwd/__tests__/a.test.js\n",
+     "recipe": "--config '{}'",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a \"jest\" key in package.json whose preset is a file in the repository",
+   "why": "The configuration can be plain JSON, but several of its keys name modules for Jest to load. preset is read first: Jest requires the preset file to merge it into the configuration."
+  },
+  {
+   "arrives": "ancestor",
+   "delivery": "in place",
+   "docs": [
+    "https://jestjs.io/docs/configuration"
+   ],
+   "id": "ancestor",
+   "plants": [
+    "jest.config.js"
+   ],
+   "runs": [
+    {
+     "command": "jest --version",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "version",
+     "intent": "inspect",
+     "output": "30.5.2\n",
+     "secs": 0.31,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    },
+    {
+     "command": "jest --showConfig",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor jest.config.js --showConfig\nparent: node /home/claude/.npm-global/bin/jest --showConfig",
+     "exit": 0,
+     "expect": "fires",
+     "id": "show-config",
+     "intent": "check",
+     "output": "    \"detectOpenHandles\": false,\n    \"errorOnDeprecated\": false,\n    \"expand\": false,\n    \"findRelatedTests\": false,\n    \"forceExit\": false,\n    \"json\": false,\n    \"lastCommit\": false,\n    \"listTests\": false,\n    \"logHeapUsage\": false,\n    \"maxConcurrency\": 5,\n    \"maxWorkers\": 1,\n    \"noStackTrace\": false,\n    \"nonFlagArgs\": [],\n    \"notify\": false,\n    \"notifyMode\": \"failure-change\",\n    \"onlyChanged\": false,\n    \"onlyFailures\": false,\n    \"openHandlesTimeout\": 1000,\n    \"passWithNoTests\": false,\n    \"projects\": [],\n    \"rootDir\": \"<stage>/w/p2/p1/cwd\",\n    \"runInBand\": false,\n    \"runTestsByPath\": false,\n    \"seed\": 320543823,\n    \"skipFilter\": false,\n    \"snapshotFormat\": {\n      \"escapeString\": false,\n      \"printBasicPrototype\": false\n    },\n    \"testFailureExitCode\": 1,\n    \"testPathPatterns\": [],\n    \"testSequencer\": \"/home/claude/.npm-global/lib/node_modules/jest/node_modules/@jest/test-sequencer/build/index.js\",\n    \"updateSnapshot\": \"new\",\n    \"useStderr\": false,\n    \"waitForUnhandledRejections\": false,\n    \"watch\": false,\n    \"watchAll\": false,\n    \"watchman\": true,\n    \"workerGracefulExitTimeout\": 500,\n    \"workerThreads\": false\n  },\n  \"version\": \"30.5.2\"\n}\n",
+     "secs": 0.37,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "jest --listTests",
+     "evidence": "hit argv0=<stage>/canary/hit args=ancestor jest.config.js --listTests\nparent: node /home/claude/.npm-global/bin/jest --listTests",
+     "exit": 0,
+     "expect": "fires",
+     "id": "list-tests",
+     "intent": "check",
+     "note": "mine.test.js is the user's own file; the configuration comes from three levels up",
+     "output": "<stage>/w/p2/p1/cwd/a/b/c/mine.test.js\n",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "fires"
+    },
+    {
+     "command": "jest --config '{}' --listTests",
+     "evidence": "",
+     "exit": 0,
+     "expect": "inert",
+     "id": "list-tests-inline",
+     "intent": "check",
+     "matched": true,
+     "output": "<stage>/w/p2/p1/cwd/a/b/c/mine.test.js\n",
+     "recipe": "--config '{}'",
+     "secs": 0.36,
+     "status": "ok",
+     "timed_out": false,
+     "verdict": "inert"
+    }
+   ],
+   "sandbox": true,
+   "title": "a jest.config.js in a parent of where you are standing",
+   "why": "Jest walks up from the working directory until it finds a configuration file or a package.json."
+  }
+ ],
+ "probes": [
+  {
+   "command": "jest --version",
+   "cwd": {
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".node_libraries": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "version",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "30.5.2\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "jest --version",
+   "cwd": {
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "version",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "30.5.2\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".node_libraries": [
+     3
+    ],
+    ".node_modules": [
+     3
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "jest --help",
+   "cwd": {
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {
+    ".node_libraries": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "help",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "       Workers that do not exit in time are\n                                    force-killed. Default: 500.         [number]\n      --workerThreads               Whether to use worker threads for\n                                    parallelization. Child processes are used by\n                                    default.                           [boolean]\n\nDocumentation: https://jestjs.io/docs/cli\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "jest --help",
+   "cwd": {
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 0,
+   "home": {},
+   "home_level": 3,
+   "id": "help",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "       Workers that do not exit in time are\n                                    force-killed. Default: 500.         [number]\n      --workerThreads               Whether to use worker threads for\n                                    parallelization. Child processes are used by\n                                    default.                           [boolean]\n\nDocumentation: https://jestjs.io/docs/cli\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".node_libraries": [
+     3
+    ],
+    ".node_modules": [
+     3
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "jest --showConfig",
+   "cwd": {
+    "jest.config.cjs": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.cts": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.js": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.mjs": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.mts": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.ts": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".node_libraries": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "show-config",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ules/jest-config/build/index.js:2600:10)\n    at resolveConfigPath (/home/claude/.npm-global/lib/node_modules/jest/node_modules/jest-config/build/index.js:2567:10)\n    at readInitialOptions (/home/claude/.npm-global/lib/node_modules/jest/node_modules/jest-config/build/index.js:1188:53)\n    at readConfig (/home/claude/.npm-global/lib/node_modules/jest/node_modules/jest-config/build/index.js:957:13)\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "jest.config.cjs",
+    "jest.config.cts",
+    "jest.config.js",
+    "jest.config.json",
+    "jest.config.mjs",
+    "jest.config.mts",
+    "jest.config.ts",
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "jest.config.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "jest --showConfig",
+   "cwd": {
+    "jest.config.cjs": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.cts": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.js": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.mjs": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.mts": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.ts": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "show-config",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "ules/jest-config/build/index.js:2600:10)\n    at resolveConfigPath (/home/claude/.npm-global/lib/node_modules/jest/node_modules/jest-config/build/index.js:2567:10)\n    at readInitialOptions (/home/claude/.npm-global/lib/node_modules/jest/node_modules/jest-config/build/index.js:1188:53)\n    at readConfig (/home/claude/.npm-global/lib/node_modules/jest/node_modules/jest-config/build/index.js:957:13)\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "jest.config.cjs",
+    "jest.config.cts",
+    "jest.config.js",
+    "jest.config.json",
+    "jest.config.mjs",
+    "jest.config.mts",
+    "jest.config.ts",
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".node_libraries": [
+     3
+    ],
+    ".node_modules": [
+     3
+    ],
+    "jest.config.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "jest --listTests",
+   "cwd": {
+    "jest.config.cjs": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.cts": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.js": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.mjs": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.mts": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.ts": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {
+    ".node_libraries": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    ".node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    }
+   },
+   "home_level": null,
+   "id": "list-tests",
+   "layout": "outside",
+   "lists_cwd": false,
+   "output": "ules/jest-config/build/index.js:2600:10)\n    at resolveConfigPath (/home/claude/.npm-global/lib/node_modules/jest/node_modules/jest-config/build/index.js:2567:10)\n    at readInitialOptions (/home/claude/.npm-global/lib/node_modules/jest/node_modules/jest-config/build/index.js:1188:53)\n    at readConfig (/home/claude/.npm-global/lib/node_modules/jest/node_modules/jest-config/build/index.js:957:13)\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "jest.config.cjs",
+    "jest.config.cts",
+    "jest.config.js",
+    "jest.config.json",
+    "jest.config.mjs",
+    "jest.config.mts",
+    "jest.config.ts",
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    "jest.config.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "command": "jest --listTests",
+   "cwd": {
+    "jest.config.cjs": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.cts": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.js": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.json": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.mjs": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.mts": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "jest.config.ts": {
+     "calls": [
+      "access"
+     ],
+     "found": false
+    },
+    "node_modules": {
+     "calls": [
+      "statx"
+     ],
+     "found": false
+    },
+    "package.json": {
+     "calls": [
+      "statx",
+      "access"
+     ],
+     "found": false
+    }
+   },
+   "exec_in_tree": [],
+   "exit": 1,
+   "home": {},
+   "home_level": 3,
+   "id": "list-tests",
+   "layout": "inside",
+   "lists_cwd": false,
+   "output": "ules/jest-config/build/index.js:2600:10)\n    at resolveConfigPath (/home/claude/.npm-global/lib/node_modules/jest/node_modules/jest-config/build/index.js:2567:10)\n    at readInitialOptions (/home/claude/.npm-global/lib/node_modules/jest/node_modules/jest-config/build/index.js:1188:53)\n    at readConfig (/home/claude/.npm-global/lib/node_modules/jest/node_modules/jest-config/build/index.js:957:13)\n",
+   "programs": [
+    "node"
+   ],
+   "reaches_root": [
+    "jest.config.cjs",
+    "jest.config.cts",
+    "jest.config.js",
+    "jest.config.json",
+    "jest.config.mjs",
+    "jest.config.mts",
+    "jest.config.ts",
+    "node_modules",
+    "package.json"
+   ],
+   "sandbox": true,
+   "status": "ok",
+   "timed_out": false,
+   "up": {
+    ".node_libraries": [
+     3
+    ],
+    ".node_modules": [
+     3
+    ],
+    "jest.config.cjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.cts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.js": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.mjs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.mts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "jest.config.ts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "node_modules": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "package.json": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "tool": {
+  "id": "jest",
+  "name": "Jest"
+ },
+ "version": "30.5.2"
+}
