@@ -401,7 +401,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
     """Run every command of one lab, each in a freshly built fixture."""
     tool = doc["tool"]
     result = {"id": lab["id"], "title": lab["title"], "arrives": lab["arrives"],
-              "delivery": DELIVERY[lab["arrives"]], "runs": []}
+              "delivery": DELIVERY[lab["arrives"]], "plants": sorted(lab.get("files", {})), "runs": []}
     for run in lab["run"]:
         if only and run["id"] != only:
             continue

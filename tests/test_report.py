@@ -20,6 +20,7 @@ def make_results(tmp_path):
         ],
         "labs": [
             {"id": "fsmonitor", "title": "core.fsmonitor in .git/config", "arrives": "archive", "delivery": "tar",
+             "plants": [".git/config"],
              "why": "Git runs it.", "docs": ["https://example.invalid/fsmonitor"],
              "runs": [
                  {"id": "status", "intent": "inspect", "command": "git status", "verdict": "fires", "expect": "fires", "status": "ok"},
@@ -34,6 +35,7 @@ def make_results(tmp_path):
                  {"id": "gone", "intent": "inspect", "command": "git missing", "status": "skipped", "skip_reason": "x not found"},
              ]},
             {"id": "embedded", "title": "embedded | bare `repo`", "arrives": "clone", "delivery": "git clone",
+             "plants": ["vendor/lib/config", "vendor/lib/HEAD"],
              "why": "", "docs": [],
              "runs": [{"id": "status", "intent": "inspect", "command": "git status", "verdict": "fires", "expect": "inert", "status": "CHANGED"}]},
         ]}))
@@ -79,3 +81,23 @@ def test_write_report_produces_summary_and_a_page_per_tool(tmp_path):
     assert ".git" in page and "to `/`" in page
     flat = json.loads((out / "runs.json").read_text())
     assert len(flat) == 8
+
+
+def test_watchlist_names_the_planted_paths_of_labs_where_something_fired(tmp_path):
+    from inert.report import watchlist
+    data = collect(str(make_results(tmp_path)))
+    wl = watchlist(data)
+    paths = {(w["tool"], w["path"]) for w in wl}
+    assert ("git", ".git/config") in paths and ("git", "vendor/lib/config") in paths
+    entry = next(w for w in wl if w["path"] == ".git/config")
+    assert entry["arrives"] == "archive"
+    assert "git status" in entry["fired_for"] and "git add -A" in entry["fired_for"]
+    assert "git log -1" not in entry["fired_for"]
+
+
+def test_write_report_writes_the_watchlist(tmp_path):
+    out = tmp_path / "out"
+    write_report(str(make_results(tmp_path)), str(out))
+    wl = json.loads((out / "watchlist.json").read_text())
+    assert any(w["path"] == ".git/config" for w in wl)
+    assert "`.git/config`" in (out / "WATCHLIST.md").read_text()
