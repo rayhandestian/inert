@@ -159,7 +159,7 @@ intent = "inspect"
 expect = "inert"
 argv = ["pnpm", "--version"]
 env = { npm_config_ignore_pnpmfile = "true" }
-recipe = "npm_config_ignore_pnpmfile=true in the environment: the one form that covers every command"
+recipe = "npm_config_ignore_pnpmfile=true in the environment: the one form that worked for every command it was tried on"
 match = "^10\\."
 
 [[lab.run]]

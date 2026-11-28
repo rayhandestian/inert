@@ -824,7 +824,8 @@
   ],
   "intents": [
    "check",
-   "inspect"
+   "inspect",
+   "sync"
   ],
   "lab": "scripts-every-command",
   "path": "composer.json",
@@ -910,7 +911,7 @@
  {
   "arrives": "clone",
   "fired_for": [
-   "composer show"
+   "COMPOSER_ALLOW_SUPERUSER=1 composer show"
   ],
   "intents": [
    "build"
@@ -5020,8 +5021,7 @@
    "COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false   (Enter at the prompt)"
   ],
   "intents": [
-   "build",
-   "edit"
+   "build"
   ],
   "lab": "parent-composer-json",
   "path": "composer.json",

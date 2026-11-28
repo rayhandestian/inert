@@ -205,7 +205,7 @@ why = "Same as git/embedded-bare: inside that directory Git reads the config fil
 docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-safebareRepository"]
 cwd = "vendor/lib"
 setup = [
-  ["sh", "-c", "git init -q --bare -b main vendor/lib && cd vendor/lib && T=$(git hash-object -w -t tree /dev/null) && C=$(git -c user.name=t -c user.email=t@example.invalid commit-tree -m init $T) && git update-ref refs/heads/main $C && rm -rf hooks info description branches"],
+  ["sh", "-c", "git init -q --bare -b main vendor/lib && cd ./vendor/lib && T=$(git hash-object -w -t tree /dev/null) && C=$(git -c user.name=t -c user.email=t@example.invalid commit-tree -m init $T) && git update-ref refs/heads/main $C && rm -rf hooks info description branches"],
 ]
 prepare = [["sh", "-c", "echo 'source /usr/share/bash-completion/bash_completion' > ../rc.sh"]]
 [lab.files]

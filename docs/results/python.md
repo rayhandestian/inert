@@ -26,6 +26,8 @@ python -m puts the working directory first on sys.path, and the machinery that r
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
+The documentation states the path rule. That the -m machinery itself imports importlib and types is not written there; it is in the source (runpy.py) and was measured.
+
 Documented: <https://docs.python.org/3/using/cmdline.html#cmdoption-m> · <https://docs.python.org/3/using/cmdline.html#cmdoption-P> · <https://github.com/python/cpython/blob/3.13/Lib/runpy.py>
 
 | command | intent | verdict |  |
@@ -51,6 +53,8 @@ Documented: <https://docs.python.org/3/using/cmdline.html#cmdoption-m> · <https
 Since 3.13 the interpreter imports linecache for every -c command, to show the source in tracebacks. By then the working directory is already first on sys.path.
 
 Arrives by a fresh `git clone` (delivered with git clone).
+
+The documentation states the path rule. The linecache import is not documented; it is in the interpreter's source (main.c) and was measured.
 
 Documented: <https://docs.python.org/3/using/cmdline.html#cmdoption-c> · <https://github.com/python/cpython/blob/3.13/Modules/main.c>
 
@@ -82,6 +86,8 @@ Documented: <https://docs.python.org/3/using/cmdline.html#cmdarg-dash> · <https
 subprocess tries `import msvcrt` and expects it to fail everywhere except Windows. With a file of that name in the working directory, it succeeds.
 
 Arrives by a fresh `git clone` (delivered with git clone).
+
+The import is in the source of subprocess.py, not in the documentation.
 
 Documented: <https://docs.python.org/3/library/sys_path_init.html> · <https://github.com/python/cpython/blob/3.13/Lib/subprocess.py>
 

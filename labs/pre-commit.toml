@@ -76,7 +76,7 @@ intent = "check"
 expect = "inert"
 argv = ["pre-commit", "run", "--all-files"]
 env = { SKIP = "canary" }
-recipe = "SKIP=<hook id> (you must already know the ids; there is no switch that runs no hooks)"
+recipe = "SKIP=<hook id> (you must already know the ids; no switch was found that runs no hooks)"
 match = "Skipped"
 
 [[lab.run]]

@@ -210,3 +210,36 @@ def test_the_mitigation_tables_have_anchors_that_do_not_change_with_the_counts(t
     summary = (out / "README.md").read_text()
     assert '<a id="mitigations-that-held"></a>' in summary
     assert '<a id="mitigations-that-did-not-hold"></a>' in summary
+
+
+def test_headline_counts_traced_tools_and_switches_with_nothing_to_stop(tmp_path):
+    from inert.report import headline
+    h = headline(collect(str(make_results(tmp_path))))
+    assert h["traced"] == 1 and h["root_tools"] == 1
+    assert h["mitigation_runs"] == h["held"] + h["failed"] + h["nothing_to_stop"]
+
+
+def test_the_readme_sentences_say_what_is_and_is_not_counted():
+    from inert.report import readme_sentences
+    s = readme_sentences({"tools": 49, "tools_with_labs": 45, "labs": 196, "runs": 1171, "look": 600, "look_fired": 250,
+                          "look_clone": 188, "check": 99, "check_fired": 74, "tools_clone": 33, "traced": 47,
+                          "root_tools": 33, "mitigation_runs": 226, "held": 187, "failed": 38, "nothing_to_stop": 1})
+    assert "33 of the 47 tools that were traced" in s["ROOT_TOOLS"]
+    assert "not counting tests of a mitigation or control runs" in s["NUMBERS_BODY"]
+    assert s["NUMBERS_MITIGATIONS"] == ("226 such tests were run: 187 held, 38 did not, and in 1 nothing fired "
+                                        "without the switch either.")
+
+
+def test_a_tool_page_lists_what_every_run_was_given_and_what_the_lab_notes_say(tmp_path):
+    d = make_results(tmp_path)
+    doc = json.loads((d / "git.json").read_text())
+    doc["env"] = {"GIT_CACHE": "$HOME/cache", "OFFLINE": "1"}
+    doc["labs"][0]["notes"] = "Runs are made as root."
+    doc["labs"][0]["env"] = {"SWITCH": "on"}
+    (d / "git.json").write_text(json.dumps(doc))
+    out = tmp_path / "out"
+    write_report(str(d), str(out))
+    page = (out / "git.md").read_text()
+    assert "Every run has these variables set: `GIT_CACHE=$HOME/cache`, `OFFLINE=1`." in page
+    assert "Runs are made as root." in page
+    assert "Every run in this lab has `SWITCH=on` set" in page

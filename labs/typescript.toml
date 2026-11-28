@@ -143,7 +143,7 @@ timeout = 300
 
 [[lab.run]]
 id = "tsserver-allow-local-plugins"
-intent = "check"
+intent = "build"
 expect = "fires"
 sh = "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"{{CWD}}/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --allowLocalPluginLoads"
 label = "tsserver --allowLocalPluginLoads   (an editor opening a.ts)"

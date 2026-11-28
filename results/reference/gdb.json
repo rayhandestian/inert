@@ -1,5 +1,6 @@
 {
  "docs": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Auto_002dloading-safe-path.html",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -8,7 +9,9 @@
     "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Auto_002dloading-safe-path.html",
     "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Initialization-Files.html"
    ],
+   "env": {},
    "id": "gdbinit",
+   "notes": "",
    "plants": [
     ".gdbinit"
    ],
@@ -47,7 +50,7 @@
    "why": "GDB would run the commands in ./.gdbinit at start-up, but only if the file is inside its auto-load safe path. By default it is not, and GDB says so."
   }
  ],
- "notes": "",
+ "notes": "GDB from the Ubuntu 24.04 package (/usr/bin/gdb).",
  "probes": [
   {
    "command": "gdb -batch",

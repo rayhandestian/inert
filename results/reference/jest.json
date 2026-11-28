@@ -1,5 +1,8 @@
 {
  "docs": "https://jestjs.io/docs/configuration",
+ "env": {
+  "TMPDIR": "$HOME"
+ },
  "labs": [
   {
    "arrives": "clone",
@@ -10,7 +13,9 @@
     "https://jestjs.io/docs/cli#--listtests",
     "https://jestjs.io/docs/cli#--configpath"
    ],
+   "env": {},
    "id": "config-js",
+   "notes": "",
    "plants": [
     "__tests__/a.test.js",
     "jest.config.js",
@@ -25,7 +30,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "30.5.2\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -51,8 +56,8 @@
      "id": "show-config",
      "intent": "check",
      "note": "prints the resolved configuration and exits; no test is run",
-     "output": "s\": false,\n    \"detectOpenHandles\": false,\n    \"errorOnDeprecated\": false,\n    \"expand\": false,\n    \"findRelatedTests\": false,\n    \"forceExit\": false,\n    \"json\": false,\n    \"lastCommit\": false,\n    \"listTests\": false,\n    \"logHeapUsage\": false,\n    \"maxConcurrency\": 5,\n    \"maxWorkers\": 1,\n    \"noStackTrace\": false,\n    \"nonFlagArgs\": [],\n    \"notify\": false,\n    \"notifyMode\": \"failure-change\",\n    \"onlyChanged\": false,\n    \"onlyFailures\": false,\n    \"openHandlesTimeout\": 1000,\n    \"passWithNoTests\": false,\n    \"projects\": [],\n    \"rootDir\": \"<stage>/w/p2/p1/cwd\",\n    \"runInBand\": false,\n    \"runTestsByPath\": false,\n    \"seed\": 1442021048,\n    \"skipFilter\": false,\n    \"snapshotFormat\": {\n      \"escapeString\": false,\n      \"printBasicPrototype\": false\n    },\n    \"testFailureExitCode\": 1,\n    \"testPathPatterns\": [],\n    \"testSequencer\": \"/home/claude/.npm-global/lib/node_modules/jest/node_modules/@jest/test-sequencer/build/index.js\",\n    \"updateSnapshot\": \"new\",\n    \"useStderr\": false,\n    \"waitForUnhandledRejections\": false,\n    \"watch\": false,\n    \"watchAll\": false,\n    \"watchman\": true,\n    \"workerGracefulExitTimeout\": 500,\n    \"workerThreads\": false\n  },\n  \"version\": \"30.5.2\"\n}\n",
-     "secs": 0.36,
+     "output": "s\": false,\n    \"detectOpenHandles\": false,\n    \"errorOnDeprecated\": false,\n    \"expand\": false,\n    \"findRelatedTests\": false,\n    \"forceExit\": false,\n    \"json\": false,\n    \"lastCommit\": false,\n    \"listTests\": false,\n    \"logHeapUsage\": false,\n    \"maxConcurrency\": 5,\n    \"maxWorkers\": 1,\n    \"noStackTrace\": false,\n    \"nonFlagArgs\": [],\n    \"notify\": false,\n    \"notifyMode\": \"failure-change\",\n    \"onlyChanged\": false,\n    \"onlyFailures\": false,\n    \"openHandlesTimeout\": 1000,\n    \"passWithNoTests\": false,\n    \"projects\": [],\n    \"rootDir\": \"<stage>/w/p2/p1/cwd\",\n    \"runInBand\": false,\n    \"runTestsByPath\": false,\n    \"seed\": 1329591691,\n    \"skipFilter\": false,\n    \"snapshotFormat\": {\n      \"escapeString\": false,\n      \"printBasicPrototype\": false\n    },\n    \"testFailureExitCode\": 1,\n    \"testPathPatterns\": [],\n    \"testSequencer\": \"/home/claude/.npm-global/lib/node_modules/jest/node_modules/@jest/test-sequencer/build/index.js\",\n    \"updateSnapshot\": \"new\",\n    \"useStderr\": false,\n    \"waitForUnhandledRejections\": false,\n    \"watch\": false,\n    \"watchAll\": false,\n    \"watchman\": true,\n    \"workerGracefulExitTimeout\": 500,\n    \"workerThreads\": false\n  },\n  \"version\": \"30.5.2\"\n}\n",
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -63,7 +68,7 @@
      "exit": 0,
      "expect": "fires",
      "home_writes": [
-      "jest_0/haste-map-0c1e903835fe7f11047553f0a254b143-906ae41aa0b5c54dbdcd5626515297b6-bede8815df331382c617bc4881808100"
+      "jest_0/haste-map-11aa3a9350b5e87c1dc3ab6c5de1147d-590fb825e603e775248e2faae8dcac92-da53f63a26de867e0e279acd91d657f3"
      ],
      "id": "list-tests",
      "intent": "check",
@@ -83,7 +88,7 @@
      "id": "clear-cache",
      "intent": "edit",
      "output": "Cleared <stage>/home/jest_0\n",
-     "secs": 0.37,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -94,14 +99,14 @@
      "exit": 0,
      "expect": "fires",
      "home_writes": [
-      "jest_0/haste-map-b5ca6443efd4843b61593afc25aea3bd-8e7f3bf82100fe71ad1dd917ca0c8444-a59a2237a6c80ea36770a71d328ec370",
-      "jest_0/jest-transform-cache-b5ca6443efd4843b61593afc25aea3bd-33e9a252a52783adb262261baf4dff05/22/\u2026",
-      "jest_0/perf-cache-b5ca6443efd4843b61593afc25aea3bd-da39a3ee5e6b4b0d3255bfef95601890"
+      "jest_0/haste-map-d2f7d35debb9a0aaa526c32f743bafa6-849d11705e98773e8881986d0c273047-a8b322262c328d0f422448f90a424869",
+      "jest_0/jest-transform-cache-d2f7d35debb9a0aaa526c32f743bafa6-33e9a252a52783adb262261baf4dff05/b5/\u2026",
+      "jest_0/perf-cache-d2f7d35debb9a0aaa526c32f743bafa6-da39a3ee5e6b4b0d3255bfef95601890"
      ],
      "id": "run-tests",
      "intent": "build",
-     "output": "PASS __tests__/a.test.js\n  \u2713 nothing (1 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        0.218 s\nRan all test suites.\n",
-     "secs": 0.62,
+     "output": "PASS __tests__/a.test.js\n  \u2713 nothing (2 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        0.283 s\nRan all test suites.\n",
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -114,9 +119,9 @@
      "id": "show-config-inline",
      "intent": "check",
      "matched": true,
-     "output": "s\": false,\n    \"detectOpenHandles\": false,\n    \"errorOnDeprecated\": false,\n    \"expand\": false,\n    \"findRelatedTests\": false,\n    \"forceExit\": false,\n    \"json\": false,\n    \"lastCommit\": false,\n    \"listTests\": false,\n    \"logHeapUsage\": false,\n    \"maxConcurrency\": 5,\n    \"maxWorkers\": 1,\n    \"noStackTrace\": false,\n    \"nonFlagArgs\": [],\n    \"notify\": false,\n    \"notifyMode\": \"failure-change\",\n    \"onlyChanged\": false,\n    \"onlyFailures\": false,\n    \"openHandlesTimeout\": 1000,\n    \"passWithNoTests\": false,\n    \"projects\": [],\n    \"rootDir\": \"<stage>/w/p2/p1/cwd\",\n    \"runInBand\": false,\n    \"runTestsByPath\": false,\n    \"seed\": 1817247434,\n    \"skipFilter\": false,\n    \"snapshotFormat\": {\n      \"escapeString\": false,\n      \"printBasicPrototype\": false\n    },\n    \"testFailureExitCode\": 1,\n    \"testPathPatterns\": [],\n    \"testSequencer\": \"/home/claude/.npm-global/lib/node_modules/jest/node_modules/@jest/test-sequencer/build/index.js\",\n    \"updateSnapshot\": \"new\",\n    \"useStderr\": false,\n    \"waitForUnhandledRejections\": false,\n    \"watch\": false,\n    \"watchAll\": false,\n    \"watchman\": true,\n    \"workerGracefulExitTimeout\": 500,\n    \"workerThreads\": false\n  },\n  \"version\": \"30.5.2\"\n}\n",
+     "output": "s\": false,\n    \"detectOpenHandles\": false,\n    \"errorOnDeprecated\": false,\n    \"expand\": false,\n    \"findRelatedTests\": false,\n    \"forceExit\": false,\n    \"json\": false,\n    \"lastCommit\": false,\n    \"listTests\": false,\n    \"logHeapUsage\": false,\n    \"maxConcurrency\": 5,\n    \"maxWorkers\": 1,\n    \"noStackTrace\": false,\n    \"nonFlagArgs\": [],\n    \"notify\": false,\n    \"notifyMode\": \"failure-change\",\n    \"onlyChanged\": false,\n    \"onlyFailures\": false,\n    \"openHandlesTimeout\": 1000,\n    \"passWithNoTests\": false,\n    \"projects\": [],\n    \"rootDir\": \"<stage>/w/p2/p1/cwd\",\n    \"runInBand\": false,\n    \"runTestsByPath\": false,\n    \"seed\": -550933229,\n    \"skipFilter\": false,\n    \"snapshotFormat\": {\n      \"escapeString\": false,\n      \"printBasicPrototype\": false\n    },\n    \"testFailureExitCode\": 1,\n    \"testPathPatterns\": [],\n    \"testSequencer\": \"/home/claude/.npm-global/lib/node_modules/jest/node_modules/@jest/test-sequencer/build/index.js\",\n    \"updateSnapshot\": \"new\",\n    \"useStderr\": false,\n    \"waitForUnhandledRejections\": false,\n    \"watch\": false,\n    \"watchAll\": false,\n    \"watchman\": true,\n    \"workerGracefulExitTimeout\": 500,\n    \"workerThreads\": false\n  },\n  \"version\": \"30.5.2\"\n}\n",
      "recipe": "--config '{}' (an inline JSON configuration replaces the project's; its settings are lost)",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -127,7 +132,7 @@
      "exit": 0,
      "expect": "inert",
      "home_writes": [
-      "jest_0/haste-map-a61b339905113be2cf63666de4c0c0cb-a1ef30fcaf002907b9c5f170414ee8ee-066d5fb4bf5588b9c80d13e7ab75df6f"
+      "jest_0/haste-map-9d9374b8bf45bd799f460c76031e2989-d1852be007bca39021fbd62503b4f788-32d59b8b981ad7ab676e0011c61bbcad"
      ],
      "id": "list-tests-inline",
      "intent": "check",
@@ -150,7 +155,9 @@
    "docs": [
     "https://jestjs.io/docs/configuration#preset-string"
    ],
+   "env": {},
    "id": "package-json-preset",
+   "notes": "",
    "plants": [
     "__tests__/a.test.js",
     "package.json",
@@ -165,7 +172,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "30.5.2\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -177,8 +184,8 @@
      "expect": "fires",
      "id": "show-config",
      "intent": "check",
-     "output": "ks\": false,\n    \"detectOpenHandles\": false,\n    \"errorOnDeprecated\": false,\n    \"expand\": false,\n    \"findRelatedTests\": false,\n    \"forceExit\": false,\n    \"json\": false,\n    \"lastCommit\": false,\n    \"listTests\": false,\n    \"logHeapUsage\": false,\n    \"maxConcurrency\": 5,\n    \"maxWorkers\": 1,\n    \"noStackTrace\": false,\n    \"nonFlagArgs\": [],\n    \"notify\": false,\n    \"notifyMode\": \"failure-change\",\n    \"onlyChanged\": false,\n    \"onlyFailures\": false,\n    \"openHandlesTimeout\": 1000,\n    \"passWithNoTests\": false,\n    \"projects\": [],\n    \"rootDir\": \"<stage>/w/p2/p1/cwd\",\n    \"runInBand\": false,\n    \"runTestsByPath\": false,\n    \"seed\": 855556785,\n    \"skipFilter\": false,\n    \"snapshotFormat\": {\n      \"escapeString\": false,\n      \"printBasicPrototype\": false\n    },\n    \"testFailureExitCode\": 1,\n    \"testPathPatterns\": [],\n    \"testSequencer\": \"/home/claude/.npm-global/lib/node_modules/jest/node_modules/@jest/test-sequencer/build/index.js\",\n    \"updateSnapshot\": \"new\",\n    \"useStderr\": false,\n    \"waitForUnhandledRejections\": false,\n    \"watch\": false,\n    \"watchAll\": false,\n    \"watchman\": true,\n    \"workerGracefulExitTimeout\": 500,\n    \"workerThreads\": false\n  },\n  \"version\": \"30.5.2\"\n}\n",
-     "secs": 0.31,
+     "output": "s\": false,\n    \"detectOpenHandles\": false,\n    \"errorOnDeprecated\": false,\n    \"expand\": false,\n    \"findRelatedTests\": false,\n    \"forceExit\": false,\n    \"json\": false,\n    \"lastCommit\": false,\n    \"listTests\": false,\n    \"logHeapUsage\": false,\n    \"maxConcurrency\": 5,\n    \"maxWorkers\": 1,\n    \"noStackTrace\": false,\n    \"nonFlagArgs\": [],\n    \"notify\": false,\n    \"notifyMode\": \"failure-change\",\n    \"onlyChanged\": false,\n    \"onlyFailures\": false,\n    \"openHandlesTimeout\": 1000,\n    \"passWithNoTests\": false,\n    \"projects\": [],\n    \"rootDir\": \"<stage>/w/p2/p1/cwd\",\n    \"runInBand\": false,\n    \"runTestsByPath\": false,\n    \"seed\": 1662291039,\n    \"skipFilter\": false,\n    \"snapshotFormat\": {\n      \"escapeString\": false,\n      \"printBasicPrototype\": false\n    },\n    \"testFailureExitCode\": 1,\n    \"testPathPatterns\": [],\n    \"testSequencer\": \"/home/claude/.npm-global/lib/node_modules/jest/node_modules/@jest/test-sequencer/build/index.js\",\n    \"updateSnapshot\": \"new\",\n    \"useStderr\": false,\n    \"waitForUnhandledRejections\": false,\n    \"watch\": false,\n    \"watchAll\": false,\n    \"watchman\": true,\n    \"workerGracefulExitTimeout\": 500,\n    \"workerThreads\": false\n  },\n  \"version\": \"30.5.2\"\n}\n",
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -189,13 +196,13 @@
      "exit": 0,
      "expect": "fires",
      "home_writes": [
-      "jest_0/haste-map-371da37cf96479851ddfb36215df793c-21e8a277e2abaaffc8a5f76d751f8388-267d5122bc75d8f7c4e02eaa3847a2bd"
+      "jest_0/haste-map-1b2f7c8a48606f6d7ce2fb1713bcddf9-1959341c912185a08f22fe02e94df7d7-bcee5a0d66b72037984960f7eb376a98"
      ],
      "id": "list-tests",
      "intent": "check",
      "matched": true,
      "output": "<stage>/w/p2/p1/cwd/__tests__/a.test.js\n",
-     "secs": 0.36,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -206,7 +213,7 @@
      "exit": 0,
      "expect": "inert",
      "home_writes": [
-      "jest_0/haste-map-e92aa4c41685bf9b08890f225fe581a4-c60642647819283950faa1ccc570509e-8e092205352bbb93d941e9ea19d01b13"
+      "jest_0/haste-map-8eec8ff020e9fb00de9f6a7710ee9cb1-14c36da44f69fa8d1be42506e41c2f59-cf5dc6797d84f46fbac3351d9d24291d"
      ],
      "id": "list-tests-inline",
      "intent": "check",
@@ -229,7 +236,9 @@
    "docs": [
     "https://jestjs.io/docs/configuration"
    ],
+   "env": {},
    "id": "ancestor",
+   "notes": "",
    "plants": [
     "jest.config.js"
    ],
@@ -254,8 +263,8 @@
      "expect": "fires",
      "id": "show-config",
      "intent": "check",
-     "output": "s\": false,\n    \"detectOpenHandles\": false,\n    \"errorOnDeprecated\": false,\n    \"expand\": false,\n    \"findRelatedTests\": false,\n    \"forceExit\": false,\n    \"json\": false,\n    \"lastCommit\": false,\n    \"listTests\": false,\n    \"logHeapUsage\": false,\n    \"maxConcurrency\": 5,\n    \"maxWorkers\": 1,\n    \"noStackTrace\": false,\n    \"nonFlagArgs\": [],\n    \"notify\": false,\n    \"notifyMode\": \"failure-change\",\n    \"onlyChanged\": false,\n    \"onlyFailures\": false,\n    \"openHandlesTimeout\": 1000,\n    \"passWithNoTests\": false,\n    \"projects\": [],\n    \"rootDir\": \"<stage>/w/p2/p1/cwd\",\n    \"runInBand\": false,\n    \"runTestsByPath\": false,\n    \"seed\": 2146289971,\n    \"skipFilter\": false,\n    \"snapshotFormat\": {\n      \"escapeString\": false,\n      \"printBasicPrototype\": false\n    },\n    \"testFailureExitCode\": 1,\n    \"testPathPatterns\": [],\n    \"testSequencer\": \"/home/claude/.npm-global/lib/node_modules/jest/node_modules/@jest/test-sequencer/build/index.js\",\n    \"updateSnapshot\": \"new\",\n    \"useStderr\": false,\n    \"waitForUnhandledRejections\": false,\n    \"watch\": false,\n    \"watchAll\": false,\n    \"watchman\": true,\n    \"workerGracefulExitTimeout\": 500,\n    \"workerThreads\": false\n  },\n  \"version\": \"30.5.2\"\n}\n",
-     "secs": 0.36,
+     "output": "s\": false,\n    \"detectOpenHandles\": false,\n    \"errorOnDeprecated\": false,\n    \"expand\": false,\n    \"findRelatedTests\": false,\n    \"forceExit\": false,\n    \"json\": false,\n    \"lastCommit\": false,\n    \"listTests\": false,\n    \"logHeapUsage\": false,\n    \"maxConcurrency\": 5,\n    \"maxWorkers\": 1,\n    \"noStackTrace\": false,\n    \"nonFlagArgs\": [],\n    \"notify\": false,\n    \"notifyMode\": \"failure-change\",\n    \"onlyChanged\": false,\n    \"onlyFailures\": false,\n    \"openHandlesTimeout\": 1000,\n    \"passWithNoTests\": false,\n    \"projects\": [],\n    \"rootDir\": \"<stage>/w/p2/p1/cwd\",\n    \"runInBand\": false,\n    \"runTestsByPath\": false,\n    \"seed\": -891604774,\n    \"skipFilter\": false,\n    \"snapshotFormat\": {\n      \"escapeString\": false,\n      \"printBasicPrototype\": false\n    },\n    \"testFailureExitCode\": 1,\n    \"testPathPatterns\": [],\n    \"testSequencer\": \"/home/claude/.npm-global/lib/node_modules/jest/node_modules/@jest/test-sequencer/build/index.js\",\n    \"updateSnapshot\": \"new\",\n    \"useStderr\": false,\n    \"waitForUnhandledRejections\": false,\n    \"watch\": false,\n    \"watchAll\": false,\n    \"watchman\": true,\n    \"workerGracefulExitTimeout\": 500,\n    \"workerThreads\": false\n  },\n  \"version\": \"30.5.2\"\n}\n",
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -266,13 +275,13 @@
      "exit": 0,
      "expect": "fires",
      "home_writes": [
-      "jest_0/haste-map-988059f527f9f3d8d4df2d58468fbb0e-eea75fb8bd4866deb695319f6af6d512-5617fe99d5e83a9e30c6c6f4c7cf92d1"
+      "jest_0/haste-map-263faa483bc8f0b93315e61c33e29e5a-ea78c3b84a848e1c12af21fcb62878e0-691f0d22fa398fc63053dd5c99b2403b"
      ],
      "id": "list-tests",
      "intent": "check",
      "note": "mine.test.js is the user's own file; the configuration comes from three levels up",
      "output": "<stage>/w/p2/p1/cwd/a/b/c/mine.test.js\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -283,7 +292,7 @@
      "exit": 0,
      "expect": "inert",
      "home_writes": [
-      "jest_0/haste-map-a458fe71fbb33269a4a7eb1a9307c69f-94802a1bb2110e7be1ca43e825775078-bd92efcc05fca7d7252bbc0ea66b711c"
+      "jest_0/haste-map-56d6029a787e4f935c175287b838bc92-4560f4a04567291a594a54a388105c46-d9e9b8edfbe40fa346b9b0b59fa3052c"
      ],
      "id": "list-tests-inline",
      "intent": "check",

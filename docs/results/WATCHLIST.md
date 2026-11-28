@@ -59,11 +59,11 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `tools/rustc.sh` | clone | check, inspect | `cargo metadata --format-version 1 --offline`, `cargo tree --offline`, `cargo check --offline` | [cargo](cargo.md#config-rustc) |
 | `tools/wrap.sh` | clone | check, inspect | `cargo metadata --format-version 1 --offline`, `cargo tree --offline`, `cargo check --offline` | [cargo](cargo.md#config-rustc-wrapper) |
 | `composer.json` | clone | build, edit, inspect, sync | `composer status`, `composer install`, `composer update` … | [composer](composer.md#scripts) |
-| `composer.json` | clone | check, inspect | `composer show`, `composer validate`, `composer licenses` … | [composer](composer.md#scripts-every-command) |
+| `composer.json` | clone | check, inspect, sync | `composer show`, `composer validate`, `composer licenses` … | [composer](composer.md#scripts-every-command) |
 | `composer.lock` | clone | build, edit, inspect, sync | `composer status`, `composer install`, `composer update` … | [composer](composer.md#scripts) |
 | `packages/hello-plugin/src/Plugin.php` | clone | build, check, edit, inspect, sync | `composer show`, `COMPOSER_ALLOW_SUPERUSER=1 composer`, `COMPOSER_ALLOW_SUPERUSER=1 composer list` … | [composer](composer.md#plugin) |
 | `vendor/acme/hello-plugin/src/Plugin.php` | clone | build, check, edit, inspect, sync | `composer show`, `COMPOSER_ALLOW_SUPERUSER=1 composer`, `COMPOSER_ALLOW_SUPERUSER=1 composer list` … | [composer](composer.md#plugin) |
-| `vendor/acme/hello-plugin/src/Plugin.php` | clone | build | `composer show` | [composer](composer.md#plugin-not-allowed) |
+| `vendor/acme/hello-plugin/src/Plugin.php` | clone | build | `COMPOSER_ALLOW_SUPERUSER=1 composer show` | [composer](composer.md#plugin-not-allowed) |
 | `.coveragerc` | clone | edit, inspect | `coverage report`, `coverage debug sys`, `coverage json -o '$HOME/coverage.json'` … | [coverage](coverage.md#plugins) |
 | `p.py` | clone | edit, inspect | `coverage report`, `coverage debug sys`, `coverage json -o '$HOME/coverage.json'` … | [coverage](coverage.md#plugins) |
 | `p.py` | clone | inspect | `coverage report`, `coverage debug sys` | [coverage](coverage.md#plugins-pyproject) |
@@ -324,7 +324,7 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `tools/wrap.sh` | ancestor | check, inspect | `cargo check --offline`, `cargo metadata --format-version 1 --offline`, `cargo tree --offline` | [cargo](cargo.md#config-in-parent) |
 | `work/demo/Cargo.toml` | ancestor | check, inspect | `cargo check --offline`, `cargo metadata --format-version 1 --offline`, `cargo tree --offline` | [cargo](cargo.md#config-in-parent) |
 | `work/demo/src/main.rs` | ancestor | check, inspect | `cargo check --offline`, `cargo metadata --format-version 1 --offline`, `cargo tree --offline` | [cargo](cargo.md#config-in-parent) |
-| `composer.json` | ancestor | build, edit | `COMPOSER_ALLOW_SUPERUSER=1 composer show (Enter at the prompt)`, `COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false (Enter at the prompt)` | [composer](composer.md#parent-composer-json) |
+| `composer.json` | ancestor | build | `COMPOSER_ALLOW_SUPERUSER=1 composer show (Enter at the prompt)`, `COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false (Enter at the prompt)` | [composer](composer.md#parent-composer-json) |
 | `.envrc` | ancestor | build | `direnv allow ../.. then the shell hook` | [direnv](direnv.md#envrc-in-parent) |
 | `eslint.config.js` | ancestor | check | `eslint .`, `eslint --print-config b.js` | [eslint](eslint.md#ancestor) |
 | `.flake8` | ancestor | check, inspect | `flake8 --version`, `flake8 x.py` | [flake8](flake8.md#ancestor-config) |

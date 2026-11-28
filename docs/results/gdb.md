@@ -6,6 +6,10 @@ Documentation: <https://sourceware.org/gdb/current/onlinedocs/gdb.html/Auto_002d
 
 Generated from `labs/gdb.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+GDB from the Ubuntu 24.04 package (/usr/bin/gdb).
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `gdb -batch`.

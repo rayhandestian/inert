@@ -12,19 +12,19 @@ Installed with `uv tool install mypy`.
 
 ## What it looks for in an empty directory
 
-Traced with `strace`: `mypy --version`, `mypy --help`, `mypy .`, `mypy --cache-dir=/dev/null -c 'x = 1'`.
+Traced with `strace`: `mypy --version`, `mypy --help`, `mypy .`, `mypy '--cache-dir=$HOME/mypy-cache' -c 'x = 1'`.
 
 | name | also searched in | by |
 |---|---|---|
-| `.git` | every parent, up to `/` | `mypy .`, `mypy --cache-dir=/dev/null -c 'x = 1'` |
-| `.hg` | every parent, up to `/` | `mypy .`, `mypy --cache-dir=/dev/null -c 'x = 1'` |
-| `.mypy.ini` | every parent, up to `/` | `mypy .`, `mypy --cache-dir=/dev/null -c 'x = 1'` |
-| `<string>` | this directory only | `mypy --cache-dir=/dev/null -c 'x = 1'` |
-| `mypy.ini` | every parent, up to `/` | `mypy .`, `mypy --cache-dir=/dev/null -c 'x = 1'` |
-| `pyproject.toml` | every parent, up to `/` | `mypy .`, `mypy --cache-dir=/dev/null -c 'x = 1'` |
-| `setup.cfg` | every parent, up to `/` | `mypy .`, `mypy --cache-dir=/dev/null -c 'x = 1'` |
+| `.git` | every parent, up to `/` | `mypy .`, `mypy '--cache-dir=$HOME/mypy-cache' -c 'x = 1'` |
+| `.hg` | every parent, up to `/` | `mypy .`, `mypy '--cache-dir=$HOME/mypy-cache' -c 'x = 1'` |
+| `.mypy.ini` | every parent, up to `/` | `mypy .`, `mypy '--cache-dir=$HOME/mypy-cache' -c 'x = 1'` |
+| `<string>` | this directory only | `mypy '--cache-dir=$HOME/mypy-cache' -c 'x = 1'` |
+| `mypy.ini` | every parent, up to `/` | `mypy .`, `mypy '--cache-dir=$HOME/mypy-cache' -c 'x = 1'` |
+| `pyproject.toml` | every parent, up to `/` | `mypy .`, `mypy '--cache-dir=$HOME/mypy-cache' -c 'x = 1'` |
+| `setup.cfg` | every parent, up to `/` | `mypy .`, `mypy '--cache-dir=$HOME/mypy-cache' -c 'x = 1'` |
 
-Lists the directory (so may react to names not shown above): `mypy .`, `mypy --cache-dir=/dev/null -c 'x = 1'`.
+Lists the directory (so may react to names not shown above): `mypy .`, `mypy '--cache-dir=$HOME/mypy-cache' -c 'x = 1'`.
 
 ## Labs
 

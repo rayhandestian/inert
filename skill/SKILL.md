@@ -58,7 +58,8 @@ that owns them.
 - npm: `npm_config_ignore_scripts=true` in the environment (or
   `--ignore-scripts`), and `--git=git`. `--dry-run` does not stop scripts.
 - pnpm 10: `npm_config_ignore_pnpmfile=true` in the environment, for every
-  command including `pnpm --version`.
+  pnpm command, `pnpm --version` included (tested on `--version`, `ls` and
+  `install`).
 - Yarn 1: `--no-default-rc` or `YARN_IGNORE_PATH=1`. Yarn 4:
   `YARN_IGNORE_PATH=1` stops `yarnPath` only; against `plugins:` use
   `YARN_RC_FILENAME=<a name that does not exist>`.
@@ -75,9 +76,10 @@ that owns them.
   what the project contains. Read the file instead. For Composer use
   `--no-scripts --no-plugins` together.
 - `cargo metadata` and `cargo tree` obey a `.cargo/config.toml` in the
-  directory or a parent. Look for one first. `RUSTUP_TOOLCHAIN=stable`
-  ignores a `rust-toolchain.toml`.
-- `GOTOOLCHAIN=local` for Go. Go's build, vet and list ran nothing.
+  directory or a parent. Look for one first. `RUSTUP_TOOLCHAIN=<an
+  installed toolchain>` outranks a `rust-toolchain.toml`.
+- `GOTOOLCHAIN=local` for Go. Go's build, vet and list did not run planted
+  code.
 - Do not press Tab after `make ` or `./configure --` (if you drive a shell).
 
 ## When you find something

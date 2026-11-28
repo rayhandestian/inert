@@ -10,6 +10,8 @@ Generated from `labs/gradle.toml` by `python3 -m inert report`. Do not edit by h
 
 Gradle 8.14.3 in /opt/gradle with OpenJDK 21, as found on the machine. Nothing was installed for this file. Three settings apply to every run: -Dorg.gradle.daemon=false (no daemon is left behind), and GRADLE_USER_HOME plus -Duser.home pointing into the run's empty HOME (a JVM takes user.home from the password database, not from $HOME, so without them Gradle would use the real ~/.gradle of the account doing the measuring). No run needs a plugin or a dependency from a repository, and none uses the network. The Gradle wrapper (gradlew) is not run.
 
+Every run has these variables set: `GRADLE_OPTS=-Dorg.gradle.daemon=false -Duser.home=$HOME`, `GRADLE_USER_HOME=$HOME/.gradle`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `gradle --version`, `gradle --help`, `gradle --status`, `gradle help`, `gradle tasks`.
@@ -89,6 +91,8 @@ org.gradle.java.home names the Java home for the build process. Gradle runs bin/
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
+tools/jdk/bin/java is a two-line shell script: the canary, then exit 1. Gradle therefore stops with `Unable to determine version for JDK` after running it.
+
 Documented: <https://docs.gradle.org/current/userguide/build_environment.html#gradle_properties_reference> · <https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_configuration_properties>
 
 | command | intent | verdict |  |
@@ -106,6 +110,8 @@ org.gradle.jvmargs sets the JVM arguments of the build process. Gradle starts th
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
+setup compiles a one-method agent (premain writes the file named in the agent's option string) into gradle/agent.jar. The sibling lab jvmargs-parent is the positive control: same jar, absolute path.
+
 Documented: <https://docs.gradle.org/current/userguide/build_environment.html#gradle_properties_reference> · <https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html>
 
 | command | intent | verdict |  |
@@ -118,6 +124,8 @@ Documented: <https://docs.gradle.org/current/userguide/build_environment.html#gr
 The gradle.properties beside the settings file that Gradle finds, here three levels up, supplies the JVM arguments of the build process. -javaagent makes that JVM run the jar's premain before Gradle's own main. Whoever planted the files there knows their absolute path.
 
 Arrives by a parent directory (delivered with in place).
+
+setup compiles the same one-method agent as in the jvmargs lab into gradle/agent.jar.
 
 Documented: <https://docs.gradle.org/current/userguide/build_environment.html#gradle_properties_reference> · <https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_configuration_properties> · <https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html>
 

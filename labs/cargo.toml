@@ -283,9 +283,10 @@ argv = ["rustc", "--version"]
 id = "cargo-version-env"
 intent = "inspect"
 expect = "inert"
-argv = ["cargo", "--version"]
-env = { RUSTUP_TOOLCHAIN = "stable" }
-recipe = "RUSTUP_TOOLCHAIN=stable in the environment outranks the toolchain file"
+sh = "RUSTUP_TOOLCHAIN=\"$(rustup default | cut -d' ' -f1)\" cargo --version"
+label = "RUSTUP_TOOLCHAIN=<a toolchain you have> cargo --version"
+recipe = "RUSTUP_TOOLCHAIN=<a toolchain you have> in the environment outranks the toolchain file (run with the default toolchain, `stable` on the measuring machine)"
+match = "^cargo \\d"
 
 # ----
 
@@ -293,10 +294,10 @@ recipe = "RUSTUP_TOOLCHAIN=stable in the environment outranks the toolchain file
 id = "toolchain-channel"
 title = "rust-toolchain.toml naming a toolchain that is not installed"
 arrives = "clone"
-why = "rustup's proxies download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download. (Measured; the toolchain-file page describes the file, not this consequence.)"
+why = "rustup's proxies try to download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download. The lab names a release that does not exist, so that nothing gets installed on a machine that has a network. (Measured; the toolchain-file page describes the file, not this consequence.)"
 docs = ["https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file"]
 [lab.files]
-"rust-toolchain.toml" = "[toolchain]\nchannel = \"1.60.0\"\n"
+"rust-toolchain.toml" = "[toolchain]\nchannel = \"1.60.99\"\n"
 
 [[lab.run]]
 id = "cargo-version"

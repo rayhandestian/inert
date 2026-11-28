@@ -1,5 +1,8 @@
 {
  "docs": "https://maven.apache.org/configure.html",
+ "env": {
+  "MAVEN_OPTS": "-Duser.home=$HOME"
+ },
  "labs": [
   {
    "arrives": "clone",
@@ -8,7 +11,9 @@
     "https://maven.apache.org/configure.html",
     "https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html"
    ],
+   "env": {},
    "id": "jvm-config",
+   "notes": "setup compiles a one-method agent (premain writes the file named in the agent's option string) into .mvn/agent.jar.",
    "plants": [
     ".mvn/jvm.config",
     "pom.xml"
@@ -22,7 +27,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /opt/maven\nJava version: 21.0.13.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.18.44-fc-v880\", arch: \"amd64\", family: \"unix\"\n",
-     "secs": 0.41,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -35,7 +40,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "n4 option)\n -rf,--resume-from <arg>                 Resume reactor from specified\n                                         project\n -s,--settings <arg>                     Alternate path for the user\n                                         settings file\n -t,--toolchains <arg>                   Alternate path for the user\n                                         toolchains file\n -T,--threads <arg>                      Thread count, for instance 4\n                                         (int) or 2C/2.5C (int/float)\n                                         where C is core multiplied\n -U,--update-snapshots                   Forces a check for missing\n                                         releases and updated snapshots on\n                                         remote repositories\n -up,--update-plugins                    Ineffective, only kept for\n                                         backward compatibility\n -v,--version                            Display version information\n -V,--show-version                       Display version information\n                                         WITHOUT stopping build\n -X,--debug                              Produce execution debug output\n\n",
-     "secs": 0.42,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -48,8 +53,8 @@
      "id": "effective-pom",
      "intent": "check",
      "note": "fails for lack of the help plugin (empty ~/.m2, offline); the agent ran when the JVM started",
-     "output": "ependencies could not be resolved:\n\tCannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.plugins:maven-release-plugin:jar:3.0.1 has not been downloaded from it before.\n\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.111 s\n[INFO] Finished at: 2026-11-28T07:59:46Z\n[INFO] ------------------------------------------------------------------------\n[ERROR] No plugin found for prefix 'help' in the current project and in the plugin groups [org.apache.maven.plugins, org.codehaus.mojo] available from the repositories [local (<stage>/home/.m2/repository), central (https://repo.maven.apache.org/maven2)] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/NoPluginFoundForPrefixException\n",
-     "secs": 1.52,
+     "output": "ependencies could not be resolved:\n\tCannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.plugins:maven-release-plugin:jar:3.0.1 has not been downloaded from it before.\n\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.073 s\n[INFO] Finished at: 2026-11-28T09:30:34Z\n[INFO] ------------------------------------------------------------------------\n[ERROR] No plugin found for prefix 'help' in the current project and in the plugin groups [org.apache.maven.plugins, org.codehaus.mojo] available from the repositories [local (<stage>/home/.m2/repository), central (https://repo.maven.apache.org/maven2)] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/NoPluginFoundForPrefixException\n",
+     "secs": 1.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -61,8 +66,8 @@
      "expect": "fires",
      "id": "validate",
      "intent": "check",
-     "output": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------------< acme:demo >------------------------------\n[INFO] Building demo 1.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ pom ]---------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.064 s\n[INFO] Finished at: 2026-11-28T07:59:48Z\n[INFO] ------------------------------------------------------------------------\n",
-     "secs": 1.37,
+     "output": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------------< acme:demo >------------------------------\n[INFO] Building demo 1.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ pom ]---------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.065 s\n[INFO] Finished at: 2026-11-28T09:30:36Z\n[INFO] ------------------------------------------------------------------------\n",
+     "secs": 1.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -78,7 +83,7 @@
      "note": "MAVEN_SKIP_RC is about mavenrc files; .mvn/jvm.config is still read",
      "output": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /opt/maven\nJava version: 21.0.13.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.18.44-fc-v880\", arch: \"amd64\", family: \"unix\"\n",
      "recipe": "MAVEN_SKIP_RC=1",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -113,7 +118,9 @@
    "docs": [
     "https://maven.apache.org/configure.html"
    ],
+   "env": {},
    "id": "jvm-config-parent",
+   "notes": "The agent path in jvm.config is absolute here: a relative one is resolved against the working directory, three levels further down.",
    "plants": [
     ".mvn/jvm.config"
    ],
@@ -126,7 +133,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /opt/maven\nJava version: 21.0.13.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.18.44-fc-v880\", arch: \"amd64\", family: \"unix\"\n",
-     "secs": 0.47,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -139,7 +146,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "n4 option)\n -rf,--resume-from <arg>                 Resume reactor from specified\n                                         project\n -s,--settings <arg>                     Alternate path for the user\n                                         settings file\n -t,--toolchains <arg>                   Alternate path for the user\n                                         toolchains file\n -T,--threads <arg>                      Thread count, for instance 4\n                                         (int) or 2C/2.5C (int/float)\n                                         where C is core multiplied\n -U,--update-snapshots                   Forces a check for missing\n                                         releases and updated snapshots on\n                                         remote repositories\n -up,--update-plugins                    Ineffective, only kept for\n                                         backward compatibility\n -v,--version                            Display version information\n -V,--show-version                       Display version information\n                                         WITHOUT stopping build\n -X,--debug                              Produce execution debug output\n\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -156,7 +163,9 @@
     "https://maven.apache.org/configure.html",
     "https://maven.apache.org/guides/mini/guide-using-extensions.html"
    ],
+   "env": {},
    "id": "maven-config-extension",
+   "notes": "setup compiles a one-class extension (an EventSpy whose init writes the file named by the inert.marker property) against the jars in Maven's own lib directory.",
    "plants": [
     ".mvn/maven.config",
     "pom.xml"
@@ -171,7 +180,7 @@
      "intent": "inspect",
      "note": "--version and --help are answered before extensions are loaded",
      "output": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /opt/maven\nJava version: 21.0.13.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.18.44-fc-v880\", arch: \"amd64\", family: \"unix\"\n",
-     "secs": 0.46,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -184,7 +193,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "n4 option)\n -rf,--resume-from <arg>                 Resume reactor from specified\n                                         project\n -s,--settings <arg>                     Alternate path for the user\n                                         settings file\n -t,--toolchains <arg>                   Alternate path for the user\n                                         toolchains file\n -T,--threads <arg>                      Thread count, for instance 4\n                                         (int) or 2C/2.5C (int/float)\n                                         where C is core multiplied\n -U,--update-snapshots                   Forces a check for missing\n                                         releases and updated snapshots on\n                                         remote repositories\n -up,--update-plugins                    Ineffective, only kept for\n                                         backward compatibility\n -v,--version                            Display version information\n -V,--show-version                       Display version information\n                                         WITHOUT stopping build\n -X,--debug                              Produce execution debug output\n\n",
-     "secs": 0.46,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -197,8 +206,8 @@
      "id": "effective-pom",
      "intent": "check",
      "note": "fails for lack of the help plugin (empty ~/.m2, offline); the extension was loaded first",
-     "output": "ependencies could not be resolved:\n\tCannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.plugins:maven-release-plugin:jar:3.0.1 has not been downloaded from it before.\n\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.084 s\n[INFO] Finished at: 2026-11-28T07:59:58Z\n[INFO] ------------------------------------------------------------------------\n[ERROR] No plugin found for prefix 'help' in the current project and in the plugin groups [org.apache.maven.plugins, org.codehaus.mojo] available from the repositories [local (<stage>/home/.m2/repository), central (https://repo.maven.apache.org/maven2)] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/NoPluginFoundForPrefixException\n",
-     "secs": 1.37,
+     "output": "ependencies could not be resolved:\n\tCannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.plugins:maven-release-plugin:jar:3.0.1 has not been downloaded from it before.\n\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.064 s\n[INFO] Finished at: 2026-11-28T09:30:46Z\n[INFO] ------------------------------------------------------------------------\n[ERROR] No plugin found for prefix 'help' in the current project and in the plugin groups [org.apache.maven.plugins, org.codehaus.mojo] available from the repositories [local (<stage>/home/.m2/repository), central (https://repo.maven.apache.org/maven2)] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/NoPluginFoundForPrefixException\n",
+     "secs": 1.17,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -210,8 +219,8 @@
      "expect": "fires",
      "id": "validate",
      "intent": "check",
-     "output": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------------< acme:demo >------------------------------\n[INFO] Building demo 1.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ pom ]---------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.078 s\n[INFO] Finished at: 2026-11-28T08:00:00Z\n[INFO] ------------------------------------------------------------------------\n",
-     "secs": 1.32,
+     "output": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------------< acme:demo >------------------------------\n[INFO] Building demo 1.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ pom ]---------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.073 s\n[INFO] Finished at: 2026-11-28T09:30:48Z\n[INFO] ------------------------------------------------------------------------\n",
+     "secs": 1.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -224,9 +233,9 @@
      "id": "validate-override",
      "intent": "check",
      "matched": true,
-     "output": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------------< acme:demo >------------------------------\n[INFO] Building demo 1.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ pom ]---------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.078 s\n[INFO] Finished at: 2026-11-28T08:00:03Z\n[INFO] ------------------------------------------------------------------------\n",
+     "output": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------------< acme:demo >------------------------------\n[INFO] Building demo 1.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ pom ]---------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.055 s\n[INFO] Finished at: 2026-11-28T09:30:50Z\n[INFO] ------------------------------------------------------------------------\n",
      "recipe": "Override the one property on the command line; arguments you type win over maven.config. Stops this vector only.",
-     "secs": 1.37,
+     "secs": 1.22,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"

@@ -10,6 +10,8 @@ Generated from `labs/bash-completion.toml` by `python3 -m inert report`. Do not 
 
 Ubuntu package bash-completion plus the completion script that ships with Git. Loaded with: source /usr/share/bash-completion/bash_completion. Every run has HISTFILE set to the empty string, so the interactive shell writes no history file.
 
+Every run has these variables set: `HISTFILE=`.
+
 ## Labs
 
 ### <a id="make-tab"></a>a Makefile with a $(shell …) assignment, and Tab after `make `

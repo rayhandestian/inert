@@ -111,7 +111,7 @@ argv = ["bundle", "licenses"]
 
 [[lab.run]]
 id = "outdated"
-intent = "inspect"
+intent = "sync"
 expect = "fires"
 argv = ["bundle", "outdated"]
 

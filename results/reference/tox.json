@@ -1,5 +1,6 @@
 {
  "docs": "https://tox.wiki/en/latest/",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -7,7 +8,9 @@
    "docs": [
     "https://tox.wiki/en/latest/reference/config.html"
    ],
+   "env": {},
    "id": "tox-ini",
+   "notes": "",
    "plants": [
     "tox.ini"
    ],
@@ -78,8 +81,8 @@
      ],
      "id": "run",
      "intent": "build",
-     "output": "py: commands[0]> <stage>/canary/hit tox-commands\n  py: OK (0.42=setup[0.42]+cmd[0.00] seconds)\n  congratulations :) (0.44 seconds)\n",
-     "secs": 0.87,
+     "output": "py: commands[0]> <stage>/canary/hit tox-commands\n  py: OK (0.33=setup[0.33]+cmd[0.00] seconds)\n  congratulations :) (0.35 seconds)\n",
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -95,7 +98,9 @@
    "docs": [
     "https://tox.wiki/en/latest/plugin/getting_started.html"
    ],
+   "env": {},
    "id": "toxfile",
+   "notes": "",
    "plants": [
     "tox.ini",
     "toxfile.py"
@@ -135,7 +140,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "default environments:\npy -> [no description]\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -148,7 +153,7 @@
      "id": "list-short",
      "intent": "inspect",
      "output": "py\n",
-     "secs": 0.46,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -164,7 +169,7 @@
      "id": "config",
      "intent": "inspect",
      "output": "_externals = \nlist_dependencies_command = python -m pip freeze --all\npip_pre = False\ninstall_command = python -I -m pip install '{packages}'\nconstraints = \nconstrain_package_deps = False\nuse_frozen_constraints = False\ncommands_pre = \ncommands = python -c pass\ncommands_post = \ninterrupt_post_commands = False\nrecreate_commands = \nchange_dir = <stage>/w/p2/p1/cwd\nargs_are_paths = True\nignore_errors = False\ncommands_retry = 0\nignore_outcome = False\nfail_fast = False\ndefault_base_python = /root/.local/share/uv/tools/tox/bin/python\nbase_python_file = \nbase_python = /root/.local/share/uv/tools/tox/bin/python\nenv_site_packages_dir = <stage>/w/p2/p1/cwd/.tox/py/lib/python3.13/site-packages\nenv_site_packages_dir_plat = <stage>/w/p2/p1/cwd/.tox/py/lib/python3.13/site-packages\nenv_bin_dir = <stage>/w/p2/p1/cwd/.tox/py/bin\nenv_python = <stage>/w/p2/p1/cwd/.tox/py/bin/python\npy_dot_ver = 3.13\npy_impl = cpython\npy_free_threaded = False\npy_debug = False\ndeps = \ndependency_groups = \nextras = \npylock = \nextra_setup_commands = \nskip_missing_interpreters = False\nsystem_site_packages = False\nalways_copy = False\ndownload = False\nvirtualenv_spec = \nskip_install = False\nuse_develop = False\npackage = skip\n",
-     "secs": 0.52,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -180,8 +185,8 @@
      "id": "version-conf-elsewhere",
      "intent": "inspect",
      "output": "4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\n",
-     "recipe": "-c <an empty tox.ini elsewhere>: toxfile.py is looked for next to the configuration file tox was given. tox also stops seeing the project; there is no switch that keeps tox.ini and skips toxfile.py.",
-     "secs": 0.46,
+     "recipe": "-c <an empty tox.ini elsewhere>: toxfile.py is looked for next to the configuration file tox was given. tox also stops seeing the project; no switch was found that keeps tox.ini and skips toxfile.py.",
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -197,7 +202,9 @@
    "docs": [
     "https://tox.wiki/en/latest/plugin/getting_started.html"
    ],
+   "env": {},
    "id": "toxfile-alone",
+   "notes": "",
    "plants": [
     "toxfile.py"
    ],
@@ -210,7 +217,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd\n4.67.17 from /root/.local/share/uv/tools/tox/lib/python3.13/site-packages/tox/__init__.py\ninline plugin: <stage>/w/p2/p1/cwd/toxfile.py\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -223,7 +230,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd\ndefault environments:\npy -> [no description]\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -240,7 +247,9 @@
     "https://tox.wiki/en/latest/reference/config.html#discovery-and-file-types",
     "https://tox.wiki/en/latest/plugin/getting_started.html"
    ],
+   "env": {},
    "id": "ancestor-toxfile",
+   "notes": "",
    "plants": [
     "tox.ini",
     "toxfile.py"
@@ -267,7 +276,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "default environments:\npy -> [no description]\n",
-     "secs": 0.46,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -283,7 +292,9 @@
    "docs": [
     "https://tox.wiki/en/latest/plugin/getting_started.html"
    ],
+   "env": {},
    "id": "ancestor-toxfile-alone",
+   "notes": "",
    "plants": [
     "toxfile.py"
    ],
@@ -296,7 +307,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd/a/b/c\ndefault environments:\npy -> [no description]\n",
-     "secs": 0.46,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -310,7 +321,7 @@
      "intent": "inspect",
      "note": "control: fires where the file lives",
      "output": "ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at <stage>/w/p2/p1/cwd\ndefault environments:\npy -> [no description]\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

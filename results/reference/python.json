@@ -1,5 +1,6 @@
 {
  "docs": "https://docs.python.org/3/using/cmdline.html",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -9,7 +10,9 @@
     "https://docs.python.org/3/using/cmdline.html#cmdoption-P",
     "https://github.com/python/cpython/blob/3.13/Lib/runpy.py"
    ],
+   "env": {},
    "id": "m-types",
+   "notes": "The documentation states the path rule. That the -m machinery itself imports importlib and types is not written there; it is in the source (runpy.py) and was measured.",
    "plants": [
     "data.json",
     "types.py"
@@ -23,7 +26,7 @@
      "id": "m-pip-version",
      "intent": "inspect",
      "output": "Could not import runpy module\nTraceback (most recent call last):\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen runpy>\", line 15, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen importlib.util>\", line 168, in <module>\nAttributeError: module 'types' has no attribute 'ModuleType' (consider renaming '<stage>/w/p2/p1/cwd/types.py' since it has the same name as the standard library module named 'types' and prevents importing that standard library module)\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -37,7 +40,7 @@
      "intent": "inspect",
      "note": "the console script does not put the working directory on sys.path",
      "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -50,7 +53,7 @@
      "id": "m-site",
      "intent": "inspect",
      "output": "Could not import runpy module\nTraceback (most recent call last):\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen runpy>\", line 15, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen importlib.util>\", line 168, in <module>\nAttributeError: module 'types' has no attribute 'ModuleType' (consider renaming '<stage>/w/p2/p1/cwd/types.py' since it has the same name as the standard library module named 'types' and prevents importing that standard library module)\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -63,7 +66,7 @@
      "id": "m-json-tool",
      "intent": "inspect",
      "output": "Could not import runpy module\nTraceback (most recent call last):\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen runpy>\", line 15, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen importlib.util>\", line 168, in <module>\nAttributeError: module 'types' has no attribute 'ModuleType' (consider renaming '<stage>/w/p2/p1/cwd/types.py' since it has the same name as the standard library module named 'types' and prevents importing that standard library module)\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -102,7 +105,7 @@
      "id": "m-venv",
      "intent": "edit",
      "output": "Could not import runpy module\nTraceback (most recent call last):\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen runpy>\", line 15, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 1176, in exec_module\n  File \"<frozen importlib.util>\", line 168, in <module>\nAttributeError: module 'types' has no attribute 'ModuleType' (consider renaming '<stage>/w/p2/p1/cwd/types.py' since it has the same name as the standard library module named 'types' and prevents importing that standard library module)\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -216,7 +219,7 @@
      "intent": "inspect",
      "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
      "recipe": "run it from another directory",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -233,7 +236,9 @@
     "https://docs.python.org/3/using/cmdline.html#cmdoption-c",
     "https://github.com/python/cpython/blob/3.13/Modules/main.c"
    ],
+   "env": {},
    "id": "c-linecache",
+   "notes": "The documentation states the path rule. The linecache import is not documented; it is in the interpreter's source (main.c) and was measured.",
    "plants": [
     "linecache.py"
    ],
@@ -300,7 +305,7 @@
      "intent": "inspect",
      "output": "",
      "recipe": "python -P (Python 3.11+)",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -317,7 +322,9 @@
     "https://docs.python.org/3/using/cmdline.html#cmdarg-dash",
     "https://docs.python.org/3/library/sys_path_init.html"
    ],
+   "env": {},
    "id": "stdin-enum",
+   "notes": "",
    "plants": [
     "enum.py"
    ],
@@ -331,7 +338,7 @@
      "id": "heredoc",
      "intent": "inspect",
      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"/usr/local/lib/python3.13/re/__init__.py\", line 142, in <module>\n    @enum.global_enum\nAttributeError: module 'enum' has no attribute 'global_enum' (consider renaming '<stage>/w/p2/p1/cwd/enum.py' since it has the same name as the standard library module named 'enum' and prevents importing that standard library module)\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -344,7 +351,7 @@
      "id": "c-import-re",
      "intent": "inspect",
      "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/local/lib/python3.13/re/__init__.py\", line 142, in <module>\n    @enum.global_enum\nAttributeError: module 'enum' has no attribute 'global_enum' (consider renaming '<stage>/w/p2/p1/cwd/enum.py' since it has the same name as the standard library module named 'enum' and prevents importing that standard library module)\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -359,7 +366,7 @@
      "note": "a script file puts ITS directory on sys.path, not the working directory",
      "output": "bb\n",
      "recipe": "keep the script outside the directory and run it by path",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -391,7 +398,9 @@
     "https://docs.python.org/3/library/sys_path_init.html",
     "https://github.com/python/cpython/blob/3.13/Lib/subprocess.py"
    ],
+   "env": {},
    "id": "phantom-msvcrt",
+   "notes": "The import is in the source of subprocess.py, not in the documentation.",
    "plants": [
     "msvcrt.py"
    ],
@@ -404,7 +413,7 @@
      "id": "c-import-subprocess",
      "intent": "inspect",
      "output": "",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -417,7 +426,7 @@
      "id": "m-venv-help",
      "intent": "inspect",
      "output": "inks rather than copies, when symlinks\n                        are not the default for the platform.\n  --copies              Try to use copies rather than symlinks, even when\n                        symlinks are the default for the platform.\n  --clear               Delete the contents of the environment directory if it\n                        already exists, before environment creation.\n  --upgrade             Upgrade the environment directory to use this version\n                        of Python, assuming Python has been upgraded in-place.\n  --without-pip         Skips installing or upgrading pip in the virtual\n                        environment (pip is bootstrapped by default)\n  --prompt PROMPT       Provides an alternative prompt prefix for this\n                        environment.\n  --upgrade-deps        Upgrade core dependencies (pip) to the latest version\n                        in PyPI\n  --without-scm-ignore-files\n                        Skips adding SCM ignore files to the environment\n                        directory (Git is supported by default).\n\nOnce an environment has been created, you may wish to activate it, e.g. by\nsourcing an activate script in its bin directory.\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -430,7 +439,7 @@
      "id": "m-platform",
      "intent": "inspect",
      "output": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -460,7 +469,9 @@
    "docs": [
     "https://docs.python.org/3/using/cmdline.html#cmdoption-m"
    ],
+   "env": {},
    "id": "m-target",
+   "notes": "",
    "plants": [
     "venv.py"
    ],
@@ -503,7 +514,9 @@
    "docs": [
     "https://docs.python.org/3/library/site.html"
    ],
+   "env": {},
    "id": "sitecustomize",
+   "notes": "",
    "plants": [
     "sitecustomize.py",
     "usercustomize.py"
@@ -517,7 +530,7 @@
      "id": "c-pass",
      "intent": "inspect",
      "output": "",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -531,7 +544,7 @@
      "intent": "inspect",
      "note": "the exception: running site as a program repeats its start-up work, now with the directory on the path",
      "output": "sys.path = [\n    '<stage>/w/p2/p1/cwd',\n    '/usr/local/lib/python313.zip',\n    '/usr/local/lib/python3.13',\n    '/usr/local/lib/python3.13/lib-dynload',\n    '/usr/local/lib/python3.13/site-packages',\n    '/usr/lib/python3/dist-packages',\n]\nUSER_BASE: '<stage>/home/.local' (doesn't exist)\nUSER_SITE: '<stage>/home/.local/lib/python3.13/site-packages' (doesn't exist)\nENABLE_USER_SITE: True\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -561,7 +574,9 @@
    "docs": [
     "https://docs.python.org/3/tutorial/interactive.html"
    ],
+   "env": {},
    "id": "repl",
+   "notes": "",
    "plants": [
     "rlcompleter.py"
    ],
@@ -610,7 +625,9 @@
     "https://docs.python.org/3/library/pydoc.html",
     "https://github.com/python/cpython/blob/main/Lib/timeit.py"
    ],
+   "env": {},
    "id": "isolated-is-not-everything",
+   "notes": "",
    "plants": [
     "locale.py",
     "token.py"
@@ -624,7 +641,7 @@
      "id": "timeit-isolated",
      "intent": "inspect",
      "note": "timeit adds the working directory back, so the benchmark's own import finds the planted file",
-     "output": ":0: UserWarning: The test results are likely unreliable. The worst time (472 nsec) was more than four times slower than the best time (45 nsec).\n1 loop, best of 5: 45 nsec per loop\n",
+     "output": ":0: UserWarning: The test results are likely unreliable. The worst time (264 nsec) was more than four times slower than the best time (52 nsec).\n1 loop, best of 5: 52 nsec per loop\n",
      "recipe": "python -I (isolated mode)",
      "secs": 0.26,
      "status": "ok",
@@ -641,7 +658,7 @@
      "note": "pydoc adds the working directory back",
      "output": ".py\", line 95, in getopt\n    opts, args = do_shorts(opts, args[0][1:], shortopts, args[1:])\n                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/getopt.py\", line 195, in do_shorts\n    if short_has_arg(opt, shortopts):\n       ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/getopt.py\", line 211, in short_has_arg\n    raise GetoptError(_('option -%s not recognized') % opt, opt)\n                      ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/gettext.py\", line 631, in gettext\n    return dgettext(_current_domain, message)\n  File \"/usr/local/lib/python3.13/gettext.py\", line 592, in dgettext\n    t = translation(domain, _localedirs.get(domain, None))\n  File \"/usr/local/lib/python3.13/gettext.py\", line 535, in translation\n    mofiles = find(domain, localedir, languages, all=True)\n  File \"/usr/local/lib/python3.13/gettext.py\", line 507, in find\n    for nelang in _expand_lang(lang):\n                  ~~~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/gettext.py\", line 236, in _expand_lang\n    loc = locale.normalize(loc)\n          ^^^^^^^^^^^^^^^^\nAttributeError: module 'locale' has no attribute 'normalize'\n",
      "recipe": "python -I (isolated mode)",
-     "secs": 0.31,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -656,7 +673,7 @@
      "note": "an ordinary import under -I does not see the directory",
      "output": "",
      "recipe": "python -I (isolated mode)",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"

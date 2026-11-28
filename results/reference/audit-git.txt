@@ -1,6 +1,6 @@
 71 looking and checking runs measured with your environment and HOME.
 
-Commands for looking or checking that ran the canary here (26):
+Commands for looking or checking that ran the canary here (29):
   Git                git status                                           <- core.fsmonitor in a .git/config that came with the directory [archive]
   Git                git diff                                             <- core.fsmonitor in a .git/config that came with the directory [archive]
   Git                git ls-files                                         <- core.fsmonitor in a .git/config that came with the directory [archive]
@@ -21,6 +21,9 @@ Commands for looking or checking that ran the canary here (26):
   Git                git show HEAD                                        <- a textconv diff driver in .git/config plus a .gitattributes line [archive]
   Git                git blame a.txt                                      <- a textconv diff driver in .git/config plus a .gitattributes line [archive]
   Git                git diff                                             <- diff.external in .git/config [archive]
+  Git                git log -1                                           <- gpg.program plus log.showSignature, with one signed commit in history [archive]
+  Git                git log -1 --oneline                                 <- gpg.program plus log.showSignature, with one signed commit in history [archive]
+  Git                git show --stat HEAD                                 <- gpg.program plus log.showSignature, with one signed commit in history [archive]
   Git                git st                                               <- an alias in .git/config that shadows one you type from habit [archive]
   Git                git status                                           <- a tracked sub-directory shaped like a bare repository [clone]
   Git                git diff                                             <- a tracked sub-directory shaped like a bare repository [clone]
@@ -28,9 +31,6 @@ Commands for looking or checking that ran the canary here (26):
   Git                cd / && git --git-dir=<dir>/.git --work-tree=<dir> s <- cloning or fetching FROM a directory that carries every trick above [archive]
   Git                cd / && git -C <dir> status                          <- cloning or fetching FROM a directory that carries every trick above [archive]
 
-Where this machine differs from the reference verdicts (5):
+Where this machine differs from the reference verdicts (2):
   Git                git diff                                             reference: fires, here: inert  (hook scripts in a .git/hooks that came with the directory)
   Git                git --no-optional-locks diff                         reference: fires, here: inert  (hook scripts in a .git/hooks that came with the directory)
-  Git                git log -1                                           reference: fires, here: inert  (gpg.program plus log.showSignature, with one signed commit i)
-  Git                git log -1 --oneline                                 reference: fires, here: inert  (gpg.program plus log.showSignature, with one signed commit i)
-  Git                git show --stat HEAD                                 reference: fires, here: inert  (gpg.program plus log.showSignature, with one signed commit i)

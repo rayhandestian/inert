@@ -10,6 +10,8 @@ Generated from `labs/npm.toml` by `python3 -m inert report`. Do not edit by hand
 
 npm 10 as bundled with Node 22 on the measuring machine. Runs start with an empty HOME, so there is no ~/.npmrc. Three settings are forced through the environment. offline=true and update-notifier=false keep every run off the network (with an empty HOME npm would otherwise ask the registry for its own latest version on every command). cache points into the empty HOME because the machine's global npmrc (/opt/node22/etc/npmrc) names a shared cache directory. None of the three changes what npm executes.
 
+Every run has these variables set: `npm_config_cache=$HOME/.npm`, `npm_config_offline=true`, `npm_config_update_notifier=false`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `npm --version`, `npm prefix`, `npm root`, `npm ls`, `npm run`, `npm config list`, `npm pkg get name`, `npx --version`.
@@ -47,7 +49,7 @@ Documented: <https://docs.npmjs.com/cli/v10/using-npm/scripts#life-cycle-operati
 | `npm root` | inspect | inert |  |
 | `npm query :root` | inspect | inert |  |
 | `npm version` | inspect | inert | with no argument: print the versions |
-| `npm outdated` | inspect | inert |  |
+| `npm outdated` | sync | inert |  |
 | `npm fund` | inspect | inert |  |
 | `npm install` | sync | **fires** |  |
 | `npm ci` | sync | **fires** |  |
@@ -108,6 +110,8 @@ The git config key names the program npm runs to fetch git dependencies. It is n
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
+The dependency URL is a file:// path that does not exist, so even the override run (which uses the real git) stays on this machine.
+
 Documented: <https://docs.npmjs.com/cli/v10/using-npm/config#git> · <https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files>
 
 | command | intent | verdict |  |
@@ -129,6 +133,8 @@ Config files are read in priority order and the project file comes before the us
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
+prepare writes ignore-scripts=true to ~/.npmrc: that is the user's own choice, made before the directory is entered.
+
 Documented: <https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files> · <https://docs.npmjs.com/cli/v10/using-npm/config#ignore-scripts>
 
 | command | intent | verdict |  |
@@ -144,6 +150,8 @@ Documented: <https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files> · <htt
 npx and npm exec look for the command in the project's node_modules/.bin before the global directory and the registry.
 
 Arrives by an unpacked archive or copied folder (delivered with tar).
+
+Shaped like a real install: .bin/cowsay is a symlink into the package.
 
 Documented: <https://docs.npmjs.com/cli/v10/commands/npx#description> · <https://docs.npmjs.com/cli/v10/commands/npm-exec#description>
 

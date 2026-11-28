@@ -1,5 +1,6 @@
 {
  "docs": "https://www.gnu.org/software/make/manual/make.html",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -9,7 +10,9 @@
     "https://www.gnu.org/software/make/manual/html_node/Shell-Function.html",
     "https://www.gnu.org/software/make/manual/html_node/Instead-of-Execution.html"
    ],
+   "env": {},
    "id": "shell-function",
+   "notes": "",
    "plants": [
     "Makefile"
    ],
@@ -76,7 +79,7 @@
      "id": "print-database",
      "intent": "inspect",
      "note": "how scripts and completions list targets",
-     "output": "odification time never checked.\n#  File has not been updated.\n\n# Not a target:\n.cc.o:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(COMPILE.cc) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.F.f:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(PREPROCESS.F) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.w.c:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(CTANGLE) $< - $@\n\n# files hash-table stats:\n# Load=74/1024=7%, Rehash=0, Collisions=112/1479=8%\n# VPATH Search Paths\n\n# No 'vpath' search paths.\n\n# No general ('VPATH' variable) search path.\n\n# strcache buffers: 1 (0) / strings = 241 / storage = 2462 B / avg = 10 B\n# current buf: size = 8162 B / used = 2462 B / count = 241 / avg = 10 B\n\n# strcache performance: lookups = 432 / hit rate = 44%\n# hash-table stats:\n# Load=241/8192=3%, Rehash=0, Collisions=5/432=1%\n# Finished Make data base on Sat Nov 28 07:59:31 2026\n\n",
+     "output": "odification time never checked.\n#  File has not been updated.\n\n# Not a target:\n.cc.o:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(COMPILE.cc) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.F.f:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(PREPROCESS.F) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.w.c:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(CTANGLE) $< - $@\n\n# files hash-table stats:\n# Load=74/1024=7%, Rehash=0, Collisions=112/1479=8%\n# VPATH Search Paths\n\n# No 'vpath' search paths.\n\n# No general ('VPATH' variable) search path.\n\n# strcache buffers: 1 (0) / strings = 241 / storage = 2462 B / avg = 10 B\n# current buf: size = 8162 B / used = 2462 B / count = 241 / avg = 10 B\n\n# strcache performance: lookups = 432 / hit rate = 44%\n# hash-table stats:\n# Load=241/8192=3%, Rehash=0, Collisions=5/432=1%\n# Finished Make data base on Sat Nov 28 09:30:20 2026\n\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -106,7 +109,9 @@
    "docs": [
     "https://www.gnu.org/software/make/manual/html_node/Instead-of-Execution.html"
    ],
+   "env": {},
    "id": "plus-recipe",
+   "notes": "",
    "plants": [
     "Makefile"
    ],
@@ -144,7 +149,7 @@
      "expect": "fires",
      "id": "print-database",
      "intent": "inspect",
-     "output": "odification time never checked.\n#  File has not been updated.\n\n# Not a target:\n.cc.o:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(COMPILE.cc) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.F.f:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(PREPROCESS.F) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.w.c:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(CTANGLE) $< - $@\n\n# files hash-table stats:\n# Load=74/1024=7%, Rehash=0, Collisions=112/1479=8%\n# VPATH Search Paths\n\n# No 'vpath' search paths.\n\n# No general ('VPATH' variable) search path.\n\n# strcache buffers: 1 (0) / strings = 241 / storage = 2462 B / avg = 10 B\n# current buf: size = 8162 B / used = 2462 B / count = 241 / avg = 10 B\n\n# strcache performance: lookups = 432 / hit rate = 44%\n# hash-table stats:\n# Load=241/8192=3%, Rehash=0, Collisions=5/432=1%\n# Finished Make data base on Sat Nov 28 07:59:33 2026\n\n",
+     "output": "odification time never checked.\n#  File has not been updated.\n\n# Not a target:\n.cc.o:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(COMPILE.cc) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.F.f:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(PREPROCESS.F) $(OUTPUT_OPTION) $<\n\n# Not a target:\n.w.c:\n#  Builtin rule\n#  Implicit rule search has not been done.\n#  Modification time never checked.\n#  File has not been updated.\n#  recipe to execute (built-in):\n\t$(CTANGLE) $< - $@\n\n# files hash-table stats:\n# Load=74/1024=7%, Rehash=0, Collisions=112/1479=8%\n# VPATH Search Paths\n\n# No 'vpath' search paths.\n\n# No general ('VPATH' variable) search path.\n\n# strcache buffers: 1 (0) / strings = 241 / storage = 2462 B / avg = 10 B\n# current buf: size = 8162 B / used = 2462 B / count = 241 / avg = 10 B\n\n# strcache performance: lookups = 432 / hit rate = 44%\n# hash-table stats:\n# Load=241/8192=3%, Rehash=0, Collisions=5/432=1%\n# Finished Make data base on Sat Nov 28 09:30:22 2026\n\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -174,7 +179,9 @@
    "docs": [
     "https://www.gnu.org/software/make/manual/html_node/Makefile-Names.html"
    ],
+   "env": {},
    "id": "makefile-in-parent",
+   "notes": "",
    "plants": [
     "Makefile"
    ],
@@ -199,7 +206,7 @@
      "exit": 0,
      "expect": "fires",
      "id": "control-in-root",
-     "intent": "build",
+     "intent": "inspect",
      "note": "control: the same file fires where it is",
      "output": "echo building\n",
      "secs": 0.23,
@@ -213,7 +220,7 @@
    "why": "Make reads GNUmakefile, makefile or Makefile from the working directory only. It does not search upward."
   }
  ],
- "notes": "",
+ "notes": "GNU Make 4.3 from the Ubuntu 24.04 package (/usr/bin/make).",
  "probes": [
   {
    "command": "make --version",

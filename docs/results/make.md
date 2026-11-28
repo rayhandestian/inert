@@ -6,6 +6,10 @@ Documentation: <https://www.gnu.org/software/make/manual/make.html>
 
 Generated from `labs/make.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+GNU Make 4.3 from the Ubuntu 24.04 package (/usr/bin/make).
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `make --version`, `make -n`, `make -q`.
@@ -65,4 +69,4 @@ Documented: <https://www.gnu.org/software/make/manual/html_node/Makefile-Names.h
 | command | intent | verdict |  |
 |---|---|---|---|
 | `make -n` | inspect | inert | printed the recorded message; exit 2 |
-| `cd .. && make -n` | build | **fires** | control: the same file fires where it is |
+| `cd .. && make -n` | inspect | **fires** | control: the same file fires where it is |

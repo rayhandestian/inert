@@ -117,11 +117,11 @@ Documented: <https://rust-lang.github.io/rustup/overrides.html#the-toolchain-fil
 |---|---|---|---|
 | `cargo --version` | inspect | **fires** |  |
 | `rustc --version` | inspect | **fires** |  |
-| `RUSTUP_TOOLCHAIN=stable cargo --version` | inspect | inert | mitigation: RUSTUP_TOOLCHAIN=stable in the environment outranks the toolchain file |
+| `RUSTUP_TOOLCHAIN=<a toolchain you have> cargo --version` | inspect | inert | mitigation: RUSTUP_TOOLCHAIN=<a toolchain you have> in the environment outranks the toolchain file (run with the default toolchain, `stable` on the measuring machine); printed the recorded message |
 
 ### <a id="toolchain-channel"></a>rust-toolchain.toml naming a toolchain that is not installed
 
-rustup's proxies download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download. (Measured; the toolchain-file page describes the file, not this consequence.)
+rustup's proxies try to download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download. The lab names a release that does not exist, so that nothing gets installed on a machine that has a network. (Measured; the toolchain-file page describes the file, not this consequence.)
 
 Arrives by a fresh `git clone` (delivered with git clone).
 

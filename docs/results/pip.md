@@ -10,6 +10,8 @@ Generated from `labs/pip.toml` by `python3 -m inert report`. Do not edit by hand
 
 pip 26 as found on the machine (system Python 3.13, run as root). Nothing is downloaded and nothing is installed outside the run's own directories: every install command is `pip install --user`, and every run has PYTHONUSERBASE and TMPDIR pointing into the empty HOME of the run, PIP_NO_INDEX=1, PIP_DISABLE_PIP_VERSION_CHECK=1 and PIP_FIND_LINKS=/opt/inert-wheels (made beforehand with `pip download --only-binary :all: -d /opt/inert-wheels setuptools wheel hatchling pdm-backend poetry-core`; the setup.py lab needs setuptools from it). Do not remove --user: as root, a plain `pip install .` writes into the system site-packages.
 
+Every run has these variables set: `PIP_DISABLE_PIP_VERSION_CHECK=1`, `PIP_FIND_LINKS=/opt/inert-wheels`, `PIP_NO_INDEX=1`, `PYTHONUSERBASE=$HOME/pyuser`, `TMPDIR=$HOME`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `pip --version`, `pip list`, `pip check`, `pip config list`, `pip config debug`.

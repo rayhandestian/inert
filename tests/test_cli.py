@@ -1,4 +1,5 @@
 """The command line, exercised through main()."""
+import os
 import textwrap
 
 from inert.cli import main
@@ -95,7 +96,8 @@ def test_audit_with_the_real_home_leaves_out_runs_that_would_write_there(tmp_pat
     home.mkdir()
     monkeypatch.setenv("HOME", str(home))
     p = tmp_path / "sh.toml"
-    p.write_text(textwrap.dedent(LAB) + textwrap.dedent("""
+    p.write_text(textwrap.dedent(LAB).replace('name = "POSIX shell"', 'name = "POSIX shell"\nreal_home_ok = true')
+                 + textwrap.dedent("""
         [[lab.run]]
         id = "writes-home"
         intent = "inspect"
@@ -113,3 +115,59 @@ def test_results_for_publication_cannot_be_recorded_with_a_real_home(tmp_path):
     import pytest
     with pytest.raises(SystemExit):
         main(["run", write(tmp_path), "--out", str(tmp_path / "res"), "--home", "real"])
+
+
+def test_audit_with_the_real_home_says_which_tools_it_did_not_run_at_all(tmp_path, capsys, monkeypatch):
+    home = tmp_path / "myhome"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    main(["audit", write(tmp_path), "--home", "real"])          # LAB is not marked real_home_ok
+    out = capsys.readouterr().out
+    assert "0 looking and checking runs measured" in out
+    assert "Not reviewed for use with a real home directory, so not run: POSIX shell." in out
+
+
+def test_check_does_not_call_a_lab_with_a_message_to_match_uncontrolled(tmp_path, capsys):
+    p = tmp_path / "sh.toml"
+    p.write_text(textwrap.dedent("""
+        [tool]
+        id = "sh"
+        name = "POSIX shell"
+        version = ["sh", "-c", "echo sh 1.0"]
+        [[lab]]
+        id = "refusal"
+        title = "a tool that says no"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "ask"
+        intent = "inspect"
+        sh = "echo refused"
+        expect = "inert"
+        match = "refused"
+    """))
+    assert main(["check", str(p)]) == 0
+    assert "no positive control" not in capsys.readouterr().out
+
+
+def test_a_kept_stage_directory_is_named_in_the_output(tmp_path, capsys):
+    import re, shutil
+    main(["lab", write(tmp_path), "--lab", "source", "--run", "look", "--keep"])
+    out = capsys.readouterr().out
+    m = re.search(r"kept: (\S+)", out)
+    assert m and os.path.isdir(m.group(1))
+    shutil.rmtree(m.group(1))
+
+
+def test_run_records_what_every_run_of_a_tool_or_lab_was_given(tmp_path, capsys):
+    import json
+    p = tmp_path / "sh.toml"
+    p.write_text(textwrap.dedent(LAB)
+                 .replace('name = "POSIX shell"', 'name = "POSIX shell"\nenv = { CACHE = "{{HOME}}/cache" }')
+                 .replace('arrives = "ancestor"', 'arrives = "ancestor"\nnotes = "Run as root."\nenv = { SWITCH = "on" }'))
+    out = tmp_path / "res"
+    main(["run", str(p), "--out", str(out), "--no-probes"])
+    capsys.readouterr()
+    saved = json.loads((out / "sh.json").read_text())
+    assert saved["env"] == {"CACHE": "$HOME/cache"}
+    assert saved["labs"][0]["notes"] == "Run as root."
+    assert saved["labs"][0]["env"] == {"SWITCH": "on"}

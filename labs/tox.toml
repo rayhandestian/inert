@@ -117,7 +117,7 @@ id = "version-conf-elsewhere"
 intent = "inspect"
 expect = "inert"
 sh = ": > {{HOME}}/tox.ini && tox -c {{HOME}}/tox.ini --version"
-recipe = "-c <an empty tox.ini elsewhere>: toxfile.py is looked for next to the configuration file tox was given. tox also stops seeing the project; there is no switch that keeps tox.ini and skips toxfile.py."
+recipe = "-c <an empty tox.ini elsewhere>: toxfile.py is looked for next to the configuration file tox was given. tox also stops seeing the project; no switch was found that keeps tox.ini and skips toxfile.py."
 
 # ----
 

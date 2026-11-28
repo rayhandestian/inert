@@ -10,6 +10,8 @@ Generated from `labs/hatch.toml` by `python3 -m inert report`. Do not edit by ha
 
 Installed with `uv tool install hatch` (Hatch 1.18 with Hatchling 1.33 in the same environment). Every run keeps Hatch's data and cache directories inside the empty HOME of the run and cannot download: the proxy variables point at a closed port, and the installers Hatch calls are told to use only /opt/inert-wheels (made beforehand with `pip download --only-binary :all: -d /opt/inert-wheels setuptools wheel hatchling pdm-backend poetry-core`), which `hatch build` needs for its build environment. The planted interpreter logs the canary and exits 1 on purpose (see labs/uv.toml).
 
+Every run has these variables set: `HATCH_CACHE_DIR=$HOME/hatch-cache`, `HATCH_DATA_DIR=$HOME/hatch-data`, `HTTPS_PROXY=http://127.0.0.1:9`, `HTTP_PROXY=http://127.0.0.1:9`, `NO_PROXY=`, `PIP_FIND_LINKS=/opt/inert-wheels`, `PIP_NO_INDEX=1`, `TMPDIR=$HOME`, `UV_FIND_LINKS=/opt/inert-wheels`, `UV_NO_INDEX=1`, `UV_OFFLINE=1`, `UV_PYTHON_DOWNLOADS=never`, `http_proxy=http://127.0.0.1:9`, `https_proxy=http://127.0.0.1:9`, `no_proxy=`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `hatch --version`, `hatch status`, `hatch version`, `hatch env show`.

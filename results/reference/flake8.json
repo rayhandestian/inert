@@ -1,5 +1,6 @@
 {
  "docs": "https://flake8.pycqa.org/en/latest/user/configuration.html",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -7,7 +8,9 @@
    "docs": [
     "https://flake8.pycqa.org/en/latest/user/configuration.html#using-local-plugins"
    ],
+   "env": {},
    "id": "local-plugins",
+   "notes": "",
    "plants": [
     ".flake8",
     "p.py",
@@ -35,7 +38,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "E4,E51,W234``.\n  --disable-noqa        Disable the effect of \"# noqa\". This will report\n                        errors on lines with \"# noqa\" at the end.\n  --show-source         Show the source generate each error or warning.\n  --no-show-source      Negate --show-source\n  --statistics          Count errors.\n  --exit-zero           Exit with status code \"0\" even if there are errors.\n  -j, --jobs JOBS       Number of subprocesses to use to run checks in\n                        parallel. This is ignored on Windows. The default,\n                        \"auto\", will auto-detect the number of processors\n                        available to use. (Default: auto)\n  --tee                 Write to stdout and output-file.\n  --benchmark           Print benchmark information about this run of Flake8\n  --bug-report          Print information necessary when preparing a bug\n                        report\n\nmccabe:\n  --max-complexity MAX_COMPLEXITY\n                        McCabe complexity threshold\n\npyflakes:\n  --builtins BUILTINS   define more built-ins, comma separated\n  --doctests            also check syntax of the doctests\n\nInstalled plugins: mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0\n",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -48,7 +51,7 @@
      "id": "bug-report",
      "intent": "inspect",
      "output": "{\n  \"platform\": {\n    \"python_implementation\": \"CPython\",\n    \"python_version\": \"3.13.18\",\n    \"system\": \"Linux\"\n  },\n  \"plugins\": [\n    {\n      \"plugin\": \"mccabe\",\n      \"version\": \"0.7.0\"\n    },\n    {\n      \"plugin\": \"pycodestyle\",\n      \"version\": \"2.15.0\"\n    },\n    {\n      \"plugin\": \"pyflakes\",\n      \"version\": \"4.0.0\"\n    }\n  ],\n  \"version\": \"7.4.1\"\n}\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -88,7 +91,7 @@
      "intent": "check",
      "note": "linting standard input, as editors do",
      "output": "",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -116,7 +119,7 @@
      "intent": "check",
      "output": "",
      "recipe": "--isolated",
-     "secs": 0.37,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -130,7 +133,7 @@
      "intent": "check",
      "output": "",
      "recipe": "--config <an empty file>",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -146,7 +149,9 @@
    "docs": [
     "https://flake8.pycqa.org/en/latest/user/configuration.html#configuration-locations"
    ],
+   "env": {},
    "id": "local-plugins-setup-cfg",
+   "notes": "",
    "plants": [
     "p.py",
     "setup.cfg",
@@ -161,7 +166,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "7.4.1 (mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.0.0) CPython 3.13.18 on\nLinux\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -190,7 +195,9 @@
    "docs": [
     "https://flake8.pycqa.org/en/latest/user/configuration.html#configuration-locations"
    ],
+   "env": {},
    "id": "local-plugins-tox-ini",
+   "notes": "",
    "plants": [
     "p.py",
     "tox.ini",
@@ -234,7 +241,9 @@
    "docs": [
     "https://flake8.pycqa.org/en/latest/user/configuration.html#configuration-locations"
    ],
+   "env": {},
    "id": "ancestor-config",
+   "notes": "",
    "plants": [
     ".flake8",
     "a/b/c/x.py",
@@ -262,7 +271,7 @@
      "id": "lint-file",
      "intent": "check",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

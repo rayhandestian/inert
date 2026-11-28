@@ -1,5 +1,6 @@
 {
  "docs": "https://vimhelp.org/starting.txt.html#exrc",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -8,7 +9,9 @@
     "https://vimhelp.org/options.txt.html#%27exrc%27",
     "https://vimhelp.org/starting.txt.html#exrc"
    ],
+   "env": {},
    "id": "exrc",
+   "notes": "",
    "plants": [
     ".exrc",
     ".vimrc"
@@ -50,7 +53,7 @@
     },
     {
      "command": "vim --cmd 'set exrc nosecure' +q",
-     "evidence": "hit argv0=<stage>/canary/hit args=vimrc\nparent: /bin/bash -c (<stage>/canary/hit vimrc) > /tmp/vacF4HG/0",
+     "evidence": "hit argv0=<stage>/canary/hit args=vimrc\nparent: /bin/bash -c (<stage>/canary/hit vimrc) > /tmp/viCkKc5/0",
      "exit": 0,
      "expect": "fires",
      "home_writes": [
@@ -72,7 +75,7 @@
    "why": "With 'exrc' set, Vim runs ./.vimrc (or ./.exrc) at start-up. The option is off by default."
   }
  ],
- "notes": "",
+ "notes": "Vim 9.1 from the Ubuntu 24.04 package (/usr/bin/vim.basic), started on a terminal and quit at once.",
  "probes": [
   {
    "command": "vim -es +q",

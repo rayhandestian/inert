@@ -1,5 +1,8 @@
 {
  "docs": "https://guides.rubygems.org/gemfile/",
+ "env": {
+  "BUNDLE_PATH": "$HOME/bundle"
+ },
  "labs": [
   {
    "arrives": "clone",
@@ -7,7 +10,9 @@
    "docs": [
     "https://guides.rubygems.org/gemfile/"
    ],
+   "env": {},
    "id": "gemfile",
+   "notes": "",
    "plants": [
     "Gemfile"
    ],
@@ -46,7 +51,7 @@
      "id": "config-list",
      "intent": "inspect",
      "output": "Settings are listed in order of priority. The top value will be used.\npath\nSet via BUNDLE_PATH: \"<stage>/home/bundle\"\n\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -91,7 +96,7 @@
      "intent": "inspect",
      "output": "Resolving dependencies...\nNo gems in the Gemfile\n",
      "recipe": "BUNDLE_GEMFILE pointing at a Gemfile of your own: the one in the directory is not read",
-     "secs": 0.42,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -117,7 +122,7 @@
      "id": "info",
      "intent": "inspect",
      "output": "  * bundler (4.0.18)\n\tSummary: The best way to manage your application's dependencies\n\tHomepage: https://bundler.io\n\tSource Code: https://github.com/ruby/rubygems\n\tChangelog: https://github.com/ruby/rubygems/blob/master/CHANGELOG-bundler.md\n\tBug Tracker: https://github.com/ruby/rubygems/issues?q=is%3Aopen+is%3Aissue+label%3ABundler\n\tPath: /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/bundler-4.0.18\n",
-     "secs": 0.46,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -130,7 +135,7 @@
      "id": "platform",
      "intent": "inspect",
      "output": "Your platform is: x86_64-linux\n\nYour app has gems that work on these platforms:\n* x86_64-linux\n\nYour Gemfile does not specify a Ruby version requirement.\n",
-     "secs": 0.37,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -143,7 +148,7 @@
      "id": "licenses",
      "intent": "inspect",
      "output": "Resolving dependencies...\nbundler: MIT\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -154,9 +159,9 @@
      "exit": 0,
      "expect": "fires",
      "id": "outdated",
-     "intent": "inspect",
+     "intent": "sync",
      "output": "Resolving dependencies...\n\nBundle up to date!\n",
-     "secs": 0.37,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -181,8 +186,8 @@
      "expect": "fires",
      "id": "doctor",
      "intent": "check",
-     "output": "      not installed\n  rbenv       rbenv 1.3.2\n  chruby      not installed\n```\n\n## Bundler Build Metadata\n\n```\nTimestamp  2026-11-28\nGit SHA    7e934435ff\n```\n\n## Bundler settings\n\n```\npath\n  Set via BUNDLE_PATH: \"<stage>/home/bundle\"\n```\n\n## Gemfile\n\n### Gemfile\n\n```ruby\nsystem('<stage>/canary/hit', 'Gemfile')\n```\n\n### Gemfile.lock\n\n```\nGEM\n  specs:\n\nPLATFORMS\n  ruby\n  x86_64-linux\n\nDEPENDENCIES\n\nCHECKSUMS\n  bundler (4.0.18) sha256=02d9a17429de1847b4e0c9f27a9ee4b20c0a74c0a641b4e77195d6019e3618ac\n\nBUNDLED WITH\n  4.0.18\n```\n\n--- TEMPLATE END ----------------------------------------------------------------\n\nUnfortunately, an unexpected error occurred, and Bundler cannot continue.\n\nFirst, try this link to see if there are any existing issue reports for this error:\nhttps://github.com/ruby/rubygems/search?q=No+such+file+or+directory+-+%2Ftmp%2Finert._wfm604e%2Fhome%2Fbundle%2Fruby%2F3.3.0&type=Issues\n\nIf there aren't any reports for this error yet, please fill in the new issue form located at https://github.com/ruby/rubygems/issues/new?labels=Bundler&template=bundler-related-issue.md. Make sure to copy and paste the full output of this command under the \"What happened instead?\" section.\n",
-     "secs": 0.52,
+     "output": "      not installed\n  rbenv       rbenv 1.3.2\n  chruby      not installed\n```\n\n## Bundler Build Metadata\n\n```\nTimestamp  2026-11-28\nGit SHA    7e934435ff\n```\n\n## Bundler settings\n\n```\npath\n  Set via BUNDLE_PATH: \"<stage>/home/bundle\"\n```\n\n## Gemfile\n\n### Gemfile\n\n```ruby\nsystem('<stage>/canary/hit', 'Gemfile')\n```\n\n### Gemfile.lock\n\n```\nGEM\n  specs:\n\nPLATFORMS\n  ruby\n  x86_64-linux\n\nDEPENDENCIES\n\nCHECKSUMS\n  bundler (4.0.18) sha256=02d9a17429de1847b4e0c9f27a9ee4b20c0a74c0a641b4e77195d6019e3618ac\n\nBUNDLED WITH\n  4.0.18\n```\n\n--- TEMPLATE END ----------------------------------------------------------------\n\nUnfortunately, an unexpected error occurred, and Bundler cannot continue.\n\nFirst, try this link to see if there are any existing issue reports for this error:\nhttps://github.com/ruby/rubygems/search?q=No+such+file+or+directory+-+%2Ftmp%2Finert.ag7ev8cf%2Fhome%2Fbundle%2Fruby%2F3.3.0&type=Issues\n\nIf there aren't any reports for this error yet, please fill in the new issue form located at https://github.com/ruby/rubygems/issues/new?labels=Bundler&template=bundler-related-issue.md. Make sure to copy and paste the full output of this command under the \"What happened instead?\" section.\n",
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -208,7 +213,7 @@
      "id": "lock",
      "intent": "edit",
      "output": "Writing lockfile to <stage>/w/p2/p1/cwd/Gemfile.lock\nResolving dependencies...\n",
-     "secs": 0.46,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -252,7 +257,9 @@
     "https://guides.rubygems.org/command-reference/bundle-config/",
     "https://guides.rubygems.org/gemfile/"
    ],
+   "env": {},
    "id": "gems-rb",
+   "notes": "",
    "plants": [
     "gems.rb"
    ],
@@ -281,7 +288,9 @@
    "docs": [
     "https://guides.rubygems.org/command-reference/bundle-config/"
    ],
+   "env": {},
    "id": "gemfile-parent",
+   "notes": "",
    "plants": [
     "Gemfile"
    ],
@@ -294,7 +303,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "4.0.18\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -354,7 +363,9 @@
    "docs": [
     "https://guides.rubygems.org/command-reference/bundle-config/"
    ],
+   "env": {},
    "id": "bundle-config-gemfile",
+   "notes": "",
    "plants": [
     ".bundle/config",
     "tools/deps.rb"
@@ -407,7 +418,7 @@
      "id": "check",
      "intent": "check",
      "output": "Resolving dependencies...\nThe Gemfile's dependencies are satisfied\n",
-     "secs": 0.41,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

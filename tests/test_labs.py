@@ -24,6 +24,10 @@ BASE = """
 """
 
 
+REVIEWED = BASE + """    real_home_ok = true
+"""
+
+
 def one(tmp_path, lab_body):
     t = tool(tmp_path, BASE + lab_body)
     return run_lab(t, t["lab"][0])
@@ -446,8 +450,11 @@ def test_isolated_runs_do_not_inherit_tool_settings_from_the_callers_environment
 
 
 def test_real_environment_is_passed_through_when_asked(tmp_path, monkeypatch):
+    home = tmp_path / "myhome"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
     monkeypatch.setenv("SOME_RANDOM_THING", "1")
-    t = tool(tmp_path, BASE + """
+    t = tool(tmp_path, REVIEWED + """
         [[lab]]
         id = "env"
         title = "what the command can see"
@@ -458,8 +465,7 @@ def test_real_environment_is_passed_through_when_asked(tmp_path, monkeypatch):
         sh = "echo thing=$SOME_RANDOM_THING; env | grep '^HOME='"
     """)
     r = run_lab(t, t["lab"][0], real_home=True)
-    import os
-    assert r["runs"][0]["output"].split() == ["thing=1", "HOME=" + os.path.expanduser("~")]
+    assert r["runs"][0]["output"].split() == ["thing=1", "HOME=" + str(home)]
 
 
 def test_label_replaces_a_long_shell_line_in_the_recorded_command(tmp_path):
@@ -745,7 +751,7 @@ def test_variables_a_run_sets_itself_are_shown_in_front_of_its_command(tmp_path)
         title = "a run that sets a variable"
         arrives = "clone"
         [lab.env]
-        LAB_WIDE = "not shown: it applies to every run of the lab"
+        LAB_WIDE = "1"
         [lab.files]
         "plant.sh" = "{{CANARY}}\\n"
         [[lab.run]]
@@ -770,10 +776,27 @@ def test_variables_a_run_sets_itself_are_shown_in_front_of_its_command(tmp_path)
         label = "sh, switched off"
     """)
     shown = {run["id"]: run["command"] for run in r["runs"]}
-    assert shown["plain"] == "sh -c '. ./plant.sh'"
-    assert shown["with-env"] == "SWITCH=off WHERE='$HOME/x y' EMPTY= sh -c true"
-    assert shown["shell-line"] == "cd . && true   (with SWITCH=off)"
+    assert shown["plain"] == "LAB_WIDE=1 sh -c '. ./plant.sh'"       # the lab's own variable is part of the row
+    assert shown["with-env"] == "LAB_WIDE=1 SWITCH=off WHERE='$HOME/x y' EMPTY= sh -c true"
+    assert shown["shell-line"] == "cd . && true   (with LAB_WIDE=1 SWITCH=off)"
     assert shown["labelled"] == "sh, switched off"
+
+
+def test_variables_set_for_a_whole_tool_are_not_repeated_on_every_row(tmp_path):
+    t = tool(tmp_path, BASE.replace('name = "POSIX shell"', 'name = "POSIX shell"\n    env = { CACHE = "{{HOME}}/c" }') + """
+        [[lab]]
+        id = "tool-env"
+        title = "t"
+        arrives = "ancestor"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "plain"
+        intent = "build"
+        argv = ["sh", "-c", ". ./plant.sh"]
+    """)
+    r = run_lab(t, t["lab"][0])
+    assert r["runs"][0]["command"] == "sh -c '. ./plant.sh'"
 
 
 @pytest.mark.skipif(not have_strace(), reason="needs strace")
@@ -840,7 +863,7 @@ def test_with_the_real_home_a_run_that_writes_there_is_skipped_and_installs_are_
     home.mkdir()
     (home / "precious").write_text("mine\n")
     monkeypatch.setenv("HOME", str(home))
-    t = tool(tmp_path, BASE + REAL_HOME_LAB)
+    t = tool(tmp_path, REVIEWED + REAL_HOME_LAB)
     r = run_lab(t, t["lab"][0], real_home=True)
     by_id = {run["id"]: run for run in r["runs"]}
     assert set(by_id) == {"writes-home", "looks"}                 # the sync run is not run at all
@@ -861,7 +884,7 @@ def test_with_the_real_home_a_lab_whose_preparation_writes_there_is_skipped_whol
     home = tmp_path / "myhome"
     home.mkdir()
     monkeypatch.setenv("HOME", str(home))
-    t = tool(tmp_path, BASE + """
+    t = tool(tmp_path, REVIEWED + """
         [[lab]]
         id = "prep"
         title = "preparation writes a user-level config file"
@@ -906,3 +929,143 @@ def test_files_a_command_leaves_in_the_empty_home_are_recorded(tmp_path):
     writes, clean = r["runs"]
     assert writes["home_writes"] == [".cache/tool/a/…", ".tool_history"]
     assert "home_writes" not in clean
+
+
+def test_with_the_real_home_the_fixture_is_still_built_with_an_empty_one(tmp_path, monkeypatch):
+    home = tmp_path / "myhome"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("SOME_RANDOM_THING", "1")
+    t = tool(tmp_path, REVIEWED + """
+        [[lab]]
+        id = "building"
+        title = "what setup, preparation and the measured command each see"
+        arrives = "ancestor"
+        setup = [["sh", "-c", "env | grep -E '^(HOME|SOME_RANDOM_THING)=' > seen-by-setup; true"]]
+        prepare = [["sh", "-c", "env | grep -E '^(HOME|SOME_RANDOM_THING)=' > seen-by-prepare; true"]]
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "look"
+        intent = "inspect"
+        sh = "cat seen-by-setup seen-by-prepare; echo --; env | grep -E '^(HOME|SOME_RANDOM_THING)=' | sort; . ./plant.sh"
+    """)
+    r = run_lab(t, t["lab"][0], real_home=True)
+    before, measured = r["runs"][0]["output"].split("--")
+    assert str(home) not in before and "SOME_RANDOM_THING" not in before
+    assert before.count("HOME=") == 2
+    assert measured.split() == ["HOME=" + str(home), "SOME_RANDOM_THING=1"]
+
+
+def test_with_the_real_home_variables_that_point_a_tool_somewhere_else_are_dropped(tmp_path, monkeypatch):
+    home = tmp_path / "myhome"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "CDPATH"):
+        monkeypatch.setenv(name, str(tmp_path / "elsewhere"))
+    monkeypatch.setenv("GIT_PAGER", "cat")
+    t = tool(tmp_path, REVIEWED + """
+        [[lab]]
+        id = "env"
+        title = "what the measured command can see"
+        arrives = "ancestor"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "look"
+        intent = "inspect"
+        sh = "env | grep -E '^(GIT_|CDPATH)' | sort; . ./plant.sh"
+    """)
+    r = run_lab(t, t["lab"][0], real_home=True)
+    seen = {line.split("=", 1)[0] for line in r["runs"][0]["output"].split()}
+    assert "GIT_PAGER" in seen                                   # an ordinary setting of the caller's is passed
+    assert not seen & {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "CDPATH"}
+
+
+def test_with_the_real_home_a_tool_that_was_not_reviewed_for_it_is_left_out(tmp_path, monkeypatch):
+    home = tmp_path / "myhome"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    t = tool(tmp_path, BASE + """
+        [[lab]]
+        id = "unreviewed"
+        title = "t"
+        arrives = "ancestor"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "look"
+        intent = "inspect"
+        sh = "echo ran > ran.txt; . ./plant.sh"
+    """)
+    r = run_lab(t, t["lab"][0], real_home=True)
+    (run,) = r["runs"]
+    assert run["status"] == "skipped" and run["needs_empty_home"] is True
+    assert "not been reviewed" in run["skip_reason"]
+
+
+@pytest.mark.parametrize("run, lab", [
+    ({"argv": ["npm", "install", "-g", "x"]}, {}),
+    ({"argv": ["go", "env", "-w", "GOFLAGS=-mod=mod"]}, {}),
+    ({"sh": "direnv allow . && direnv export bash"}, {}),
+    ({"sh": "tool --config $XDG_CONFIG_HOME/tool.toml"}, {}),
+    ({"sh": "cat ~someone/.profile"}, {}),
+    ({"argv": ["tool"], "env": {"CACHE": "{{REAL_HOME}}/.cache/tool"}}, {}),
+    ({"argv": ["tool"]}, {"env": {"CACHE": "{{REAL_HOME}}/.cache/tool"}}),
+])
+def test_more_ways_of_reaching_user_level_state_are_recognised(run, lab):
+    from inert.labs import touches_user_state
+    assert touches_user_state(run, lab) is True
+
+
+def test_a_pairing_must_name_a_lab_in_which_something_is_expected_to_fire(tmp_path):
+    body = BASE + """
+        [[lab]]
+        id = "a"
+        title = "all inert, paired with b"
+        arrives = "ancestor"
+        paired_with = "b"
+        [[lab.run]]
+        id = "x"
+        intent = "inspect"
+        argv = ["true"]
+        expect = "inert"
+        [[lab]]
+        id = "b"
+        title = "also all inert"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "x"
+        intent = "inspect"
+        argv = ["true"]
+        expect = "inert"
+        match = "something"
+    """
+    with pytest.raises(LabError, match="paired_with"):
+        tool(tmp_path, body)
+
+
+def test_an_empty_match_is_not_a_positive_control(tmp_path):
+    with pytest.raises(LabError, match="match"):
+        tool(tmp_path, BASE + """
+            [[lab]]
+            id = "a"
+            title = "all inert, asserting nothing"
+            arrives = "ancestor"
+            [[lab.run]]
+            id = "x"
+            intent = "inspect"
+            argv = ["true"]
+            expect = "inert"
+            match = ""
+        """)
+
+
+def test_the_version_of_a_tool_is_read_without_the_callers_settings(tmp_path, monkeypatch):
+    from inert.labs import tool_version
+    home = tmp_path / "myhome"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("SOME_RANDOM_THING", "1")
+    t = tool(tmp_path, BASE.replace('"echo sh-test 1.0"', "\"echo v1 thing=${SOME_RANDOM_THING:-unset} cwd=$(ls -A | wc -l); env | grep -c '^HOME=%s$'\"" % home))
+    assert tool_version(t) == "v1 thing=unset cwd=0"

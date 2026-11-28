@@ -10,6 +10,8 @@ Generated from `labs/go.toml` by `python3 -m inert report`. Do not edit by hand.
 
 GOCACHE points at the machine's existing build cache so that runs do not recompile the standard library each time; it is the one path outside scratch space that these runs may write to. That does not affect verdicts.
 
+Every run has these variables set: `GOCACHE=~/.cache/go-build`, `GOFLAGS=-mod=mod`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `go version`, `go env GOMOD`, `go list ./...`.
@@ -48,9 +50,11 @@ With the default GOTOOLCHAIN=auto, the go command downloads the toolchain named 
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
+Every run in this lab has `GOFLAGS=` set; the commands below show it.
+
 Documented: <https://go.dev/doc/toolchain>
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `go version` | inspect | inert | inert as far as the canary goes; the output shows the download attempt; printed the recorded message; exit 1 |
-| `GOTOOLCHAIN=local go version` | inspect | inert | with GOTOOLCHAIN=local there is no download attempt (the canary is not involved either way) |
+| `GOFLAGS= go version` | inspect | inert | inert as far as the canary goes; the output shows the download attempt; printed the recorded message; exit 1 |
+| `GOFLAGS= GOTOOLCHAIN=local go version` | inspect | inert | with GOTOOLCHAIN=local there is no download attempt (the canary is not involved either way) |

@@ -10,6 +10,8 @@ Generated from `labs/yarn-classic.toml` by `python3 -m inert report`. Do not edi
 
 yarn 1.22.22 from npm (`npm install -g yarn`), the `yarn` on PATH of the measuring machine. On a machine where `yarn` is Yarn 2+ these verdicts do not apply; see yarn-berry.toml. No run needs the network: the projects have no dependencies. YARN_CACHE_FOLDER points into the run's empty HOME because Yarn 1, when run as root, ignores HOME and keeps its cache under /usr/local/share/.cache/yarn. About the recipes: --no-default-rc is listed by `yarn --help`; YARN_IGNORE_PATH is the variable Yarn itself sets when it hands over to a yarn-path, and the Yarn 1 documentation site does not describe it (the Yarn 2+ site does, as ignorePath).
 
+Every run has these variables set: `YARN_CACHE_FOLDER=$HOME/.yarn-cache`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `yarn --version`, `yarn --help`, `yarn list`, `yarn config list`, `yarn bin`, `yarn check`.
@@ -81,7 +83,7 @@ Documented: <https://classic.yarnpkg.com/en/docs/package-json#toc-scripts> · <h
 | `yarn check` | inspect | inert |  |
 | `yarn run` | inspect | inert | with no script name: list the scripts; printed the recorded message |
 | `yarn licenses list` | inspect | inert |  |
-| `yarn outdated` | inspect | inert |  |
+| `yarn outdated` | sync | inert |  |
 | `yarn install` | sync | **fires** |  |
 | `yarn` | sync | **fires** | yarn with no command means yarn install |
 | `yarn install --frozen-lockfile` | sync | **fires** |  |

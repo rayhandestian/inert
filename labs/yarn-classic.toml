@@ -248,7 +248,7 @@ argv = ["yarn", "licenses", "list"]
 
 [[lab.run]]
 id = "outdated"
-intent = "inspect"
+intent = "sync"
 expect = "inert"
 argv = ["yarn", "outdated"]
 

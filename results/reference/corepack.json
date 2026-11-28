@@ -1,5 +1,9 @@
 {
  "docs": "https://github.com/nodejs/corepack#readme",
+ "env": {
+  "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
+  "COREPACK_ENABLE_NETWORK": "0"
+ },
  "labs": [],
  "notes": "Corepack 0.36.0 as bundled with Node 22. Runs have an empty HOME, so Corepack's cache is empty; COREPACK_ENABLE_NETWORK=0 makes it stop with an error at the point where it would download a package manager, which is after it has read the project files. No labs: once Corepack has chosen a version it hands over to yarn or pnpm, and what those read is measured in their own files.",
  "probes": [
@@ -455,7 +459,7 @@
      ],
      "found": true
     },
-    ".cache/node/corepack/v1/corepack-11723-345d1039.37971": {
+    ".cache/node/corepack/v1/corepack-22886-71e6c26f.fe752": {
      "calls": [
       "mkdir"
      ],
@@ -539,7 +543,7 @@
     ".cache/node/corepack/v1": [
      3
     ],
-    ".cache/node/corepack/v1/corepack-11782-1708ad74.eef3": [
+    ".cache/node/corepack/v1/corepack-22945-b17a6f56.40f1a": [
      3
     ],
     ".cache/node/corepack/v1/yarn": [

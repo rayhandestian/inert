@@ -1,5 +1,6 @@
 {
  "docs": "https://www.typescriptlang.org/tsconfig/",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -9,7 +10,9 @@
     "https://www.typescriptlang.org/tsconfig/#extends",
     "https://github.com/microsoft/TypeScript/wiki/Writing-a-Language-Service-Plugin"
    ],
+   "env": {},
    "id": "tsconfig-plugins",
+   "notes": "node_modules is committed here so that the fixture arrives by clone. The positive control is the last run: the same fixture fires in tsserver once local plugin loading is allowed.",
    "plants": [
     "a.ts",
     "node_modules/ts-plugin-demo/index.js",
@@ -69,7 +72,7 @@
      "id": "project",
      "intent": "check",
      "output": "",
-     "secs": 0.57,
+     "secs": 0.56,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -83,7 +86,7 @@
      "intent": "check",
      "matched": true,
      "output": ".d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.promise.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.regexp.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.sharedmemory.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.string.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.collection.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.float16.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.intl.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.iterator.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.promise.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.regexp.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.legacy.d.ts\n/opt/native-tsc/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.full.d.ts\n<stage>/w/p2/p1/cwd/a.ts\n",
-     "secs": 0.32,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -95,8 +98,8 @@
      "expect": "inert",
      "id": "build-mode",
      "intent": "build",
-     "output": "08:07:00 AM - Projects in this build: \r\n    * tsconfig.json\n\n08:07:00 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n08:07:00 AM - Building project 'tsconfig.json'...\n\n",
-     "secs": 0.57,
+     "output": "09:37:43 AM - Projects in this build: \r\n    * tsconfig.json\n\n09:37:43 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n09:37:43 AM - Building project 'tsconfig.json'...\n\n",
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -125,7 +128,7 @@
      "id": "js-no-emit",
      "intent": "check",
      "output": "",
-     "secs": 1.37,
+     "secs": 1.43,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -138,8 +141,8 @@
      "expect": "inert",
      "id": "js-build-mode",
      "intent": "build",
-     "output": "8:07:03 AM - Projects in this build: \r\n    * tsconfig.json\n\n8:07:03 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n8:07:03 AM - Building project '<stage>/w/p2/p1/cwd/tsconfig.json'...\n\n",
-     "secs": 1.33,
+     "output": "9:37:46 AM - Projects in this build: \r\n    * tsconfig.json\n\n9:37:46 AM - Project 'tsconfig.json' is out of date because output file 'tsconfig.tsbuildinfo' does not exist\n\n9:37:46 AM - Building project '<stage>/w/p2/p1/cwd/tsconfig.json'...\n\n",
+     "secs": 1.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -158,8 +161,8 @@
      "intent": "check",
      "matched": true,
      "note": "by default tsserver resolves plugins next to its own typescript package, not in the project; its log says so",
-     "output": "Info 15   [08:07:04.659] Enabling plugin ts-plugin-demo from candidate paths: /opt/npm-tools/node_modules/typescript/lib/typescript.js/../../..\nInfo 18   [08:07:04.667] Couldn't find ts-plugin-demo\n",
-     "secs": 0.82,
+     "output": "Info 15   [09:37:48.323] Enabling plugin ts-plugin-demo from candidate paths: /opt/npm-tools/node_modules/typescript/lib/typescript.js/../../..\nInfo 18   [09:37:48.332] Couldn't find ts-plugin-demo\n",
+     "secs": 1.07,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -171,11 +174,11 @@
      "exit": 0,
      "expect": "fires",
      "id": "tsserver-allow-local-plugins",
-     "intent": "check",
+     "intent": "build",
      "matched": true,
      "note": "control: the gate, opened. With this flag tsserver also resolves plugins from the project's node_modules",
      "output": "Content-Length: 223\r\n\r\n{\"seq\":0,\"type\":\"event\",\"event\":\"projectLoadingStart\",\"body\":{\"projectName\":\"<stage>/w/p2/p1/cwd/tsconfig.json\",\"reason\":\"Creating possible configured project for <stage>/w/p2/p1/cwd/a.ts to open\"}}\n",
-     "secs": 0.82,
+     "secs": 0.87,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

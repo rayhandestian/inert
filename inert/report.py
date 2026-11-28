@@ -117,7 +117,11 @@ def headline(data: dict) -> dict:
     with_labs = [t for t in tools if t.get("labs")]
     root_tools = [t["tool"]["id"] for t in tools
                   if any(v["reach"] == "root" for v in _probe_summary(t).values())]
+    traced = [t for t in tools if any(p.get("status") == "ok" for p in t.get("probes", []))]
+    nothing_to_stop = recipes_untested(rows)
     return {
+        "traced": len(traced), "nothing_to_stop": len(nothing_to_stop),
+        "mitigation_runs": len(held) + len(failed) + len(nothing_to_stop),
         "tools": len(tools), "tools_with_labs": len(with_labs), "labs": sum(len(t.get("labs", [])) for t in tools),
         "runs": len(measured), "plain": len(plain), "plain_fired": len(hit(plain)),
         "controls": len([r for r in measured if _control(r) and "recipe" not in r]),
@@ -159,13 +163,16 @@ def readme_sentences(h: dict) -> dict:
             "Of %(look)d measurements of a command meant for **looking** (version, help, status, list, a "
             "prompt, a Tab press), the canary ran in %(look_fired)d. In %(look_clone)d of those the directory "
             "had arrived by plain `git clone`. Of %(check)d measurements of a command for **checking** (lint, "
-            "type-check, test discovery), it ran in %(check_fired)d. %(tools_clone)d of the "
+            "type-check, test discovery), it ran in %(check_fired)d. (That is not counting tests of a "
+            "mitigation or control runs.) %(tools_clone)d of the "
             "%(tools_with_labs)d tools that have labs had at least one looking or checking command run the "
             "canary from a clone; %(traced_only)d more tools were only traced." % dict(
                 h, traced_only=h["tools"] - h["tools_with_labs"])),
-        "ROOT_TOOLS": ("%d of the %d tools looked in every parent directory, without a gap, up to `/` for at "
-                       "least one of their files." % (h["root_tools"], h["tools"])),
-        "NUMBERS_MITIGATIONS": "%d were tested; %d held and %d did not." % (h["mitigations"], h["held"], h["failed"]),
+        "ROOT_TOOLS": ("%d of the %d tools that were traced looked in every parent directory, without a gap, "
+                       "up to `/` for at least one of their files." % (h["root_tools"], h["traced"])),
+        "NUMBERS_MITIGATIONS": ("%d such tests were run: %d held, %d did not, and in %d nothing fired without "
+                                "the switch either." % (h["mitigation_runs"], h["held"], h["failed"],
+                                                        h["nothing_to_stop"])),
     }
 
 
@@ -279,6 +286,10 @@ def _reach(n: dict) -> str:
     return _REACH[n["reach"]]
 
 
+def _assignments(env: dict) -> str:
+    return ", ".join("`%s=%s`" % (k, v) for k, v in env.items())
+
+
 def _tool_page(tool: dict, rows: list) -> str:
     tid = tool["tool"]["id"]
     out = ["# %s" % tool["tool"]["name"], "", "Measured version: `%s`" % (tool.get("version") or "unknown"), ""]
@@ -286,10 +297,13 @@ def _tool_page(tool: dict, rows: list) -> str:
         out += ["Documentation: <%s>" % tool["docs"], ""]
     out += ["Generated from `labs/%s.toml` by `python3 -m inert report`. Do not edit by hand." % tid, ""]
 
-    if tool.get("notes"):
+    if tool.get("notes") or tool.get("env"):
         out += ["## How it was set up", ""]
-        for para in re.split(r"\n\s*\n", tool["notes"].strip()):
-            out += [" ".join(para.split()), ""]
+        for para in re.split(r"\n\s*\n", (tool.get("notes") or "").strip()):
+            if para.strip():
+                out += [" ".join(para.split()), ""]
+        if tool.get("env"):
+            out += ["Every run has these variables set: %s." % _assignments(tool["env"]), ""]
 
     names = _probe_summary(tool)
     probes = [p for p in tool.get("probes", []) if p.get("status") == "ok" and p["layout"] == "outside"]
@@ -320,6 +334,10 @@ def _tool_page(tool: dict, rows: list) -> str:
         if lab.get("why"):
             out += [lab["why"], ""]
         out += ["Arrives by %s (delivered with %s)." % (ARRIVAL_TEXT[lab["arrives"]], lab.get("delivery", "?")), ""]
+        if lab.get("notes"):
+            out += [" ".join(lab["notes"].split()), ""]
+        if lab.get("env"):
+            out += ["Every run in this lab has %s set; the commands below show it." % _assignments(lab["env"]), ""]
         if lab.get("docs"):
             out += ["Documented: " + " · ".join("<%s>" % d for d in lab["docs"]), ""]
         body = []
@@ -450,7 +468,7 @@ def write_report(results_dir: str, out_dir: str) -> None:
     live = _live_labs(rows)
     out += ["## Looking and checking commands that stayed inert (%d)" % len(ins), "",
             "\"Plant live\" says whether another command in the same lab did run the canary. Where it says no,",
-            "the lab relies on the tool's printed refusal or on a paired lab; see the lab.", "",
+            "the lab relies on a message the tool prints or on a paired lab; see the lab.", "",
             "<details><summary>show</summary>", ""]
     out += _table(["tool", "command", "what was in the directory", "arrives by", "plant live", "note"],
                   [[r["tool_name"], code(r["command"]), _link(r), r["arrives"],

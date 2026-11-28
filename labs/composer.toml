@@ -244,7 +244,7 @@ argv = ["composer", "status"]
 
 [[lab.run]]
 id = "outdated"
-intent = "inspect"
+intent = "sync"
 expect = "fires"
 argv = ["composer", "outdated"]
 
@@ -778,7 +778,7 @@ match = "could not find a composer.json"
 
 [[lab.run]]
 id = "config-global-tty-enter"
-intent = "edit"
+intent = "build"
 expect = "fires"
 label = "COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false   (Enter at the prompt)"
 argv = ["composer", "config", "--global", "use-parent-dir", "false"]

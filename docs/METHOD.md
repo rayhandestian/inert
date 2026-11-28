@@ -19,8 +19,8 @@ A lab plants files, delivers them the way they would really arrive, runs a
 command, and checks whether the canary ran.
 
 - **The canary** is a shell script that lives outside the planted directory.
-  It appends one line to a log (its arguments and its parent's command line)
-  and exits 0. Payloads that are not shell create a marker file instead.
+  It appends a short record to a log (its arguments and its parent's command
+  line) and exits 0. Payloads that are not shell create a marker file instead.
   Nothing else is ever planted.
 - **Verdict.** `fires` if the log or the marker exists after the command, else
   `inert`. The parent command line in the log is the evidence of *what* ran
@@ -37,36 +37,53 @@ command, and checks whether the canary ran.
   So "arrives by clone" in a table is a tested property, not an opinion. It is
   why "a Git hook can run when you clone" does not appear here: a lab that
   plants `.git/hooks/…` and claims `clone` is rejected by the harness.
-- **Each run gets a fresh fixture.** Runs never see each other's side effects.
-- **Isolation.** By default a run gets an empty `HOME` and a short allowlist of
+- **Each run gets a fresh fixture** and a fresh, empty `HOME`. Runs do not see
+  each other's side effects there. The temp directories, Go's build cache and
+  rustup's own directories are shared between runs.
+- **Isolation.** A run gets an empty `HOME` and a short allowlist of
   environment variables (PATH, locale, proxy and CA settings, toolchain
-  locations). Variables that configure a tool's behaviour are dropped. This
-  matters: the machine the reference results were measured on had `GIT_EDITOR`,
-  `GIT_CONFIG_COUNT`, `PIP_CONFIG_FILE` and a dozen others set, and a
-  user-level Git config; together they change <!--n:AUDIT_COUNT-->5<!--/n--> of the Git verdicts
-  (`results/reference/audit-git.txt`). `inert audit --home real` uses your
-  environment and home directory instead, except where a lab file sets a
-  variable itself.
-- **A real home directory is treated as someone's property.** A lab may write
-  to its run's `HOME`, because that is an empty directory made for the run.
-  With `--home real` the same command would overwrite a person's files or
-  change their global configuration. So in that mode only looking and
-  checking commands are run, and a run is left out if its command line, its
-  typed input or its lab's preparation names `$HOME`, `~`, a `--global` or
-  `--user` switch or a `config set`, or if the lab file marks it
-  `empty_home_only`. The rule goes by how the command is written, so it errs
-  on the side of leaving runs out. Results meant for publication cannot be
-  recorded in this mode at all.
-- **What a command left behind.** After each run with an empty `HOME`, the
-  files that appeared in it are recorded (`home_writes` in the results). This
-  is how tools that write a personal file on their own were found (a shell
-  history, `.viminfo`); those runs are marked `empty_home_only`. A test checks
-  the reference results: no run that a real-home audit would make left
-  anything in its `HOME` except the tool's own caches and bookkeeping
-  (`tests/test_reference.py` lists what counts as that).
+  locations such as `JAVA_HOME` and `RUSTUP_HOME`). Variables that configure
+  a tool's behaviour are dropped. This matters: the machine the reference
+  results were measured on had `GIT_EDITOR`, `GIT_CONFIG_COUNT`,
+  `PIP_CONFIG_FILE` and a dozen others set. Each tool's version command is run
+  the same way.
   What isolation does not cover: system-wide configuration files
-  (`/etc/gitconfig`, a global npmrc) still apply, and rustup's toolchain
-  directory is the real one.
+  (`/etc/gitconfig`, a global npmrc) still apply; rustup's toolchain directory
+  and Go's build cache are the real ones.
+- **A real home directory is treated as someone's property.**
+  `inert audit --home real` gives the measured command the caller's
+  environment and home directory, to show what their configuration changes
+  (on the measuring machine: <!--n:AUDIT_COUNT-->2<!--/n--> of the Git verdicts,
+  `results/reference/audit-git.txt`). That mode is fenced in four ways.
+  1. It only runs tools whose lab file is marked `real_home_ok`, which means
+     someone went through its looking and checking runs asking what each
+     would write with a person's settings. Today that is Git.
+  2. Only looking and checking commands are run.
+  3. The fixture (set-up, delivery, preparation) is always built with an
+     empty `HOME` and the short environment. Only the measured command sees
+     the real one, and even then without the variables that point a tool
+     somewhere else (`GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `CDPATH`
+     and their relatives).
+  4. A run is left out if its command line, its typed input, a variable it
+     sets or its lab's preparation names `$HOME`, `~`, an XDG directory, a
+     `--global`, `--user` or `-g` switch, a `config set` and a few more forms,
+     or if the lab file marks it `empty_home_only`. This goes by how a command
+     is written and misses what it cannot see, which is why it is the last
+     fence and not the first.
+  `inert run`, which writes the result files that get published, has no such
+  mode.
+- **What a command left behind.** After each run, the files that appeared in
+  its empty `HOME` are recorded (`home_writes` in the results; files only,
+  and only for the measured command). This is how tools that write a personal
+  file on their own were found: Vim, the Python prompt and IPython, whose
+  runs are marked `empty_home_only`, and interactive bash, which the labs now
+  run with history off. A test checks the reference results: no looking or
+  checking run that is not left out by fence 4 left anything in its `HOME`
+  except what `tests/test_reference.py` lists as the tool's own caches and
+  bookkeeping, or a file the lab itself put there. An empty `HOME` cannot
+  show what a tool does to files that already exist; a reviewer found that
+  Jupyter migrates old IPython settings on first use, for instance. That is
+  the reason for fence 1.
 - **Terminals.** Runs marked `pty` get a real pseudo-terminal as their
   controlling terminal, and their input is typed into it, waiting for the
   program to go quiet between lines. Tab was pressed this way for
@@ -80,17 +97,23 @@ command, and checks whether the canary ran.
 - **No verdict without a finished command.** A command that times out before
   the canary ran, or that could not be started, is reported as an error, not
   as inert.
-- **Sandbox.** When the harness runs as root on Linux, every command it starts
-  for a lab runs with the file system read-only except the temp directory,
-  `/dev/shm` and paths a lab file lists as writable. This protects the
-  measuring machine. It can change what a tool prints when the tool wanted to
+- **Sandbox.** When the harness runs as root on Linux and `unshare -m` works
+  (it does not in a default Docker container), every command it starts for a
+  lab runs with the file system read-only except the temp directories
+  (`/tmp`, `/var/tmp`), `/dev/shm`, kernel file systems such as `/proc` and
+  `/sys`, and paths a lab file lists as writable, if they exist. Where it
+  cannot be set up the harness prints one line and runs without it. The
+  sandbox protects the measuring machine. It can change what a tool prints when the tool wanted to
   write somewhere else; the labs were checked for that. Two lab files list
   writable paths: Cargo's, because rustup behaves differently without its
   scratch and download directories, and Go's, for the build cache.
 - **Positive controls.** Every lab has at least one run that fires, or asserts
-  a message the tool prints, or names a sibling lab in which the same plant
-  fires. The harness rejects a lab file with none of these, so that an
-  all-inert lab cannot be a broken fixture in disguise.
+  a message the tool prints (`match`), or names a sibling lab in which a run
+  is expected to fire (`paired_with`). Once all runs of a lab have a recorded
+  verdict, the harness rejects the lab file if it has none of these, so that
+  an all-inert lab is less likely to be a broken fixture in disguise. Whether
+  the sibling's plant really is the same one is for the lab author to get
+  right.
 
 ### Probes
 
@@ -105,9 +128,10 @@ Above the test tree (`/tmp`, `/`) a lookup only counts if the same name was
 also looked for lower down. Otherwise every shared library under `/usr` would
 read as "searches up to the root".
 
-Probes are run twice: with the working directory outside `HOME`, and under it.
-Some tools stop their upward search at the home directory, and the second
-layout shows that.
+For the published results probes are run twice: with the working directory
+outside `HOME`, and under it. Some tools stop their upward search at the home
+directory, and the second layout shows that. (`inert probe` traces one layout
+unless asked for both.)
 
 Probes cannot see what a tool does with a directory *listing*. Python, for
 instance, lists the directory once and then never asks for names that are not
@@ -132,7 +156,7 @@ Each run is labelled with what the person typing it thinks they are doing:
 `inspect` (looking), `check` (linting, type-checking, test discovery), `sync`
 (fetching, installing), `edit` (changing local state), `build` (building,
 testing, running). The headline tables are the `inspect` and `check` rows.
-`build` rows firing is expected and is only recorded as a control.
+A `build` row that fires is expected and is not a finding.
 
 The labelling is a judgement. The rule used: `inspect` is for commands nobody
 expects to run project code. The label of every run is in the tables so a
@@ -150,21 +174,24 @@ reader who disagrees can re-sort.
   the lab says so, but this was not checked systematically.
 - **No editors.** VS Code, JetBrains IDEs and their extensions run many of
   these commands for you (`cargo metadata`, `git status`, `python -m …`, test
-  discovery). Nothing here opens an editor, so nothing here measures an
-  editor's own trust prompts.
+  discovery). Nothing here opens an IDE or a graphical editor (one lab starts
+  Vim and quits), so nothing here measures an editor's own trust prompts.
 - **Execution only.** The canary detects code execution. A tool that merely
   reads a planted file and sends it somewhere, or changes what it downloads
   and from where, registers as inert.
 - **Defaults.** Tools were run with default configuration. Hardening you have
-  already done will change verdicts; that is what `inert audit` is for.
+  already done will change verdicts. `inert audit --home real` shows that
+  for Git, the one tool it covers so far.
 - **Coverage is what the lab authors thought of.** The probes help, and the
   watchlist is generated from what fired, but an absent row is not a clean
   bill of health.
 
 ## What is deliberately not here
 
-Labs cover behaviour that the tool's own documentation describes. The project
-does not look for ways around trust prompts or other security checks. When a
+Labs cover behaviour that the tool's own documentation describes, or that
+follows from a rule it documents. Where a detail is only in the tool's source
+(which modules Python imports at start-up), the lab's notes say so. The
+project does not look for ways around trust prompts or other security checks. When a
 measurement suggested that a tool's own fix for a known problem was
 incomplete, the result was held back for private disclosure and is not in
 this repository.

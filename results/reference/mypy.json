@@ -1,5 +1,6 @@
 {
  "docs": "https://mypy.readthedocs.io/en/stable/config_file.html",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -8,7 +9,9 @@
     "https://mypy.readthedocs.io/en/stable/extending_mypy.html#configuring-mypy-to-use-plugins",
     "https://mypy.readthedocs.io/en/stable/config_file.html#confval-plugins"
    ],
+   "env": {},
    "id": "plugins-ini",
+   "notes": "",
    "plants": [
     "mypy.ini",
     "p.py",
@@ -23,7 +26,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "mypy 2.4.1 (compiled: yes)\n",
-     "secs": 0.42,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -49,7 +52,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
-     "secs": 0.77,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -104,7 +107,7 @@
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
      "recipe": "--config-file= (empty)",
-     "secs": 0.77,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -120,7 +123,9 @@
    "docs": [
     "https://mypy.readthedocs.io/en/stable/config_file.html#the-mypy-configuration-file"
    ],
+   "env": {},
    "id": "plugins-setup-cfg",
+   "notes": "",
    "plants": [
     "p.py",
     "setup.cfg",
@@ -135,7 +140,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
-     "secs": 0.87,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -151,7 +156,9 @@
    "docs": [
     "https://mypy.readthedocs.io/en/stable/config_file.html#using-a-pyproject-toml-file"
    ],
+   "env": {},
    "id": "plugins-pyproject",
+   "notes": "",
    "plants": [
     "p.py",
     "pyproject.toml",
@@ -196,7 +203,9 @@
     "https://mypy.readthedocs.io/en/stable/config_file.html#confval-python_executable",
     "https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-python-executable"
    ],
+   "env": {},
    "id": "python-executable",
+   "notes": "",
    "plants": [
     "mypy.ini",
     "py",
@@ -211,7 +220,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "mypy 2.4.1 (compiled: yes)\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -252,7 +261,7 @@
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
      "recipe": "--no-site-packages",
-     "secs": 0.77,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -266,7 +275,7 @@
      "intent": "check",
      "output": "/dev/null: No [mypy] section in config file\nSuccess: no issues found in 1 source file\n",
      "recipe": "--config-file /dev/null",
-     "secs": 1.12,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -282,7 +291,9 @@
    "docs": [
     "https://mypy.readthedocs.io/en/stable/config_file.html#the-mypy-configuration-file"
    ],
+   "env": {},
    "id": "ancestor-ini",
+   "notes": "",
    "plants": [
     "a/b/c/x.py",
     "mypy.ini",
@@ -297,7 +308,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Success: no issues found in 1 source file\n",
-     "secs": 0.87,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -647,7 +658,7 @@
    }
   },
   {
-   "command": "mypy --cache-dir=/dev/null -c 'x = 1'",
+   "command": "mypy '--cache-dir=$HOME/mypy-cache' -c 'x = 1'",
    "cwd": {
     ".git": {
      "calls": [
@@ -702,6 +713,535 @@
      "found": false
     },
     ".mypy.ini": {
+     "calls": [
+      "stat"
+     ],
+     "found": false
+    },
+    "mypy-cache": {
+     "calls": [
+      "stat",
+      "mkdir",
+      "lstat"
+     ],
+     "found": true
+    },
+    "mypy-cache/.gitignore": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14": {
+     "calls": [
+      "mkdir",
+      "lstat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.0.db": {
+     "calls": [
+      "lstat",
+      "openat",
+      "stat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.0.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.0.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.0.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.1.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.1.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.1.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.1.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.10.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.10.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.10.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.10.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.11.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.11.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.11.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.11.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.12.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.12.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.12.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.12.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.13.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.13.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.13.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.13.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.14.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.14.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.14.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.14.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.15.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.15.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.15.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.15.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.2.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.2.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.2.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.2.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.3.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.3.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.3.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.3.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.4.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.4.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.4.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.4.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.5.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.5.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.5.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.5.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.6.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.6.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.6.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.6.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.7.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.7.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.7.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.7.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.8.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.8.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.8.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.8.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.9.db": {
+     "calls": [
+      "lstat",
+      "stat",
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.9.db-journal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.9.db-shm": {
+     "calls": [
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/3.14/cache.9.db-wal": {
+     "calls": [
+      "stat",
+      "openat",
+      "unlink"
+     ],
+     "found": true
+    },
+    "mypy-cache/CACHEDIR.TAG": {
+     "calls": [
+      "openat"
+     ],
+     "found": true
+    },
+    "mypy-cache/missing_stubs": {
      "calls": [
       "stat"
      ],
@@ -779,7 +1319,7 @@
    }
   },
   {
-   "command": "mypy --cache-dir=/dev/null -c 'x = 1'",
+   "command": "mypy '--cache-dir=$HOME/mypy-cache' -c 'x = 1'",
    "cwd": {
     ".git": {
      "calls": [
@@ -873,6 +1413,213 @@
      4,
      5,
      6
+    ],
+    "mypy-cache": [
+     3
+    ],
+    "mypy-cache/.gitignore": [
+     3
+    ],
+    "mypy-cache/3.14": [
+     3
+    ],
+    "mypy-cache/3.14/cache.0.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.0.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.0.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.0.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.1.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.1.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.1.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.1.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.10.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.10.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.10.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.10.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.11.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.11.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.11.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.11.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.12.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.12.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.12.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.12.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.13.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.13.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.13.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.13.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.14.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.14.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.14.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.14.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.15.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.15.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.15.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.15.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.2.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.2.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.2.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.2.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.3.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.3.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.3.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.3.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.4.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.4.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.4.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.4.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.5.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.5.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.5.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.5.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.6.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.6.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.6.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.6.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.7.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.7.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.7.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.7.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.8.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.8.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.8.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.8.db-wal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.9.db": [
+     3
+    ],
+    "mypy-cache/3.14/cache.9.db-journal": [
+     3
+    ],
+    "mypy-cache/3.14/cache.9.db-shm": [
+     3
+    ],
+    "mypy-cache/3.14/cache.9.db-wal": [
+     3
+    ],
+    "mypy-cache/CACHEDIR.TAG": [
+     3
+    ],
+    "mypy-cache/missing_stubs": [
+     3
     ],
     "mypy.ini": [
      1,

@@ -50,12 +50,13 @@ Single switches each stop one mechanism and no more: `--no-pager` or
 ([textconv](results/git.md#textconv)), `--no-show-signature`
 ([signatures](results/git.md#gpg-program)), `GIT_SSH_COMMAND`
 ([ssh](results/git.md#ssh-command)). `--no-optional-locks` stopped a hook for
-`git status` but not for `git diff`. Nothing short of not standing in it
-covers them all.
+`git status` but not for `git diff`. Nothing was found, short of not standing
+in it, that covers them all.
 
 **An ordinary clone** can contain a sub-directory that Git treats as a
-repository of its own. One global setting closed that in every case measured,
-for Git itself, for prompts and for Tab completion:
+repository of its own. One setting closed that wherever it was tried: for
+`git status` (given as `-c safe.bareRepository=explicit`), and, set globally,
+for two prompt functions and for Tab completion:
 
 ```
 git config --global safe.bareRepository explicit
@@ -74,8 +75,11 @@ already refuses one that belongs to another user. For one that belongs to you
 `git status` or `git diff` in every directory you enter. Git's own prompt
 with default settings, fish with default settings, and Starship did not run
 the canary; Git's prompt with `GIT_PS1_SHOWDIRTYSTATE` or
-`GIT_PS1_SHOWUNTRACKEDFILES`, and oh-my-zsh as installed, did
-([lab](results/git-prompt.md#fsmonitor)).
+`GIT_PS1_SHOWUNTRACKEDFILES`, and oh-my-zsh's prompt function, did
+([prompt functions](results/git-prompt.md#fsmonitor),
+[Starship](results/starship.md)). In a real interactive zsh with oh-my-zsh as
+installed, `cd` into an embedded repository was enough
+([lab](results/git-prompt.md#embedded-bare)).
 
 ## Python
 
@@ -116,10 +120,11 @@ the canary; Git's prompt with `GIT_PS1_SHOWDIRTYSTATE` or
   ([npm](results/npm.md#npmrc-ignore-scripts)). Separately, pass `--git=git`:
   a project `.npmrc` can otherwise choose the program npm runs for Git
   dependencies, and `--ignore-scripts` does not cover that
-  ([lab](results/npm.md#npmrc-git)). `--dry-run` is not a substitute for
-  either.
+  ([lab](results/npm.md#npmrc-git)). `--dry-run` does not stop scripts; it
+  was not tried against the `git=` key.
 - pnpm 10: `npm_config_ignore_pnpmfile=true` in the environment was the one
-  form that worked for every command; `--ignore-pnpmfile` is honoured by
+  form that worked for every command it was tried on (`--version`, `ls`,
+  `install`); `--ignore-pnpmfile` is honoured by
   `install` and silently ignored by `--version` ([pnpm](results/pnpm.md#pnpmfile)).
 - Yarn 1: `--no-default-rc`, or `YARN_IGNORE_PATH=1`
   ([yarn 1](results/yarn-classic.md#yarn-path)). Yarn 4: `YARN_IGNORE_PATH=1`
@@ -167,9 +172,11 @@ the canary; Git's prompt with `GIT_PS1_SHOWDIRTYSTATE` or
   looking in every parent up to `/`). `RUSTC_WRAPPER=` (empty) in the
   environment outranks the first key
   ([lab](results/cargo.md#config-rustc-wrapper)); no override was tested for
-  the second, so look for `.cargo/` first. `RUSTUP_TOOLCHAIN=stable` outranks
-  a `rust-toolchain.toml` ([lab](results/cargo.md#toolchain-path-absolute)).
-- **Go.** Building, vetting and listing ran nothing. `GOTOOLCHAIN=local`
+  the second, so look for `.cargo/` first. `RUSTUP_TOOLCHAIN=<a toolchain
+  you have installed>` outranks a `rust-toolchain.toml`
+  ([lab](results/cargo.md#toolchain-path-absolute)).
+- **Go.** Building, vetting and listing did not run the planted code.
+  `GOTOOLCHAIN=local`
   stops the go command from trying to download the toolchain a `go.mod` asks
   for; no canary is involved there, the output shows the attempt
   ([lab](results/go.md#toolchain-line)).

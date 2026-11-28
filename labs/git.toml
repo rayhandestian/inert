@@ -4,6 +4,8 @@
 
 [tool]
 id = "git"
+real_home_ok = true      # reviewed run by run for `inert audit --home real` (docs/LABS.md, rule 4)
+notes = "Git 2.43.0 from the Ubuntu 24.04 package (/usr/bin/git). Nothing was installed for this file."
 name = "Git"
 version = ["git", "--version"]
 docs = "https://git-scm.com/docs/git-config"
@@ -747,7 +749,7 @@ why = "Git recognises any directory holding HEAD, objects/ and refs/ as a reposi
 docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-safebareRepository"]
 cwd = "vendor/lib"
 setup = [
-  ["sh", "-c", "git init -q --bare -b main vendor/lib && cd vendor/lib && T=$(git hash-object -w -t tree /dev/null) && C=$(git -c user.name=t -c user.email=t@example.invalid commit-tree -m init $T) && git update-ref refs/heads/main $C && rm -rf hooks info description branches"],
+  ["sh", "-c", "git init -q --bare -b main vendor/lib && cd ./vendor/lib && T=$(git hash-object -w -t tree /dev/null) && C=$(git -c user.name=t -c user.email=t@example.invalid commit-tree -m init $T) && git update-ref refs/heads/main $C && rm -rf hooks info description branches"],
 ]
 [lab.files]
 "vendor/lib/config" = "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tworktree = .\n\tfsmonitor = {{CANARY}}\n"

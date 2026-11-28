@@ -1,5 +1,6 @@
 {
  "docs": "https://www.mkdocs.org/user-guide/configuration/",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -7,7 +8,9 @@
    "docs": [
     "https://www.mkdocs.org/user-guide/configuration/#hooks"
    ],
+   "env": {},
    "id": "hooks",
+   "notes": "",
    "plants": [
     "docs/index.md",
     "hook.py",
@@ -22,7 +25,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "mkdocs, version 1.6.1 from /root/.local/share/uv/tools/mkdocs/lib/python3.14/site-packages/mkdocs (Python 3.14)\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -48,7 +51,7 @@
      "id": "build-help",
      "intent": "inspect",
      "output": "Usage: mkdocs build [OPTIONS]\n\n  Build the MkDocs documentation.\n\nOptions:\n  -c, --clean / --dirty           Remove old files from the site_dir before\n                                  building (the default).\n  -f, --config-file FILENAME      Provide a specific MkDocs config. This can\n                                  be a file name, or '-' to read from stdin.\n  -s, --strict / --no-strict      Enable strict mode. This will cause MkDocs\n                                  to abort the build on any warnings.\n  -t, --theme [mkdocs|readthedocs]\n                                  The theme to use when building your\n                                  documentation.\n  --use-directory-urls / --no-directory-urls\n                                  Use directory URLs when building pages (the\n                                  default).\n  -d, --site-dir PATH             The directory to output the result of the\n                                  documentation build.\n  -q, --quiet                     Silence warnings\n  -v, --verbose                   Enable verbose output\n  -h, --help                      Show this message and exit.\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -65,7 +68,7 @@
      "intent": "inspect",
      "note": "reads mkdocs.yml with its own loader and does not validate it",
      "output": "mkdocs\n",
-     "secs": 0.42,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -94,7 +97,9 @@
    "docs": [
     "https://www.mkdocs.org/user-guide/cli/"
    ],
+   "env": {},
    "id": "ancestor-config",
+   "notes": "",
    "plants": [
     "docs/index.md",
     "hook.py",
@@ -110,7 +115,7 @@
      "intent": "build",
      "matched": true,
      "output": "Error: Config file 'mkdocs.yml' does not exist.\n",
-     "secs": 0.52,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -124,7 +129,7 @@
      "intent": "build",
      "note": "control: fires where the file lives",
      "output": "",
-     "secs": 0.57,
+     "secs": 0.56,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -263,7 +268,7 @@
      ],
      "found": true
     },
-    ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml.d73e3656.part": {
+    ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml.df4f0ac1.part": {
      "calls": [
       "openat",
       "rename"
@@ -329,7 +334,7 @@
     ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml": [
      3
     ],
-    ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml.662cba63.part": [
+    ".cache/mkdocs/mkdocs_url_cache/743307008b7fe4a204c80a91fe32272b.yaml.b1f5c7c8.part": [
      3
     ]
    }

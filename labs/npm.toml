@@ -169,7 +169,7 @@ note = "with no argument: print the versions"
 
 [[lab.run]]
 id = "outdated"
-intent = "inspect"
+intent = "sync"
 expect = "inert"
 argv = ["npm", "outdated"]
 

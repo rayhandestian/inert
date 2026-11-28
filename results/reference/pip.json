@@ -1,5 +1,12 @@
 {
  "docs": "https://pip.pypa.io/en/stable/",
+ "env": {
+  "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+  "PIP_FIND_LINKS": "/opt/inert-wheels",
+  "PIP_NO_INDEX": "1",
+  "PYTHONUSERBASE": "$HOME/pyuser",
+  "TMPDIR": "$HOME"
+ },
  "labs": [
   {
    "arrives": "clone",
@@ -8,7 +15,9 @@
     "https://pip.pypa.io/en/stable/reference/build-system/",
     "https://pip.pypa.io/en/stable/cli/pip_install/"
    ],
+   "env": {},
    "id": "setup-py",
+   "notes": "",
    "plants": [
     "setup.py"
    ],
@@ -21,7 +30,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -34,7 +43,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "Package            Version\n------------------ ---------------\nargcomplete        3.1.4\nblinker            1.7.0\nclick              8.1.6\ncolorama           0.4.6\ncryptography       41.0.7\ndbus-python        1.3.2\ndistro             1.9.0\nhttplib2           0.20.4\nlaunchpadlib       1.11.0\nlazr.restfulclient 0.14.6\nlazr.uri           1.0.6\noauthlib           3.2.2\npackaging          24.0\npip                26.2.1.post1\npipx               1.4.3\nplatformdirs       4.2.0\nPyGObject          3.48.2\nPyJWT              2.7.0\npyparsing          3.1.1\npython-apt         2.7.7+ubuntu5.3\nPyYAML             6.0.1\nsetuptools         68.1.2\nsix                1.16.0\ntoml               0.10.2\nuserpath           1.9.1\nwadllib            1.3.6\nwheel              0.42.0\nxmltodict          0.13.0\nyq                 3.1.0\n",
-     "secs": 0.36,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -73,7 +82,7 @@
      "id": "config-list",
      "intent": "inspect",
      "output": "install.compile='false'\n:env:.cert='<redacted>'\n:env:.disable-pip-version-check='1'\n:env:.find-links='/opt/inert-wheels'\n:env:.no-index='1'\n",
-     "secs": 0.36,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -88,8 +97,8 @@
      ],
      "id": "install",
      "intent": "sync",
-     "output": "nstalling build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=825 sha256=0cae59a32147e8b45b6235fcb411a044f7068c94f7a52db6f8ddefbaea67a793\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-s6wdbbov/wheels/ba/fe/17/8baf9187cd8a92ff422da9ca4a0b593d392db6ee4bfdbe24a9\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
-     "secs": 1.42,
+     "output": "nstalling build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=825 sha256=73a036fc55f96f4bab150a64855113d9f0cbdbc0c5046bb233b03d966c8316f1\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-t72fciaf/wheels/a1/5d/d1/47f41acd2615f158556408f05a9fd20fe4a8f0d22010aecdb6\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "secs": 1.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -104,8 +113,8 @@
      ],
      "id": "install-editable",
      "intent": "sync",
-     "output": "end supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building editable for x (pyproject.toml): started\n  Building editable for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-0.editable-py3-none-any.whl size=2411 sha256=2f5e88a6f1b9aed2fdab2fe99a8c3bc3d0365d13e781048f46fa5cd696f5b141\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-d7aw2lm7/wheels/70/d1/40/0b05c6446ac708ad7fa13511c363bd1bd9097b77d73e7c969a\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
-     "secs": 1.67,
+     "output": "end supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building editable for x (pyproject.toml): started\n  Building editable for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-0.editable-py3-none-any.whl size=2411 sha256=891401ca77e2e4f2b8ce5f2c459a38b840c228ac8bbc31c3b0be9e5345aa3313\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-6l9phcs3/wheels/42/53/5c/e6af2bde659a5fc54e150ca2fa26b1ee2cd677e5d47a60a699\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "secs": 1.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -119,7 +128,7 @@
      "intent": "sync",
      "note": "nothing is installed, but pip has to ask the project for its metadata",
      "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nWould install x-0\n",
-     "secs": 1.42,
+     "secs": 1.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -132,7 +141,7 @@
      "id": "download",
      "intent": "sync",
      "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nSuccessfully downloaded x\n",
-     "secs": 1.42,
+     "secs": 1.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -147,8 +156,8 @@
      ],
      "id": "wheel",
      "intent": "build",
-     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=825 sha256=5b9b52598f063ee9339b3e6d3215323ed9981488c05754a0aa4af1e6567bff4c\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-2103vobh/wheels/a9/a0/5e/be3ab876b27e9d3dac3b0e7be15b1a16841c219168f9f2b2eb\nSuccessfully built x\n",
-     "secs": 1.67,
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=825 sha256=237167abed48598a950295fcee4a4dfe4baa3b60ab0577111b3c1983a050fa5a\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-e_7pqx6o/wheels/69/00/4b/1368ade0d6780f7b532827b2166ac2911b704fbd83366ea1a0\nSuccessfully built x\n",
+     "secs": 1.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -164,9 +173,9 @@
      "id": "install-only-binary",
      "intent": "sync",
      "note": "applies to packages from an index, not to a directory you name",
-     "output": "nstalling build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=825 sha256=3f743ef49d268043988fb415a4f06b5580325c7d29eee0f43707b7856aa2f1fd\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-b9yuu8nn/wheels/30/0d/9c/be72295b660f1e2863722ca4493a8b8d6d7da2afb2a674da12\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "output": "nstalling build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=825 sha256=a81bdccf9f0978a7e59967aaf0fd425da1f02ed0f35ffac719350c5545a997bb\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-ofcv341l/wheels/b2/0b/20/139b3d07fa0aa7575766b1441c984abb31954b19cde3e128a8\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
      "recipe": "--only-binary :all:",
-     "secs": 1.72,
+     "secs": 1.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -183,7 +192,9 @@
     "https://pip.pypa.io/en/stable/reference/build-system/",
     "https://peps.python.org/pep-0517/#in-tree-build-backends"
    ],
+   "env": {},
    "id": "in-tree-backend",
+   "notes": "",
    "plants": [
     "backend.py",
     "pyproject.toml"
@@ -236,7 +247,7 @@
      "id": "check",
      "intent": "inspect",
      "output": "PyYAML 6.0.1 is not supported on this platform\ncryptography 41.0.7 is not supported on this platform\n",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -249,7 +260,7 @@
      "id": "config-list",
      "intent": "inspect",
      "output": "install.compile='false'\n:env:.cert='<redacted>'\n:env:.disable-pip-version-check='1'\n:env:.find-links='/opt/inert-wheels'\n:env:.no-index='1'\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -264,8 +275,8 @@
      ],
      "id": "install",
      "intent": "sync",
-     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=36efbcb75d698f3a467861c537bc1e0f8271a9a1f399733eb81f20fd3afcaa23\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-w94ieuos/wheels/29/4c/31/47730af1d63b38d331382c5aae50f01cce86a3901b0454473b\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
-     "secs": 0.72,
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=514c65ff5a627fb4afcd0442a0d871daa5478892a6d89f06e8109a2a31e8016d\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-mel8xuuh/wheels/27/ec/39/4ce6894270849d38adc4c40ccb41f63818a32d0469b5586310\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -280,7 +291,7 @@
      ],
      "id": "install-editable",
      "intent": "sync",
-     "output": "f build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building editable for x (pyproject.toml): started\n  Building editable for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=36efbcb75d698f3a467861c537bc1e0f8271a9a1f399733eb81f20fd3afcaa23\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-wr6xe163/wheels/cc/eb/b7/2e55e7bddf65e944a6578724485c08ef772962dd027019776a\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "output": "f build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building editable for x (pyproject.toml): started\n  Building editable for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=514c65ff5a627fb4afcd0442a0d871daa5478892a6d89f06e8109a2a31e8016d\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-u2yd6j3z/wheels/29/0e/d2/a8345ed027644d7403040d62304092fac92bcdd292cc3871a5\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
      "secs": 0.72,
      "status": "ok",
      "timed_out": false,
@@ -295,7 +306,7 @@
      "intent": "sync",
      "note": "nothing is installed, but pip has to ask the project for its metadata",
      "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nWould install x-0\n",
-     "secs": 0.62,
+     "secs": 0.56,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -323,8 +334,8 @@
      ],
      "id": "wheel",
      "intent": "build",
-     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=7a9236bac0d7b0f45852074b629aa10967f0dc9b6da8a7f848f37f3f2998e77d\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-s2rot3e2/wheels/fb/9c/b3/21da2ef3d02af107fdec1597918c62f73171a87529f340dc31\nSuccessfully built x\n",
-     "secs": 0.67,
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=e45a7ed13e5bdb34222feec8a9b56a73eb34f37c4870db3fdff82a071b9bd050\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-vgjbxnzi/wheels/53/17/c6/abe68aeebaef5ceb270d4cffa913f380c4db7d5280ba5d2b7f\nSuccessfully built x\n",
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -339,9 +350,9 @@
      ],
      "id": "install-only-binary",
      "intent": "sync",
-     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=8a17e64d7f42d6dd59dd8cd82975f2097206536c166a0815b11a946974b41240\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-7u0jq0vk/wheels/01/a2/d0/e22a8c4433ba5dcba84fb1152e30b9b237123b149a974f8f37\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=a07405cd03a8e0ece68cccb1724f9f5041bd811e311321bcf88ac10de1a59317\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-plknmi1_/wheels/a7/ee/cd/016ff5d6d6ae206f9b6e51bd9c4b811ae4ae8449a6558cec27\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
      "recipe": "--only-binary :all:",
-     "secs": 0.72,
+     "secs": 0.67,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -357,9 +368,9 @@
      "id": "install-no-build-isolation",
      "intent": "sync",
      "note": "not a mitigation: the backend runs in your own environment instead of a temporary one",
-     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=8a17e64d7f42d6dd59dd8cd82975f2097206536c166a0815b11a946974b41240\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-yz1it4hb/wheels/53/d9/00/630391afd357c40af3da123690d8e8ad767a9cb60d1f190cea\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=a07405cd03a8e0ece68cccb1724f9f5041bd811e311321bcf88ac10de1a59317\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-cthdprjx/wheels/5f/38/e4/d474c85c7843cdbca46305ef8ab2f73a71d0386c72c9e85483\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
      "recipe": "--no-build-isolation",
-     "secs": 0.67,
+     "secs": 0.62,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -376,7 +387,9 @@
     "https://pip.pypa.io/en/stable/reference/requirements-file-format/",
     "https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
    ],
+   "env": {},
    "id": "requirements-file",
+   "notes": "",
    "plants": [
     "backend.py",
     "pyproject.toml",
@@ -394,7 +407,7 @@
      ],
      "id": "install-r",
      "intent": "sync",
-     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=6ded1212171e2ff899f03dee1dffb607a55b008e7e7707ea4454d245e49e02f2\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-0u8okc1r/wheels/fd/31/93/7597aa73440a88af121af72da87a0642ab1077003cb4b428f7\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=a7ca02895f91d7f6492f56250191ee12a0d5d4ced4c55c05a4d38297f1cde88c\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-tl75lu83/wheels/a5/1b/ec/f938ff991a7585058db3c80ccf58746b3bdc7ecec1744e23d5\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
      "secs": 0.67,
      "status": "ok",
      "timed_out": false,
@@ -410,8 +423,8 @@
      ],
      "id": "install-r-editable",
      "intent": "sync",
-     "output": "f build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building editable for x (pyproject.toml): started\n  Building editable for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=6ded1212171e2ff899f03dee1dffb607a55b008e7e7707ea4454d245e49e02f2\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-_komj95g/wheels/05/c1/bb/a142c4ce0dee13b86664afd2c157024ddbd238bc9a79cd9d1b\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
-     "secs": 0.77,
+     "output": "f build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building editable for x (pyproject.toml): started\n  Building editable for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=a7ca02895f91d7f6492f56250191ee12a0d5d4ced4c55c05a4d38297f1cde88c\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-vprgghxx/wheels/89/ba/da/4a93e25be16f0e55d4268c9d3e7e1d6bc07a1466ba876110a9\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -453,7 +466,7 @@
      ],
      "id": "install-r-only-binary",
      "intent": "sync",
-     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=f384b20b98d91b46bedba7413a04aeb0e7e7080c74213c23d76f9d87cae2ac9c\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-p69j9xyz/wheels/15/4b/11/6c733b1c3f62996e083ed45a3531370fe80695b1c8743b7dd5\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
+     "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: x\n  Building wheel for x (pyproject.toml): started\n  Building wheel for x (pyproject.toml): finished with status 'done'\n  Created wheel for x: filename=x-0-py3-none-any.whl size=561 sha256=419c7a2f029340be75ea71864f99a6cbc6b817f39de516ac1c35e9e6cdfa9d72\n  Stored in directory: <stage>/home/pip-ephem-wheel-cache-wfhu31vb/wheels/29/5f/a9/8ba47f9838e21f428c9e2e502538a6bff39610215980c0732f\nSuccessfully built x\nInstalling collected packages: x\nSuccessfully installed x-0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n",
      "recipe": "--only-binary :all:",
      "secs": 0.67,
      "status": "ok",
@@ -470,7 +483,7 @@
      "matched": true,
      "output": "Looking in links: /opt/inert-wheels\nProcessing ./.\nERROR: Can't verify hashes for these file:// requirements because they point to directories:\n    file://<stage>/w/p2/p1/cwd (from -r requirements.txt (line 1))\n",
      "recipe": "--require-hashes: hash-checking mode refuses requirements that are directories",
-     "secs": 0.57,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -485,7 +498,7 @@
      "matched": true,
      "output": "Looking in links: /opt/inert-wheels\nObtaining file://<stage>/w/p2/p1/cwd (from -r requirements-dev.txt (line 1))\nERROR: The editable requirement file://<stage>/w/p2/p1/cwd (from -r requirements-dev.txt (line 1)) cannot be installed when requiring hashes, because there is no single file to hash.\n",
      "recipe": "--require-hashes",
-     "secs": 0.57,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"

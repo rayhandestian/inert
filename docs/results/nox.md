@@ -37,7 +37,7 @@ Documented: <https://nox.thea.codes/en/stable/usage.html#listing-available-sessi
 | `nox -s <TAB>` | inspect | **fires** | what the shell function installed by `register-python-argcomplete nox` runs when you press TAB after -s |
 | `nox --li<TAB>` | inspect | inert | completing an option name does not need the sessions; printed the recorded message |
 | `nox` | build | **fires** |  |
-| `: > $HOME/noxfile.py && nox -f $HOME/noxfile.py --list` | inspect | inert | mitigation: -f <an empty noxfile elsewhere>. It also stops seeing the project; there is no way to list the sessions of a noxfile without running it.; exit 3 |
+| `: > $HOME/noxfile.py && nox -f $HOME/noxfile.py --list` | inspect | inert | mitigation: -f <an empty noxfile elsewhere>. It also stops seeing the project; no way was found to list the sessions of a noxfile without running it.; exit 3 |
 
 ### <a id="ancestor-noxfile"></a>a noxfile.py in a parent directory
 

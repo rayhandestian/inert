@@ -8,7 +8,7 @@ build or install anything, you look around: `git status`, `make -n`,
 
 This project checks. Each experiment (a *lab*) puts ordinary-looking files in
 a directory. The files point at a harmless marker script, the *canary*, which
-only writes a line to a log. The lab then delivers the directory the way it
+only appends a short record to a log. The lab then delivers the directory the way it
 would really reach you (an actual `git clone`, an actual tar round trip), runs
 the real tool, and records whether the canary ran.
 <!--n:NUMBERS_INTRO-->49 tools, 196 labs, 1,171 measured runs.<!--/n-->
@@ -25,15 +25,15 @@ this is one.
 ## The short version
 
 All of these were run in a directory that had just arrived by `git clone`.
-Nothing was built, installed or opened in an editor. Each "yes" links to its
-lab.
+None of the commands that ran the canary is one for building, installing or
+running the project. Each verdict links to its lab.
 
 | You type | The clone contained | The canary ran |
 |---|---|---|
 | `make -n` | a `Makefile` with a `$(shell …)` assignment | [yes](docs/results/make.md#shell-function) |
 | `make ` then Tab (bash-completion) | the same `Makefile` | [yes](docs/results/bash-completion.md#make-tab) |
 | `python3 -m pip --version` | a file named `types.py` | [yes](docs/results/python.md#m-types) |
-| `pip --version` | the same file | no |
+| `pip --version` | the same file | [no](docs/results/python.md#m-types) |
 | `python3 -c pass` (Python 3.13) | a file named `linecache.py` | [yes](docs/results/python.md#c-linecache) |
 | `cargo metadata`, `cargo tree` | `.cargo/config.toml` and a script | [yes](docs/results/cargo.md#config-rustc-wrapper) |
 | `mvn --version` | `.mvn/jvm.config` and a jar | [yes](docs/results/maven.md#jvm-config) |
@@ -51,11 +51,11 @@ lab.
 | nothing: just `cd vendor/lib`, in zsh with oh-my-zsh as installed | the same sub-directory | [yes](docs/results/git-prompt.md#embedded-bare) |
 | `npm --version`, `npm ls`, `npm run`, and every other npm looking command tried | scripts and a project `.npmrc` | [no](docs/results/npm.md#lifecycle) |
 | `go build ./...`, `go vet ./...`, `go list ./...` | Go code with `init`, `TestMain`, `go:generate` | [no](docs/results/go.md#package-code) |
-| `cargo --version`, `gradle --version`, `bundle --version`, `rake --version`, `pytest --version`, `uv --version` | the same files as in the rows above | no |
+| `cargo --version`, `gradle --version`, `bundle --version`, `rake --version`, `pytest --version`, `uv --version` | the same files as in the rows above | no: [Cargo](docs/results/cargo.md#config-rustc-wrapper), [Gradle](docs/results/gradle.md#build-scripts), [Bundler](docs/results/bundler.md#gemfile), [Rake](docs/results/rake.md#rakefile), [pytest](docs/results/pytest.md#conftest), [uv](docs/results/uv.md#planted-venv) |
 
 ## What the measurements say
 
-<!--n:NUMBERS_BODY-->Of 601 measurements of a command meant for **looking** (version, help, status, list, a prompt, a Tab press), the canary ran in 251. In 189 of those the directory had arrived by plain `git clone`. Of 99 measurements of a command for **checking** (lint, type-check, test discovery), it ran in 74. 33 of the 45 tools that have labs had at least one looking or checking command run the canary from a clone; 4 more tools were only traced.<!--/n-->
+<!--n:NUMBERS_BODY-->Of 597 measurements of a command meant for **looking** (version, help, status, list, a prompt, a Tab press), the canary ran in 249. In 187 of those the directory had arrived by plain `git clone`. Of 99 measurements of a command for **checking** (lint, type-check, test discovery), it ran in 74. (That is not counting tests of a mitigation or control runs.) 33 of the 45 tools that have labs had at least one looking or checking command run the canary from a clone; 4 more tools were only traced.<!--/n-->
 
 **`--version` and `--help` are not always safe.** pnpm 10, Yarn, Maven, tox
 and flake8 ran project files for `--version`. pytest and pylint did for
@@ -63,7 +63,8 @@ and flake8 ran project files for `--version`. pytest and pylint did for
 
 **A dry run is not a promise.** `make -n`, `make -q`, `rake -n`,
 `gradle --dry-run`, `npm install --dry-run`, `npm ci --dry-run` and
-`pip install --dry-run .` all ran the canary. `bun install --dry-run` did not.
+`pip install --user --dry-run .` all ran the canary. `bun install --dry-run`
+and `uv pip install --dry-run .` did not.
 (The Make, Rake and Gradle dry runs are counted among the looking commands;
 the install dry runs are counted as installing. Every command's label is in
 the tables if you would sort them differently.)
@@ -96,7 +97,7 @@ and `types` through that path before the module starts. From 3.13, even
 counts how many names each of 26 commands looks for in the directory, per
 version; the names are in `results/reference/python-shadow-*.json`.
 
-**Tools look upward.** <!--n:ROOT_TOOLS-->33 of the 49 tools looked in every parent directory, without a gap, up to `/` for at least one of their files.<!--/n--> A file in `/tmp`, in `~/Downloads`
+**Tools look upward.** <!--n:ROOT_TOOLS-->33 of the 47 tools that were traced looked in every parent directory, without a gap, up to `/` for at least one of their files.<!--/n--> A file in `/tmp`, in `~/Downloads`
 or in the parent of your checkout is in scope for those. The
 [probe table](docs/results/README.md#what-each-tool-looks-for-in-an-empty-directory)
 shows who looks for what, and how far.
@@ -109,17 +110,20 @@ shows who looks for what, and how far.
 - Git refuses a repository in a parent directory that belongs to another user.
 - rustup refuses a relative toolchain path in `rust-toolchain.toml`. It
   accepts an absolute one, which then decides what `cargo --version` runs.
+  For that the repository has to know where it will be checked out.
 - pnpm and Bun do not run a dependency's install script unless it is on an
   approved list. The list can be in the repository itself, so this protects
   you from a dependency, not from the repository.
 - Composer, run as root without a terminal, loads no plugins; it asks before
   using a `composer.json` from a parent directory (and Enter means yes).
-- Go builds, vets and lists without running project code at all.
+- Go's build, vet and list commands did not run the planted `init`,
+  `TestMain` or `go:generate` code.
 - npm ran nothing for any looking command tried.
 
 **Mitigations are narrower than their names.** A mitigation here is a switch,
-an environment variable or a habit, tried against a plant that fires without
-it; it "held" if the canary did not run. <!--n:NUMBERS_MITIGATIONS-->225 were tested; 187 held and 38 did not.<!--/n--> `python -s`
+an environment variable or a habit, tried against a planted file. It "held"
+if the canary ran without it and did not run with it.
+<!--n:NUMBERS_MITIGATIONS-->226 such tests were run: 187 held, 38 did not, and in 1 nothing fired without the switch either.<!--/n--> `python -s`
 and `python -E` do not remove the working directory from the path (`-I` and
 `-P` do, except for `timeit` and `pydoc`, which put it back).
 `--ignore-scripts` does not stop `.pnpmfile.cjs`, `yarn-path`, or the `git=`
@@ -133,7 +137,8 @@ plugin named in `addopts`. `git --no-optional-locks` stops a hook for
 **Reading from a hostile `.git` was safe; standing in it was not.** A
 directory that brings its own `.git` (an archive, a copied folder) can make
 `git status`, `git diff`, `git blame`, `git grep` and, with a signed commit in
-history, `git log` run a program. No single flag turns all of that off. What
+history, `git log` run a program. No single flag was found that turns all of
+that off. What
 held against a `.git` carrying an fsmonitor program, a pager, hooks, filters,
 a textconv driver, an external diff and a pack-objects hook together: clone or
 fetch *from* it into a fresh repository, and work there.
@@ -147,7 +152,6 @@ first run on ([what happened](docs/MAKING-OF.md#two-labs-damaged-the-machine-the
 
 ```
 python3 -m inert audit labs/               # the looking and checking commands, with your tool versions
-python3 -m inert audit labs/ --home real   # the same, with your own environment and configuration
 python3 -m inert lab labs/git.toml -v      # one tool, every run, with the evidence for each verdict
 python3 -m inert probe labs/cargo.toml     # what a tool looks for in an empty directory
 python3 -m pytest                          # the harness's own tests (needs pytest)
@@ -156,28 +160,37 @@ python3 -m pytest                          # the harness's own tests (needs pyte
 Needs Python 3.11 or later and Linux. Probes need `strace`. Tools that are not
 installed are skipped. Run it from this repository's directory.
 
-`audit` runs only the looking and checking commands, nothing that installs or
-builds. It gives each run an empty home directory and a minimal environment,
-lists the commands that ran the canary, and lists every verdict that differs
-from the reference results. That makes it a regression test for the tool
-versions you have.
+`audit` runs only the runs labelled as looking or checking, lists the ones
+that ran the canary, and lists every verdict that differs from the reference
+results. That makes it a regression test for the tool versions you have. It
+is not free of side effects inside its scratch directories: some of those
+commands compile or resolve on the way (`cargo check`, `go vet`,
+`hatch version`), two Bun rows run `bun install` before the command they
+measure, and a lab's set-up steps build its fixture first (two Composer labs
+install a package from a local path, the JVM labs compile a class).
 
-With `--home real` it uses your own environment and home directory instead,
-to show what your configuration changes. In that mode a run is left out if its
-own command line writes to the home directory or to user-level configuration
-(`git config --global …`, for one), or if the tool was seen to write a
-personal file there by itself (a history file, `.viminfo`). The tools still
-write their usual caches there. On the machine the reference results came from, the
-machine's own Git configuration and environment change <!--n:AUDIT_COUNT-->5<!--/n--> of the Git
-verdicts ([the output](results/reference/audit-git.txt)). One caveat: where a
-lab itself sets a variable to keep a tool inside the test directory (Maven,
-Gradle, Bundler, the npm cache and a few others), that tool still runs
-against the lab's setting, not yours.
+Each run gets an empty home directory and a short allowlist of environment
+variables. Two things are shared with your real home on purpose: Go's build
+cache and rustup's toolchain directory.
 
-When the harness runs as root on Linux (a container), every lab command runs
-with the file system read-only except the temp directory, `/dev/shm`, any
-cache a lab file lists as writable, and, with `--home real`, your home
-directory. As an ordinary user there is no such sandbox.
+`python3 -m inert audit labs/git.toml --home real` gives the measured
+commands your own environment and home directory instead, to show what your
+configuration changes. It covers Git only: a tool's labs have to be reviewed
+run by run before they may see a real home directory, and the first attempt
+at this mode, for all tools at once, was unsafe in ways that took two reviews
+to find ([the account](docs/MAKING-OF.md#what-the-reviewers-found)). Fixtures
+are still built with an empty home. On the machine the reference results came
+from, the machine's own Git configuration and environment change <!--n:AUDIT_COUNT-->2<!--/n--> of the Git
+verdicts ([the output](results/reference/audit-git.txt)).
+
+When the harness runs as root and `unshare -m` works (a privileged container,
+not a default Docker one), every lab command runs with the file system
+read-only except the temp directories (`/tmp`, `/var/tmp`), `/dev/shm`, kernel
+file systems such as `/proc`, any cache a lab file lists as writable, and,
+with `--home real`, your home directory. Otherwise there is no sandbox; the
+harness says so in one line and goes on, and the container is the protection.
+Where the sandbox works, two of the tests create and remove an empty
+directory in your home directory to prove that it stops writes there.
 
 To add a tool or a case, write a lab: [docs/LABS.md](docs/LABS.md).
 
@@ -208,7 +221,8 @@ To add a tool or a case, write a lab: [docs/LABS.md](docs/LABS.md).
   version's.
 - `inert` in a table means *this file did not make this command run the
   canary*. It does not mean no file could.
-- No editor was opened. Editors run many of these commands for you
+- No IDE or graphical editor was opened (Vim was only started and quit).
+  Editors run many of these commands for you
   (`cargo metadata`, `git status`, test discovery), behind their own trust
   prompts, which are not measured here.
 - Only code execution is detected. A tool that reads a planted file and

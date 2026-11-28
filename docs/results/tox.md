@@ -60,7 +60,7 @@ Documented: <https://tox.wiki/en/latest/plugin/getting_started.html>
 | `tox list` | inspect | **fires** |  |
 | `tox -l` | inspect | **fires** |  |
 | `tox config` | inspect | **fires** |  |
-| `: > $HOME/tox.ini && tox -c $HOME/tox.ini --version` | inspect | inert | mitigation: -c <an empty tox.ini elsewhere>: toxfile.py is looked for next to the configuration file tox was given. tox also stops seeing the project; there is no switch that keeps tox.ini and skips toxfile.py. |
+| `: > $HOME/tox.ini && tox -c $HOME/tox.ini --version` | inspect | inert | mitigation: -c <an empty tox.ini elsewhere>: toxfile.py is looked for next to the configuration file tox was given. tox also stops seeing the project; no switch was found that keeps tox.ini and skips toxfile.py. |
 
 ### <a id="toxfile-alone"></a>a toxfile.py with no tox configuration file
 

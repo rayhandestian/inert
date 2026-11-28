@@ -26,14 +26,14 @@ Traced with `strace`: `pytest --version`, `pytest --help`, `pytest --collect-onl
 | `__init__.py` | this directory only | `pytest --collect-only -q`, `pytest --fixtures` |
 | `conftest.py` | this directory only | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `pyproject.toml` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
-| `pytest-cache-files-c7hg6_b8` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-c7hg6_b8/.gitignore` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-c7hg6_b8/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-c7hg6_b8/README.md` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-eu91wq8d` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-eu91wq8d/.gitignore` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-eu91wq8d/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-eu91wq8d/README.md` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-dp7744bf` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-dp7744bf/.gitignore` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-dp7744bf/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-dp7744bf/README.md` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-h_6g3kmi` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-h_6g3kmi/.gitignore` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-h_6g3kmi/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-h_6g3kmi/README.md` | this directory only | `pytest --fixtures` |
 | `pytest.ini` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `pytest.toml` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `setup.cfg` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
@@ -167,6 +167,8 @@ Documented: <https://docs.pytest.org/en/stable/reference/customize.html#finding-
 With argcomplete installed and registered for pytest, pressing TAB makes the shell run pytest itself, and pytest imports conftest.py before it reaches the completion code.
 
 Arrives by a fresh `git clone` (delivered with git clone).
+
+Needs the argcomplete package in pytest's Python (the setup step checks).
 
 Documented: <https://docs.pytest.org/en/stable/how-to/bash-completion.html>
 

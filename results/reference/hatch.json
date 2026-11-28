@@ -1,5 +1,22 @@
 {
  "docs": "https://hatch.pypa.io/latest/",
+ "env": {
+  "HATCH_CACHE_DIR": "$HOME/hatch-cache",
+  "HATCH_DATA_DIR": "$HOME/hatch-data",
+  "HTTPS_PROXY": "http://127.0.0.1:9",
+  "HTTP_PROXY": "http://127.0.0.1:9",
+  "NO_PROXY": "",
+  "PIP_FIND_LINKS": "/opt/inert-wheels",
+  "PIP_NO_INDEX": "1",
+  "TMPDIR": "$HOME",
+  "UV_FIND_LINKS": "/opt/inert-wheels",
+  "UV_NO_INDEX": "1",
+  "UV_OFFLINE": "1",
+  "UV_PYTHON_DOWNLOADS": "never",
+  "http_proxy": "http://127.0.0.1:9",
+  "https_proxy": "http://127.0.0.1:9",
+  "no_proxy": ""
+ },
  "labs": [
   {
    "arrives": "clone",
@@ -8,7 +25,9 @@
     "https://hatch.pypa.io/latest/plugins/version-source/code/",
     "https://hatch.pypa.io/latest/version/"
    ],
+   "env": {},
    "id": "version-source-code",
+   "notes": "",
    "plants": [
     "pyproject.toml",
     "x/__about__.py",
@@ -70,8 +89,8 @@
      ],
      "id": "env-find",
      "intent": "inspect",
-     "output": "<stage>/home/hatch-data/env/virtual/x/FlyfWmMB/x\n",
-     "secs": 0.37,
+     "output": "<stage>/home/hatch-data/env/virtual/x/zw7a4-bM/x\n",
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -87,7 +106,7 @@
      "id": "dep-show",
      "intent": "inspect",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -137,7 +156,7 @@
      "id": "project-metadata",
      "intent": "inspect",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n{\n    \"name\": \"x\",\n    \"version\": \"0\",\n    \"readme\": {\n        \"content-type\": \"text/markdown\",\n        \"text\": \"\"\n    }\n}\n",
-     "secs": 0.82,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -162,7 +181,7 @@
      "id": "build",
      "intent": "build",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sdist \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0.tar.gz\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 wheel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0-py2.py3-none-any.whl\n",
-     "secs": 1.02,
+     "secs": 0.87,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -179,7 +198,9 @@
     "https://hatch.pypa.io/latest/plugins/metadata-hook/custom/",
     "https://hatch.pypa.io/latest/cli/reference/#hatch-project-metadata"
    ],
+   "env": {},
    "id": "metadata-hook",
+   "notes": "",
    "plants": [
     "hatch_build.py",
     "pyproject.toml",
@@ -210,7 +231,7 @@
      "id": "status",
      "intent": "inspect",
      "output": "[Project] - cwd (current directory)\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
-     "secs": 0.42,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -242,7 +263,7 @@
      "id": "project-version",
      "intent": "inspect",
      "output": "0\n",
-     "secs": 0.36,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -292,7 +313,7 @@
      "id": "build",
      "intent": "build",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sdist \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0.tar.gz\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 wheel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0-py2.py3-none-any.whl\n",
-     "secs": 1.02,
+     "secs": 0.87,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -308,7 +329,9 @@
    "docs": [
     "https://hatch.pypa.io/latest/plugins/build-hook/custom/"
    ],
+   "env": {},
    "id": "build-hook",
+   "notes": "",
    "plants": [
     "hatch_build.py",
     "pyproject.toml",
@@ -326,7 +349,7 @@
      "id": "project-version",
      "intent": "inspect",
      "output": "0\n",
-     "secs": 0.42,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -351,7 +374,7 @@
      "id": "project-metadata",
      "intent": "inspect",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n{\n    \"name\": \"x\",\n    \"version\": \"0\",\n    \"readme\": {\n        \"content-type\": \"text/markdown\",\n        \"text\": \"\"\n    }\n}\n",
-     "secs": 0.97,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -367,7 +390,7 @@
      "id": "env-show",
      "intent": "inspect",
      "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -392,7 +415,7 @@
      "id": "build",
      "intent": "build",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sdist \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0.tar.gz\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 wheel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0-py2.py3-none-any.whl\n",
-     "secs": 1.07,
+     "secs": 0.92,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -409,7 +432,9 @@
     "https://hatch.pypa.io/latest/plugins/environment/virtual/#options",
     "https://hatch.pypa.io/latest/environment/"
    ],
+   "env": {},
    "id": "planted-venv",
+   "notes": "",
    "plants": [
     ".venv/bin/python",
     ".venv/pyvenv.cfg",
@@ -441,7 +466,7 @@
      "id": "status",
      "intent": "inspect",
      "output": "[Project] - cwd (current directory)\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -457,7 +482,7 @@
      "id": "env-show",
      "intent": "inspect",
      "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
-     "secs": 0.41,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -473,7 +498,7 @@
      "id": "env-find",
      "intent": "inspect",
      "output": "<stage>/w/p2/p1/cwd/.venv\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -489,7 +514,7 @@
      "id": "project-version",
      "intent": "inspect",
      "output": "0\n",
-     "secs": 0.42,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -505,7 +530,7 @@
      "id": "dep-show",
      "intent": "inspect",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -521,7 +546,7 @@
      "id": "run",
      "intent": "build",
      "output": "Checking dependencies\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -653,7 +678,7 @@
      ],
      "found": true
     },
-    ".config/hatch/tmpsb36h3o8": {
+    ".config/hatch/tmp_f5fopom": {
      "calls": [
       "openat",
       "rename"
@@ -800,7 +825,7 @@
     ".config/hatch/config.toml": [
      3
     ],
-    ".config/hatch/tmphlknlyn6": [
+    ".config/hatch/tmpxtejwnj0": [
      3
     ],
     ".git": [
@@ -911,7 +936,7 @@
      ],
      "found": true
     },
-    ".config/hatch/tmpguzh0a21": {
+    ".config/hatch/tmp_f1r8t4e": {
      "calls": [
       "openat",
       "rename"
@@ -1058,7 +1083,7 @@
     ".config/hatch/config.toml": [
      3
     ],
-    ".config/hatch/tmp_s0p69kx": [
+    ".config/hatch/tmpfj773lud": [
      3
     ],
     ".git": [
@@ -1181,7 +1206,7 @@
      ],
      "found": true
     },
-    ".config/hatch/tmpqmh046vo": {
+    ".config/hatch/tmp8lfcqu7n": {
      "calls": [
       "openat",
       "rename"
@@ -1358,7 +1383,7 @@
     ".config/hatch/config.toml": [
      3
     ],
-    ".config/hatch/tmp8bglfjq8": [
+    ".config/hatch/tmpr095rxhk": [
      3
     ],
     ".git": [

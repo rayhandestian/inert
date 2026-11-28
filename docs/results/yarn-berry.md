@@ -10,6 +10,8 @@ Generated from `labs/yarn-berry.toml` by `python3 -m inert report`. Do not edit 
 
 Yarn 4.19.0. The measuring machine's `yarn` is Yarn 1, so the berry release was installed next to it and given its own name: `npm install --prefix ~/yarn-berry @yarnpkg/cli-dist@4.19.0`, then a symlink called `yarn-berry` on PATH pointing at node_modules/@yarnpkg/cli-dist/bin/yarn.js. Read `yarn-berry` in the commands below as `yarn` on a machine where Yarn 2+ is the global one (Corepack, or `npm install -g @yarnpkg/cli-dist`). YARN_ENABLE_NETWORK=0 and YARN_ENABLE_TELEMETRY=0 keep every run offline; the projects have no dependencies.
 
+Every run has these variables set: `YARN_ENABLE_NETWORK=0`, `YARN_ENABLE_TELEMETRY=0`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `yarn-berry --version`, `yarn-berry --help`, `yarn-berry config get yarnPath`, `yarn-berry info`, `yarn-berry workspaces list`.

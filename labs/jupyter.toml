@@ -78,24 +78,28 @@ id = "kernelspec-list"
 intent = "inspect"
 expect = "inert"
 argv = ["jupyter", "kernelspec", "list"]
+empty_home_only = true
 
 [[lab.run]]
 id = "server-list"
 intent = "inspect"
 expect = "inert"
 argv = ["jupyter", "server", "list"]
+empty_home_only = true
 
 [[lab.run]]
 id = "server-show-config"
 intent = "inspect"
 expect = "inert"
 argv = ["jupyter", "server", "--show-config"]
+empty_home_only = true
 
 [[lab.run]]
 id = "nbconvert-show-config"
 intent = "inspect"
 expect = "inert"
 argv = ["jupyter", "nbconvert", "--show-config"]
+empty_home_only = true
 
 # ----
 
@@ -204,6 +208,7 @@ id = "locate"
 intent = "inspect"
 expect = "inert"
 argv = ["ipython", "locate"]
+empty_home_only = true
 
 [[lab.run]]
 id = "command"

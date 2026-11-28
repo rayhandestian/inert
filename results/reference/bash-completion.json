@@ -1,5 +1,8 @@
 {
  "docs": "https://github.com/scop/bash-completion",
+ "env": {
+  "HISTFILE": ""
+ },
  "labs": [
   {
    "arrives": "clone",
@@ -8,7 +11,9 @@
     "https://github.com/scop/bash-completion/blob/2.11/completions/make",
     "https://www.gnu.org/software/make/manual/html_node/Shell-Function.html"
    ],
+   "env": {},
    "id": "make-tab",
+   "notes": "",
    "plants": [
     "Makefile"
    ],
@@ -23,7 +28,7 @@
      "intent": "inspect",
      "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# make \u0007\nall    clean  \nroot@vm:<stage>/w/p2/p1/cwd# make ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
      "pty": true,
-     "secs": 1.57,
+     "secs": 1.58,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -87,7 +92,9 @@
     "https://github.com/git/git/blob/master/contrib/completion/git-completion.bash",
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-corefsmonitor"
    ],
+   "env": {},
    "id": "git-tab-fsmonitor",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -124,7 +131,7 @@
     },
     {
      "command": "git add <Tab><Tab>",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795853470645008962\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?* \nhit argv0=<stage>/canary/hit args=2 1795853470653527834\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?*",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857775531611937\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?* \nhit argv0=<stage>/canary/hit args=2 1795857775538734779\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?*",
      "exact": "bash --rcfile ../rc.sh -i",
      "exit": 130,
      "expect": "fires",
@@ -132,7 +139,7 @@
      "intent": "inspect",
      "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# git add \u0007\na.txt  b.txt  \nroot@vm:<stage>/w/p2/p1/cwd# git add ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
      "pty": true,
-     "secs": 1.58,
+     "secs": 1.56,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -147,14 +154,14 @@
      "intent": "inspect",
      "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# git diff \u0007\nHEAD   main   \nroot@vm:<stage>/w/p2/p1/cwd# git diff ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
      "pty": true,
-     "secs": 1.57,
+     "secs": 1.55,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
      "command": "git rm <Tab><Tab>",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795853474459282595\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --cached -- ?* \nhit argv0=<stage>/canary/hit args=2 1795853474465744203\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --cached -- ?*",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857779092206891\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --cached -- ?* \nhit argv0=<stage>/canary/hit args=2 1795857779099163664\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --cached -- ?*",
      "exact": "bash --rcfile ../rc.sh -i",
      "exit": 130,
      "expect": "fires",
@@ -178,7 +185,9 @@
    "docs": [
     "https://github.com/git/git/blob/master/contrib/completion/git-completion.bash"
    ],
+   "env": {},
    "id": "git-tab-alias",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -238,7 +247,9 @@
    "docs": [
     "https://github.com/scop/bash-completion/blob/2.11/completions/configure"
    ],
+   "env": {},
    "id": "configure-tab",
+   "notes": "",
    "plants": [
     "configure"
    ],
@@ -254,7 +265,7 @@
      "note": "you were about to run it anyway, but it runs before you press Enter",
      "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# ./configure --\u0007prefix=^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd# exit\n\u001b[?2004l\rexit\n",
      "pty": true,
-     "secs": 1.56,
+     "secs": 1.55,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -270,14 +281,16 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-safebareRepository"
    ],
+   "env": {},
    "id": "git-tab-embedded-bare",
+   "notes": "",
    "plants": [
     "vendor/lib/config"
    ],
    "runs": [
     {
      "command": "git add <Tab><Tab>   (standing in vendor/lib of a fresh clone)",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795853482103869308\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?* \nhit argv0=<stage>/canary/hit args=2 1795853482111152326\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?*",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857786707731788\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?* \nhit argv0=<stage>/canary/hit args=2 1795857786719725472\nparent: git -C  -c core.quotePath=false ls-files --exclude-standard --others --modified --directory --no-empty-directory -- ?*",
      "exact": "bash --rcfile ../../../rc.sh -i",
      "exit": 130,
      "expect": "fires",
@@ -285,7 +298,7 @@
      "intent": "inspect",
      "output": "\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd/vendor/lib# git add \u0007\nHEAD     config   objects/ refs/    \nroot@vm:<stage>/w/p2/p1/cwd/vendor/lib# git add ^C\u001b[?2004l\r\u001b[?2004h\u001b[?2004l\r\n\u001b[?2004hroot@vm:<stage>/w/p2/p1/cwd/vendor/lib# exit\n\u001b[?2004l\rexit\n",
      "pty": true,
-     "secs": 1.56,
+     "secs": 1.57,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

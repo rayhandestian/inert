@@ -1,5 +1,6 @@
 {
  "docs": "https://black.readthedocs.io/en/stable/usage_and_configuration/the_basics.html",
+ "env": {},
  "labs": [],
  "notes": "black 26 as found on the machine (uv tool install black). No labs: the documentation describes no configuration key that runs code.",
  "probes": [
@@ -21,13 +22,13 @@
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmp7bhk7w_c": {
+    ".cache/black/26.5.1/tmp1mmuowi4": {
      "calls": [
       "openat"
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmpt6j6uvxk": {
+    ".cache/black/26.5.1/tmp6h0cvuwj": {
      "calls": [
       "openat"
      ],
@@ -73,10 +74,10 @@
     ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
      3
     ],
-    ".cache/black/26.5.1/tmpiflecs5t": [
+    ".cache/black/26.5.1/tmp42im38vz": [
      3
     ],
-    ".cache/black/26.5.1/tmptlobmqma": [
+    ".cache/black/26.5.1/tmp_uigl4y_": [
      3
     ]
    }
@@ -124,13 +125,13 @@
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmp4lxsyeaa": {
+    ".cache/black/26.5.1/tmp7u0u0zg4": {
      "calls": [
       "openat"
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmpwxc19c_8": {
+    ".cache/black/26.5.1/tmpn15nhg0u": {
      "calls": [
       "openat"
      ],
@@ -252,10 +253,10 @@
     ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
      3
     ],
-    ".cache/black/26.5.1/tmp98dgrspa": [
+    ".cache/black/26.5.1/tmp5gljkwiu": [
      3
     ],
-    ".cache/black/26.5.1/tmpgrll0wlp": [
+    ".cache/black/26.5.1/tmprgqughyb": [
      3
     ],
     ".config": [
@@ -336,13 +337,13 @@
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmpi9ofn1vq": {
+    ".cache/black/26.5.1/tmp_krkdyar": {
      "calls": [
       "openat"
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmpnqt86mw8": {
+    ".cache/black/26.5.1/tmply9bcf5o": {
      "calls": [
       "openat"
      ],
@@ -464,10 +465,10 @@
     ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
      3
     ],
-    ".cache/black/26.5.1/tmp52lcqb85": [
+    ".cache/black/26.5.1/tmp_csl8mc7": [
      3
     ],
-    ".cache/black/26.5.1/tmpwchvtb3p": [
+    ".cache/black/26.5.1/tmpr723iy7r": [
      3
     ],
     ".config": [
@@ -549,13 +550,13 @@
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmp_usyvw23": {
+    ".cache/black/26.5.1/tmp24owtm4y": {
      "calls": [
       "openat"
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmps3l6wj4r": {
+    ".cache/black/26.5.1/tmpc3sz3njv": {
      "calls": [
       "openat"
      ],
@@ -677,10 +678,10 @@
     ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
      3
     ],
-    ".cache/black/26.5.1/tmp42w_8xom": [
+    ".cache/black/26.5.1/tmp4p9783yo": [
      3
     ],
-    ".cache/black/26.5.1/tmpqode3hne": [
+    ".cache/black/26.5.1/tmplrr2lvno": [
      3
     ],
     ".config": [
@@ -758,13 +759,13 @@
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmpfmlo4qs8": {
+    ".cache/black/26.5.1/tmpbkqa7jcy": {
      "calls": [
       "openat"
      ],
      "found": false
     },
-    ".cache/black/26.5.1/tmpr1alebcg": {
+    ".cache/black/26.5.1/tmphus9wcd5": {
      "calls": [
       "openat"
      ],
@@ -886,10 +887,10 @@
     ".cache/black/26.5.1/PatternGrammar3.13.18.final.0.pickle": [
      3
     ],
-    ".cache/black/26.5.1/tmp7dfsid4r": [
+    ".cache/black/26.5.1/tmprdjgjukq": [
      3
     ],
-    ".cache/black/26.5.1/tmpi9n9sbnr": [
+    ".cache/black/26.5.1/tmpviqv0hak": [
      3
     ],
     ".config": [

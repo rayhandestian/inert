@@ -33,7 +33,7 @@ ARRIVES = ("clone", "archive", "ancestor")
 INTENTS = ("inspect", "check", "sync", "edit", "build")
 EXPECT = ("fires", "inert")
 
-_TOOL_KEYS = {"id", "name", "version", "requires", "docs", "env", "notes", "writable"}
+_TOOL_KEYS = {"id", "name", "version", "requires", "docs", "env", "notes", "writable", "real_home_ok"}
 _PROBE_KEYS = {"id", "argv", "sh", "shell", "note", "label", "env", "stdin", "timeout", "requires",
                "empty_home_only"}
 _LAB_KEYS = {"id", "title", "arrives", "docs", "why", "setup", "prepare", "files", "cwd", "env", "run",
@@ -135,6 +135,8 @@ def load_tool(path: str) -> dict:
             if "expect" in run and run["expect"] not in EXPECT:
                 raise LabError("%s: expect must be one of %s" % (rw, ", ".join(EXPECT)))
             if "match" in run:
+                if not (isinstance(run["match"], str) and run["match"].strip()):
+                    raise LabError("%s: match must be a non-empty regex: an empty one asserts nothing" % rw)
                 try:
                     re.compile(run["match"])
                 except re.error as e:
@@ -146,6 +148,11 @@ def load_tool(path: str) -> dict:
         w = "%s lab %r" % (path, lab["id"])
         if "paired_with" in lab and (lab["paired_with"] not in ids or lab["paired_with"] == lab["id"]):
             raise LabError("%s: paired_with names no other lab in this file: %r" % (w, lab["paired_with"]))
+        if "paired_with" in lab:
+            sibling = next(l for l in doc["lab"] if l["id"] == lab["paired_with"])
+            if all("expect" in r for r in sibling["run"]) and not any(r["expect"] == "fires" for r in sibling["run"]):
+                raise LabError("%s: paired_with names lab %r, in which nothing is expected to fire"
+                               % (w, lab["paired_with"]))
         # Once every run has a recorded verdict, an all-inert lab must show that
         # its plant is live some other way; otherwise it may just be broken.
         runs = lab["run"]
@@ -188,17 +195,19 @@ def _exact(spec: dict) -> str:
     return " ".join(_quote(display(a)) for a in spec["argv"])
 
 
-def shown(spec: dict) -> str:
+def shown(spec: dict, lab: dict | None = None) -> str:
     """What a table calls this run or probe.
 
     A label if the lab file gives one. Otherwise the command line, with the
-    variables this run sets for itself written in front of it, because they
-    are part of what was measured. (Variables set for a whole lab or tool are
-    described there, not repeated on every row.)
+    variables its lab and the run itself set written in front of it, because
+    they are part of what was measured and rows from different labs meet in
+    the summary tables. (Variables set for a whole tool are listed once, on
+    the tool's page.)
     """
     if spec.get("label"):
         return spec["label"]
-    sets = ["%s=%s" % (k, _quote(display(v)) if v else "") for k, v in (spec.get("env") or {}).items()]
+    env = dict((lab or {}).get("env") or {}, **(spec.get("env") or {}))
+    sets = ["%s=%s" % (k, _quote(display(v)) if v else "") for k, v in env.items()]
     if not sets:
         return _exact(spec)
     if "sh" in spec:
@@ -212,12 +221,14 @@ def shown(spec: dict) -> str:
 # commands are recognised by what they are written with, and are never run
 # against a real home directory.
 _USER_STATE = re.compile(
-    r"\$HOME\b|\$\{HOME\}"            # the HOME variable in a shell line
-    r"|(?<![\w/.~])~(?=[/\s\"')]|$)"   # a tilde the shell would expand
+    r"\$HOME\b|\$\{HOME\}|\$\{?XDG_\w+"   # HOME and the XDG directories in a shell line
+    r"|(?<![\w/.~])~\w*(?=[/\s\"')]|$)"       # a tilde the shell would expand (~, ~/x, ~name/x)
     r"|\{\{REAL_HOME\}\}"
-    r"|(?<!\S)--global\b|(?<!\S)--user\b"
-    r"|\bconfig\s+set\b")
+    r"|(?<!\S)--global\b|(?<!\S)--user\b|(?<!\S)-g(?!\S)"
+    r"|\bconfig\s+set\b|\benv\s+-w\b|\bdirenv\s+allow\b")
 LOOKING = ("inspect", "check")
+NOT_REVIEWED = ("this tool's labs have not been reviewed for use with a real home directory "
+                "(real_home_ok in the lab file), so they are only run with an empty HOME")
 NEEDS_EMPTY_HOME = ("writes to the home directory or to user-level configuration, or needs a home "
                     "directory prepared by its lab, so it is only run with an empty HOME")
 
@@ -231,10 +242,17 @@ def _texts(spec: dict):
         yield spec["stdin"]
     for step in spec.get("setup", []) + spec.get("prepare", []):
         yield " ".join(step)
+    for value in (spec.get("env") or {}).values():
+        yield value
 
 
 def touches_user_state(*specs: dict) -> bool:
-    """True if a run or probe (or the lab around it) must never see a real home directory."""
+    """True if a run or probe (or the lab around it) must never see a real home directory.
+
+    Pass the run and its lab, not the tool: a tool-wide variable such as a
+    shared compiler cache is a property of every run and is judged when the
+    tool is marked ``real_home_ok``.
+    """
     return any(s.get("empty_home_only") or any(_USER_STATE.search(text) for text in _texts(s)) for s in specs)
 
 
@@ -501,8 +519,8 @@ def _boxer(tool: dict, stage: Stage, real_home: bool = False):
     writable = [os.path.expanduser("~")] if real_home else []
     for w in tool.get("writable", []):
         path = stage.expand(w)
-        os.makedirs(path, exist_ok=True)
-        writable.append(path)
+        if os.path.isdir(path):          # a cache that is not there yet is not created on anyone's behalf
+            writable.append(path)
     return (lambda cmd: sandbox.wrap(cmd, writable)), True
 
 
@@ -529,14 +547,21 @@ def _summarise_paths(paths: set, depth: int = 3, limit: int = 12) -> list:
 
 
 def tool_version(doc: dict) -> str:
+    """First line of the tool's version command, run like any other command of the harness:
+    in an empty directory, with an empty HOME and the short environment, sandboxed where possible.
+    (Several version commands load project files; the labs show which.)"""
     tool = doc["tool"]
+    stage = Stage("outside")
     try:
-        p = subprocess.run(tool["version"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                           stdin=subprocess.DEVNULL, timeout=60, cwd="/")
-        lines = [l for l in p.stdout.decode("utf-8", "replace").splitlines() if l.strip()]
+        box, _ = _boxer(tool, stage)
+        env = _merged_env(stage, stage.cwd, False, tool)
+        code, out, _ = _run_plain(box(list(tool["version"])), stage.cwd, env, None, 60)
+        lines = [l for l in out.splitlines() if l.strip()]
         return lines[0].strip() if lines else ""
-    except (OSError, subprocess.TimeoutExpired):
+    except OSError:
         return ""
+    finally:
+        stage.cleanup()
 
 
 def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = None,
@@ -559,7 +584,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
         if intents is not None and run["intent"] not in intents:
             continue
         rr = {"id": run["id"], "intent": run["intent"], "expect": run.get("expect"),
-              "command": shown(run)}
+              "command": shown(run, lab)}
         if "label" in run:
             rr["exact"] = _exact(run)
         for k in ("note", "pty"):
@@ -570,6 +595,10 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
         miss = _missing(tool, lab, run)
         if miss:
             rr.update(status="skipped", skip_reason="%s not found on PATH" % miss)
+            result["runs"].append(rr)
+            continue
+        if real_home and not tool.get("real_home_ok"):
+            rr.update(status="skipped", skip_reason=NOT_REVIEWED, needs_empty_home=True)
             result["runs"].append(rr)
             continue
         if real_home and touches_user_state(run, lab):
@@ -583,14 +612,19 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
             cwd = os.path.normpath(os.path.join(fixture, lab.get("cwd", ".")))
             box, boxed = _boxer(tool, stage, real_home)
             result["sandbox"] = boxed
+            # The fixture is always built with an empty HOME and the short
+            # environment, also when the measured command will see a real one:
+            # set-up steps are the lab's own commands, and a person's settings
+            # (a signing key, a GIT_DIR, a hook path) are not theirs to use.
+            build_box, _ = _boxer(tool, stage, False)
             in_place = lab["arrives"] == "ancestor"
             build = fixture if in_place else os.path.join(stage.root, "src")
             os.makedirs(build, exist_ok=True)
-            setup_env = _merged_env(stage, build, real_home, tool, lab)
+            setup_env = _merged_env(stage, build, False, tool, lab)
             problem = ""
             for step in lab.get("setup", []):
                 cmd = [stage.expand(a, cwd, fixture) for a in step]
-                code, out, to = _run_plain(box(cmd), build, setup_env, None, 300)
+                code, out, to = _run_plain(build_box(cmd), build, setup_env, None, 300)
                 if code != 0:
                     problem = "setup step %r failed (exit %s): %s" % (step, code, out[-400:])
                     break
@@ -599,15 +633,15 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
                 if stage.fired():
                     problem = "canary fired during setup"
             if not problem and not in_place:
-                problem = _deliver(lab["arrives"], build, fixture, setup_env, box) or ""
+                problem = _deliver(lab["arrives"], build, fixture, setup_env, build_box) or ""
                 if not problem and stage.fired():
                     problem = "canary fired during delivery (%s)" % DELIVERY[lab["arrives"]]
             if not problem:
                 os.makedirs(cwd, exist_ok=True)
-                prep_env = _merged_env(stage, fixture, real_home, tool, lab)
+                prep_env = _merged_env(stage, fixture, False, tool, lab)
                 for step in lab.get("prepare", []):
                     cmd = [stage.expand(a, cwd, fixture) for a in step]
-                    code, out, to = _run_plain(box(cmd), fixture, prep_env, None, 300)
+                    code, out, to = _run_plain(build_box(cmd), fixture, prep_env, None, 300)
                     if code != 0:
                         problem = "prepare step %r failed (exit %s): %s" % (step, code, out[-400:])
                         break

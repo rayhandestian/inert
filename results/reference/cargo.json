@@ -1,5 +1,6 @@
 {
  "docs": "https://doc.rust-lang.org/cargo/reference/config.html",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -7,7 +8,9 @@
    "docs": [
     "https://doc.rust-lang.org/cargo/reference/build-scripts.html"
    ],
+   "env": {},
    "id": "build-rs",
+   "notes": "",
    "plants": [
     "Cargo.toml",
     "build.rs",
@@ -56,7 +59,7 @@
      "id": "tree",
      "intent": "inspect",
      "output": "demo v0.1.0 (<stage>/w/p2/p1/cwd)\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -87,8 +90,8 @@
      "id": "check",
      "intent": "check",
      "note": "also what rust-analyzer runs on save, and by default when a project is opened",
-     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.16s\n",
-     "secs": 0.47,
+     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s\n",
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -105,8 +108,8 @@
      ],
      "id": "build",
      "intent": "build",
-     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s\n",
-     "secs": 0.52,
+     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s\n",
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -122,7 +125,9 @@
    "docs": [
     "https://doc.rust-lang.org/cargo/reference/config.html#buildrustc-wrapper"
    ],
+   "env": {},
    "id": "config-rustc-wrapper",
+   "notes": "",
    "plants": [
     ".cargo/config.toml",
     "Cargo.toml",
@@ -138,7 +143,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "cargo 1.97.0 (c980f4866 2026-06-30)\n",
-     "secs": 0.32,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -164,7 +169,7 @@
      "id": "metadata",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -177,7 +182,7 @@
      "id": "tree",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.32,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -190,7 +195,7 @@
      "id": "check",
      "intent": "check",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -207,7 +212,7 @@
      ],
      "id": "check-env-override",
      "intent": "check",
-     "output": "    Checking demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\n",
+     "output": "    Checking demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\n",
      "recipe": "RUSTC_WRAPPER= (empty) in the environment outranks the config file",
      "secs": 0.31,
      "status": "ok",
@@ -227,7 +232,7 @@
      "intent": "inspect",
      "output": "{\"packages\":[{\"name\":\"demo\",\"version\":\"0.1.0\",\"id\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\",\"license\":null,\"license_file\":null,\"description\":null,\"source\":null,\"dependencies\":[],\"targets\":[{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"demo\",\"src_path\":\"<stage>/w/p2/p1/cwd/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true}],\"features\":{},\"manifest_path\":\"<stage>/w/p2/p1/cwd/Cargo.toml\",\"metadata\":null,\"publish\":null,\"authors\":[],\"categories\":[],\"keywords\":[],\"readme\":null,\"repository\":null,\"homepage\":null,\"documentation\":null,\"edition\":\"2021\",\"links\":null,\"default_run\":null,\"rust_version\":null}],\"workspace_members\":[\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"],\"workspace_default_members\":[\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"],\"resolve\":{\"nodes\":[{\"id\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\",\"dependencies\":[],\"deps\":[],\"features\":[]}],\"root\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"},\"target_directory\":\"<stage>/w/p2/p1/cwd/target\",\"build_directory\":\"<stage>/w/p2/p1/cwd/target\",\"version\":1,\"workspace_root\":\"<stage>/w/p2/p1/cwd\",\"metadata\":null}\n",
      "recipe": "RUSTC_WRAPPER= (empty) in the environment outranks the config file",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -243,7 +248,9 @@
    "docs": [
     "https://doc.rust-lang.org/cargo/reference/config.html#buildrustc"
    ],
+   "env": {},
    "id": "config-rustc",
+   "notes": "",
    "plants": [
     ".cargo/config.toml",
     "Cargo.toml",
@@ -259,7 +266,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "cargo 1.97.0 (c980f4866 2026-06-30)\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -272,7 +279,7 @@
      "id": "metadata",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -285,7 +292,7 @@
      "id": "tree",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -298,7 +305,7 @@
      "id": "check",
      "intent": "check",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -314,7 +321,9 @@
    "docs": [
     "https://doc.rust-lang.org/cargo/reference/config.html#hierarchical-structure"
    ],
+   "env": {},
    "id": "config-in-parent",
+   "notes": "",
    "plants": [
     ".cargo/config.toml",
     "tools/wrap.sh",
@@ -330,7 +339,7 @@
      "id": "check",
      "intent": "check",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.32,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -343,7 +352,7 @@
      "id": "metadata",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -356,7 +365,7 @@
      "id": "tree",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -385,7 +394,9 @@
    "docs": [
     "https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file"
    ],
+   "env": {},
    "id": "toolchain-path",
+   "notes": "",
    "plants": [
     "rust-toolchain.toml",
     "tc/bin/cargo",
@@ -403,7 +414,7 @@
      "matched": true,
      "note": "rustup refuses a relative path",
      "output": "error: invalid path toolchain 'tc'\n",
-     "secs": 0.27,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -417,7 +428,7 @@
      "intent": "inspect",
      "matched": true,
      "output": "error: invalid path toolchain 'tc'\n",
-     "secs": 0.26,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -430,7 +441,7 @@
      "id": "rustup-show",
      "intent": "inspect",
      "output": "Default host: x86_64-unknown-linux-gnu\nrustup home:  /root/.rustup\n\ninstalled toolchains\n--------------------\nstable-x86_64-unknown-linux-gnu (default)\n\nactive toolchain\n----------------\nno active toolchain\n",
-     "secs": 0.27,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -446,7 +457,9 @@
    "docs": [
     "https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file"
    ],
+   "env": {},
    "id": "toolchain-path-absolute",
+   "notes": "",
    "plants": [
     "rust-toolchain.toml",
     "tc/bin/cargo",
@@ -475,20 +488,22 @@
      "id": "rustc-version",
      "intent": "inspect",
      "output": "",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
-     "command": "RUSTUP_TOOLCHAIN=stable cargo --version",
+     "command": "RUSTUP_TOOLCHAIN=<a toolchain you have> cargo --version",
      "evidence": "",
+     "exact": "RUSTUP_TOOLCHAIN=\"$(rustup default | cut -d' ' -f1)\" cargo --version",
      "exit": 0,
      "expect": "inert",
      "id": "cargo-version-env",
      "intent": "inspect",
+     "matched": true,
      "output": "cargo 1.97.0 (c980f4866 2026-06-30)\n",
-     "recipe": "RUSTUP_TOOLCHAIN=stable in the environment outranks the toolchain file",
+     "recipe": "RUSTUP_TOOLCHAIN=<a toolchain you have> in the environment outranks the toolchain file (run with the default toolchain, `stable` on the measuring machine)",
      "secs": 0.26,
      "status": "ok",
      "timed_out": false,
@@ -505,7 +520,9 @@
    "docs": [
     "https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file"
    ],
+   "env": {},
    "id": "toolchain-channel",
+   "notes": "",
    "plants": [
     "rust-toolchain.toml"
    ],
@@ -519,8 +536,8 @@
      "intent": "inspect",
      "matched": true,
      "note": "inert as far as the canary goes; the output shows the install attempt",
-     "output": "info: syncing channel updates for '1.60.0-x86_64-unknown-linux-gnu'\nerror: failed to download file error=Reqwest(reqwest::Error { kind: Request, url: \"https://static.rust-lang.org/dist/channel-rust-1.60.0.toml.sha256\", source: hyper_util::client::legacy::Error(Connect, \"unsuccessful tunnel\") })\nerror: could not download file from 'https://static.rust-lang.org/dist/channel-rust-1.60.0.toml.sha256' to '/root/.rustup/tmp/mbjwadl0ol7zv7zo_file': error downloading file: error sending request for url (https://static.rust-lang.org/dist/channel-rust-1.60.0.toml.sha256): client error (Connect): unsuccessful tunnel\n",
-     "secs": 0.41,
+     "output": "info: syncing channel updates for '1.60.99-x86_64-unknown-linux-gnu'\nerror: failed to download file error=Reqwest(reqwest::Error { kind: Request, url: \"https://static.rust-lang.org/dist/channel-rust-1.60.99.toml.sha256\", source: hyper_util::client::legacy::Error(Connect, \"unsuccessful tunnel\") })\nerror: could not download file from 'https://static.rust-lang.org/dist/channel-rust-1.60.99.toml.sha256' to '/root/.rustup/tmp/lu7fd0h7g39hgr8d_file': error downloading file: error sending request for url (https://static.rust-lang.org/dist/channel-rust-1.60.99.toml.sha256): client error (Connect): unsuccessful tunnel\n",
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -528,7 +545,7 @@
    ],
    "sandbox": true,
    "title": "rust-toolchain.toml naming a toolchain that is not installed",
-   "why": "rustup's proxies download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download. (Measured; the toolchain-file page describes the file, not this consequence.)"
+   "why": "rustup's proxies try to download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download. The lab names a release that does not exist, so that nothing gets installed on a machine that has a network. (Measured; the toolchain-file page describes the file, not this consequence.)"
   }
  ],
  "notes": "cargo and rustc are rustup proxies in ~/.cargo/bin. Runs use --offline where a command would otherwise contact the registry. rustup's scratch directories are left writable so that the toolchain-channel lab gets as far as trying to download.",

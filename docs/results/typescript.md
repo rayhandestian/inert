@@ -26,6 +26,8 @@ compilerOptions.plugins lists JavaScript modules for the editor's language servi
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
+node_modules is committed here so that the fixture arrives by clone. The positive control is the last run: the same fixture fires in tsserver once local plugin loading is allowed.
+
 Documented: <https://www.typescriptlang.org/tsconfig/#plugins> · <https://www.typescriptlang.org/tsconfig/#extends> · <https://github.com/microsoft/TypeScript/wiki/Writing-a-Language-Service-Plugin>
 
 | command | intent | verdict |  |
@@ -40,4 +42,4 @@ Documented: <https://www.typescriptlang.org/tsconfig/#plugins> · <https://www.t
 | `tsc --noEmit (TypeScript 6.0.2, the JavaScript implementation)` | check | inert |  |
 | `tsc -b --verbose (TypeScript 6.0.2, the JavaScript implementation)` | build | inert |  |
 | `tsserver (an editor opening a.ts)` | check | inert | by default tsserver resolves plugins next to its own typescript package, not in the project; its log says so; printed the recorded message |
-| `tsserver --allowLocalPluginLoads (an editor opening a.ts)` | check | **fires** | control: the gate, opened. With this flag tsserver also resolves plugins from the project's node_modules |
+| `tsserver --allowLocalPluginLoads (an editor opening a.ts)` | build | **fires** | control: the gate, opened. With this flag tsserver also resolves plugins from the project's node_modules |

@@ -29,6 +29,8 @@ Code passed with -e or -p resolves bare module names from ./node_modules, exactl
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
+node_modules is usually untracked, but nothing stops a repository from committing it, so this arrives by clone.
+
 Documented: <https://nodejs.org/api/modules.html#loading-from-node_modules-folders> · <https://nodejs.org/api/cli.html>
 
 | command | intent | verdict |  |

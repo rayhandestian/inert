@@ -1,5 +1,6 @@
 {
  "docs": "https://pre-commit.com/",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -9,7 +10,9 @@
     "https://pre-commit.com/#pre-commit-run",
     "https://pre-commit.com/#pre-commit-install"
    ],
+   "env": {},
    "id": "local-hook",
+   "notes": "",
    "plants": [
     ".pre-commit-config.yaml",
     "a.txt"
@@ -36,7 +39,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "out pre-commit files.\n    gc                  Clean unused cached repos.\n    hazmat              Composable tools for rare use in hook `entry`.\n    init-templatedir    Install hook script in a directory intended for use\n                        with `git config init.templateDir`.\n    install             Install the pre-commit script.\n    install-hooks       Install hook environments for all environments in the\n                        config file. You may find `pre-commit install\n                        --install-hooks` more useful.\n    migrate-config      Migrate list configuration to new map configuration.\n    run                 Run hooks.\n    sample-config       Produce a sample .pre-commit-config.yaml file\n    try-repo            Try the hooks in a repository, useful for developing\n                        new hooks.\n    uninstall           Uninstall the pre-commit script.\n    validate-config     Validate .pre-commit-config.yaml files\n    validate-manifest   Validate .pre-commit-hooks.yaml files\n    help                Show help for a specific command.\n\noptions:\n  -h, --help            show this help message and exit\n  -V, --version         show program's version number and exit\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -72,7 +75,7 @@
      "id": "run-all",
      "intent": "check",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.36,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -91,8 +94,8 @@
      "intent": "check",
      "matched": true,
      "output": "canary..................................................................Skipped\n",
-     "recipe": "SKIP=<hook id> (you must already know the ids; there is no switch that runs no hooks)",
-     "secs": 0.37,
+     "recipe": "SKIP=<hook id> (you must already know the ids; no switch was found that runs no hooks)",
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -111,7 +114,7 @@
      "intent": "check",
      "note": "nothing staged; the hook has always_run",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -164,7 +167,7 @@
      "id": "commit-installed",
      "intent": "edit",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.52,
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -204,7 +207,7 @@
      "intent": "edit",
      "output": "canary..................................................................Skipped\n",
      "recipe": "SKIP=<hook id> (you must already know the ids)",
-     "secs": 0.51,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -220,7 +223,9 @@
    "docs": [
     "https://pre-commit.com/#pre-commit-run"
    ],
+   "env": {},
    "id": "ancestor-config",
+   "notes": "",
    "plants": [
     ".pre-commit-config.yaml",
     "a/b/c/a.txt"
@@ -239,7 +244,7 @@
      "id": "validate-config",
      "intent": "inspect",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -257,7 +262,7 @@
      "id": "run-all",
      "intent": "check",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.41,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -399,7 +404,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpp56gii9g": {
+    ".cache/pre-commit/tmpkvwyvs9d": {
      "calls": [
       "openat",
       "lstat",
@@ -408,7 +413,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpp56gii9g-journal": {
+    ".cache/pre-commit/tmpkvwyvs9d-journal": {
      "calls": [
       "stat",
       "openat",
@@ -416,7 +421,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpp56gii9g-wal": {
+    ".cache/pre-commit/tmpkvwyvs9d-wal": {
      "calls": [
       "stat"
      ],
@@ -478,13 +483,13 @@
     ".cache/pre-commit/db.db": [
      3
     ],
-    ".cache/pre-commit/tmpztck60al": [
+    ".cache/pre-commit/tmpzoaissjk": [
      3
     ],
-    ".cache/pre-commit/tmpztck60al-journal": [
+    ".cache/pre-commit/tmpzoaissjk-journal": [
      3
     ],
-    ".cache/pre-commit/tmpztck60al-wal": [
+    ".cache/pre-commit/tmpzoaissjk-wal": [
      3
     ]
    }
@@ -569,7 +574,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpbkgzfydx": {
+    ".cache/pre-commit/tmpgyt3igit": {
      "calls": [
       "openat",
       "lstat",
@@ -578,7 +583,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpbkgzfydx-journal": {
+    ".cache/pre-commit/tmpgyt3igit-journal": {
      "calls": [
       "stat",
       "openat",
@@ -586,7 +591,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpbkgzfydx-wal": {
+    ".cache/pre-commit/tmpgyt3igit-wal": {
      "calls": [
       "stat"
      ],
@@ -724,13 +729,13 @@
     ".cache/pre-commit/pre-commit.log": [
      3
     ],
-    ".cache/pre-commit/tmp86d_v6bn": [
+    ".cache/pre-commit/tmpujowta9n": [
      3
     ],
-    ".cache/pre-commit/tmp86d_v6bn-journal": [
+    ".cache/pre-commit/tmpujowta9n-journal": [
      3
     ],
-    ".cache/pre-commit/tmp86d_v6bn-wal": [
+    ".cache/pre-commit/tmpujowta9n-wal": [
      3
     ],
     ".config/git/config": [

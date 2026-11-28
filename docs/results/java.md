@@ -27,6 +27,8 @@ Unless annotation processing is disabled, javac searches for processors named in
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
+setup compiles a processor class, Proc.class, into the top of the tree. All it does, in init(), is create the file whose path it reads from marker-path.txt.
+
 Documented: <https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html#annotation-processing> · <https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html#option-proc> · <https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html#option-class-path>
 
 | command | intent | verdict |  |

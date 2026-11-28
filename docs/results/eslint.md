@@ -95,6 +95,8 @@ ESLint 10 removed the eslintrc format, so a .eslintrc.js is no longer evaluated 
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
+Positive control: the sibling lab flat-config, where the same payload in eslint.config.js fires.
+
 Documented: <https://eslint.org/docs/latest/use/configure/migration-guide>
 
 | command | intent | verdict |  |

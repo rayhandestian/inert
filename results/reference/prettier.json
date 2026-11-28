@@ -1,5 +1,6 @@
 {
  "docs": "https://prettier.io/docs/configuration",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -8,7 +9,9 @@
     "https://prettier.io/docs/configuration",
     "https://prettier.io/docs/cli#--no-config"
    ],
+   "env": {},
    "id": "config-js",
+   "notes": "",
    "plants": [
     "a.js",
     "prettier.config.js"
@@ -22,7 +25,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "3.8.1\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -35,7 +38,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "                 Prevent errors when pattern is unmatched.\n  --file-info <path>       Extract the following info (as JSON) for a given file path. Reported fields:\n                           * ignored (boolean) - true if file path is filtered by --ignore-path\n                           * inferredParser (string | null) - name of parser inferred from file path\n  -h, --help <flag>        Show CLI usage, or details about the given flag.\n                           Example: --help write\n  -u, --ignore-unknown     Ignore unknown files.\n  --insert-pragma          Insert @format pragma into file's first docblock comment.\n                           Defaults to false.\n  --log-level <silent|error|warn|log|debug>\n                           What level of logs to report.\n                           Defaults to log.\n  --require-pragma         Require either '@prettier' or '@format' to be present in the file's first docblock comment in order for it to be formatted.\n                           Defaults to false.\n  --stdin-filepath <path>  Path to the file to pretend that stdin comes from.\n  --support-info           Print support information as JSON.\n  -v, --version            Print Prettier version.\n\n\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -63,7 +66,7 @@
      "id": "support-info",
      "intent": "inspect",
      "output": "of spaces per indentation level.\",\n      \"name\": \"tabWidth\",\n      \"pluginDefaults\": {},\n      \"range\": { \"end\": null, \"start\": 0, \"step\": 1 },\n      \"type\": \"int\"\n    },\n    {\n      \"category\": \"JavaScript\",\n      \"choices\": [\n        {\n          \"description\": \"Trailing commas wherever possible (including function arguments).\",\n          \"value\": \"all\"\n        },\n        {\n          \"description\": \"Trailing commas where valid in ES5 (objects, arrays, etc.)\",\n          \"value\": \"es5\"\n        },\n        { \"description\": \"No trailing commas.\", \"value\": \"none\" }\n      ],\n      \"default\": \"all\",\n      \"description\": \"Print trailing commas wherever possible when multi-line.\",\n      \"name\": \"trailingComma\",\n      \"pluginDefaults\": {},\n      \"type\": \"choice\"\n    },\n    {\n      \"category\": \"Global\",\n      \"default\": false,\n      \"description\": \"Indent with tabs instead of spaces.\",\n      \"name\": \"useTabs\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    },\n    {\n      \"category\": \"HTML\",\n      \"default\": false,\n      \"description\": \"Indent script and style tags in Vue files.\",\n      \"name\": \"vueIndentScriptAndStyle\",\n      \"pluginDefaults\": {},\n      \"type\": \"boolean\"\n    }\n  ]\n}\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -76,7 +79,7 @@
      "id": "check-dot",
      "intent": "check",
      "output": "Checking formatting...\n[warn] prettier.config.js\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
-     "secs": 0.37,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -89,7 +92,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -102,7 +105,7 @@
      "id": "list-different",
      "intent": "check",
      "output": "prettier.config.js\n",
-     "secs": 0.37,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -130,7 +133,7 @@
      "intent": "check",
      "note": "what editor integrations do with an unsaved buffer",
      "output": "a = 1;\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -144,7 +147,7 @@
      "intent": "check",
      "note": "used by editor integrations to ask whether a file is ignored and which parser applies",
      "output": "{ \"ignored\": false, \"inferredParser\": \"babel\" }\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -156,8 +159,8 @@
      "expect": "fires",
      "id": "write",
      "intent": "edit",
-     "output": "a.js 14ms (unchanged)\n",
-     "secs": 0.32,
+     "output": "a.js 13ms (unchanged)\n",
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -186,7 +189,7 @@
      "matched": true,
      "output": "a = 1;\n",
      "recipe": "--no-config",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -201,7 +204,7 @@
      "matched": true,
      "output": "{ \"ignored\": false, \"inferredParser\": \"babel\" }\n",
      "recipe": "--no-config",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -218,7 +221,9 @@
     "https://prettier.io/docs/plugins#using-plugins",
     "https://prettier.io/docs/configuration"
    ],
+   "env": {},
    "id": "json-plugins",
+   "notes": "",
    "plants": [
     ".prettierrc",
     "a.js",
@@ -233,7 +238,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "3.8.1\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -260,7 +265,7 @@
      "id": "check-dot",
      "intent": "check",
      "output": "Checking formatting...\n[warn] tools/prettier-plugin.cjs\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
-     "secs": 0.42,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -273,7 +278,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -286,7 +291,7 @@
      "id": "file-info",
      "intent": "check",
      "output": "{ \"ignored\": false, \"inferredParser\": \"babel\" }\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -300,7 +305,7 @@
      "intent": "check",
      "output": "Checking formatting...\n[warn] tools/prettier-plugin.cjs\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n",
      "recipe": "--no-config",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -317,7 +322,9 @@
     "https://prettier.io/docs/configuration",
     "https://prettier.io/docs/plugins#using-plugins"
    ],
+   "env": {},
    "id": "package-json-plugins",
+   "notes": "",
    "plants": [
     "a.js",
     "package.json",
@@ -345,7 +352,7 @@
      "id": "check-file",
      "intent": "check",
      "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -375,7 +382,9 @@
    "docs": [
     "https://prettier.io/docs/configuration"
    ],
+   "env": {},
    "id": "ancestor",
+   "notes": "",
    "plants": [
     ".prettierrc",
     "tools/prettier-plugin.cjs"
@@ -418,7 +427,7 @@
      "intent": "check",
      "note": "b.js is the user's own file; the configuration comes from three levels up",
      "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

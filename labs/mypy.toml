@@ -25,7 +25,7 @@ argv = ["mypy", "."]
 
 [[probe]]
 id = "check-command"
-argv = ["mypy", "--cache-dir=/dev/null", "-c", "x = 1"]
+argv = ["mypy", "--cache-dir={{HOME}}/mypy-cache", "-c", "x = 1"]
 note = "checks a string, no project files named; the cache is switched off to keep the trace short"
 
 # ---------------------------------------------------------------- labs

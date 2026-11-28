@@ -10,7 +10,7 @@ import sys
 import time
 
 from . import __version__, sandbox
-from .labs import LOOKING, LabError, load_tool, run_lab, run_probe, tool_version
+from .labs import LOOKING, LabError, display, load_tool, run_lab, run_probe, tool_version
 from .stage import LAYOUTS
 
 GLYPH = {"ok": " ok ", "new": " new", "CHANGED": "DIFF", "skipped": "skip", "error": " ERR"}
@@ -68,6 +68,8 @@ def _print_lab(doc, lr, verbose):
                 print("          | " + line)
             for line in (r.get("output") or "").splitlines()[-12:]:
                 print("          > " + line)
+        if r.get("kept"):
+            print("          kept: %s" % r["kept"])
 
 
 def cmd_check(a):
@@ -76,8 +78,10 @@ def cmd_check(a):
         labs, runs = len(doc["lab"]), sum(len(l["run"]) for l in doc["lab"])
         print("%-28s ok  %2d probes, %2d labs, %3d runs" % (os.path.basename(doc["path"]), len(doc["probe"]), labs, runs))
         for lab in doc["lab"]:
-            if not any(r.get("expect") == "fires" for r in lab["run"]):
-                print("   note: lab %r has no run that is expected to fire (no positive control)" % lab["id"])
+            if not (any(r.get("expect") == "fires" for r in lab["run"]) or any("match" in r for r in lab["run"])
+                    or "paired_with" in lab):
+                print("   note: lab %r has no positive control yet (no run expected to fire, no match, no pairing)"
+                      % lab["id"])
             for r in lab["run"]:
                 if "expect" not in r:
                     print("   note: %s/%s has no expect yet" % (lab["id"], r["id"]))
@@ -165,6 +169,7 @@ def cmd_run(a):
         t0 = time.time()
         res = {"tool": {k: doc["tool"][k] for k in ("id", "name") }, "version": tool_version(doc),
                "docs": doc["tool"].get("docs"), "notes": doc["tool"].get("notes", "").strip(),
+               "env": {k: display(v) for k, v in (doc["tool"].get("env") or {}).items()},
                "probes": [], "labs": []}
         if not a.no_probes:
             for probe in doc["probe"]:
@@ -174,6 +179,8 @@ def cmd_run(a):
             lr = run_lab(doc, lab, real_home=a.home == "real")
             lr["docs"] = lab.get("docs", [])
             lr["why"] = lab.get("why", "")
+            lr["notes"] = lab.get("notes", "").strip()
+            lr["env"] = {k: display(v) for k, v in (lab.get("env") or {}).items()}
             res["labs"].append(lr)
         with open(os.path.join(a.out, tid + ".json"), "w") as fh:
             json.dump(res, fh, indent=1, sort_keys=True)
@@ -191,9 +198,12 @@ def cmd_audit(a):
     checking commands ran the canary here, and where this machine differs from
     the verdicts recorded in the lab files."""
     real = a.home == "real"
-    fired, differs, skipped, left_out, total = [], [], set(), 0, 0
+    fired, differs, skipped, left_out, total, unreviewed = [], [], set(), 0, 0, []
     for doc in _tools(a.paths):
         name = doc["tool"]["name"]
+        if real and not doc["tool"].get("real_home_ok"):
+            unreviewed.append(name)
+            continue
         for lab in doc["lab"]:
             lr = run_lab(doc, lab, real_home=real, intents=LOOKING)
             for r in lr["runs"]:
@@ -222,6 +232,8 @@ def cmd_audit(a):
               % (left_out, "" if left_out == 1 else "s"))
     if skipped:
         print("Not installed, skipped: %s." % ", ".join(sorted(skipped)))
+    if unreviewed:
+        print("Not reviewed for use with a real home directory, so not run: %s." % "; ".join(unreviewed))
     print()
     print("Commands for looking or checking that ran the canary here (%d):" % len(fired))
     for name, cmd, title, arrives in fired:

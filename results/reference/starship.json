@@ -1,5 +1,6 @@
 {
  "docs": "https://starship.rs/config/#git-status",
+ "env": {},
  "labs": [
   {
    "arrives": "archive",
@@ -8,7 +9,9 @@
     "https://starship.rs/config/#git-status",
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-corefsmonitor"
    ],
+   "env": {},
    "id": "fsmonitor",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -22,14 +25,14 @@
      "id": "prompt",
      "intent": "inspect",
      "output": "\n\u001b[1;31mroot\u001b[0m in \u001b[1;36mcwd\u001b[0m on \u001b[1;35m\ue0a0 main\u001b[0m \n\u001b[1;2;31m\u2b22 [Docker]\u001b[0m \u001b[1;32m\u276f\u001b[0m ",
-     "secs": 0.23,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
      "command": "git status",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795853196661804207\nparent: git status",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795858640552409686\nparent: git status",
      "exit": 0,
      "expect": "fires",
      "id": "control-git-status",
@@ -52,7 +55,9 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-safebareRepository"
    ],
+   "env": {},
    "id": "embedded-bare",
+   "notes": "",
    "plants": [
     "vendor/lib/config"
    ],
@@ -66,14 +71,14 @@
      "id": "prompt",
      "intent": "inspect",
      "output": "\n\u001b[1;31mroot\u001b[0m in \u001b[1;36mlib\u001b[0m on \u001b[1;35m\ue0a0 main\u001b[0m \u001b[1;31m[?]\u001b[0m \n\u001b[1;2;31m\u2b22 [Docker]\u001b[0m \u001b[1;32m\u276f\u001b[0m ",
-     "secs": 0.26,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
      "command": "git status",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795853197764068087\nparent: git status",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795858641621508548\nparent: git status",
      "exit": 0,
      "expect": "fires",
      "id": "control-git-status",

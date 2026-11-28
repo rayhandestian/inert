@@ -3,6 +3,7 @@
 
 [tool]
 id = "vim"
+notes = "Vim 9.1 from the Ubuntu 24.04 package (/usr/bin/vim.basic), started on a terminal and quit at once."
 name = "Vim"
 version = ["vim", "--version"]
 docs = "https://vimhelp.org/starting.txt.html#exrc"

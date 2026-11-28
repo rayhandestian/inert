@@ -95,7 +95,7 @@ id = "list-other-noxfile"
 intent = "inspect"
 expect = "inert"
 sh = ": > {{HOME}}/noxfile.py && nox -f {{HOME}}/noxfile.py --list"
-recipe = "-f <an empty noxfile elsewhere>. It also stops seeing the project; there is no way to list the sessions of a noxfile without running it."
+recipe = "-f <an empty noxfile elsewhere>. It also stops seeing the project; no way was found to list the sessions of a noxfile without running it."
 
 # ----
 

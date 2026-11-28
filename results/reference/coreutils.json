@@ -1,5 +1,6 @@
 {
  "docs": "https://www.gnu.org/software/coreutils/manual/coreutils.html",
+ "env": {},
  "labs": [],
  "notes": "GNU coreutils, findutils, grep, file and tar from Ubuntu. No labs: there is no documented way for a directory to make these run something. Your own environment can (LESSOPEN for less, GREP_OPTIONS in old greps, aliases); that is not the directory's doing.",
  "probes": [
@@ -15,7 +16,7 @@
    "levels": 6,
    "lists_cwd": true,
    "lists_up": [],
-   "output": "total 8\ndrwxr-xr-x 2 root root 4096 Nov 28 07:53 .\ndrwxr-xr-x 3 root root 4096 Nov 28 07:53 ..\n",
+   "output": "total 8\ndrwxr-xr-x 2 root root 4096 Nov 28 09:24 .\ndrwxr-xr-x 3 root root 4096 Nov 28 09:24 ..\n",
    "programs": [],
    "reaches_root": [],
    "sandbox": true,
@@ -35,7 +36,7 @@
    "levels": 6,
    "lists_cwd": true,
    "lists_up": [],
-   "output": "total 8\ndrwxr-xr-x 2 root root 4096 Nov 28 07:53 .\ndrwxr-xr-x 3 root root 4096 Nov 28 07:53 ..\n",
+   "output": "total 8\ndrwxr-xr-x 2 root root 4096 Nov 28 09:24 .\ndrwxr-xr-x 3 root root 4096 Nov 28 09:24 ..\n",
    "programs": [],
    "reaches_root": [],
    "sandbox": true,

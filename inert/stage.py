@@ -40,6 +40,14 @@ _KEEP_RE = re.compile(r"^LC_|(^|_)(https?|ftp|all|no)_?proxy$|CA_BUNDLE|CAINFO|C
                       r"|CERT_FILE$|CERT_DIR$|_CERT$|_CERTS$", re.I)
 
 
+# Variables that are never passed on, even with the caller's own environment:
+# they point a tool at some other place (a repository, an index, a search path
+# for cd), so a command meant for the fixture would act on that place instead.
+NEVER_PASS = {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+              "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_COMMON_DIR", "GIT_NAMESPACE", "GIT_CONFIG",
+              "CDPATH", "OLDPWD"}
+
+
 def keep_var(name: str) -> bool:
     return name in _KEEP_EXACT or _KEEP_RE.search(name) is not None
 
@@ -87,7 +95,7 @@ class Stage:
         you want when the question is "what happens on *my* setup".
         """
         if real_home:
-            env = dict(os.environ)
+            env = {k: v for k, v in os.environ.items() if k not in NEVER_PASS}
         else:
             env = {k: v for k, v in os.environ.items() if keep_var(k)}
             env["HOME"] = self.home

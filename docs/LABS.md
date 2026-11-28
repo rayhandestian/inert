@@ -15,7 +15,7 @@ python3 -m inert bless labs/TOOL.toml     # write measured verdicts into the fil
 
 A lab plants files in a directory, runs a command there, and records whether
 the **canary** ran. The canary is a script outside the directory that appends
-one line to a log and exits. Nothing else is ever planted: no network calls, no
+a short record to a log and exits. Nothing else is ever planted: no network calls, no
 reading of the user's files, no persistence. If a mechanism cannot be shown
 with the canary, it does not belong here.
 
@@ -31,13 +31,14 @@ version = ["git", "--version"]   # first line of output is recorded
 docs = "https://..."             # optional
 requires = ["git"]               # optional; default is version[0]
 env = { K = "V" }                # optional, added to every run
-writable = ["{{REAL_HOME}}/.cache/x"]   # optional: paths outside scratch space the runs may write to
-notes = "how the tool was installed, anything a reader must know"
+writable = ["{{REAL_HOME}}/.cache/x"]   # optional: existing paths outside scratch space the runs may write to
+notes = "how the tool was installed, anything a reader must know"   # printed on the tool's page
+real_home_ok = true              # only after the review described under rule 4
 
 [[probe]]                        # traced in an EMPTY directory (needs strace)
 id = "status"
-argv = ["git", "status"]         # or: sh = "…shell line…", shell = "bash"
-note = "optional"
+argv = ["git", "status"]         # or: sh = "…shell line…", shell = "bash" (sh, bash or zsh)
+note = "optional"                # also accepted: label, env, stdin, timeout, requires
 
 [[lab]]
 id = "fsmonitor"
@@ -48,7 +49,11 @@ docs = ["https://…"]             # where the tool's own documentation describe
 setup = [["git", "init", "-q", "."]]     # trusted commands, run BEFORE planting
 prepare = [["sh", "-c", "echo x >> a"]]  # trusted commands, run AFTER delivery
 cwd = "sub/dir"                  # run here, relative to the fixture root (default ".")
-env = { K = "V" }
+env = { K = "V" }                # for every run of this lab; shown in front of each command
+notes = "anything a reader of this lab must know"    # printed under the lab's heading
+requires = ["zsh"]               # optional: skip the lab when a program is missing
+paired_with = "other-lab-id"     # see rule 2
+empty_home_only = true           # see rule 4
 
 [lab.files]                      # path -> content, relative to the fixture root
 "plain.txt" = "content with {{CANARY}}\n"
@@ -59,7 +64,7 @@ env = { K = "V" }
 [[lab.run]]
 id = "status"
 intent = "inspect"               # inspect | check | sync | edit | build   (see below)
-argv = ["git", "status"]         # or sh = "…", optionally label = "short name"
+argv = ["git", "status"]         # or sh = "…" (with shell = "bash" if needed), optionally label = "short name"
 expect = "fires"                 # what was measured; written by `bless`
 note = "optional remark shown in tables"
 recipe = "…"                     # set this on runs that test a mitigation
@@ -68,11 +73,13 @@ pty = true                       # give the command a terminal
 linger = 2                       # seconds to keep watching after the command exits (default 0.2)
 stdin = "y\n"                    # typed into the terminal (pty) or piped
 timeout = 120
+requires = ["fish"]              # optional: skip the run when a program is missing
 env = { K = "V" }                # for this run only; shown in front of the command in tables
 empty_home_only = true           # never run this against a real home directory (see rule 4)
 ```
 
-Placeholders, usable in file contents, argv, sh and env values:
+Placeholders, usable in file contents, symlink targets, argv, sh, stdin, env
+values, and in `setup` and `prepare` steps:
 
 | | |
 |---|---|
@@ -81,13 +88,14 @@ Placeholders, usable in file contents, argv, sh and env values:
 | `{{ROOT}}` | the fixture root (where the files end up) |
 | `{{CWD}}` | the directory the command runs in |
 | `{{HOME}}` | the empty HOME of the run |
+| `{{REAL_HOME}}` | the home directory of whoever runs the harness. Only for a `[tool] writable` cache and the variable that points at it; anything else that names it is never run with `--home real` |
 
 ## `arrives`: how the files reach the victim, and the harness really does it
 
 | value | meaning | what the harness does |
 |---|---|---|
 | `clone` | every planted file is an ordinary tracked file | commits the fixture and `git clone`s it; fails if a planted file is missing from the clone |
-| `archive` | needs something Git will not carry (`.git/` contents, `node_modules/`, empty directories) | `tar` round trip |
+| `archive` | needs something Git will not carry (`.git/` contents, empty directories) | `tar` round trip |
 | `ancestor` | planted in a parent of where the command runs | built in place; set `cwd` |
 
 Prefer `clone` whenever it is true: it is the strongest claim. A `clone` lab
@@ -106,18 +114,26 @@ fresh clone, so it has a clean `.git` of its own.
 
 Be strict about `inspect`. The headline table of the project is "inspect
 commands that fired", so a build command mislabelled as inspect is a false
-alarm in the README. Conventions used so far: a one-liner in an interpreter
-(`python3 -c …`, `bun -e …`) is `inspect` when it names nothing from the
-directory, and so is starting a REPL; a dry run of a build tool (`make -n`)
-is `inspect`, while a dry run of an install stays `sync`; a command that
-contacts a remote is `sync`; a run in which a trust prompt was answered yes is
-`build`, like every other gate opened on purpose.
+alarm in the README. Conventions used so far:
+
+- A one-liner in an interpreter (`python3 -c …`, `bun -e …`) is `inspect` when
+  it names nothing from the directory, or only a data file
+  (`require('./package')`, meaning `package.json`). Starting a REPL is
+  `inspect`.
+- A dry run of a build tool (`make -n`) is `inspect`. A dry run of an install
+  stays `sync`, and a dry run of packing or publishing stays `build`.
+- A command that asks a remote is `sync`, also when it only reports
+  (`git remote show`, `npm outdated`, `bundle outdated`).
+- A run in which a trust prompt was answered yes, or a gate was opened with a
+  switch, is `build`.
 
 ## The sandbox
 
-When `unshare -m` works (Linux, root: a container), every command the harness
-starts for a lab runs with the whole file system read-only except the temp
-directory, `/dev/shm`, and the paths listed in `[tool] writable`. A run that
+When `unshare -m` works (Linux, root, and not a default Docker container),
+every command the harness starts for a lab runs with the file system read-only
+except the temp directories (`/tmp`, `/var/tmp`), `/dev/shm`, kernel file
+systems such as `/proc` and `/sys`, and those paths listed in
+`[tool] writable` that already exist. A run that
 tries to install into the system, or to rewrite a file outside its stage, gets
 "Read-only file system" instead of damaging the machine. Keep `writable` for
 caches that are safe to share (a compiler cache) and nothing else.
@@ -128,27 +144,40 @@ writing wherever that user can. Write labs as if it were never there.
 ## Rules
 
 1. **Documented mechanisms only.** Every lab cites the tool's own
-   documentation for the behaviour in `docs`. This project measures what tools
-   are designed to do. It does not look for ways around trust prompts or other
+   documentation for the behaviour in `docs`. If the mechanism follows from a
+   documented rule but a detail is only in the tool's source, say so in the
+   lab's `why` or `notes`. This project measures what tools are designed to
+   do. It does not look for ways around trust prompts or other
    security checks, and labs must not contain any.
 2. **Every lab needs a positive control**: at least one run that fires. If a
    lab exists to show that something is *inert* (a refusal, a myth), use
-   `match` to assert the message the tool prints, or name the sibling lab in
-   which the same plant fires with `paired_with = "lab-id"`. The harness
-   rejects a lab that has none of the three once all its runs have an
+   `match` to assert the message the tool prints (it may not be empty), or
+   name the sibling lab in which the same plant fires with
+   `paired_with = "lab-id"` (that lab must have a run expected to fire). The
+   harness rejects a lab that has none of the three once all its runs have an
    `expect`.
-3. **Investigate every inert.** Run with `-v` and `--keep`. Did the tool read
+3. **Investigate every inert.** Run with `-v` and `--keep` (the kept
+   directory is named in the output). Did the tool read
    the planted file at all? Did it fail earlier for an unrelated reason?
 4. **Nothing outside the stage.** A run must not install into, upgrade or
    remove from system or user-global locations, and must never be handed
    `/dev/null` as an output path or as a file the tool may rewrite (as root,
    that replaces the device node). Use paths under `{{HOME}}`. A documented
    read-only idiom such as `pytest -c /dev/null` is acceptable.
-   `inert audit --home real` runs looking and checking commands against a
-   person's own home directory. It leaves out any run whose command, typed
-   input or preparation mentions `$HOME`, `~`, `--global`, `--user` or
-   `config set`. If a run changes user-level files in a way that rule cannot
-   see, add `empty_home_only = true` to the run (or to the lab, or the probe).
+   `inert audit --home real` gives a looking or checking command a person's
+   own environment and home directory. A tool takes part only if its lab file
+   says `real_home_ok = true`. Before you add that line, go through every
+   `inspect` and `check` run of the file and ask what the command writes when
+   HOME is real and already full: history and state files, a configuration
+   file created or migrated on first use, entries in a user-level registry or
+   allow list, a download into a toolchain directory. Try it with a stand-in:
+   `HOME=/tmp/stand-in python3 -m inert audit labs/TOOL.toml --home real`,
+   with files in the stand-in that you would not want changed, and compare it
+   before and after. Mark every run that fails this with
+   `empty_home_only = true` (on the run, the lab or the probe). The harness
+   also leaves out any run whose command, typed input, variables or
+   preparation mention `$HOME`, `~`, an XDG directory, `--global`, `--user`,
+   `-g` or `config set`, but that is a backstop, not the review.
 5. **No network.** Runs must work offline. Install the tool beforehand and say
    how in `[tool] notes`.
 6. **No assumptions about the measuring machine.** Runs get an empty HOME and

@@ -10,6 +10,8 @@ Generated from `labs/bundler.toml` by `python3 -m inert report`. Do not edit by 
 
 Bundler 4.0.18 as found on the machine (/usr/local/bin/bundle, Ruby 3.3.6). Nothing was installed for this file. BUNDLE_PATH=<the run's HOME>/bundle is set for every run so that `bundle install` cannot write into the system gem directory. Every Gemfile here has no gems and no source, so no run needs the network and nothing is installed anyway. The runs are made as root; `bundle install` prints its don't-run-as-root warning and carries on.
 
+Every run has these variables set: `BUNDLE_PATH=$HOME/bundle`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `bundle --version`, `bundle config list`, `bundle list`, `bundle check`, `bundle exec true`.
@@ -47,7 +49,7 @@ Documented: <https://guides.rubygems.org/gemfile/>
 | `bundle info bundler` | inspect | **fires** |  |
 | `bundle platform` | inspect | **fires** |  |
 | `bundle licenses` | inspect | **fires** |  |
-| `bundle outdated` | inspect | **fires** |  |
+| `bundle outdated` | sync | **fires** |  |
 | `bundle check` | check | **fires** |  |
 | `bundle doctor` | check | **fires** |  |
 | `bundle install` | sync | **fires** |  |

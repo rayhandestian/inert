@@ -3,6 +3,7 @@
 
 [tool]
 id = "make"
+notes = "GNU Make 4.3 from the Ubuntu 24.04 package (/usr/bin/make)."
 name = "GNU Make"
 version = ["make", "--version"]
 docs = "https://www.gnu.org/software/make/manual/make.html"
@@ -123,7 +124,7 @@ match = "No targets specified and no makefile found"
 
 [[lab.run]]
 id = "control-in-root"
-intent = "build"
+intent = "inspect"
 expect = "fires"
 sh = "cd .. && make -n"
 note = "control: the same file fires where it is"

@@ -15,7 +15,12 @@ pytestmark = pytest.mark.skipif(not sandbox.available(), reason="needs unshare -
 
 @pytest.fixture
 def outside(request):
-    """A directory that is writable normally and is not scratch space."""
+    """A directory that is writable normally and is not scratch space.
+
+    It has to be outside the temp directories, so it is made in the home
+    directory of whoever runs the tests, under a random name, and removed
+    again. These tests only run where the sandbox does (Linux, root).
+    """
     path = os.path.join(os.path.expanduser("~"), ".inert-sandbox-test-" + uuid.uuid4().hex[:8])
     os.makedirs(path)
     yield path
@@ -88,8 +93,7 @@ def test_a_lab_run_is_sandboxed_and_says_so(tmp_path, outside):
     assert os.listdir(outside) == []                 # but the write did not happen
 
 
-def test_tool_writable_paths_are_created_and_left_writable(tmp_path, outside):
-    target = os.path.join(outside, "cache")
+def _cache_lab(tmp_path, target):
     p = tmp_path / "t.toml"
     p.write_text(textwrap.dedent("""
         [tool]
@@ -106,20 +110,36 @@ def test_tool_writable_paths_are_created_and_left_writable(tmp_path, outside):
         intent = "build"
         sh = "echo ok > '%s/entry'"
     """ % (target, target)))
-    doc = load_tool(str(p))
+    return load_tool(str(p))
+
+
+def test_a_writable_path_of_a_tool_that_exists_is_left_writable(tmp_path, outside):
+    target = os.path.join(outside, "cache")
+    os.makedirs(target)
+    doc = _cache_lab(tmp_path, target)
     r = run_lab(doc, doc["lab"][0])
     assert r["runs"][0]["exit"] == 0
     assert os.listdir(target) == ["entry"]
 
 
-def test_with_the_real_home_the_home_directory_stays_writable_but_the_system_does_not(tmp_path, outside):
-    # `outside` lives under the real HOME; /usr does not.
+def test_a_writable_path_of_a_tool_that_does_not_exist_is_not_created(tmp_path, outside):
+    target = os.path.join(outside, "cache")
+    doc = _cache_lab(tmp_path, target)
+    r = run_lab(doc, doc["lab"][0])
+    assert r["runs"][0]["exit"] != 0          # nowhere to write, and nothing was made for it
+    assert os.listdir(outside) == []
+
+
+def test_with_the_real_home_the_home_directory_stays_writable_but_the_system_does_not(tmp_path, outside, monkeypatch):
+    # `outside` stands in for the home directory: it is not scratch space, and /usr is not either.
+    monkeypatch.setenv("HOME", outside)
     p = tmp_path / "t.toml"
     p.write_text(textwrap.dedent("""
         [tool]
         id = "sh"
         name = "sh"
         version = ["sh", "-c", "echo 1"]
+        real_home_ok = true
         [[lab]]
         id = "realhome"
         title = "auditing with your own HOME"

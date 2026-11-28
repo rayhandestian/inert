@@ -10,6 +10,8 @@ Generated from `labs/pdm.toml` by `python3 -m inert report`. Do not edit by hand
 
 Installed with `uv tool install pdm`. Every run has the update check off and the proxy variables pointed at a closed port, so nothing can be downloaded; the fixtures have no dependencies. PDM keeps its cache and configuration under the empty HOME of the run and creates environments inside the project directory. The planted interpreters log the canary and exit 1 on purpose (see labs/uv.toml for why they must not hand over to a real Python). Not measured: [tool.pdm] plugins, which `pdm install --plugins` downloads into .pdm-plugins/.
 
+Every run has these variables set: `HTTPS_PROXY=http://127.0.0.1:9`, `HTTP_PROXY=http://127.0.0.1:9`, `NO_PROXY=`, `PDM_CHECK_UPDATE=false`, `TMPDIR=$HOME`, `http_proxy=http://127.0.0.1:9`, `https_proxy=http://127.0.0.1:9`, `no_proxy=`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `pdm --version`, `pdm info`, `pdm list`, `pdm config`.

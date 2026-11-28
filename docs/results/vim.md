@@ -6,6 +6,10 @@ Documentation: <https://vimhelp.org/starting.txt.html#exrc>
 
 Generated from `labs/vim.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Vim 9.1 from the Ubuntu 24.04 package (/usr/bin/vim.basic), started on a terminal and quit at once.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `vim -es +q`.

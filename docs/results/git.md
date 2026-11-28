@@ -6,6 +6,10 @@ Documentation: <https://git-scm.com/docs/git-config>
 
 Generated from `labs/git.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Git 2.43.0 from the Ubuntu 24.04 package (/usr/bin/git). Nothing was installed for this file.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `git --version`, `git status`, `git rev-parse --show-toplevel`, `git help -a`.
@@ -235,6 +239,8 @@ Documented: <https://git-scm.com/docs/git-config#Documentation/git-config.txt-re
 When a server answers 401, Git runs the configured credential helper to get a password.
 
 Arrives by an unpacked archive or copied folder (delivered with tar).
+
+The run starts a throwaway HTTP server on 127.0.0.1:18471 that answers every request with 401.
 
 Documented: <https://git-scm.com/docs/gitcredentials>
 

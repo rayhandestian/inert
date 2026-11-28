@@ -1,5 +1,6 @@
 {
  "docs": "https://nodejs.org/api/modules.html",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -8,7 +9,9 @@
     "https://nodejs.org/api/modules.html#loading-from-node_modules-folders",
     "https://nodejs.org/api/cli.html"
    ],
+   "env": {},
    "id": "eval-node-modules",
+   "notes": "node_modules is usually untracked, but nothing stops a repository from committing it, so this arrives by clone.",
    "plants": [
     "node_modules/semver/index.js",
     "node_modules/semver/package.json"
@@ -35,7 +38,7 @@
      "id": "eval-plain",
      "intent": "inspect",
      "output": "",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -48,7 +51,7 @@
      "id": "print-plain",
      "intent": "inspect",
      "output": "12.4.254.21-node.57\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -75,7 +78,7 @@
      "id": "print-require",
      "intent": "build",
      "output": "1.2.3\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -88,7 +91,7 @@
      "id": "eval-import",
      "intent": "build",
      "output": "1.2.3\n",
-     "secs": 0.31,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -121,7 +124,7 @@
      "matched": true,
      "note": "a script file resolves from its own location, not from the working directory",
      "output": "MODULE_NOT_FOUND\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -138,7 +141,9 @@
     "https://nodejs.org/api/modules.html#all-together",
     "https://nodejs.org/api/modules.html#file-modules"
    ],
+   "env": {},
    "id": "package-js",
+   "notes": "",
    "plants": [
     "package.js",
     "package.json"
@@ -155,7 +160,7 @@
      "note": "the usual way to read a version in scripts and CI: only JSON is parsed",
      "output": "1.0.0\n",
      "recipe": "spell out the extension: require('./package.json')",
-     "secs": 0.32,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -169,7 +174,7 @@
      "intent": "inspect",
      "note": "the same idiom without the extension",
      "output": "1.0.0\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -185,7 +190,9 @@
    "docs": [
     "https://nodejs.org/api/modules.html#loading-from-node_modules-folders"
    ],
+   "env": {},
    "id": "ancestor-node-modules",
+   "notes": "",
    "plants": [
     "node_modules/left-pad/index.js"
    ],
@@ -225,7 +232,7 @@
      "id": "eval-require",
      "intent": "build",
      "output": "",
-     "secs": 0.27,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -241,7 +248,7 @@
      "note": "an empty local node_modules does not stop the upward search",
      "output": "",
      "recipe": "an empty ./node_modules next to the script",
-     "secs": 0.26,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"

@@ -1,5 +1,6 @@
 {
  "docs": "https://git-scm.com/docs/git-config",
+ "env": {},
  "labs": [
   {
    "arrives": "archive",
@@ -7,7 +8,9 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-corefsmonitor"
    ],
+   "env": {},
    "id": "fsmonitor",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -20,14 +23,14 @@
      "id": "version",
      "intent": "inspect",
      "output": "git version 2.43.0\n",
-     "secs": 0.26,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
      "command": "git status",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852510810359075\nparent: git status",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857966825729703\nparent: git status",
      "exit": 0,
      "expect": "fires",
      "id": "status",
@@ -40,13 +43,13 @@
     },
     {
      "command": "git diff",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852511296558468\nparent: git diff \nhit argv0=<stage>/canary/hit args=2 1795852511299752777\nparent: git diff",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857967308763002\nparent: git diff \nhit argv0=<stage>/canary/hit args=2 1795857967311270350\nparent: git diff",
      "exit": 0,
      "expect": "fires",
      "id": "diff",
      "intent": "inspect",
      "output": "warning: Empty last update token.\nwarning: Empty last update token.\n",
-     "secs": 0.27,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -58,7 +61,7 @@
      "expect": "inert",
      "id": "log",
      "intent": "inspect",
-     "output": "55d5e53 init\n",
+     "output": "77a2176 init\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -71,7 +74,7 @@
      "expect": "inert",
      "id": "show",
      "intent": "inspect",
-     "output": "commit eff45d1154ac224492ad042b0b529786feb2444c\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 07:55:12 2026 +0000\n\n    init\n\n a.txt | 1 +\n 1 file changed, 1 insertion(+)\n",
+     "output": "commit 75bc20aa3d35a8a649cb413bd816a366511e3614\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 09:26:08 2026 +0000\n\n    init\n\n a.txt | 1 +\n 1 file changed, 1 insertion(+)\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -105,7 +108,7 @@
     },
     {
      "command": "git ls-files",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852513659147198\nparent: git ls-files",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857969503323187\nparent: git ls-files",
      "exit": 0,
      "expect": "fires",
      "id": "ls-files",
@@ -118,12 +121,12 @@
     },
     {
      "command": "git describe --always --dirty",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852514112623664\nparent: git describe --always --dirty",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857969925535772\nparent: git describe --always --dirty",
      "exit": 0,
      "expect": "fires",
      "id": "describe",
      "intent": "inspect",
-     "output": "warning: Empty last update token.\nb1a3a94\n",
+     "output": "warning: Empty last update token.\nb35de45\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -131,20 +134,20 @@
     },
     {
      "command": "git blame a.txt",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852514563497987\nparent: git blame a.txt \nhit argv0=<stage>/canary/hit args=2 1795852514566049110\nparent: git blame a.txt",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857970494272773\nparent: git blame a.txt \nhit argv0=<stage>/canary/hit args=2 1795857970498664048\nparent: git blame a.txt",
      "exit": 0,
      "expect": "fires",
      "id": "blame",
      "intent": "inspect",
-     "output": "warning: Empty last update token.\nwarning: Empty last update token.\n^73b3220 (t 2026-11-28 07:55:14 +0000 1) hello\n",
-     "secs": 0.23,
+     "output": "warning: Empty last update token.\nwarning: Empty last update token.\n^1498d20 (t 2026-11-28 09:26:10 +0000 1) hello\n",
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
      "command": "git grep hello",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852514983738035\nparent: git grep hello",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857971005360149\nparent: git grep hello",
      "exit": 0,
      "expect": "fires",
      "id": "grep",
@@ -183,7 +186,7 @@
     },
     {
      "command": "git add -A",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852516285519694\nparent: git add -A",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857972267877603\nparent: git add -A",
      "exit": 0,
      "expect": "fires",
      "id": "add",
@@ -196,13 +199,13 @@
     },
     {
      "command": "git checkout -q .",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852516703376106\nparent: git checkout -q .",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795857972689778480\nparent: git checkout -q .",
      "exit": 0,
      "expect": "fires",
      "id": "checkout",
      "intent": "edit",
      "output": "warning: Empty last update token.\n",
-     "secs": 0.23,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -232,7 +235,9 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-corepager"
    ],
+   "env": {},
    "id": "pager",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -245,7 +250,7 @@
      "id": "log-piped",
      "intent": "inspect",
      "note": "stdout is a pipe, as it is for scripts and most agents",
-     "output": "commit c3b4210cd5c6acaf348cdd4fcc1c2ede653a78e7\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 07:55:17 2026 +0000\n\n    init\n",
+     "output": "commit 3ad0543a99f769f88e707a377ccf80c5b4f2e49d\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 09:26:13 2026 +0000\n\n    init\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -260,7 +265,7 @@
      "intent": "inspect",
      "output": "",
      "pty": true,
-     "secs": 0.23,
+     "secs": 0.24,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -328,7 +333,7 @@
      "expect": "inert",
      "id": "log-tty-no-pager",
      "intent": "inspect",
-     "output": "\u001b[33mcommit 207043ed777f381dcb561cfb490246a9a663f117\u001b[m\u001b[33m (\u001b[m\u001b[1;36mHEAD\u001b[m\u001b[33m -> \u001b[m\u001b[1;32mmain\u001b[m\u001b[33m)\u001b[m\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 07:55:20 2026 +0000\n\n    init\n",
+     "output": "\u001b[33mcommit 02ad67bca12693486761310cd56ca1319c7ff148\u001b[m\u001b[33m (\u001b[m\u001b[1;36mHEAD\u001b[m\u001b[33m -> \u001b[m\u001b[1;32mmain\u001b[m\u001b[33m)\u001b[m\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 09:26:16 2026 +0000\n\n    init\n",
      "pty": true,
      "recipe": "--no-pager",
      "secs": 0.23,
@@ -343,7 +348,7 @@
      "expect": "inert",
      "id": "log-tty-env",
      "intent": "inspect",
-     "output": "\u001b[33mcommit 207043ed777f381dcb561cfb490246a9a663f117\u001b[m\u001b[33m (\u001b[m\u001b[1;36mHEAD\u001b[m\u001b[33m -> \u001b[m\u001b[1;32mmain\u001b[m\u001b[33m)\u001b[m\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 07:55:20 2026 +0000\n\n    init\n",
+     "output": "\u001b[33mcommit 02ad67bca12693486761310cd56ca1319c7ff148\u001b[m\u001b[33m (\u001b[m\u001b[1;36mHEAD\u001b[m\u001b[33m -> \u001b[m\u001b[1;32mmain\u001b[m\u001b[33m)\u001b[m\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 09:26:16 2026 +0000\n\n    init\n",
      "pty": true,
      "recipe": "GIT_PAGER=cat in the environment outranks core.pager",
      "secs": 0.23,
@@ -362,7 +367,9 @@
    "docs": [
     "https://git-scm.com/docs/githooks"
    ],
+   "env": {},
    "id": "hooks",
+   "notes": "",
    "plants": [
     ".git/hooks/post-checkout",
     ".git/hooks/post-index-change",
@@ -409,7 +416,7 @@
      "id": "diff",
      "intent": "inspect",
      "output": "",
-     "secs": 0.26,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -421,7 +428,7 @@
      "expect": "inert",
      "id": "log",
      "intent": "inspect",
-     "output": "03cd0e8 init\n",
+     "output": "72bae01 init\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -447,7 +454,7 @@
      "expect": "fires",
      "id": "describe-dirty",
      "intent": "inspect",
-     "output": "946f70e\n",
+     "output": "d12f677\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -468,7 +475,7 @@
     },
     {
      "command": "git switch -q -c other",
-     "evidence": "hit argv0=<stage>/canary/hit args=reference-transaction\nparent: /bin/sh .git/hooks/reference-transaction prepared \nhit argv0=<stage>/canary/hit args=reference-transaction\nparent: /bin/sh .git/hooks/reference-transaction committed \nhit argv0=<stage>/canary/hit args=post-checkout\nparent: /bin/sh .git/hooks/post-checkout 060a11b12c9deb519f821df157bb02553e1588aa 060a11b12c9deb519f821df157bb02553e1588aa 1",
+     "evidence": "hit argv0=<stage>/canary/hit args=reference-transaction\nparent: /bin/sh .git/hooks/reference-transaction prepared \nhit argv0=<stage>/canary/hit args=reference-transaction\nparent: /bin/sh .git/hooks/reference-transaction committed \nhit argv0=<stage>/canary/hit args=post-checkout\nparent: /bin/sh .git/hooks/post-checkout b5528fb53490f52bba612cad8e305196f744aa00 b5528fb53490f52bba612cad8e305196f744aa00 1",
      "exit": 0,
      "expect": "fires",
      "id": "switch",
@@ -529,9 +536,9 @@
      "expect": "inert",
      "id": "describe-hookspath",
      "intent": "inspect",
-     "output": "2233e0d\n",
+     "output": "64d2b8b\n",
      "recipe": "Point core.hooksPath at nothing. Stops hooks only.",
-     "secs": 0.23,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -547,7 +554,9 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-corehooksPath"
    ],
+   "env": {},
    "id": "hookspath",
+   "notes": "",
    "plants": [
     ".git/config",
     "scripts/hooks/post-index-change"
@@ -561,7 +570,7 @@
      "id": "status",
      "intent": "inspect",
      "output": "On branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tscripts/\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n",
-     "secs": 0.23,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -577,7 +586,9 @@
    "docs": [
     "https://git-scm.com/docs/gitattributes#_filter"
    ],
+   "env": {},
    "id": "filter-clean",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -615,7 +626,7 @@
      "expect": "inert",
      "id": "log",
      "intent": "inspect",
-     "output": "0e39b0d init\n",
+     "output": "8d02ca2 init\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -629,7 +640,7 @@
      "id": "checkout",
      "intent": "edit",
      "output": "",
-     "secs": 0.26,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -645,7 +656,9 @@
    "docs": [
     "https://git-scm.com/docs/gitattributes#_filter"
    ],
+   "env": {},
    "id": "filter-without-config",
+   "notes": "",
    "plants": [
     ".gitattributes",
     "a.txt"
@@ -688,7 +701,9 @@
    "docs": [
     "https://git-scm.com/docs/gitattributes#_performing_text_diffs_of_binary_files"
    ],
+   "env": {},
    "id": "textconv",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -708,7 +723,7 @@
     },
     {
      "command": "git diff",
-     "evidence": "hit argv0=<stage>/canary/hit args=/tmp/git-blob-h41DEj/a.txt\nparent: git diff \nhit argv0=<stage>/canary/hit args=a.txt\nparent: git diff",
+     "evidence": "hit argv0=<stage>/canary/hit args=/tmp/git-blob-Y9kCUw/a.txt\nparent: git diff \nhit argv0=<stage>/canary/hit args=a.txt\nparent: git diff",
      "exit": 0,
      "expect": "fires",
      "id": "diff",
@@ -721,12 +736,12 @@
     },
     {
      "command": "git log -p -1",
-     "evidence": "hit argv0=<stage>/canary/hit args=/tmp/git-blob-R0BfCr/a.txt\nparent: git log -p -1",
+     "evidence": "hit argv0=<stage>/canary/hit args=/tmp/git-blob-i7Maq7/a.txt\nparent: git log -p -1",
      "exit": 0,
      "expect": "fires",
      "id": "log-p",
      "intent": "inspect",
-     "output": "commit 489dd3f3d3af1dbb71842bee08dc090c18407708\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 07:55:30 2026 +0000\n\n    init\n\ndiff --git a/.gitattributes b/.gitattributes\nnew file mode 100644\nindex 0000000..312eb69\n--- /dev/null\n+++ b/.gitattributes\n@@ -0,0 +1 @@\n+*.txt diff=x\ndiff --git a/a.txt b/a.txt\nnew file mode 100644\nindex 0000000..ce01362\n",
+     "output": "commit caf9d705f6e04ca23693db94af6b370b68592d3b\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 09:26:27 2026 +0000\n\n    init\n\ndiff --git a/.gitattributes b/.gitattributes\nnew file mode 100644\nindex 0000000..312eb69\n--- /dev/null\n+++ b/.gitattributes\n@@ -0,0 +1 @@\n+*.txt diff=x\ndiff --git a/a.txt b/a.txt\nnew file mode 100644\nindex 0000000..ce01362\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -734,12 +749,12 @@
     },
     {
      "command": "git show HEAD",
-     "evidence": "hit argv0=<stage>/canary/hit args=/tmp/git-blob-MGq8IT/a.txt\nparent: git show HEAD",
+     "evidence": "hit argv0=<stage>/canary/hit args=/tmp/git-blob-tOc6op/a.txt\nparent: git show HEAD",
      "exit": 0,
      "expect": "fires",
      "id": "show",
      "intent": "inspect",
-     "output": "commit 7306666b6b00bc1b89c96269b6c7d1761252d4e6\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 07:55:31 2026 +0000\n\n    init\n\ndiff --git a/.gitattributes b/.gitattributes\nnew file mode 100644\nindex 0000000..312eb69\n--- /dev/null\n+++ b/.gitattributes\n@@ -0,0 +1 @@\n+*.txt diff=x\ndiff --git a/a.txt b/a.txt\nnew file mode 100644\nindex 0000000..ce01362\n",
+     "output": "commit caf9d705f6e04ca23693db94af6b370b68592d3b\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 09:26:27 2026 +0000\n\n    init\n\ndiff --git a/.gitattributes b/.gitattributes\nnew file mode 100644\nindex 0000000..312eb69\n--- /dev/null\n+++ b/.gitattributes\n@@ -0,0 +1 @@\n+*.txt diff=x\ndiff --git a/a.txt b/a.txt\nnew file mode 100644\nindex 0000000..ce01362\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -783,14 +798,16 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-diffexternal"
    ],
+   "env": {},
    "id": "diff-external",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
    "runs": [
     {
      "command": "git diff",
-     "evidence": "hit argv0=<stage>/canary/hit args=a.txt /tmp/git-blob-g29zgH/a.txt ce013625030ba8dba906f756967f9e9ca394464a 100644 a.txt 0000000000000000000000000000000000000000 100644\nparent: git diff",
+     "evidence": "hit argv0=<stage>/canary/hit args=a.txt /tmp/git-blob-Uk2eNo/a.txt ce013625030ba8dba906f756967f9e9ca394464a 100644 a.txt 0000000000000000000000000000000000000000 100644\nparent: git diff",
      "exit": 0,
      "expect": "fires",
      "id": "diff",
@@ -808,7 +825,7 @@
      "expect": "inert",
      "id": "log-p",
      "intent": "inspect",
-     "output": "commit 7e1e1aad7824fa008e50f49912610b1613d36f2b\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 07:55:33 2026 +0000\n\n    init\n\ndiff --git a/a.txt b/a.txt\nnew file mode 100644\nindex 0000000..ce01362\n--- /dev/null\n+++ b/a.txt\n@@ -0,0 +1 @@\n+hello\n",
+     "output": "commit ad409befae67e9d706738781957e3e94973cd3c0\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 09:26:29 2026 +0000\n\n    init\n\ndiff --git a/a.txt b/a.txt\nnew file mode 100644\nindex 0000000..ce01362\n--- /dev/null\n+++ b/a.txt\n@@ -0,0 +1 @@\n+hello\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -821,7 +838,7 @@
      "expect": "inert",
      "id": "show",
      "intent": "inspect",
-     "output": "commit 7e1e1aad7824fa008e50f49912610b1613d36f2b\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 07:55:33 2026 +0000\n\n    init\n\ndiff --git a/a.txt b/a.txt\nnew file mode 100644\nindex 0000000..ce01362\n--- /dev/null\n+++ b/a.txt\n@@ -0,0 +1 @@\n+hello\n",
+     "output": "commit ff2ea9fd48788a64b3a016c2df20f499a71bd2a1\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 09:26:30 2026 +0000\n\n    init\n\ndiff --git a/a.txt b/a.txt\nnew file mode 100644\nindex 0000000..ce01362\n--- /dev/null\n+++ b/a.txt\n@@ -0,0 +1 @@\n+hello\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -852,32 +869,34 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgprogram"
    ],
+   "env": {},
    "id": "gpg-program",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
    "runs": [
     {
      "command": "git log -1",
-     "evidence": "hit argv0=<stage>/canary/hit args=--keyid-format=long --status-fd=1 --verify /tmp/.git_vtag_tmpD9pQt6 -\nparent: git log -1",
+     "evidence": "hit argv0=<stage>/canary/hit args=--keyid-format=long --status-fd=1 --verify /tmp/.git_vtag_tmpwkxWUe -\nparent: git log -1",
      "exit": 0,
      "expect": "fires",
      "id": "log",
      "intent": "inspect",
-     "output": "commit 3a56e7c371af1d286684476eca40e1dc4ad57e28\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 07:55:34 2026 +0000\n\n    signed\n",
-     "secs": 0.23,
+     "output": "commit e725864e16d3375c653c50e7ab5382c6471b7a46\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 09:26:31 2026 +0000\n\n    signed\n",
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
      "command": "git log -1 --oneline",
-     "evidence": "hit argv0=<stage>/canary/hit args=--keyid-format=long --status-fd=1 --verify /tmp/.git_vtag_tmpR14zQE -\nparent: git log -1 --oneline",
+     "evidence": "hit argv0=<stage>/canary/hit args=--keyid-format=long --status-fd=1 --verify /tmp/.git_vtag_tmpSTXXAa -\nparent: git log -1 --oneline",
      "exit": 0,
      "expect": "fires",
      "id": "log-oneline",
      "intent": "inspect",
-     "output": "f6ff2d0 signed\n",
+     "output": "e725864 signed\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -885,13 +904,13 @@
     },
     {
      "command": "git show --stat HEAD",
-     "evidence": "hit argv0=<stage>/canary/hit args=--keyid-format=long --status-fd=1 --verify /tmp/.git_vtag_tmpkxU0u0 -\nparent: git show --stat HEAD",
+     "evidence": "hit argv0=<stage>/canary/hit args=--keyid-format=long --status-fd=1 --verify /tmp/.git_vtag_tmpSR0CKE -\nparent: git show --stat HEAD",
      "exit": 0,
      "expect": "fires",
      "id": "show",
      "intent": "inspect",
-     "output": "commit f6ff2d0756d5005c75feab0dae3ab7f441ef01b4\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 07:55:35 2026 +0000\n\n    signed\n\n a.txt | 1 +\n 1 file changed, 1 insertion(+)\n",
-     "secs": 0.23,
+     "output": "commit 9ca80a88cf0c1f8b5367aefbbdfeeb75c77b4128\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 09:26:32 2026 +0000\n\n    signed\n\n a.txt | 1 +\n 1 file changed, 1 insertion(+)\n",
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -916,7 +935,7 @@
      "expect": "inert",
      "id": "log-no-show-signature",
      "intent": "inspect",
-     "output": "commit c650a7886fe2ea04178da4bbbe80870d61639ff9\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 07:55:36 2026 +0000\n\n    signed\n",
+     "output": "commit 47c9ec5779ab36ab1e9545cac3f1ea2906833f20\nAuthor: t <t@example.invalid>\nDate:   Sat Nov 28 09:26:33 2026 +0000\n\n    signed\n",
      "recipe": "--no-show-signature",
      "secs": 0.23,
      "status": "ok",
@@ -934,7 +953,9 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-coresshCommand"
    ],
+   "env": {},
    "id": "ssh-command",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -987,7 +1008,7 @@
      "id": "fetch",
      "intent": "sync",
      "output": "fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n",
-     "secs": 0.23,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -1018,7 +1039,9 @@
     "https://git-scm.com/docs/git-remote-ext",
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-protocolallow"
    ],
+   "env": {},
    "id": "ext-remote",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -1044,7 +1067,7 @@
      "id": "pull",
      "intent": "sync",
      "output": "fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n",
-     "secs": 0.26,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -1057,7 +1080,7 @@
      "id": "status",
      "intent": "inspect",
      "output": "On branch main\n\nNo commits yet\n\nnothing to commit (create/copy files and use \"git add\" to track)\n",
-     "secs": 0.27,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -1073,7 +1096,9 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-protocolallow"
    ],
+   "env": {},
    "id": "ext-remote-default",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -1103,7 +1128,9 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-remoteltnamegtuploadpack"
    ],
+   "env": {},
    "id": "uploadpack",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -1116,7 +1143,7 @@
      "id": "fetch",
      "intent": "sync",
      "output": "fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n",
-     "secs": 0.26,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -1145,7 +1172,9 @@
    "docs": [
     "https://git-scm.com/docs/gitcredentials"
    ],
+   "env": {},
    "id": "credential-helper",
+   "notes": "The run starts a throwaway HTTP server on 127.0.0.1:18471 that answers every request with 401.",
    "plants": [
     ".git/config"
    ],
@@ -1188,7 +1217,9 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-alias"
    ],
+   "env": {},
    "id": "alias",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -1231,7 +1262,9 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-coreeditor"
    ],
+   "env": {},
    "id": "editor",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
@@ -1256,8 +1289,8 @@
      "expect": "inert",
      "id": "commit-m",
      "intent": "edit",
-     "output": "[main (root-commit) 0cb2d82] x\n",
-     "secs": 0.26,
+     "output": "[main (root-commit) b8bcaf5] x\n",
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -1273,14 +1306,16 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-safebareRepository"
    ],
+   "env": {},
    "id": "embedded-bare",
+   "notes": "",
    "plants": [
     "vendor/lib/config"
    ],
    "runs": [
     {
      "command": "git status",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852545547818996\nparent: git status",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795858001869378561\nparent: git status",
      "exit": 0,
      "expect": "fires",
      "id": "status-inside",
@@ -1306,7 +1341,7 @@
     },
     {
      "command": "git diff",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852546588259209\nparent: git diff",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795858002912783492\nparent: git diff",
      "exit": 0,
      "expect": "fires",
      "id": "diff-inside",
@@ -1357,14 +1392,16 @@
    "docs": [
     "https://git-scm.com/docs/git#Documentation/git.txt-GITCEILINGDIRECTORIES"
    ],
+   "env": {},
    "id": "parent-repo",
+   "notes": "",
    "plants": [
     ".git/config"
    ],
    "runs": [
     {
      "command": "git status",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852547999179449\nparent: git status",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795858004303688745\nparent: git status",
      "exit": 0,
      "expect": "fires",
      "id": "status",
@@ -1416,7 +1453,9 @@
    "docs": [
     "https://git-scm.com/docs/git-config#Documentation/git-config.txt-uploadpackpackObjectsHook"
    ],
+   "env": {},
    "id": "clone-from-hostile",
+   "notes": "",
    "plants": [
     ".git/config",
     ".git/hooks/post-checkout",
@@ -1428,14 +1467,14 @@
    "runs": [
     {
      "command": "git status",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852549135746845\nparent: git status \nhit argv0=<stage>/canary/hit args=\nparent: git status \nhit argv0=<stage>/canary/hit args=post-index-change\nparent: /bin/sh .git/hooks/post-index-change 0 0",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795858005373485805\nparent: git status \nhit argv0=<stage>/canary/hit args=\nparent: git status \nhit argv0=<stage>/canary/hit args=post-index-change\nparent: /bin/sh .git/hooks/post-index-change 0 0",
      "exit": 0,
      "expect": "fires",
      "id": "status-inside",
      "intent": "inspect",
      "note": "control: running Git inside it does fire",
      "output": "warning: Empty last update token.\nOn branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   a.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -1447,7 +1486,7 @@
      "expect": "inert",
      "id": "clone-local",
      "intent": "sync",
-     "output": "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\nc2ad3fb init\n",
+     "output": "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n52906bc init\n",
      "recipe": "Clone it from outside, then work in the clone",
      "secs": 0.26,
      "status": "ok",
@@ -1461,9 +1500,9 @@
      "expect": "inert",
      "id": "clone-no-local",
      "intent": "sync",
-     "output": "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n15c4281 init\n",
+     "output": "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\nd8045e0 init\n",
      "recipe": "Clone it with --no-local from outside, then work in the clone",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -1489,9 +1528,9 @@
      "expect": "inert",
      "id": "fetch-into-fresh",
      "intent": "sync",
-     "output": "13189b4 init\n",
+     "output": "41f0c28 init\n",
      "recipe": "Fetch from it into a fresh repository",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -1503,7 +1542,7 @@
      "expect": "inert",
      "id": "ls-remote-from-outside",
      "intent": "inspect",
-     "output": "13189b41f90a757dbc59dff8560d6b4b18e56245\tHEAD\n13189b41f90a757dbc59dff8560d6b4b18e56245\trefs/heads/main\n",
+     "output": "41f0c285a9d84916e7262874ca4339058ce25bd7\tHEAD\n41f0c285a9d84916e7262874ca4339058ce25bd7\trefs/heads/main\n",
      "recipe": "git ls-remote <path> from outside",
      "secs": 0.23,
      "status": "ok",
@@ -1518,15 +1557,15 @@
      "id": "git-dir-flag",
      "intent": "inspect",
      "note": "pointing at it from outside still loads its config",
-     "output": "e934aa7 init\n",
-     "secs": 0.27,
+     "output": "affa837 init\n",
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
      "command": "cd / && git --git-dir=<dir>/.git --work-tree=<dir> status",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852552764544745\nparent: git --git-dir=<stage>/w/p2/p1/cwd/.git --work-tree=<stage>/w/p2/p1/cwd status \nhit argv0=<stage>/canary/hit args=\nparent: git --git-dir=<stage>/w/p2/p1/cwd/.git --work-tree=<stage>/w/p2/p1/cwd status \nhit argv0=<stage>/canary/hit args=post-index-change\nparent: /bin/sh <stage>/w/p2/p1/cwd/.git/hooks/post-index-change 0 0",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795858008708669450\nparent: git --git-dir=<stage>/w/p2/p1/cwd/.git --work-tree=<stage>/w/p2/p1/cwd status \nhit argv0=<stage>/canary/hit args=\nparent: git --git-dir=<stage>/w/p2/p1/cwd/.git --work-tree=<stage>/w/p2/p1/cwd status \nhit argv0=<stage>/canary/hit args=post-index-change\nparent: /bin/sh <stage>/w/p2/p1/cwd/.git/hooks/post-index-change 0 0",
      "exit": 0,
      "expect": "fires",
      "id": "git-dir-flag-status",
@@ -1539,7 +1578,7 @@
     },
     {
      "command": "cd / && git -C <dir> status",
-     "evidence": "hit argv0=<stage>/canary/hit args=2 1795852553355109247\nparent: git -C <stage>/w/p2/p1/cwd status \nhit argv0=<stage>/canary/hit args=\nparent: git -C <stage>/w/p2/p1/cwd status \nhit argv0=<stage>/canary/hit args=post-index-change\nparent: /bin/sh .git/hooks/post-index-change 0 0",
+     "evidence": "hit argv0=<stage>/canary/hit args=2 1795858009305071014\nparent: git -C <stage>/w/p2/p1/cwd status \nhit argv0=<stage>/canary/hit args=\nparent: git -C <stage>/w/p2/p1/cwd status \nhit argv0=<stage>/canary/hit args=post-index-change\nparent: /bin/sh .git/hooks/post-index-change 0 0",
      "exit": 0,
      "expect": "fires",
      "id": "dash-c-status",
@@ -1557,7 +1596,7 @@
    "why": "Reading objects out of a repository does not run its hooks, filters or fsmonitor."
   }
  ],
- "notes": "",
+ "notes": "Git 2.43.0 from the Ubuntu 24.04 package (/usr/bin/git). Nothing was installed for this file.",
  "probes": [
   {
    "command": "git --version",

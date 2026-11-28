@@ -59,7 +59,7 @@ Documented: <https://getcomposer.org/doc/articles/scripts.md#plugin-events> · <
 | `composer validate` | check | **fires** |  |
 | `composer licenses` | inspect | **fires** |  |
 | `composer status` | inspect | **fires** |  |
-| `composer outdated` | inspect | **fires** |  |
+| `composer outdated` | sync | **fires** |  |
 | `composer check-platform-reqs` | check | **fires** |  |
 | `composer config --list` | inspect | **fires** |  |
 | `composer run-script --list` | inspect | **fires** |  |
@@ -82,6 +82,8 @@ Documented: <https://getcomposer.org/doc/articles/scripts.md#plugin-events> · <
 Plugins are loaded when Composer starts up if they are found in the current project's list of installed packages. allow-plugins restricts which ones may run, and it is read from the project's own composer.json.
 
 Arrives by a fresh `git clone` (delivered with git clone).
+
+setup builds the project with Composer itself: a root package that requires acme/hello-plugin from a path repository in the tree, installed into vendor/ with plugins off. The planted files then replace the plugin class with one whose activate() creates the marker.
 
 Documented: <https://getcomposer.org/doc/articles/plugins.md#using-plugins> · <https://getcomposer.org/doc/06-config.md#allow-plugins> · <https://getcomposer.org/root>
 
@@ -114,20 +116,26 @@ allow-plugins defaults to {}, which allows no plugin. Without a terminal Compose
 
 Arrives by a fresh `git clone` (delivered with git clone).
 
+Every run sets COMPOSER_ALLOW_SUPERUSER=1 so that the allow-plugins check, not the root check, is what is measured.
+
+Every run in this lab has `COMPOSER_ALLOW_SUPERUSER=1` set; the commands below show it.
+
 Documented: <https://getcomposer.org/doc/06-config.md#allow-plugins> · <https://getcomposer.org/doc/articles/plugins.md#plugin-optional>
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `composer show` | inspect | inert | no terminal: Composer fails rather than load a plugin nobody allowed; printed the recorded message; exit 1 |
-| `composer list` | inspect | inert | no terminal: the command list is printed and the plugin is skipped without a word |
-| `composer show` | inspect | inert | on a terminal; at a terminal: answering n to the trust question; printed the recorded message |
-| `composer show` | build | **fires** | on a terminal; answering y, the documented approval; the plugin is loaded in the same run |
+| `COMPOSER_ALLOW_SUPERUSER=1 composer show` | inspect | inert | no terminal: Composer fails rather than load a plugin nobody allowed; printed the recorded message; exit 1 |
+| `COMPOSER_ALLOW_SUPERUSER=1 composer list` | inspect | inert | no terminal: the command list is printed and the plugin is skipped without a word |
+| `COMPOSER_ALLOW_SUPERUSER=1 composer show` | inspect | inert | on a terminal; at a terminal: answering n to the trust question; printed the recorded message |
+| `COMPOSER_ALLOW_SUPERUSER=1 composer show` | build | **fires** | on a terminal; answering y, the documented approval; the plugin is loaded in the same run |
 
 ### <a id="parent-composer-json"></a>a composer.json with an init script in a parent of the working directory
 
 Composer does not use a parent directory's composer.json on its own. Without a terminal it refuses; at a terminal it asks, and the default answer is yes. The use-parent-dir setting in your global config answers the question in advance.
 
 Arrives by a parent directory (delivered with in place).
+
+The terminal runs set COMPOSER_ALLOW_SUPERUSER=1 so that the only question asked is the one about the parent directory.
 
 Documented: <https://getcomposer.org/doc/06-config.md#use-parent-dir> · <https://getcomposer.org/doc/articles/scripts.md#plugin-events>
 
@@ -137,4 +145,4 @@ Documented: <https://getcomposer.org/doc/06-config.md#use-parent-dir> · <https:
 | `COMPOSER_ALLOW_SUPERUSER=1 composer show (Enter at the prompt)` | build | **fires** | on a terminal; the prompt was answered with its default; counted as consent, like the other opened gates |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer show (n at the prompt)` | inspect | inert | on a terminal; printed the recorded message; exit 1 |
 | `COMPOSER_ALLOW_SUPERUSER=1 composer show (after: cd ~ && composer config --global use-parent-dir false)` | inspect | inert | mitigation: composer config --global use-parent-dir false, set from somewhere else: never prompted, the parent's composer.json is never used; on a terminal; printed the recorded message; exit 1 |
-| `COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false (Enter at the prompt)` | edit | **fires** | on a terminal; typed inside the directory, even the command that switches the question off asks it first |
+| `COMPOSER_ALLOW_SUPERUSER=1 composer config --global use-parent-dir false (Enter at the prompt)` | build | **fires** | on a terminal; typed inside the directory, even the command that switches the question off asks it first |

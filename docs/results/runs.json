@@ -2315,7 +2315,7 @@
   ],
   "exit": 0,
   "expect": "fires",
-  "intent": "inspect",
+  "intent": "sync",
   "lab": "gemfile",
   "run": "outdated",
   "status": "ok",
@@ -3204,15 +3204,17 @@
  },
  {
   "arrives": "clone",
-  "command": "RUSTUP_TOOLCHAIN=stable cargo --version",
+  "command": "RUSTUP_TOOLCHAIN=<a toolchain you have> cargo --version",
   "docs": [
    "https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file"
   ],
+  "exact": "RUSTUP_TOOLCHAIN=\"$(rustup default | cut -d' ' -f1)\" cargo --version",
   "exit": 0,
   "expect": "inert",
   "intent": "inspect",
   "lab": "toolchain-path-absolute",
-  "recipe": "RUSTUP_TOOLCHAIN=stable in the environment outranks the toolchain file",
+  "matched": true,
+  "recipe": "RUSTUP_TOOLCHAIN=<a toolchain you have> in the environment outranks the toolchain file (run with the default toolchain, `stable` on the measuring machine)",
   "run": "cargo-version-env",
   "status": "ok",
   "timed_out": false,
@@ -3243,7 +3245,7 @@
   "tool_name": "Cargo (with rustup)",
   "verdict": "inert",
   "version": "cargo 1.97.0 (c980f4866 2026-06-30)",
-  "why": "rustup's proxies download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download. (Measured; the toolchain-file page describes the file, not this consequence.)"
+  "why": "rustup's proxies try to download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download. The lab names a release that does not exist, so that nothing gets installed on a machine that has a network. (Measured; the toolchain-file page describes the file, not this consequence.)"
  },
  {
   "arrives": "clone",
@@ -3646,7 +3648,7 @@
   ],
   "exit": 0,
   "expect": "fires",
-  "intent": "inspect",
+  "intent": "sync",
   "lab": "scripts-every-command",
   "run": "outdated",
   "status": "ok",
@@ -4501,7 +4503,7 @@
  },
  {
   "arrives": "clone",
-  "command": "composer show",
+  "command": "COMPOSER_ALLOW_SUPERUSER=1 composer show",
   "docs": [
    "https://getcomposer.org/doc/06-config.md#allow-plugins",
    "https://getcomposer.org/doc/articles/plugins.md#plugin-optional"
@@ -4524,7 +4526,7 @@
  },
  {
   "arrives": "clone",
-  "command": "composer list",
+  "command": "COMPOSER_ALLOW_SUPERUSER=1 composer list",
   "docs": [
    "https://getcomposer.org/doc/06-config.md#allow-plugins",
    "https://getcomposer.org/doc/articles/plugins.md#plugin-optional"
@@ -4546,7 +4548,7 @@
  },
  {
   "arrives": "clone",
-  "command": "composer show",
+  "command": "COMPOSER_ALLOW_SUPERUSER=1 composer show",
   "docs": [
    "https://getcomposer.org/doc/06-config.md#allow-plugins",
    "https://getcomposer.org/doc/articles/plugins.md#plugin-optional"
@@ -4570,7 +4572,7 @@
  },
  {
   "arrives": "clone",
-  "command": "composer show",
+  "command": "COMPOSER_ALLOW_SUPERUSER=1 composer show",
   "docs": [
    "https://getcomposer.org/doc/06-config.md#allow-plugins",
    "https://getcomposer.org/doc/articles/plugins.md#plugin-optional"
@@ -4699,7 +4701,7 @@
   "exact": "composer config --global use-parent-dir false",
   "exit": 0,
   "expect": "fires",
-  "intent": "edit",
+  "intent": "build",
   "lab": "parent-composer-json",
   "matched": true,
   "note": "typed inside the directory, even the command that switches the question off asks it first",
@@ -8530,7 +8532,7 @@
  },
  {
   "arrives": "clone",
-  "command": "go version",
+  "command": "GOFLAGS= go version",
   "docs": [
    "https://go.dev/doc/toolchain"
   ],
@@ -8552,7 +8554,7 @@
  },
  {
   "arrives": "clone",
-  "command": "GOTOOLCHAIN=local go version",
+  "command": "GOFLAGS= GOTOOLCHAIN=local go version",
   "docs": [
    "https://go.dev/doc/toolchain"
   ],
@@ -11091,7 +11093,7 @@
   ],
   "exit": 0,
   "expect": "fires",
-  "intent": "build",
+  "intent": "inspect",
   "lab": "makefile-in-parent",
   "note": "control: the same file fires where it is",
   "run": "control-in-root",
@@ -12363,7 +12365,7 @@
   "expect": "inert",
   "intent": "inspect",
   "lab": "noxfile",
-  "recipe": "-f <an empty noxfile elsewhere>. It also stops seeing the project; there is no way to list the sessions of a noxfile without running it.",
+  "recipe": "-f <an empty noxfile elsewhere>. It also stops seeing the project; no way was found to list the sessions of a noxfile without running it.",
   "run": "list-other-noxfile",
   "status": "ok",
   "timed_out": false,
@@ -12672,7 +12674,7 @@
   ],
   "exit": 0,
   "expect": "inert",
-  "intent": "inspect",
+  "intent": "sync",
   "lab": "lifecycle",
   "run": "outdated",
   "status": "ok",
@@ -16242,7 +16244,7 @@
   "intent": "inspect",
   "lab": "pnpmfile",
   "matched": true,
-  "recipe": "npm_config_ignore_pnpmfile=true in the environment: the one form that covers every command",
+  "recipe": "npm_config_ignore_pnpmfile=true in the environment: the one form that worked for every command it was tried on",
   "run": "version-env",
   "status": "ok",
   "timed_out": false,
@@ -17516,7 +17518,7 @@
   "intent": "check",
   "lab": "local-hook",
   "matched": true,
-  "recipe": "SKIP=<hook id> (you must already know the ids; there is no switch that runs no hooks)",
+  "recipe": "SKIP=<hook id> (you must already know the ids; no switch was found that runs no hooks)",
   "run": "run-all-skip",
   "status": "ok",
   "timed_out": false,
@@ -21534,7 +21536,7 @@
   "expect": "inert",
   "intent": "inspect",
   "lab": "toxfile",
-  "recipe": "-c <an empty tox.ini elsewhere>: toxfile.py is looked for next to the configuration file tox was given. tox also stops seeing the project; there is no switch that keeps tox.ini and skips toxfile.py.",
+  "recipe": "-c <an empty tox.ini elsewhere>: toxfile.py is looked for next to the configuration file tox was given. tox also stops seeing the project; no switch was found that keeps tox.ini and skips toxfile.py.",
   "run": "version-conf-elsewhere",
   "status": "ok",
   "timed_out": false,
@@ -21909,7 +21911,7 @@
   "exact": "printf '%s\\n' '{\"seq\":1,\"type\":\"request\",\"command\":\"open\",\"arguments\":{\"file\":\"<cwd>/a.ts\"}}' '{\"seq\":2,\"type\":\"request\",\"command\":\"projectInfo\",\"arguments\":{\"file\":\"<cwd>/a.ts\",\"needFileNameList\":false}}' '{\"seq\":3,\"type\":\"request\",\"command\":\"exit\"}' | tsserver --disableAutomaticTypingAcquisition --allowLocalPluginLoads",
   "exit": 0,
   "expect": "fires",
-  "intent": "check",
+  "intent": "build",
   "lab": "tsconfig-plugins",
   "matched": true,
   "note": "control: the gate, opened. With this flag tsserver also resolves plugins from the project's node_modules",
@@ -25053,7 +25055,7 @@
   ],
   "exit": 0,
   "expect": "inert",
-  "intent": "inspect",
+  "intent": "sync",
   "lab": "lifecycle",
   "run": "outdated",
   "status": "ok",

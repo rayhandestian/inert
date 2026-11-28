@@ -10,6 +10,8 @@ Generated from `labs/poetry.toml` by `python3 -m inert report`. Do not edit by h
 
 Poetry 2.4 as found on the machine (uv tool install poetry). Every run keeps Poetry's cache, config and data directories inside the empty HOME of the run and points the proxy variables at a closed port, so nothing can be downloaded. The fixtures have no dependencies. The planted interpreter logs the canary and exits 1 on purpose: one that hands over to a real Python makes Poetry treat that Python's installation as the project environment. Not measured: [tool.poetry.build] script (a build script) on `poetry install` and `poetry build`; with it Poetry builds in an isolated environment and has to download poetry-core first. poetry.toml (per-project settings, written by `poetry config --local`) is not given a lab: its documented keys choose where environments and packages come from and none of them names a program.
 
+Every run has these variables set: `HTTPS_PROXY=http://127.0.0.1:9`, `HTTP_PROXY=http://127.0.0.1:9`, `NO_PROXY=`, `POETRY_CACHE_DIR=$HOME/.cache/pypoetry`, `POETRY_CONFIG_DIR=$HOME/.config/pypoetry`, `POETRY_DATA_DIR=$HOME/.local/share/pypoetry`, `TMPDIR=$HOME`, `http_proxy=http://127.0.0.1:9`, `https_proxy=http://127.0.0.1:9`, `no_proxy=`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `poetry --version`, `poetry check`, `poetry env info`, `poetry show`, `poetry config --list`.

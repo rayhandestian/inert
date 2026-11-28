@@ -123,6 +123,7 @@ pty = true
 stdin = "exit\n"
 env = { TERM = "dumb" }
 note = "opening a Ruby prompt"
+empty_home_only = true
 
 [[lab.run]]
 id = "irb-piped"
@@ -160,6 +161,7 @@ pty = true
 stdin = "exit\n"
 env = { TERM = "dumb" }
 recipe = "irb -f: no configuration file is looked for"
+empty_home_only = true
 
 # ----
 
@@ -182,6 +184,7 @@ argv = ["irb"]
 pty = true
 stdin = "exit\n"
 env = { TERM = "dumb" }
+empty_home_only = true
 
 # ----
 
@@ -227,6 +230,7 @@ pty = true
 stdin = "exit\n"
 env = { TERM = "dumb" }
 match = "irb\\(main\\)"
+empty_home_only = true
 
 [[lab.run]]
 id = "irb-at-top"
@@ -237,6 +241,7 @@ pty = true
 stdin = "exit\n"
 env = { TERM = "dumb" }
 note = "control: the same file fires when irb is started beside it"
+empty_home_only = true
 
 # ----
 

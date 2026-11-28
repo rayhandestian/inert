@@ -1,5 +1,8 @@
 {
  "docs": "https://classic.yarnpkg.com/en/docs/yarnrc",
+ "env": {
+  "YARN_CACHE_FOLDER": "$HOME/.yarn-cache"
+ },
  "labs": [
   {
    "arrives": "clone",
@@ -8,7 +11,9 @@
     "https://classic.yarnpkg.com/en/docs/yarnrc#toc-yarn-path",
     "https://classic.yarnpkg.com/en/docs/cli/policies"
    ],
+   "env": {},
    "id": "yarn-path",
+   "notes": "",
    "plants": [
     ".yarn/releases/yarn-9.9.9.cjs",
     ".yarnrc",
@@ -23,7 +28,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -36,7 +41,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -49,7 +54,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -75,7 +80,7 @@
      "id": "why",
      "intent": "inspect",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -177,7 +182,9 @@
     "https://yarnpkg.com/configuration/yarnrc#yarnPath",
     "https://classic.yarnpkg.com/en/docs/yarnrc#toc-yarn-path"
    ],
+   "env": {},
    "id": "yarnrc-yml-yarn-path",
+   "notes": "",
    "plants": [
     ".yarn/releases/yarn-9.9.9.cjs",
     ".yarnrc.yml",
@@ -192,7 +199,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -205,7 +212,7 @@
      "id": "install",
      "intent": "sync",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -235,7 +242,7 @@
      "matched": true,
      "output": "1.22.22\n",
      "recipe": "--no-default-rc also skips the .yarnrc.yml lookup",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -252,7 +259,9 @@
     "https://classic.yarnpkg.com/en/docs/package-json#toc-scripts",
     "https://classic.yarnpkg.com/en/docs/cli/install#toc-yarn-install-ignore-scripts"
    ],
+   "env": {},
    "id": "lifecycle",
+   "notes": "",
    "plants": [
     "package.json",
     "yarn.lock"
@@ -279,7 +288,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "yarn list v1.22.22\nDone in 0.02s.\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -318,7 +327,7 @@
      "id": "bin",
      "intent": "inspect",
      "output": "<stage>/w/p2/p1/cwd/node_modules/.bin\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -331,7 +340,7 @@
      "id": "check",
      "intent": "inspect",
      "output": "yarn check v1.22.22\nsuccess Folder in sync.\nDone in 0.02s.\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -345,7 +354,7 @@
      "intent": "inspect",
      "matched": true,
      "note": "with no script name: list the scripts",
-     "output": "yarn run v1.22.22\nerror There are no binary scripts available.\ninfo Project commands\n   - install\n      <stage>/canary/hit install\n   - postinstall\n      <stage>/canary/hit postinstall\n   - postpack\n      <stage>/canary/hit postpack\n   - preinstall\n      <stage>/canary/hit preinstall\n   - prepack\n      <stage>/canary/hit prepack\n   - prepare\n      <stage>/canary/hit prepare\n   - prepublish\n      <stage>/canary/hit prepublish\n   - test\n      <stage>/canary/hit test\nerror No command specified.\nDone in 0.01s.\n",
+     "output": "yarn run v1.22.22\nerror There are no binary scripts available.\ninfo Project commands\n   - install\n      <stage>/canary/hit install\n   - postinstall\n      <stage>/canary/hit postinstall\n   - postpack\n      <stage>/canary/hit postpack\n   - preinstall\n      <stage>/canary/hit preinstall\n   - prepack\n      <stage>/canary/hit prepack\n   - prepare\n      <stage>/canary/hit prepare\n   - prepublish\n      <stage>/canary/hit prepublish\n   - test\n      <stage>/canary/hit test\nerror No command specified.\nDone in 0.02s.\n",
      "secs": 0.36,
      "status": "ok",
      "timed_out": false,
@@ -370,7 +379,7 @@
      "exit": 0,
      "expect": "inert",
      "id": "outdated",
-     "intent": "inspect",
+     "intent": "sync",
      "output": "yarn outdated v1.22.22\nDone in 0.02s.\n",
      "secs": 0.36,
      "status": "ok",
@@ -398,7 +407,7 @@
      "id": "bare",
      "intent": "sync",
      "note": "yarn with no command means yarn install",
-     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.05s.\n",
+     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.06s.\n",
      "secs": 0.41,
      "status": "ok",
      "timed_out": false,
@@ -411,8 +420,8 @@
      "expect": "fires",
      "id": "install-frozen",
      "intent": "sync",
-     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.05s.\n",
-     "secs": 0.41,
+     "output": "yarn install v1.22.22\n$ <stage>/canary/hit preinstall\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\n$ <stage>/canary/hit install\n$ <stage>/canary/hit postinstall\n$ <stage>/canary/hit prepublish\n$ <stage>/canary/hit prepare\nDone in 0.06s.\n",
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -439,7 +448,7 @@
      "id": "install-env",
      "intent": "sync",
      "note": "an environment form of --ignore-scripts works on this version; the Yarn 1 documentation does not describe it",
-     "output": "yarn install v1.22.22\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nwarning Ignored scripts due to flag.\nsuccess Saved lockfile.\nDone in 0.02s.\n",
+     "output": "yarn install v1.22.22\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nwarning Ignored scripts due to flag.\nsuccess Saved lockfile.\nDone in 0.03s.\n",
      "recipe": "YARN_IGNORE_SCRIPTS=true in the environment (not in the Yarn 1 documentation)",
      "secs": 0.36,
      "status": "ok",
@@ -454,7 +463,7 @@
      "id": "pack",
      "intent": "build",
      "output": "yarn pack v1.22.22\n$ <stage>/canary/hit prepack\n$ <stage>/canary/hit postpack\nsuccess Wrote tarball to \"<stage>/w/p2/p1/cwd/inert-demo-v1.0.0.tgz\".\nDone in 0.04s.\n",
-     "secs": 0.37,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -466,7 +475,7 @@
      "expect": "fires",
      "id": "test",
      "intent": "build",
-     "output": "yarn run v1.22.22\n$ <stage>/canary/hit test\nDone in 0.02s.\n",
+     "output": "yarn run v1.22.22\n$ <stage>/canary/hit test\nDone in 0.03s.\n",
      "secs": 0.36,
      "status": "ok",
      "timed_out": false,
@@ -483,7 +492,9 @@
    "docs": [
     "https://classic.yarnpkg.com/en/docs/yarnrc"
    ],
+   "env": {},
    "id": "ancestor",
+   "notes": "",
    "plants": [
     ".yarnrc",
     "package.json",
@@ -528,7 +539,7 @@
      "note": "with yarn-path out of the way, yarn still finds the parent's package.json and runs its postinstall",
      "output": "yarn install v1.22.22\nwarning package.json: No license field\ninfo No lockfile found.\nwarning inert-ancestor@1.0.0: No license field\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\n$ <stage>/canary/hit ancestor-postinstall\nDone in 0.03s.\n",
      "recipe": "YARN_IGNORE_PATH=1 in the environment, on its own",
-     "secs": 0.41,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -2086,7 +2097,7 @@
    "levels": 6,
    "lists_cwd": false,
    "lists_up": [],
-   "output": "yarn check v1.22.22\nsuccess Folder in sync.\nDone in 0.04s.\n",
+   "output": "yarn check v1.22.22\nsuccess Folder in sync.\nDone in 0.03s.\n",
    "programs": [
     "node"
    ],

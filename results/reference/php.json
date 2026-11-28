@@ -1,5 +1,6 @@
 {
  "docs": "https://www.php.net/manual/en/features.commandline.php",
+ "env": {},
  "labs": [
   {
    "arrives": "clone",
@@ -9,7 +10,9 @@
     "https://www.php.net/manual/en/features.commandline.options.php",
     "https://www.php.net/manual/en/ini.core.php#ini.auto-prepend-file"
    ],
+   "env": {},
    "id": "php-ini",
+   "notes": "",
    "plants": [
     "hello.php",
     "php-cli.ini",
@@ -51,7 +54,7 @@
      "expect": "inert",
      "id": "info",
      "intent": "inspect",
-     "output": "DENO_CERT'] => <redacted>\n$_SERVER['LANG'] => C.UTF-8\n$_SERVER['HTTPLIB2_CA_CERTS'] => <redacted>\n$_SERVER['SHELL'] => /bin/bash\n$_SERVER['GLOBAL_AGENT_NO_PROXY'] => <redacted>\n$_SERVER['NIX_SSL_CERT_FILE'] => <redacted>\n$_SERVER['JAVA_HOME'] => /usr/lib/jvm/java-21-openjdk-amd64\n$_SERVER['PWD'] => <stage>/w/p2/p1/cwd\n$_SERVER['CARGO_HTTP_CAINFO'] => <redacted>\n$_SERVER['PIP_CERT'] => <redacted>\n$_SERVER['PHP_SELF'] => \n$_SERVER['SCRIPT_NAME'] => \n$_SERVER['SCRIPT_FILENAME'] => \n$_SERVER['PATH_TRANSLATED'] => \n$_SERVER['DOCUMENT_ROOT'] => \n$_SERVER['REQUEST_TIME_FLOAT'] => 1795852946.6393\n$_SERVER['REQUEST_TIME'] => 1795852946\n$_SERVER['argv'] => Array\n(\n)\n\n$_SERVER['argc'] => 0\n\nPHP License\nThis program is free software; you can redistribute it and/or modify\nit under the terms of the PHP License as published by the PHP Group\nand included in the distribution in the file:  LICENSE\n\nThis program is distributed in the hope that it will be useful,\nbut WITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nIf you did not receive a copy of the PHP license, or have any\nquestions about PHP licensing, please contact license@php.net.\n",
+     "output": "DENO_CERT'] => <redacted>\n$_SERVER['LANG'] => C.UTF-8\n$_SERVER['HTTPLIB2_CA_CERTS'] => <redacted>\n$_SERVER['SHELL'] => /bin/bash\n$_SERVER['GLOBAL_AGENT_NO_PROXY'] => <redacted>\n$_SERVER['NIX_SSL_CERT_FILE'] => <redacted>\n$_SERVER['JAVA_HOME'] => /usr/lib/jvm/java-21-openjdk-amd64\n$_SERVER['PWD'] => <stage>/w/p2/p1/cwd\n$_SERVER['CARGO_HTTP_CAINFO'] => <redacted>\n$_SERVER['PIP_CERT'] => <redacted>\n$_SERVER['PHP_SELF'] => \n$_SERVER['SCRIPT_NAME'] => \n$_SERVER['SCRIPT_FILENAME'] => \n$_SERVER['PATH_TRANSLATED'] => \n$_SERVER['DOCUMENT_ROOT'] => \n$_SERVER['REQUEST_TIME_FLOAT'] => 1795858394.5905\n$_SERVER['REQUEST_TIME'] => 1795858394\n$_SERVER['argv'] => Array\n(\n)\n\n$_SERVER['argc'] => 0\n\nPHP License\nThis program is free software; you can redistribute it and/or modify\nit under the terms of the PHP License as published by the PHP Group\nand included in the distribution in the file:  LICENSE\n\nThis program is distributed in the hope that it will be useful,\nbut WITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nIf you did not receive a copy of the PHP license, or have any\nquestions about PHP licensing, please contact license@php.net.\n",
      "secs": 0.26,
      "status": "ok",
      "timed_out": false,
@@ -91,7 +94,7 @@
      "id": "lint",
      "intent": "check",
      "output": "No syntax errors detected in hello.php\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -120,7 +123,7 @@
      "intent": "build",
      "note": "control: -c . asks for the php.ini in this directory",
      "output": "hello\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -166,7 +169,9 @@
     "https://www.php.net/manual/en/configuration.file.per-user.php",
     "https://www.php.net/manual/en/features.commandline.options.php"
    ],
+   "env": {},
    "id": "user-ini",
+   "notes": "",
    "plants": [
     ".user.ini",
     "hello.php",
@@ -180,7 +185,7 @@
      "expect": "inert",
      "id": "info",
      "intent": "inspect",
-     "output": "DENO_CERT'] => <redacted>\n$_SERVER['LANG'] => C.UTF-8\n$_SERVER['HTTPLIB2_CA_CERTS'] => <redacted>\n$_SERVER['SHELL'] => /bin/bash\n$_SERVER['GLOBAL_AGENT_NO_PROXY'] => <redacted>\n$_SERVER['NIX_SSL_CERT_FILE'] => <redacted>\n$_SERVER['JAVA_HOME'] => /usr/lib/jvm/java-21-openjdk-amd64\n$_SERVER['PWD'] => <stage>/w/p2/p1/cwd\n$_SERVER['CARGO_HTTP_CAINFO'] => <redacted>\n$_SERVER['PIP_CERT'] => <redacted>\n$_SERVER['PHP_SELF'] => \n$_SERVER['SCRIPT_NAME'] => \n$_SERVER['SCRIPT_FILENAME'] => \n$_SERVER['PATH_TRANSLATED'] => \n$_SERVER['DOCUMENT_ROOT'] => \n$_SERVER['REQUEST_TIME_FLOAT'] => 1795852950.5221\n$_SERVER['REQUEST_TIME'] => 1795852950\n$_SERVER['argv'] => Array\n(\n)\n\n$_SERVER['argc'] => 0\n\nPHP License\nThis program is free software; you can redistribute it and/or modify\nit under the terms of the PHP License as published by the PHP Group\nand included in the distribution in the file:  LICENSE\n\nThis program is distributed in the hope that it will be useful,\nbut WITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nIf you did not receive a copy of the PHP license, or have any\nquestions about PHP licensing, please contact license@php.net.\n",
+     "output": "DENO_CERT'] => <redacted>\n$_SERVER['LANG'] => C.UTF-8\n$_SERVER['HTTPLIB2_CA_CERTS'] => <redacted>\n$_SERVER['SHELL'] => /bin/bash\n$_SERVER['GLOBAL_AGENT_NO_PROXY'] => <redacted>\n$_SERVER['NIX_SSL_CERT_FILE'] => <redacted>\n$_SERVER['JAVA_HOME'] => /usr/lib/jvm/java-21-openjdk-amd64\n$_SERVER['PWD'] => <stage>/w/p2/p1/cwd\n$_SERVER['CARGO_HTTP_CAINFO'] => <redacted>\n$_SERVER['PIP_CERT'] => <redacted>\n$_SERVER['PHP_SELF'] => \n$_SERVER['SCRIPT_NAME'] => \n$_SERVER['SCRIPT_FILENAME'] => \n$_SERVER['PATH_TRANSLATED'] => \n$_SERVER['DOCUMENT_ROOT'] => \n$_SERVER['REQUEST_TIME_FLOAT'] => 1795858398.5265\n$_SERVER['REQUEST_TIME'] => 1795858398\n$_SERVER['argv'] => Array\n(\n)\n\n$_SERVER['argc'] => 0\n\nPHP License\nThis program is free software; you can redistribute it and/or modify\nit under the terms of the PHP License as published by the PHP Group\nand included in the distribution in the file:  LICENSE\n\nThis program is distributed in the hope that it will be useful,\nbut WITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nIf you did not receive a copy of the PHP license, or have any\nquestions about PHP licensing, please contact license@php.net.\n",
      "secs": 0.26,
      "status": "ok",
      "timed_out": false,

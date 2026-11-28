@@ -10,6 +10,8 @@ Generated from `labs/jest.toml` by `python3 -m inert report`. Do not edit by han
 
 Jest 30.5.2, installed for this measurement with `npm install -g jest`. TMPDIR points into the run's empty HOME because Jest keeps its cache under the system temp directory (/tmp/jest_<uid>), which would otherwise be shared between runs.
 
+Every run has these variables set: `TMPDIR=$HOME`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `jest --version`, `jest --help`, `jest --showConfig`, `jest --listTests`.

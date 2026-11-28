@@ -10,6 +10,8 @@ Generated from `labs/bun.toml` by `python3 -m inert report`. Do not edit by hand
 
 Bun 1.4.4, installed with the official installer under ~/.bun. Runs do not inherit BUN_OPTIONS. BUN_INSTALL_CACHE_DIR points into the run's empty HOME so that installs do not share a cache; no run needs the network (the only dependency used is a file: directory inside the fixture).
 
+Every run has these variables set: `BUN_INSTALL_CACHE_DIR=$HOME/.bun-install-cache`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `bun --version`, `bun --help`, `bun -e 0`, `bun -p 1`, `bun run`, `bun pm ls`, `bun pm bin`.
@@ -78,6 +80,8 @@ Documented: <https://bun.com/docs/pm/cli/install#lifecycle-scripts> · <https://
 Bun does not run lifecycle scripts of dependencies unless the package is listed in trustedDependencies; bun pm trust is the approval command.
 
 Arrives by a fresh `git clone` (delivered with git clone).
+
+The dependency is a file: directory inside the repository, so nothing is downloaded.
 
 Documented: <https://bun.com/docs/pm/lifecycle#trusteddependencies> · <https://bun.com/docs/pm/cli/pm#trust>
 
