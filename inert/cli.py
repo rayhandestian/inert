@@ -10,7 +10,7 @@ import sys
 import time
 
 from . import __version__, sandbox
-from .labs import LabError, load_tool, run_lab, run_probe, tool_version
+from .labs import LOOKING, LabError, load_tool, run_lab, run_probe, tool_version
 from .stage import LAYOUTS
 
 GLYPH = {"ok": " ok ", "new": " new", "CHANGED": "DIFF", "skipped": "skip", "error": " ERR"}
@@ -191,12 +191,15 @@ def cmd_audit(a):
     checking commands ran the canary here, and where this machine differs from
     the verdicts recorded in the lab files."""
     real = a.home == "real"
-    fired, differs, skipped, total = [], [], set(), 0
+    fired, differs, skipped, left_out, total = [], [], set(), 0, 0
     for doc in _tools(a.paths):
         name = doc["tool"]["name"]
         for lab in doc["lab"]:
-            lr = run_lab(doc, lab, real_home=real)
+            lr = run_lab(doc, lab, real_home=real, intents=LOOKING)
             for r in lr["runs"]:
+                if r.get("needs_empty_home"):
+                    left_out += 1
+                    continue
                 if r["status"] == "skipped":
                     skipped.add(name)
                     continue
@@ -211,7 +214,12 @@ def cmd_audit(a):
                     differs.append((name, r["command"], lab["title"],
                                     "reference: %s, here: %s" % (r["expect"], r["verdict"])))
         print("  measured %s" % name, file=sys.stderr, flush=True)
-    print("%d runs measured with %s." % (total, "your environment and HOME" if real else "an empty HOME and a minimal environment"))
+    print("%d looking and checking runs measured with %s." % (
+        total, "your environment and HOME" if real else "an empty HOME and a minimal environment"))
+    if left_out:
+        print("%d run%s left out: a command that writes to the home directory or to user-level configuration, "
+              "or that needs a home directory prepared by its lab, is only run with an empty HOME."
+              % (left_out, "" if left_out == 1 else "s"))
     if skipped:
         print("Not installed, skipped: %s." % ", ".join(sorted(skipped)))
     print()
@@ -228,8 +236,22 @@ def cmd_audit(a):
 
 
 def cmd_report(a):
-    from .report import write_report
+    from .report import document_numbers, fill_numbers, write_report
     write_report(a.results, a.out)
+    if a.fill:
+        values = document_numbers(a.results)
+        for path in a.fill:
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            try:
+                new = fill_numbers(text, values)
+            except KeyError as e:
+                print("inert: %s has a marked span %s with no value in %s" % (path, e, a.results), file=sys.stderr)
+                return 1
+            if new != text:
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(new)
+                print("updated the numbers in %s" % path)
     return 0
 
 
@@ -253,15 +275,15 @@ def main(argv=None):
     s.add_argument("paths", nargs="+")
     s.add_argument("--id")
     s.add_argument("--layout", choices=LAYOUTS + ("both",), default="outside")
-    s.add_argument("--home", choices=("isolated", "real"), default="isolated")
     s.add_argument("--json", action="store_true")
-    s.set_defaults(fn=cmd_probe)
+    s.set_defaults(fn=cmd_probe, home="isolated")
 
     s = sub.add_parser("lab", help="plant files and see whether the canary fires")
     s.add_argument("paths", nargs="+")
     s.add_argument("--lab")
     s.add_argument("--run")
-    s.add_argument("--home", choices=("isolated", "real"), default="isolated")
+    s.add_argument("--home", choices=("isolated", "real"), default="isolated",
+                   help="real: your environment and HOME, looking and checking runs only (see audit)")
     s.add_argument("--keep", action="store_true", help="keep the stage directory for inspection")
     s.add_argument("-v", "--verbose", action="store_true")
     s.add_argument("--json", action="store_true")
@@ -270,19 +292,21 @@ def main(argv=None):
     s = sub.add_parser("run", help="run all probes and labs, write JSON results")
     s.add_argument("paths", nargs="+")
     s.add_argument("--out", required=True)
-    s.add_argument("--home", choices=("isolated", "real"), default="isolated")
     s.add_argument("--no-probes", action="store_true")
-    s.set_defaults(fn=cmd_run)
+    s.set_defaults(fn=cmd_run, home="isolated")     # results meant for sharing never see a real home
 
-    s = sub.add_parser("audit", help="measure this machine and summarise what fires and what differs")
+    s = sub.add_parser("audit", help="run the looking and checking commands here; say what fires and what differs")
     s.add_argument("paths", nargs="+")
-    s.add_argument("--home", choices=("isolated", "real"), default="real",
-                   help="real (default): your environment and HOME; isolated: empty HOME, minimal environment")
+    s.add_argument("--home", choices=("isolated", "real"), default="isolated",
+                   help="isolated (default): empty HOME, minimal environment; real: your environment and HOME "
+                        "(runs that would write to your home directory are left out)")
     s.set_defaults(fn=cmd_audit)
 
     s = sub.add_parser("report", help="turn a results directory into Markdown tables")
     s.add_argument("results")
     s.add_argument("--out", required=True)
+    s.add_argument("--fill", nargs="*", default=[], metavar="FILE",
+                   help="documents whose <!--n:KEY-->...<!--/n--> spans are rewritten from these results")
     s.set_defaults(fn=cmd_report)
 
     a = ap.parse_args(argv)

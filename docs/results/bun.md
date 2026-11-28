@@ -6,6 +6,10 @@ Documentation: <https://bun.com/docs/runtime/bunfig>
 
 Generated from `labs/bun.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Bun 1.4.4, installed with the official installer under ~/.bun. Runs do not inherit BUN_OPTIONS. BUN_INSTALL_CACHE_DIR points into the run's empty HOME so that installs do not share a cache; no run needs the network (the only dependency used is a file: directory inside the fixture).
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `bun --version`, `bun --help`, `bun -e 0`, `bun -p 1`, `bun run`, `bun pm ls`, `bun pm bin`.

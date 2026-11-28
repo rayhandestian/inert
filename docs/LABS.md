@@ -68,7 +68,8 @@ pty = true                       # give the command a terminal
 linger = 2                       # seconds to keep watching after the command exits (default 0.2)
 stdin = "y\n"                    # typed into the terminal (pty) or piped
 timeout = 120
-env = { K = "V" }
+env = { K = "V" }                # for this run only; shown in front of the command in tables
+empty_home_only = true           # never run this against a real home directory (see rule 4)
 ```
 
 Placeholders, usable in file contents, argv, sh and env values:
@@ -107,7 +108,8 @@ Be strict about `inspect`. The headline table of the project is "inspect
 commands that fired", so a build command mislabelled as inspect is a false
 alarm in the README. Conventions used so far: a one-liner in an interpreter
 (`python3 -c …`, `bun -e …`) is `inspect` when it names nothing from the
-directory, and so is starting a REPL; a dry run is `inspect`; a command that
+directory, and so is starting a REPL; a dry run of a build tool (`make -n`)
+is `inspect`, while a dry run of an install stays `sync`; a command that
 contacts a remote is `sync`; a run in which a trust prompt was answered yes is
 `build`, like every other gate opened on purpose.
 
@@ -142,6 +144,11 @@ writing wherever that user can. Write labs as if it were never there.
    `/dev/null` as an output path or as a file the tool may rewrite (as root,
    that replaces the device node). Use paths under `{{HOME}}`. A documented
    read-only idiom such as `pytest -c /dev/null` is acceptable.
+   `inert audit --home real` runs looking and checking commands against a
+   person's own home directory. It leaves out any run whose command, typed
+   input or preparation mentions `$HOME`, `~`, `--global`, `--user` or
+   `config set`. If a run changes user-level files in a way that rule cannot
+   see, add `empty_home_only = true` to the run (or to the lab, or the probe).
 5. **No network.** Runs must work offline. Install the tool beforehand and say
    how in `[tool] notes`.
 6. **No assumptions about the measuring machine.** Runs get an empty HOME and

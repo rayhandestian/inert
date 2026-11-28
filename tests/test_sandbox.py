@@ -126,7 +126,7 @@ def test_with_the_real_home_the_home_directory_stays_writable_but_the_system_doe
         arrives = "ancestor"
         [[lab.run]]
         id = "write"
-        intent = "build"
+        intent = "inspect"
         sh = "echo ok > '%s/cache-entry'; touch /usr/inert-probe 2>&1; true"
     """ % outside))
     doc = load_tool(str(p))

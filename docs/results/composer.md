@@ -6,13 +6,17 @@ Documentation: <https://getcomposer.org/doc/>
 
 Generated from `labs/composer.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Composer 2.8.12 with PHP 8.3.6, as found on the machine (/usr/local/bin/composer). Nothing was installed for this file. Runs are made as root; runs labelled COMPOSER_ALLOW_SUPERUSER=1 set that variable to get the behaviour of an ordinary account (see the comment at the top of the file). No run needs the network: the projects have no dependencies, or one that comes from a path repository inside the tree with packagist.org switched off. `composer diagnose`, `audit`, `fund` and `search` are left out because they contact the network.
+
 ## What it looks for in an empty directory
 
-Traced with `strace`: `composer --version`, `composer list`, `composer show`, `composer validate`, `composer status`, `composer sh<TAB> (bash completion)`.
+Traced with `strace`: `composer --version`, `COMPOSER_ALLOW_SUPERUSER=1 composer list`, `composer show`, `composer validate`, `composer status`, `composer sh<TAB> (bash completion)`.
 
 | name | also searched in | by |
 |---|---|---|
-| `composer.json` | 5 levels up | `composer --version`, `composer list`, `composer show`, `composer validate` … |
+| `composer.json` | 5 levels up | `composer --version`, `COMPOSER_ALLOW_SUPERUSER=1 composer list`, `composer show`, `composer validate` … |
 
 ## Labs
 

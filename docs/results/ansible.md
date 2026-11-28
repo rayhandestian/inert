@@ -6,6 +6,10 @@ Documentation: <https://docs.ansible.com/ansible/latest/reference_appendices/con
 
 Generated from `labs/ansible.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Installed with `uv tool install ansible-core` (ansible-core 2.22, no collections). Measured as root.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `ansible --version`, `ansible-config view`, `ansible-inventory --list`, `ansible all --list-hosts`, `ansible-playbook --syntax-check site.yml`.
@@ -93,7 +97,7 @@ Documented: <https://docs.ansible.com/ansible/latest/reference_appendices/config
 |---|---|---|---|
 | `ansible --version` | inspect | inert | printed the recorded message |
 | `ansible-inventory --list` | inspect | inert | printed the recorded message |
-| `ansible-inventory --list` | inspect | **fires** | control: the documented approval step, naming the file yourself in ANSIBLE_CONFIG |
+| `ANSIBLE_CONFIG=ansible.cfg ansible-inventory --list` | inspect | **fires** | control: the documented approval step, naming the file yourself in ANSIBLE_CONFIG |
 
 ### <a id="playbook-adjacent-plugins"></a>vars_plugins/ and callback_plugins/ directories next to a playbook, no ansible.cfg
 

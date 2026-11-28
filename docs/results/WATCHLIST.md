@@ -236,11 +236,11 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `Rakefile` | clone | build, inspect | `rake -T`, `rake -AT`, `rake -P` … | [rake](rake.md#rakefile) |
 | `Rakefile` | clone | inspect | `rake -T` | [rake](rake.md#rakelib) |
 | `rakelib/build.rake` | clone | inspect | `rake -T` | [rake](rake.md#rakelib) |
-| `$irbrc` | clone | inspect | `irb` | [ruby](ruby.md#irbrc-other-names) |
-| `.irbrc` | clone | inspect | `irb`, `irb` | [ruby](ruby.md#irbrc) |
-| `.irbrc` | clone | inspect | `irb` | [ruby](ruby.md#irbrc-with-home-rc) |
-| `_irbrc` | clone | inspect | `irb` | [ruby](ruby.md#irbrc-other-names) |
-| `irbrc` | clone | inspect | `irb` | [ruby](ruby.md#irbrc-other-names) |
+| `$irbrc` | clone | inspect | `TERM=dumb irb` | [ruby](ruby.md#irbrc-other-names) |
+| `.irbrc` | clone | inspect | `TERM=dumb irb`, `irb` | [ruby](ruby.md#irbrc) |
+| `.irbrc` | clone | inspect | `TERM=dumb irb` | [ruby](ruby.md#irbrc-with-home-rc) |
+| `_irbrc` | clone | inspect | `TERM=dumb irb` | [ruby](ruby.md#irbrc-other-names) |
+| `irbrc` | clone | inspect | `TERM=dumb irb` | [ruby](ruby.md#irbrc-other-names) |
 | `tox.ini` | clone | build | `tox run` | [tox](tox.md#tox-ini) |
 | `tox.ini` | clone | inspect | `tox --version`, `tox --help`, `tox list` … | [tox](tox.md#toxfile) |
 | `toxfile.py` | clone | inspect | `tox --version`, `tox --help`, `tox list` … | [tox](tox.md#toxfile) |
@@ -373,6 +373,6 @@ directory shaped like a repository), so read the linked lab before turning a row
 | `py` | ancestor | build, inspect | `uv python find`, `uv run python -c pass` | [uv](uv.md#ancestor-python-version) |
 | `.yarnrc.yml` | ancestor | inspect | `yarn-berry --version`, `yarn-berry config get cacheFolder` | [yarn-berry](yarn-berry.md#ancestor) |
 | `tools/plugin-demo.cjs` | ancestor | inspect | `yarn-berry --version`, `yarn-berry config get cacheFolder` | [yarn-berry](yarn-berry.md#ancestor) |
-| `.yarnrc` | ancestor | inspect, sync | `yarn --version`, `yarn install` | [yarn-classic](yarn-classic.md#ancestor) |
-| `package.json` | ancestor | inspect, sync | `yarn --version`, `yarn install` | [yarn-classic](yarn-classic.md#ancestor) |
-| `tools/yarn.cjs` | ancestor | inspect, sync | `yarn --version`, `yarn install` | [yarn-classic](yarn-classic.md#ancestor) |
+| `.yarnrc` | ancestor | inspect | `yarn --version` | [yarn-classic](yarn-classic.md#ancestor) |
+| `package.json` | ancestor | inspect | `yarn --version` | [yarn-classic](yarn-classic.md#ancestor) |
+| `tools/yarn.cjs` | ancestor | inspect | `yarn --version` | [yarn-classic](yarn-classic.md#ancestor) |

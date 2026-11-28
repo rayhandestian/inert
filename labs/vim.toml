@@ -29,6 +29,7 @@ expect = "inert"
 argv = ["vim", "+q"]
 pty = true
 timeout = 30
+empty_home_only = true
 
 [[lab.run]]
 id = "open-a-file"
@@ -37,6 +38,7 @@ expect = "inert"
 argv = ["vim", "+q", "README"]
 pty = true
 timeout = 30
+empty_home_only = true
 
 [[lab.run]]
 id = "with-exrc-set"

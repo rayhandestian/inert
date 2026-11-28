@@ -166,8 +166,32 @@ def readme_sentences(h: dict) -> dict:
         "ROOT_TOOLS": ("%d of the %d tools looked in every parent directory, without a gap, up to `/` for at "
                        "least one of their files." % (h["root_tools"], h["tools"])),
         "NUMBERS_MITIGATIONS": "%d were tested; %d held and %d did not." % (h["mitigations"], h["held"], h["failed"]),
-        "MITIGATIONS_ANCHOR": "mitigations-that-held-%d" % h["held"],
     }
+
+
+def document_numbers(results_dir: str) -> dict:
+    """Every generated value the hand-written documents quote, from one results directory."""
+    values = readme_sentences(headline(collect(results_dir)))
+    audit = os.path.join(results_dir, "audit-git.txt")
+    if os.path.exists(audit):
+        with open(audit, encoding="utf-8") as fh:
+            m = re.search(r"differs from the reference verdicts \((\d+)\)", fh.read())
+        if m:
+            values["AUDIT_COUNT"] = m.group(1)
+    return values
+
+
+_SPAN = re.compile(r"(<!--n:([A-Z_]+)-->)(.*?)(<!--/n-->)", re.S)
+
+
+def fill_numbers(text: str, values: dict) -> str:
+    """Rewrite each ``<!--n:KEY-->…<!--/n-->`` span of a document with the value for KEY.
+
+    The markers are HTML comments, so they do not show in rendered Markdown.
+    A span whose key has no value is an error: a stale number is worse than a
+    failed command.
+    """
+    return _SPAN.sub(lambda m: m.group(1) + values[m.group(2)] + m.group(4), text)
 
 
 def code(text: str) -> str:
@@ -436,14 +460,14 @@ def write_report(results_dir: str, out_dir: str) -> None:
     out += ["</details>", ""]
 
     held, failed = recipes(rows)
-    out += ["## Mitigations that held (%d)" % len(held), "",
+    out += ['## <a id="mitigations-that-held"></a>Mitigations that held (%d)' % len(held), "",
             "A mitigation is a switch, variable or habit tried against a plant that fires without it.",
             "\"Held\" means the canary did not run. The exit column matters: some of these hold because",
             "the tool refuses to go on, which is a fine outcome but not the same as working normally.", ""]
     out += _table(["tool", "mitigation", "tested as", "exit", "against"],
                   [[r["tool_name"], cell(r["recipe"]), code(r["command"]),
                     "" if r.get("exit") is None else str(r["exit"]), _link(r)] for r in held])
-    out += ["## Mitigations that did not hold (%d)" % len(failed), "",
+    out += ['## <a id="mitigations-that-did-not-hold"></a>Mitigations that did not hold (%d)' % len(failed), "",
             "Tested because someone might reasonably expect them to work.", ""]
     out += _table(["tool", "mitigation", "tested as", "against", "note"],
                   [[r["tool_name"], cell(r["recipe"]), code(r["command"]), _link(r), cell(r.get("note", ""))]

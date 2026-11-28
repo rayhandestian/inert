@@ -6,6 +6,10 @@ Documentation: <https://pdm-project.org/latest/>
 
 Generated from `labs/pdm.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Installed with `uv tool install pdm`. Every run has the update check off and the proxy variables pointed at a closed port, so nothing can be downloaded; the fixtures have no dependencies. PDM keeps its cache and configuration under the empty HOME of the run and creates environments inside the project directory. The planted interpreters log the canary and exit 1 on purpose (see labs/uv.toml for why they must not hand over to a real Python). Not measured: [tool.pdm] plugins, which `pdm install --plugins` downloads into .pdm-plugins/.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `pdm --version`, `pdm info`, `pdm list`, `pdm config`.
@@ -38,8 +42,8 @@ Documented: <https://pdm-project.org/latest/usage/venv/> · <https://pdm-project
 | `pdm venv list` | inspect | inert |  |
 | `pdm install` | sync | **fires** |  |
 | `pdm run python -c pass` | build | **fires** |  |
-| `pdm info` | inspect | inert | mitigation: PDM_USE_VENV=false (python.use_venv off) |
-| `pdm list` | inspect | inert | mitigation: PDM_USE_VENV=false (python.use_venv off) |
+| `PDM_USE_VENV=false pdm info` | inspect | inert | mitigation: PDM_USE_VENV=false (python.use_venv off) |
+| `PDM_USE_VENV=false pdm list` | inspect | inert | mitigation: PDM_USE_VENV=false (python.use_venv off) |
 
 ### <a id="ancestor-venv"></a>pyproject.toml and a .venv in a parent directory
 
@@ -53,7 +57,7 @@ Documented: <https://pdm-project.org/latest/usage/venv/> · <https://pdm-project
 |---|---|---|---|
 | `pdm info` | inspect | **fires** |  |
 | `pdm list` | inspect | **fires** |  |
-| `pdm info` | inspect | inert | mitigation: PDM_USE_VENV=false (python.use_venv off) |
+| `PDM_USE_VENV=false pdm info` | inspect | inert | mitigation: PDM_USE_VENV=false (python.use_venv off) |
 
 ### <a id="pdm-python-file"></a>a .pdm-python file that names an interpreter inside the tree
 
@@ -71,8 +75,8 @@ Documented: <https://pdm-project.org/latest/usage/project/#working-with-version-
 | `pdm list` | inspect | **fires** |  |
 | `pdm install` | sync | **fires** |  |
 | `pdm run python -c pass` | build | **fires** |  |
-| `pdm info` | inspect | inert | mitigation: PDM_IGNORE_SAVED_PYTHON=1 |
-| `pdm list` | inspect | inert | mitigation: PDM_IGNORE_SAVED_PYTHON=1 |
+| `PDM_IGNORE_SAVED_PYTHON=1 pdm info` | inspect | inert | mitigation: PDM_IGNORE_SAVED_PYTHON=1 |
+| `PDM_IGNORE_SAVED_PYTHON=1 pdm list` | inspect | inert | mitigation: PDM_IGNORE_SAVED_PYTHON=1 |
 
 ### <a id="script-hooks"></a>pyproject.toml with [tool.pdm.scripts] hooks (pre_install, post_install, pre_lock, post_lock)
 

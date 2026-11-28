@@ -6,6 +6,10 @@ Documentation: <https://prettier.io/docs/configuration>
 
 Generated from `labs/prettier.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Prettier 3.8.1 from npm (`npm install -g prettier`), run as the global `prettier` on PATH.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `prettier --version`, `prettier --help`, `prettier --check .`, `prettier --check a.js (after writing a one-line a.js)`, `prettier --find-config-path a.js`, `prettier --file-info a.js`, `prettier --support-info`.

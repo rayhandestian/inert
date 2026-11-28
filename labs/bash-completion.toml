@@ -7,11 +7,12 @@
 
 [tool]
 id = "bash-completion"
+env = { HISTFILE = "" }     # an interactive bash must not write a history file into anyone's HOME
 name = "bash-completion"
 version = ["sh", "-c", "dpkg-query -W -f='bash-completion ${Version}\\n' bash-completion 2>/dev/null || echo bash-completion"]
 requires = ["bash", "make", "git"]
 docs = "https://github.com/scop/bash-completion"
-notes = "Ubuntu package bash-completion plus the completion script that ships with Git. Loaded with: source /usr/share/bash-completion/bash_completion"
+notes = "Ubuntu package bash-completion plus the completion script that ships with Git. Loaded with: source /usr/share/bash-completion/bash_completion. Every run has HISTFILE set to the empty string, so the interactive shell writes no history file."
 
 [[lab]]
 id = "make-tab"

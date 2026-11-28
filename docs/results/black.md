@@ -6,6 +6,10 @@ Documentation: <https://black.readthedocs.io/en/stable/usage_and_configuration/t
 
 Generated from `labs/black.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+black 26 as found on the machine (uv tool install black). No labs: the documentation describes no configuration key that runs code.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `black --version`, `black --check .`, `black --diff .`, `echo 'x = 1' \| black --check -`, `black --check --verbose .`.

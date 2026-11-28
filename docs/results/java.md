@@ -6,6 +6,10 @@ Documentation: <https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.ht
 
 Generated from `labs/java.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+OpenJDK 21.0.13.1 from the Ubuntu 24.04 packages, as found on the machine (/usr/bin/java, /usr/bin/javac). Nothing was installed for this file. JDK 21 still runs annotation processors found on the class path by default and prints a note that a future release may not; JDK 23 and later need -proc:full or an explicit processor option, so the firing run in this file is a statement about JDK 21 and earlier.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `java -version`, `java --help`, `java -XshowSettings:properties -version`, `javac -version`.

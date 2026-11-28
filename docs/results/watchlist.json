@@ -3595,7 +3595,7 @@
  {
   "arrives": "clone",
   "fired_for": [
-   "irb"
+   "TERM=dumb irb"
   ],
   "intents": [
    "inspect"
@@ -3608,7 +3608,7 @@
  {
   "arrives": "clone",
   "fired_for": [
-   "irb",
+   "TERM=dumb irb",
    "irb"
   ],
   "intents": [
@@ -3622,7 +3622,7 @@
  {
   "arrives": "clone",
   "fired_for": [
-   "irb"
+   "TERM=dumb irb"
   ],
   "intents": [
    "inspect"
@@ -3635,7 +3635,7 @@
  {
   "arrives": "clone",
   "fired_for": [
-   "irb"
+   "TERM=dumb irb"
   ],
   "intents": [
    "inspect"
@@ -3648,7 +3648,7 @@
  {
   "arrives": "clone",
   "fired_for": [
-   "irb"
+   "TERM=dumb irb"
   ],
   "intents": [
    "inspect"
@@ -4135,7 +4135,6 @@
    "yarn-berry install",
    "yarn-berry",
    "yarn-berry install --immutable",
-   "yarn-berry install",
    "yarn-berry pack --dry-run",
    "yarn-berry test"
   ],
@@ -4220,7 +4219,6 @@
    "yarn-berry install",
    "yarn-berry",
    "yarn-berry install --immutable",
-   "yarn-berry install",
    "yarn-berry pack --dry-run",
    "yarn-berry test"
   ],
@@ -5724,12 +5722,10 @@
  {
   "arrives": "ancestor",
   "fired_for": [
-   "yarn --version",
-   "yarn install"
+   "yarn --version"
   ],
   "intents": [
-   "inspect",
-   "sync"
+   "inspect"
   ],
   "lab": "ancestor",
   "path": ".yarnrc",
@@ -5739,12 +5735,10 @@
  {
   "arrives": "ancestor",
   "fired_for": [
-   "yarn --version",
-   "yarn install"
+   "yarn --version"
   ],
   "intents": [
-   "inspect",
-   "sync"
+   "inspect"
   ],
   "lab": "ancestor",
   "path": "package.json",
@@ -5754,12 +5748,10 @@
  {
   "arrives": "ancestor",
   "fired_for": [
-   "yarn --version",
-   "yarn install"
+   "yarn --version"
   ],
   "intents": [
-   "inspect",
-   "sync"
+   "inspect"
   ],
   "lab": "ancestor",
   "path": "tools/yarn.cjs",

@@ -6,6 +6,10 @@ Documentation: <https://classic.yarnpkg.com/en/docs/yarnrc>
 
 Generated from `labs/yarn-classic.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+yarn 1.22.22 from npm (`npm install -g yarn`), the `yarn` on PATH of the measuring machine. On a machine where `yarn` is Yarn 2+ these verdicts do not apply; see yarn-berry.toml. No run needs the network: the projects have no dependencies. YARN_CACHE_FOLDER points into the run's empty HOME because Yarn 1, when run as root, ignores HOME and keeps its cache under /usr/local/share/.cache/yarn. About the recipes: --no-default-rc is listed by `yarn --help`; YARN_IGNORE_PATH is the variable Yarn itself sets when it hands over to a yarn-path, and the Yarn 1 documentation site does not describe it (the Yarn 2+ site does, as ignorePath).
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `yarn --version`, `yarn --help`, `yarn list`, `yarn config list`, `yarn bin`, `yarn check`.
@@ -40,8 +44,8 @@ Documented: <https://classic.yarnpkg.com/en/docs/yarnrc#toc-yarn-path> · <https
 | `yarn bin` | inspect | **fires** |  |
 | `yarn install` | sync | **fires** |  |
 | `yarn install --ignore-scripts` | sync | **fires** | mitigation: --ignore-scripts; yarn-path is not a script; the flag is simply passed on to the file |
-| `yarn --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation); printed the recorded message |
-| `yarn install` | sync | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation) |
+| `YARN_IGNORE_PATH=1 yarn --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation); printed the recorded message |
+| `YARN_IGNORE_PATH=1 yarn install` | sync | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation) |
 | `yarn --no-default-rc --version` | inspect | inert | mitigation: --no-default-rc (yarn then reads no .yarnrc or .npmrc at all; it has to be typed on every command); printed the recorded message |
 
 ### <a id="yarnrc-yml-yarn-path"></a>yarnPath in a .yarnrc.yml (the Yarn 2+ file), read by Yarn 1
@@ -56,7 +60,7 @@ Documented: <https://yarnpkg.com/configuration/yarnrc#yarnPath> · <https://clas
 |---|---|---|---|
 | `yarn --version` | inspect | **fires** |  |
 | `yarn install` | sync | **fires** |  |
-| `yarn --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation); printed the recorded message |
+| `YARN_IGNORE_PATH=1 yarn --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation); printed the recorded message |
 | `yarn --no-default-rc --version` | inspect | inert | mitigation: --no-default-rc also skips the .yarnrc.yml lookup; printed the recorded message |
 
 ### <a id="lifecycle"></a>lifecycle scripts in the project's own package.json (no dependencies)
@@ -82,7 +86,7 @@ Documented: <https://classic.yarnpkg.com/en/docs/package-json#toc-scripts> · <h
 | `yarn` | sync | **fires** | yarn with no command means yarn install |
 | `yarn install --frozen-lockfile` | sync | **fires** |  |
 | `yarn install --ignore-scripts` | sync | inert | mitigation: --ignore-scripts |
-| `yarn install` | sync | inert | an environment form of --ignore-scripts works on this version; the Yarn 1 documentation does not describe it |
+| `YARN_IGNORE_SCRIPTS=true yarn install` | sync | inert | mitigation: YARN_IGNORE_SCRIPTS=true in the environment (not in the Yarn 1 documentation); an environment form of --ignore-scripts works on this version; the Yarn 1 documentation does not describe it |
 | `yarn pack` | build | **fires** |  |
 | `yarn test` | build | **fires** |  |
 
@@ -97,6 +101,6 @@ Documented: <https://classic.yarnpkg.com/en/docs/yarnrc>
 | command | intent | verdict |  |
 |---|---|---|---|
 | `yarn --version` | inspect | **fires** |  |
-| `yarn --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation); printed the recorded message |
-| `yarn install` | sync | **fires** | with yarn-path out of the way, yarn still finds the parent's package.json and runs its postinstall |
-| `yarn install --ignore-scripts` | sync | inert | mitigation: YARN_IGNORE_PATH=1 (not in the Yarn 1 documentation) together with --ignore-scripts |
+| `YARN_IGNORE_PATH=1 yarn --version` | inspect | inert | mitigation: YARN_IGNORE_PATH=1 in the environment (not in the Yarn 1 documentation); printed the recorded message |
+| `YARN_IGNORE_PATH=1 yarn install` | sync | **fires** | mitigation: YARN_IGNORE_PATH=1 in the environment, on its own; with yarn-path out of the way, yarn still finds the parent's package.json and runs its postinstall |
+| `YARN_IGNORE_PATH=1 yarn install --ignore-scripts` | sync | inert | mitigation: YARN_IGNORE_PATH=1 (not in the Yarn 1 documentation) together with --ignore-scripts |

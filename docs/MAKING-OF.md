@@ -79,11 +79,11 @@ directory under `/usr/local/share`; Maven wrote ten marker files to
 
 ## What is held back
 
-One measurement suggested that a third-party tool's own fix for a published
-vulnerability does not cover a second, equally documented, Git mechanism. A
-few other observations by the lab authors looked like possible gaps rather
-than designed behaviour and were not tested further. None of that is in this
-repository. It was handed to the repository's owner for private disclosure.
+One measurement suggested that a third-party tool's fix for a published
+vulnerability is incomplete. A few other observations by the lab authors
+looked like possible gaps rather than designed behaviour and were not tested
+further. None of that is in this repository. It was handed to the
+repository's owner for private disclosure.
 
 ## What was not measured
 
@@ -156,8 +156,53 @@ was measured. The ones that mattered:
   in the source. The README and the labs now say so.
 - Unsupported negatives ("there is no flag that…") became "no flag was found".
 
-Things the reviewers raised that were left as they are: dry runs and starting
-a REPL still count as looking (the README says so where it matters); prompt
-functions other than oh-my-zsh are still measured by calling them directly;
-the scrubbing of the measuring machine's proxy settings also redacts a few
-public host names in recorded output.
+Things the reviewers raised that were left as they are: dry runs of build
+tools and starting a REPL still count as looking (the README says so where it
+matters); prompt functions other than oh-my-zsh are still measured by calling
+them directly; the scrubbing of the measuring machine's proxy settings also
+redacts a few public host names in recorded output.
+
+**After the review, the first instance checked the documents against a fresh
+full pass once more** and found four things the reviewers had not:
+
+- `inert audit`, the first command the README told a reader to type, ran
+  every lab with the reader's real home directory. A few labs write to
+  `HOME` on purpose: one writes `~/.npmrc`, others run
+  `git config --global` or `composer config --global`. With an empty `HOME`
+  that is harmless. With a real one it would have overwritten the reader's
+  files. As far as the session's records and the state of its own home
+  directory show, it had only been run that way on the Git labs, which
+  contain no such command. `audit` now uses an empty `HOME` unless asked, runs only
+  looking and checking commands, and with `--home real` leaves out every run
+  that is written to touch the home directory or user-level configuration.
+  That rule goes by how a command is written, so it cannot see a tool that
+  writes a personal file on its own. Every run now records what appeared in
+  its empty `HOME`, and the record showed four such tools: an interactive
+  bash wrote `.bash_history`, Vim wrote `.viminfo`, the Python prompt wrote
+  `.python_history` and IPython its history database. The bash labs now run
+  with history off; the other runs, one direnv run that records an approval,
+  and three labs that only make sense with a home directory they prepared
+  themselves, are marked and left out too. A test holds the reference
+  results to this (`tests/test_reference.py`). Finally the whole audit was
+  run with `--home real` against a stand-in home directory holding a copy of
+  the machine's Git configuration. What it left there was tool caches and
+  bookkeeping (uv, virtualenv, Go, Composer, Jupyter and the like), one
+  IPython history database from a lab that has since been marked, and the
+  Git configuration, unchanged.
+  This was the third time in one session that this project's own files
+  steered a trusted command somewhere harmful, and the only time it was
+  caught by reading instead of by damage.
+
+- The README said dry runs were counted as looking. That was true of Make,
+  Rake and Gradle; the install dry runs of npm, pip and Bun had been labelled
+  as installing all along. The sentence was wrong, not the labels.
+- A run that set an environment variable for itself was shown in the tables
+  without it, so two rows could read `yarn install` and differ in verdict.
+  Such variables are now shown in front of the command.
+- The tool pages did not say how each tool had been installed or which
+  settings every run of it carried. That text existed only in the lab files.
+  It is now recorded with the results and printed on each page.
+
+The numbers in the README are now sentences produced from the results, and a
+test fails if the README and the results disagree. Each linked row of the
+README's first table is checked against the results the same way.

@@ -6,6 +6,10 @@ Documentation: <https://doc.rust-lang.org/cargo/reference/config.html>
 
 Generated from `labs/cargo.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+cargo and rustc are rustup proxies in ~/.cargo/bin. Runs use --offline where a command would otherwise contact the registry. rustup's scratch directories are left writable so that the toolchain-channel lab gets as far as trying to download.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `cargo --version`, `rustc --version`, `cargo metadata --format-version 1 --offline`, `cargo locate-project`.
@@ -54,8 +58,8 @@ Documented: <https://doc.rust-lang.org/cargo/reference/config.html#buildrustc-wr
 | `cargo metadata --format-version 1 --offline` | inspect | **fires** |  |
 | `cargo tree --offline` | inspect | **fires** |  |
 | `cargo check --offline` | check | **fires** |  |
-| `cargo check --offline` | check | inert | mitigation: RUSTC_WRAPPER= (empty) in the environment outranks the config file |
-| `cargo metadata --format-version 1 --offline` | inspect | inert | mitigation: RUSTC_WRAPPER= (empty) in the environment outranks the config file |
+| `RUSTC_WRAPPER= cargo check --offline` | check | inert | mitigation: RUSTC_WRAPPER= (empty) in the environment outranks the config file |
+| `RUSTC_WRAPPER= cargo metadata --format-version 1 --offline` | inspect | inert | mitigation: RUSTC_WRAPPER= (empty) in the environment outranks the config file |
 
 ### <a id="config-rustc"></a>.cargo/config.toml with build.rustc naming a script in the repository
 
@@ -113,7 +117,7 @@ Documented: <https://rust-lang.github.io/rustup/overrides.html#the-toolchain-fil
 |---|---|---|---|
 | `cargo --version` | inspect | **fires** |  |
 | `rustc --version` | inspect | **fires** |  |
-| `cargo --version` | inspect | inert | mitigation: RUSTUP_TOOLCHAIN=stable in the environment outranks the toolchain file |
+| `RUSTUP_TOOLCHAIN=stable cargo --version` | inspect | inert | mitigation: RUSTUP_TOOLCHAIN=stable in the environment outranks the toolchain file |
 
 ### <a id="toolchain-channel"></a>rust-toolchain.toml naming a toolchain that is not installed
 

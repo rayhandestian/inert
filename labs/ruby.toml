@@ -189,6 +189,7 @@ env = { TERM = "dumb" }
 id = "irbrc-with-home-rc"
 title = "an .irbrc in the working directory when you already have ~/.irbrc"
 arrives = "clone"
+empty_home_only = true          # the lab supplies the home directory's contents itself
 why = "IRB 1.13 loads the rc file from the home directory and then the ones in the current directory as well; having your own ~/.irbrc does not hide a planted one. (Older IRB stopped at the first file found.)"
 docs = ["https://ruby.github.io/irb/Configurations_md.html#configuration-file-path-resolution", "https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"]
 prepare = [["sh", "-c", "echo '# my own settings' > {{HOME}}/.irbrc"]]

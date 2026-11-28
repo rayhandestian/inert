@@ -6,6 +6,10 @@ Documentation: <https://github.com/git/git/blob/master/contrib/completion/git-pr
 
 Generated from `labs/git-prompt.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+git-sh-prompt is /usr/lib/git-core/git-sh-prompt (Ubuntu's copy of contrib/completion/git-prompt.sh). oh-my-zsh is a shallow clone of github.com/ohmyzsh/ohmyzsh in /opt/ohmyzsh; the runs source its lib/git.zsh and call the function the default theme (robbyrussell) calls. fish and zsh come from Ubuntu packages.
+
 ## Labs
 
 ### <a id="fsmonitor"></a>a .git/config with core.fsmonitor, and a prompt that shows Git state

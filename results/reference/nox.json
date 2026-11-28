@@ -22,7 +22,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "2026.10.20\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -61,7 +61,7 @@
      "id": "list-json",
      "intent": "inspect",
      "output": "[{\"session\": \"lint\", \"name\": \"lint\", \"description\": \"\", \"python\": null, \"tags\": [], \"call_spec\": {}}]\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -77,7 +77,7 @@
      "matched": true,
      "note": "what the shell function installed by `register-python-argcomplete nox` runs when you press TAB after -s",
      "output": "--allow-parallel --no-allow-parallel -db --default-venv-backend --download-python --envdir --error-on-external-run --no-error-on-external-run --error-on-missing-interpreters --no-error-on-missing-interpreters -fb --force-venv-backend -k --keywords -j --parallel -p --pythons --python --report -r --reuse-existing-virtualenvs -N --no-reuse-existing-virtualenvs --reuse-venv -s -e --sessions --session -x --stop-on-first-error --no-stop-on-first-error -t --tags -v --verbose --no-verbose -h --help --version --script-mode --script-venv-backend -f --noxfile -l --list-sessions --list --usage --json --extra-pythons --extra-python -P --force-pythons --force-python --no-venv -R --no-dependencies --install-only --no-install --non-interactive -ts --add-timestamp --nocolor --no-color --forcecolor --force-color lint noxfile.py .git/ __pycache__/",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -106,7 +106,7 @@
      "id": "run",
      "intent": "build",
      "output": "nox > Running session lint\nnox > <stage>/canary/hit session\nnox > Session lint was successful.\n",
-     "secs": 0.41,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -116,11 +116,15 @@
      "evidence": "",
      "exit": 3,
      "expect": "inert",
+     "home_writes": [
+      "__pycache__/noxfile.cpython-313.pyc",
+      "noxfile.py"
+     ],
      "id": "list-other-noxfile",
      "intent": "inspect",
      "output": "nox > No sessions found in <stage>/home/noxfile.py.\n",
      "recipe": "-f <an empty noxfile elsewhere>. It also stops seeing the project; there is no way to list the sessions of a noxfile without running it.",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -164,7 +168,7 @@
      "intent": "inspect",
      "note": "control: fires where the file lives",
      "output": "Sessions defined in <stage>/w/p2/p1/cwd/noxfile.py:\n\n* lint\n\nsessions marked with * are selected, sessions marked with - are skipped.\n",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -175,6 +179,7 @@
    "why": "Nox reads noxfile.py from the working directory only."
   }
  ],
+ "notes": "Installed with `uv tool install nox`. Not measured: a noxfile.py with inline script metadata makes nox build an environment and install its dependencies from the package index first, which needs the network.",
  "probes": [
   {
    "command": "nox --version",

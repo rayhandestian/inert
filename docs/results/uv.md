@@ -6,6 +6,10 @@ Documentation: <https://docs.astral.sh/uv/>
 
 Generated from `labs/uv.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+uv 0.11 as found on the machine (standalone binary in ~/.local/bin). Every run has UV_OFFLINE=1 and UV_PYTHON_DOWNLOADS=never so that nothing is downloaded; the interpreters uv finds are the ones on PATH. The build-backend labs use a backend with no requirements, so no package index is needed. uvx / `uv tool run` is probed only (it would have to download the tool). The planted interpreters log the canary and then exit 1 on purpose. Do not make them hand over to a real Python: uv would then take that Python's own installation for the project environment, and `uv sync` would uninstall whatever is not in the lock file from it.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `uv --version`, `uv python list`, `uv python find`, `uv tool list`, `uv pip list`, `uv tree`, `uvx ruff --version`.
@@ -47,9 +51,9 @@ Documented: <https://docs.astral.sh/uv/pip/environments/#discovery-of-python-env
 | `uv pip list --python /usr/local/bin/python3` | inspect | inert | mitigation: --python <path> (uv pip only) |
 | `uv python find --system` | inspect | inert | mitigation: --system |
 | `uv tree --python /usr/local/bin/python3` | inspect | **fires** | mitigation: --python <path> |
-| `uv tree` | inspect | inert | mitigation: UV_PROJECT_ENVIRONMENT=<a path outside the project> |
-| `uv sync` | sync | inert | mitigation: UV_PROJECT_ENVIRONMENT=<a path outside the project> |
-| `uv run python -c pass` | build | inert | mitigation: UV_PROJECT_ENVIRONMENT=<a path outside the project> |
+| `UV_PROJECT_ENVIRONMENT='$HOME/env' uv tree` | inspect | inert | mitigation: UV_PROJECT_ENVIRONMENT=<a path outside the project> |
+| `UV_PROJECT_ENVIRONMENT='$HOME/env' uv sync` | sync | inert | mitigation: UV_PROJECT_ENVIRONMENT=<a path outside the project> |
+| `UV_PROJECT_ENVIRONMENT='$HOME/env' uv run python -c pass` | build | inert | mitigation: UV_PROJECT_ENVIRONMENT=<a path outside the project> |
 | `uv run --no-project python -c pass` | build | **fires** | mitigation: --no-project; ignores pyproject.toml, still uses ./.venv |
 | `uv run --isolated python -c pass` | build | **fires** | mitigation: --isolated |
 | `uv run --no-sync python -c pass` | build | **fires** | mitigation: --no-sync |

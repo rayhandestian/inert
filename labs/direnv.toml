@@ -63,6 +63,7 @@ sh = "direnv allow . && echo '# one more line' >> .envrc && direnv export bash"
 label = "the shell hook, after .envrc changed since it was allowed"
 match = "is blocked"
 note = "approval does not carry over to edited content"
+empty_home_only = true
 
 [[lab]]
 id = "envrc-in-parent"

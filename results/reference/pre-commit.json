@@ -36,7 +36,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "out pre-commit files.\n    gc                  Clean unused cached repos.\n    hazmat              Composable tools for rare use in hook `entry`.\n    init-templatedir    Install hook script in a directory intended for use\n                        with `git config init.templateDir`.\n    install             Install the pre-commit script.\n    install-hooks       Install hook environments for all environments in the\n                        config file. You may find `pre-commit install\n                        --install-hooks` more useful.\n    migrate-config      Migrate list configuration to new map configuration.\n    run                 Run hooks.\n    sample-config       Produce a sample .pre-commit-config.yaml file\n    try-repo            Try the hooks in a repository, useful for developing\n                        new hooks.\n    uninstall           Uninstall the pre-commit script.\n    validate-config     Validate .pre-commit-config.yaml files\n    validate-manifest   Validate .pre-commit-hooks.yaml files\n    help                Show help for a specific command.\n\noptions:\n  -h, --help            show this help message and exit\n  -V, --version         show program's version number and exit\n",
-     "secs": 0.37,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -46,6 +46,11 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/pre-commit/.lock",
+      ".cache/pre-commit/README",
+      ".cache/pre-commit/db.db"
+     ],
      "id": "validate-config",
      "intent": "inspect",
      "output": "",
@@ -59,19 +64,29 @@
      "evidence": "hit argv0=<stage>/canary/hit args=pre-commit-hook\nparent: /root/.local/share/uv/tools/pre-commit/bin/python /root/.local/bin/pre-commit run --all-files",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/pre-commit/.lock",
+      ".cache/pre-commit/README",
+      ".cache/pre-commit/db.db"
+     ],
      "id": "run-all",
      "intent": "check",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
-     "command": "pre-commit run --all-files",
+     "command": "SKIP=canary pre-commit run --all-files",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/pre-commit/.lock",
+      ".cache/pre-commit/README",
+      ".cache/pre-commit/db.db"
+     ],
      "id": "run-all-skip",
      "intent": "check",
      "matched": true,
@@ -87,11 +102,16 @@
      "evidence": "hit argv0=<stage>/canary/hit args=pre-commit-hook\nparent: /root/.local/share/uv/tools/pre-commit/bin/python /root/.local/bin/pre-commit run",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/pre-commit/.lock",
+      ".cache/pre-commit/README",
+      ".cache/pre-commit/db.db"
+     ],
      "id": "run",
      "intent": "check",
      "note": "nothing staged; the hook has always_run",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.41,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -106,7 +126,7 @@
      "intent": "edit",
      "note": "a clone has no Git hooks; the configuration file alone does nothing on commit",
      "output": "",
-     "secs": 0.26,
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -116,11 +136,16 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/pre-commit/.lock",
+      ".cache/pre-commit/README",
+      ".cache/pre-commit/db.db"
+     ],
      "id": "install",
      "intent": "edit",
      "note": "writes .git/hooks/pre-commit and runs nothing yet",
      "output": "pre-commit installed at .git/hooks/pre-commit\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -131,10 +156,15 @@
      "exact": "pre-commit install >/dev/null && echo more >> a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -a -m x",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/pre-commit/.lock",
+      ".cache/pre-commit/README",
+      ".cache/pre-commit/db.db"
+     ],
      "id": "commit-installed",
      "intent": "edit",
      "output": "canary...................................................................Passed\n",
-     "secs": 0.51,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -145,6 +175,11 @@
      "exact": "pre-commit install >/dev/null && echo more >> a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -a --no-verify -m x",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/pre-commit/.lock",
+      ".cache/pre-commit/README",
+      ".cache/pre-commit/db.db"
+     ],
      "id": "commit-installed-no-verify",
      "intent": "edit",
      "output": "",
@@ -160,11 +195,16 @@
      "exact": "pre-commit install >/dev/null && echo more >> a.txt && SKIP=canary git -c user.name=t -c user.email=t@example.invalid commit -q -a -m x",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/pre-commit/.lock",
+      ".cache/pre-commit/README",
+      ".cache/pre-commit/db.db"
+     ],
      "id": "commit-installed-env",
      "intent": "edit",
      "output": "canary..................................................................Skipped\n",
      "recipe": "SKIP=<hook id> (you must already know the ids)",
-     "secs": 0.52,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -191,6 +231,11 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/pre-commit/.lock",
+      ".cache/pre-commit/README",
+      ".cache/pre-commit/db.db"
+     ],
      "id": "validate-config",
      "intent": "inspect",
      "output": "",
@@ -204,6 +249,11 @@
      "evidence": "hit argv0=<stage>/canary/hit args=pre-commit-hook\nparent: /root/.local/share/uv/tools/pre-commit/bin/python /root/.local/bin/pre-commit run --all-files",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/pre-commit/.lock",
+      ".cache/pre-commit/README",
+      ".cache/pre-commit/db.db"
+     ],
      "id": "run-all",
      "intent": "check",
      "output": "canary...................................................................Passed\n",
@@ -218,6 +268,7 @@
    "why": "pre-commit always works from the top of the Git repository, so it finds the configuration from any subdirectory."
   }
  ],
+ "notes": "Installed with `uv tool install pre-commit`. Only `repo: local` hooks with `language: system` are used, so nothing is downloaded. Hooks from remote repositories are cloned and installed on first use, which needs the network and is not measured.",
  "probes": [
   {
    "command": "pre-commit --version",
@@ -348,7 +399,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmp_u3fgqoz": {
+    ".cache/pre-commit/tmpp56gii9g": {
      "calls": [
       "openat",
       "lstat",
@@ -357,7 +408,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmp_u3fgqoz-journal": {
+    ".cache/pre-commit/tmpp56gii9g-journal": {
      "calls": [
       "stat",
       "openat",
@@ -365,7 +416,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmp_u3fgqoz-wal": {
+    ".cache/pre-commit/tmpp56gii9g-wal": {
      "calls": [
       "stat"
      ],
@@ -427,13 +478,13 @@
     ".cache/pre-commit/db.db": [
      3
     ],
-    ".cache/pre-commit/tmp8ko83tbs": [
+    ".cache/pre-commit/tmpztck60al": [
      3
     ],
-    ".cache/pre-commit/tmp8ko83tbs-journal": [
+    ".cache/pre-commit/tmpztck60al-journal": [
      3
     ],
-    ".cache/pre-commit/tmp8ko83tbs-wal": [
+    ".cache/pre-commit/tmpztck60al-wal": [
      3
     ]
    }
@@ -518,7 +569,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpv5hijx6c": {
+    ".cache/pre-commit/tmpbkgzfydx": {
      "calls": [
       "openat",
       "lstat",
@@ -527,7 +578,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpv5hijx6c-journal": {
+    ".cache/pre-commit/tmpbkgzfydx-journal": {
      "calls": [
       "stat",
       "openat",
@@ -535,7 +586,7 @@
      ],
      "found": true
     },
-    ".cache/pre-commit/tmpv5hijx6c-wal": {
+    ".cache/pre-commit/tmpbkgzfydx-wal": {
      "calls": [
       "stat"
      ],
@@ -673,13 +724,13 @@
     ".cache/pre-commit/pre-commit.log": [
      3
     ],
-    ".cache/pre-commit/tmp93__zfk7": [
+    ".cache/pre-commit/tmp86d_v6bn": [
      3
     ],
-    ".cache/pre-commit/tmp93__zfk7-journal": [
+    ".cache/pre-commit/tmp86d_v6bn-journal": [
      3
     ],
-    ".cache/pre-commit/tmp93__zfk7-wal": [
+    ".cache/pre-commit/tmp86d_v6bn-wal": [
      3
     ],
     ".config/git/config": [

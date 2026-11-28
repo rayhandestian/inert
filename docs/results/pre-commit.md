@@ -6,6 +6,10 @@ Documentation: <https://pre-commit.com/>
 
 Generated from `labs/pre-commit.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Installed with `uv tool install pre-commit`. Only `repo: local` hooks with `language: system` are used, so nothing is downloaded. Hooks from remote repositories are cloned and installed on first use, which needs the network and is not measured.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `pre-commit --version`, `pre-commit --help`, `pre-commit validate-config .pre-commit-config.yaml`, `pre-commit run --all-files`.
@@ -34,7 +38,7 @@ Documented: <https://pre-commit.com/#repository-local-hooks> · <https://pre-com
 | `pre-commit --help` | inspect | inert |  |
 | `pre-commit validate-config .pre-commit-config.yaml` | inspect | inert |  |
 | `pre-commit run --all-files` | check | **fires** |  |
-| `pre-commit run --all-files` | check | inert | mitigation: SKIP=<hook id> (you must already know the ids; there is no switch that runs no hooks); printed the recorded message |
+| `SKIP=canary pre-commit run --all-files` | check | inert | mitigation: SKIP=<hook id> (you must already know the ids; there is no switch that runs no hooks); printed the recorded message |
 | `pre-commit run` | check | **fires** | nothing staged; the hook has always_run |
 | `git commit (pre-commit install never run)` | edit | inert | a clone has no Git hooks; the configuration file alone does nothing on commit |
 | `pre-commit install` | edit | inert | writes .git/hooks/pre-commit and runs nothing yet |

@@ -6,6 +6,10 @@ Documentation: <https://go.dev/ref/mod>
 
 Generated from `labs/go.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+GOCACHE points at the machine's existing build cache so that runs do not recompile the standard library each time; it is the one path outside scratch space that these runs may write to. That does not affect verdicts.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `go version`, `go env GOMOD`, `go list ./...`.
@@ -49,4 +53,4 @@ Documented: <https://go.dev/doc/toolchain>
 | command | intent | verdict |  |
 |---|---|---|---|
 | `go version` | inspect | inert | inert as far as the canary goes; the output shows the download attempt; printed the recorded message; exit 1 |
-| `go version` | inspect | inert | with GOTOOLCHAIN=local there is no download attempt (the canary is not involved either way) |
+| `GOTOOLCHAIN=local go version` | inspect | inert | with GOTOOLCHAIN=local there is no download attempt (the canary is not involved either way) |

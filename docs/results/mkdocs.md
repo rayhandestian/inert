@@ -6,6 +6,10 @@ Documentation: <https://www.mkdocs.org/user-guide/configuration/>
 
 Generated from `labs/mkdocs.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Installed with `uv tool install mkdocs`. `mkdocs serve` and `mkdocs gh-deploy` load the configuration the same way as `build`; they are not run here because one starts a server and the other pushes.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `mkdocs --version`, `mkdocs --help`, `mkdocs get-deps`, `mkdocs build`.

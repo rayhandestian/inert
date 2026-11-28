@@ -6,6 +6,10 @@ Documentation: <https://pnpm.io/10.x/pnpmfile>
 
 Generated from `labs/pnpm.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+pnpm 10.28.0 from npm (`npm install -g pnpm`); the documentation cited is the 10.x edition, and pnpm 11 and 12 have since changed several of these behaviours. Two settings are forced through the environment so that no run can touch the network: update-notifier=false (with an empty HOME pnpm would otherwise look up its own latest version) and offline=true. The projects have no registry dependencies. pnpm 10 reads npm_config_* variables; the pnpm_config_* spelling had no effect on this version.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root`, `pnpm config list`, `pnpm why semver`, `pnpm store path`.
@@ -17,8 +21,8 @@ Traced with `strace`: `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root`, `
 | `.pnpmfile.cjs.js` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
 | `.pnpmfile.cjs.json` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
 | `.pnpmfile.cjs.node` | this directory only | `pnpm --version`, `pnpm --help`, `pnpm ls`, `pnpm root` … |
-| `_tmp_16048_d6f6bb74096790666841960d6812e169` | this directory only | `pnpm store path` |
-| `_tmp_16108_9e4d238d80b8ec745e50b1688f011eec` | this directory only | `pnpm store path` |
+| `_tmp_20734_95ee6bc88180f3745a2f22bee9e01467` | this directory only | `pnpm store path` |
+| `_tmp_20794_fc92bfb64ceac6293b6e6d7c09cf5067` | this directory only | `pnpm store path` |
 | `node_modules` | this directory only | `pnpm ls`, `pnpm why semver` |
 | `node_modules/.modules.yaml` | this directory only | `pnpm ls`, `pnpm why semver` |
 | `node_modules/.pnpm/lock.yaml` | this directory only | `pnpm ls`, `pnpm why semver` |
@@ -62,9 +66,9 @@ Documented: <https://pnpm.io/10.x/pnpmfile> · <https://pnpm.io/10.x/pnpmfile#ig
 | `pnpm install --ignore-pnpmfile` | sync | inert | mitigation: pnpm install --ignore-pnpmfile (the ignorePnpmfile setting, as an install flag) |
 | `pnpm --ignore-pnpmfile --version` | inspect | **fires** | mitigation: --ignore-pnpmfile on a command other than install; the install flag is accepted here and has no effect |
 | `pnpm ls --config.ignore-pnpmfile=true` | inspect | inert | mitigation: --config.ignore-pnpmfile=true works for commands that have no --ignore-pnpmfile flag (not for --version) |
-| `pnpm --version` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment: the one form that covers every command; printed the recorded message |
-| `pnpm ls` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment |
-| `pnpm install` | sync | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment |
+| `npm_config_ignore_pnpmfile=true pnpm --version` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment: the one form that covers every command; printed the recorded message |
+| `npm_config_ignore_pnpmfile=true pnpm ls` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment |
+| `npm_config_ignore_pnpmfile=true pnpm install` | sync | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment |
 
 ### <a id="lifecycle"></a>lifecycle scripts in the project's own package.json (no dependencies)
 
@@ -85,7 +89,7 @@ Documented: <https://pnpm.io/10.x/scripts#lifecycle-scripts> · <https://pnpm.io
 | `pnpm install` | sync | **fires** |  |
 | `pnpm install --lockfile-only` | sync | inert |  |
 | `pnpm install --ignore-scripts` | sync | inert | mitigation: --ignore-scripts |
-| `pnpm install` | sync | inert | mitigation: npm_config_ignore_scripts=true in the environment |
+| `npm_config_ignore_scripts=true pnpm install` | sync | inert | mitigation: npm_config_ignore_scripts=true in the environment |
 | `pnpm prune` | edit | **fires** |  |
 | `pnpm rebuild` | build | **fires** |  |
 | `pnpm pack --dry-run` | build | **fires** |  |
@@ -131,6 +135,6 @@ Documented: <https://pnpm.io/10.x/pnpmfile> · <https://pnpm.io/10.x/pnpmfile#ig
 |---|---|---|---|
 | `pnpm --version` | inspect | **fires** |  |
 | `pnpm root` | inspect | **fires** |  |
-| `pnpm --version` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment; printed the recorded message |
+| `npm_config_ignore_pnpmfile=true pnpm --version` | inspect | inert | mitigation: npm_config_ignore_pnpmfile=true in the environment; printed the recorded message |
 | `pnpm install --ignore-pnpmfile` | sync | **fires** | run in an empty sub-directory, it installs the parent project and runs its postinstall |
 | `pnpm install --ignore-pnpmfile --ignore-scripts` | sync | inert | mitigation: --ignore-pnpmfile together with --ignore-scripts |

@@ -6,6 +6,10 @@ Documentation: <https://flake8.pycqa.org/en/latest/user/configuration.html>
 
 Generated from `labs/flake8.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+flake8 7 as found on the machine (uv tool install flake8).
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `flake8 --version`, `flake8 --help`, `flake8 .`, `flake8 --isolated .`.

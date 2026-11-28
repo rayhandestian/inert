@@ -33,10 +33,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "status",
      "intent": "inspect",
      "output": "[Project] - cwd (current directory)\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -46,6 +49,9 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "env-show",
      "intent": "inspect",
      "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
@@ -59,10 +65,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "env-find",
      "intent": "inspect",
-     "output": "<stage>/home/hatch-data/env/virtual/x/-Opf15Ad/x\n",
-     "secs": 0.36,
+     "output": "<stage>/home/hatch-data/env/virtual/x/FlyfWmMB/x\n",
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -72,6 +81,9 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "dep-show",
      "intent": "inspect",
      "output": "",
@@ -85,10 +97,22 @@
      "evidence": "hit argv0=<stage>/canary/hit args=version-source\nparent: sh -c -- <stage>/canary/hit version-source",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/uv/.gitignore",
+      ".cache/uv/.lock",
+      ".cache/uv/CACHEDIR.TAG",
+      ".cache/uv/archive-v0/\u2026",
+      ".cache/uv/interpreter-v6/\u2026",
+      ".cache/uv/sdists-v11/\u2026",
+      ".cache/uv/wheels-v8/\u2026",
+      ".config/hatch/config.toml",
+      "hatch-data/env/.metadata/\u2026",
+      "hatch-data/env/virtual/\u2026"
+     ],
      "id": "project-version",
      "intent": "inspect",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n0\n",
-     "secs": 0.77,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -98,10 +122,22 @@
      "evidence": "hit argv0=<stage>/canary/hit args=version-source\nparent: sh -c -- <stage>/canary/hit version-source",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/uv/.gitignore",
+      ".cache/uv/.lock",
+      ".cache/uv/CACHEDIR.TAG",
+      ".cache/uv/archive-v0/\u2026",
+      ".cache/uv/interpreter-v6/\u2026",
+      ".cache/uv/sdists-v11/\u2026",
+      ".cache/uv/wheels-v8/\u2026",
+      ".config/hatch/config.toml",
+      "hatch-data/env/.metadata/\u2026",
+      "hatch-data/env/virtual/\u2026"
+     ],
      "id": "project-metadata",
      "intent": "inspect",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n{\n    \"name\": \"x\",\n    \"version\": \"0\",\n    \"readme\": {\n        \"content-type\": \"text/markdown\",\n        \"text\": \"\"\n    }\n}\n",
-     "secs": 0.72,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -111,10 +147,22 @@
      "evidence": "hit argv0=<stage>/canary/hit args=version-source\nparent: sh -c -- <stage>/canary/hit version-source \nhit argv0=<stage>/canary/hit args=version-source\nparent: sh -c -- <stage>/canary/hit version-source",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/uv/.gitignore",
+      ".cache/uv/.lock",
+      ".cache/uv/CACHEDIR.TAG",
+      ".cache/uv/archive-v0/\u2026",
+      ".cache/uv/interpreter-v6/\u2026",
+      ".cache/uv/sdists-v11/\u2026",
+      ".cache/uv/wheels-v8/\u2026",
+      ".config/hatch/config.toml",
+      "hatch-data/env/.metadata/\u2026",
+      "hatch-data/env/virtual/\u2026"
+     ],
      "id": "build",
      "intent": "build",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sdist \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0.tar.gz\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 wheel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0-py2.py3-none-any.whl\n",
-     "secs": 0.87,
+     "secs": 1.02,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -156,10 +204,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "status",
      "intent": "inspect",
      "output": "[Project] - cwd (current directory)\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
-     "secs": 0.32,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -169,10 +220,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "env-show",
      "intent": "inspect",
      "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -182,10 +236,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "project-version",
      "intent": "inspect",
      "output": "0\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -195,10 +252,22 @@
      "evidence": "hit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/uv/.gitignore",
+      ".cache/uv/.lock",
+      ".cache/uv/CACHEDIR.TAG",
+      ".cache/uv/archive-v0/\u2026",
+      ".cache/uv/interpreter-v6/\u2026",
+      ".cache/uv/sdists-v11/\u2026",
+      ".cache/uv/wheels-v8/\u2026",
+      ".config/hatch/config.toml",
+      "hatch-data/env/.metadata/\u2026",
+      "hatch-data/env/virtual/\u2026"
+     ],
      "id": "project-metadata",
      "intent": "inspect",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n{\n    \"name\": \"x\",\n    \"version\": \"0\",\n    \"readme\": {\n        \"content-type\": \"text/markdown\",\n        \"text\": \"\"\n    }\n}\n",
-     "secs": 0.87,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -208,10 +277,22 @@
      "evidence": "hit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py \nhit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/uv/.gitignore",
+      ".cache/uv/.lock",
+      ".cache/uv/CACHEDIR.TAG",
+      ".cache/uv/archive-v0/\u2026",
+      ".cache/uv/interpreter-v6/\u2026",
+      ".cache/uv/sdists-v11/\u2026",
+      ".cache/uv/wheels-v8/\u2026",
+      ".config/hatch/config.toml",
+      "hatch-data/env/.metadata/\u2026",
+      "hatch-data/env/virtual/\u2026"
+     ],
      "id": "build",
      "intent": "build",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sdist \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0.tar.gz\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 wheel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0-py2.py3-none-any.whl\n",
-     "secs": 0.97,
+     "secs": 1.02,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -239,10 +320,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "project-version",
      "intent": "inspect",
      "output": "0\n",
-     "secs": 0.41,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -252,10 +336,22 @@
      "evidence": "hit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/uv/.gitignore",
+      ".cache/uv/.lock",
+      ".cache/uv/CACHEDIR.TAG",
+      ".cache/uv/archive-v0/\u2026",
+      ".cache/uv/interpreter-v6/\u2026",
+      ".cache/uv/sdists-v11/\u2026",
+      ".cache/uv/wheels-v8/\u2026",
+      ".config/hatch/config.toml",
+      "hatch-data/env/.metadata/\u2026",
+      "hatch-data/env/virtual/\u2026"
+     ],
      "id": "project-metadata",
      "intent": "inspect",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n{\n    \"name\": \"x\",\n    \"version\": \"0\",\n    \"readme\": {\n        \"content-type\": \"text/markdown\",\n        \"text\": \"\"\n    }\n}\n",
-     "secs": 0.92,
+     "secs": 0.97,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -265,10 +361,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "env-show",
      "intent": "inspect",
      "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -278,6 +377,18 @@
      "evidence": "hit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py \nhit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py \nhit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py \nhit argv0=<stage>/canary/hit args=hatch_build.py\nparent: sh -c -- <stage>/canary/hit hatch_build.py",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/uv/.gitignore",
+      ".cache/uv/.lock",
+      ".cache/uv/CACHEDIR.TAG",
+      ".cache/uv/archive-v0/\u2026",
+      ".cache/uv/interpreter-v6/\u2026",
+      ".cache/uv/sdists-v11/\u2026",
+      ".cache/uv/wheels-v8/\u2026",
+      ".config/hatch/config.toml",
+      "hatch-data/env/.metadata/\u2026",
+      "hatch-data/env/virtual/\u2026"
+     ],
      "id": "build",
      "intent": "build",
      "output": "Creating environment: hatch-build\nChecking dependencies\nSyncing dependencies\nInspecting build dependencies\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sdist \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0.tar.gz\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 wheel \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndist/x-0-py2.py3-none-any.whl\n",
@@ -314,7 +425,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "Hatch, version 1.18.2\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -324,6 +435,9 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "status",
      "intent": "inspect",
      "output": "[Project] - cwd (current directory)\n[Location] - <stage>/w/p2/p1/cwd\n[Config] - <stage>/home/.config/hatch/config.toml\n",
@@ -337,10 +451,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "env-show",
      "intent": "inspect",
      "output": "Standalone\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name    \u2503 Type    \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 default \u2502 virtual \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
-     "secs": 0.36,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -350,6 +467,9 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "env-find",
      "intent": "inspect",
      "output": "<stage>/w/p2/p1/cwd/.venv\n",
@@ -363,10 +483,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "project-version",
      "intent": "inspect",
      "output": "0\n",
-     "secs": 0.36,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -376,10 +499,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "dep-show",
      "intent": "inspect",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -389,10 +515,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -W ignore -",
      "exit": 1,
      "expect": "fires",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "run",
      "intent": "build",
      "output": "Checking dependencies\n",
-     "secs": 0.41,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -402,10 +531,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -W ignore -",
      "exit": 1,
      "expect": "fires",
+     "home_writes": [
+      ".config/hatch/config.toml"
+     ],
      "id": "shell-command",
      "intent": "build",
      "output": "Checking dependencies\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -416,6 +548,7 @@
    "why": "Hatch keeps environments in its own data directory unless the project sets `path`. With path = \".venv\" a directory that came with the project is taken for the environment, and its interpreter is run when a command needs the environment."
   }
  ],
+ "notes": "Installed with `uv tool install hatch` (Hatch 1.18 with Hatchling 1.33 in the same environment). Every run keeps Hatch's data and cache directories inside the empty HOME of the run and cannot download: the proxy variables point at a closed port, and the installers Hatch calls are told to use only /opt/inert-wheels (made beforehand with `pip download --only-binary :all: -d /opt/inert-wheels setuptools wheel hatchling pdm-backend poetry-core`), which `hatch build` needs for its build environment. The planted interpreter logs the canary and exits 1 on purpose (see labs/uv.toml).",
  "probes": [
   {
    "command": "hatch --version",
@@ -520,7 +653,7 @@
      ],
      "found": true
     },
-    ".config/hatch/tmpzv1lyzd6": {
+    ".config/hatch/tmpsb36h3o8": {
      "calls": [
       "openat",
       "rename"
@@ -667,7 +800,7 @@
     ".config/hatch/config.toml": [
      3
     ],
-    ".config/hatch/tmprgicnjyt": [
+    ".config/hatch/tmphlknlyn6": [
      3
     ],
     ".git": [
@@ -778,7 +911,7 @@
      ],
      "found": true
     },
-    ".config/hatch/tmpsh2srpel": {
+    ".config/hatch/tmpguzh0a21": {
      "calls": [
       "openat",
       "rename"
@@ -925,7 +1058,7 @@
     ".config/hatch/config.toml": [
      3
     ],
-    ".config/hatch/tmpoa_fiyp5": [
+    ".config/hatch/tmp_s0p69kx": [
      3
     ],
     ".git": [
@@ -1048,7 +1181,7 @@
      ],
      "found": true
     },
-    ".config/hatch/tmpuptc1r43": {
+    ".config/hatch/tmpqmh046vo": {
      "calls": [
       "openat",
       "rename"
@@ -1225,7 +1358,7 @@
     ".config/hatch/config.toml": [
      3
     ],
-    ".config/hatch/tmpdev979td": [
+    ".config/hatch/tmp8bglfjq8": [
      3
     ],
     ".git": [

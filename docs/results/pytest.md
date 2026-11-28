@@ -6,6 +6,10 @@ Documentation: <https://docs.pytest.org/en/stable/>
 
 Generated from `labs/pytest.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Installed with `uv tool install pytest --with argcomplete`, so `pytest` is a console script in its own environment. The `python -m pytest` runs use the interpreter named in that script's first line.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `pytest --version`, `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures`.
@@ -22,14 +26,14 @@ Traced with `strace`: `pytest --version`, `pytest --help`, `pytest --collect-onl
 | `__init__.py` | this directory only | `pytest --collect-only -q`, `pytest --fixtures` |
 | `conftest.py` | this directory only | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `pyproject.toml` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
-| `pytest-cache-files-6fv2rqns` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-6fv2rqns/.gitignore` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-6fv2rqns/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-6fv2rqns/README.md` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-t9op8rh3` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-t9op8rh3/.gitignore` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-t9op8rh3/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
-| `pytest-cache-files-t9op8rh3/README.md` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-c7hg6_b8` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-c7hg6_b8/.gitignore` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-c7hg6_b8/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-c7hg6_b8/README.md` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-eu91wq8d` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-eu91wq8d/.gitignore` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-eu91wq8d/CACHEDIR.TAG` | this directory only | `pytest --fixtures` |
+| `pytest-cache-files-eu91wq8d/README.md` | this directory only | `pytest --fixtures` |
 | `pytest.ini` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `pytest.toml` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |
 | `setup.cfg` | every parent, up to `/` | `pytest --help`, `pytest --collect-only -q`, `pytest --markers`, `pytest --fixtures` |

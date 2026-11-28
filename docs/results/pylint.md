@@ -6,6 +6,10 @@ Documentation: <https://pylint.readthedocs.io/en/stable/user_guide/configuration
 
 Generated from `labs/pylint.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Installed with `uv tool install pylint` (own virtualenv; the working directory is not on its sys.path).
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `pylint --version`, `pylint --help`, `pylint --list-msgs-enabled`, `pylint x.py`.
@@ -80,8 +84,8 @@ Documented: <https://pylint.readthedocs.io/en/stable/user_guide/configuration/al
 | command | intent | verdict |  |
 |---|---|---|---|
 | `pylint x.py` | check | inert | printed the recorded message |
-| `pylint x.py` | check | **fires** | control: with the directory on sys.path the plugin is imported |
-| `pylint --help` | inspect | **fires** | control: the same with PYTHONPATH=. set by the person running it |
+| `PYTHONPATH=. pylint x.py` | check | **fires** | control: with the directory on sys.path the plugin is imported |
+| `PYTHONPATH=. pylint --help` | inspect | **fires** | control: the same with PYTHONPATH=. set by the person running it |
 
 ### <a id="ancestor-rc"></a>.pylintrc with an init-hook in a parent directory
 

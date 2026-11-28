@@ -6,6 +6,10 @@ Documentation: <https://docs.astral.sh/ruff/configuration/>
 
 Generated from `labs/ruff.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+ruff 0.16 as found on the machine (uv tool install ruff). No labs: the documentation describes no configuration key that runs code.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `ruff --version`, `ruff check --no-cache .`, `ruff format --check --no-cache .`, `ruff check --show-settings --no-cache .`, `echo 'x = 1' \| ruff check --no-cache -`.

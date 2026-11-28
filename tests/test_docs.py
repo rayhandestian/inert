@@ -48,33 +48,34 @@ def test_relative_links_point_at_files_and_anchors_that_exist(doc):
     assert problems == []
 
 
-def test_the_numbers_in_the_readme_are_the_numbers_in_the_results():
-    from inert.report import collect, headline, readme_sentences
-    expected = readme_sentences(headline(collect(os.path.join(ROOT, "results", "reference"))))
-    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
-        text = " ".join(fh.read().split())
-    missing = [k for k, sentence in expected.items() if " ".join(sentence.split()) not in text]
-    assert missing == [], "README is out of date for: %r (expected %r)" % (
-        missing, {k: expected[k] for k in missing})
+MARKED = {
+    "README.md": {"NUMBERS_INTRO", "NUMBERS_BODY", "ROOT_TOOLS", "NUMBERS_MITIGATIONS", "AUDIT_COUNT"},
+    "docs/METHOD.md": {"AUDIT_COUNT"},
+}
 
 
-def test_no_unfilled_placeholders_are_left_in_the_documents():
+@pytest.mark.parametrize("doc", sorted(MARKED))
+def test_the_generated_numbers_in_the_documents_are_current(doc):
+    from inert.report import document_numbers, fill_numbers
+    values = document_numbers(os.path.join(ROOT, "results", "reference"))
+    with open(os.path.join(ROOT, doc), encoding="utf-8") as fh:
+        text = fh.read()
+    assert set(re.findall(r"<!--n:([A-Z_]+)-->", text)) == MARKED[doc]
+    assert fill_numbers(text, values) == text, (
+        "%s is out of date; run: python3 -m inert report results/reference --out docs/results "
+        "--fill README.md docs/METHOD.md" % doc)
+
+
+def test_no_number_is_quoted_from_the_results_outside_a_marked_span():
+    """The counts that change with every pass must not also be typed by hand somewhere."""
+    from inert.report import collect, headline
+    h = headline(collect(os.path.join(ROOT, "results", "reference")))
+    risky = {format(h["runs"], ","), str(h["runs"]), str(h["look"]), str(h["look_fired"]), str(h["mitigations"])}
     for doc in DOCS:
         with open(os.path.join(ROOT, doc), encoding="utf-8") as fh:
-            text = fh.read()
-        for marker in ("NUMBERS_INTRO", "NUMBERS_BODY", "ROOT_TOOLS", "NUMBERS_MITIGATIONS", "MITIGATIONS_ANCHOR"):
-            assert marker not in text, "%s still contains %s" % (doc, marker)
-
-
-def test_the_audit_difference_count_in_the_documents_matches_the_recorded_audit():
-    with open(os.path.join(ROOT, "results", "reference", "audit-git.txt"), encoding="utf-8") as fh:
-        m = re.search(r"differs from the reference verdicts \((\d+)\)", fh.read())
-    assert m, "the recorded audit has no list of differences"
-    want = "change %s of the Git verdicts" % m.group(1)
-    for doc in ("README.md", "docs/METHOD.md"):
-        with open(os.path.join(ROOT, doc), encoding="utf-8") as fh:
-            text = " ".join(fh.read().split())
-        assert want in text, "%s should say %r" % (doc, want)
+            text = re.sub(r"<!--n:[A-Z_]+-->.*?<!--/n-->", "", fh.read(), flags=re.S)
+        found = sorted(n for n in risky if re.search(r"(?<![\w.#-])%s(?![\w.-])" % re.escape(n), text))
+        assert found == [], "%s quotes %s by hand" % (doc, found)
 
 
 def _short_version_rows():

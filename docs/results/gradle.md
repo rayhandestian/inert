@@ -6,6 +6,10 @@ Documentation: <https://docs.gradle.org/current/userguide/build_lifecycle.html>
 
 Generated from `labs/gradle.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Gradle 8.14.3 in /opt/gradle with OpenJDK 21, as found on the machine. Nothing was installed for this file. Three settings apply to every run: -Dorg.gradle.daemon=false (no daemon is left behind), and GRADLE_USER_HOME plus -Duser.home pointing into the run's empty HOME (a JVM takes user.home from the password database, not from $HOME, so without them Gradle would use the real ~/.gradle of the account doing the measuring). No run needs a plugin or a dependency from a repository, and none uses the network. The Gradle wrapper (gradlew) is not run.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `gradle --version`, `gradle --help`, `gradle --status`, `gradle help`, `gradle tasks`.

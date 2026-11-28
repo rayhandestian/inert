@@ -32,6 +32,10 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cargo/.global-cache",
+      ".cargo/.package-cache"
+     ],
      "id": "metadata",
      "intent": "inspect",
      "output": "p2/p1/cwd#demo@0.1.0\",\"license\":null,\"license_file\":null,\"description\":null,\"source\":null,\"dependencies\":[],\"targets\":[{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"demo\",\"src_path\":\"<stage>/w/p2/p1/cwd/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},{\"kind\":[\"custom-build\"],\"crate_types\":[\"bin\"],\"name\":\"build-script-build\",\"src_path\":\"<stage>/w/p2/p1/cwd/build.rs\",\"edition\":\"2021\",\"doc\":false,\"doctest\":false,\"test\":false}],\"features\":{},\"manifest_path\":\"<stage>/w/p2/p1/cwd/Cargo.toml\",\"metadata\":null,\"publish\":null,\"authors\":[],\"categories\":[],\"keywords\":[],\"readme\":null,\"repository\":null,\"homepage\":null,\"documentation\":null,\"edition\":\"2021\",\"links\":null,\"default_run\":null,\"rust_version\":null}],\"workspace_members\":[\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"],\"workspace_default_members\":[\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"],\"resolve\":{\"nodes\":[{\"id\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\",\"dependencies\":[],\"deps\":[],\"features\":[]}],\"root\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"},\"target_directory\":\"<stage>/w/p2/p1/cwd/target\",\"build_directory\":\"<stage>/w/p2/p1/cwd/target\",\"version\":1,\"workspace_root\":\"<stage>/w/p2/p1/cwd\",\"metadata\":null}\n",
@@ -45,6 +49,10 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cargo/.global-cache",
+      ".cargo/.package-cache"
+     ],
      "id": "tree",
      "intent": "inspect",
      "output": "demo v0.1.0 (<stage>/w/p2/p1/cwd)\n",
@@ -71,11 +79,16 @@
      "evidence": "marker file created",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cargo/.global-cache",
+      ".cargo/.package-cache",
+      ".cargo/.package-cache-mutate"
+     ],
      "id": "check",
      "intent": "check",
      "note": "also what rust-analyzer runs on save, and by default when a project is opened",
-     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s\n",
-     "secs": 0.41,
+     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.16s\n",
+     "secs": 0.47,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -85,10 +98,15 @@
      "evidence": "marker file created",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cargo/.global-cache",
+      ".cargo/.package-cache",
+      ".cargo/.package-cache-mutate"
+     ],
      "id": "build",
      "intent": "build",
-     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.19s\n",
-     "secs": 0.47,
+     "output": "   Compiling demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s\n",
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -120,7 +138,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "cargo 1.97.0 (c980f4866 2026-06-30)\n",
-     "secs": 0.27,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -146,7 +164,7 @@
      "id": "metadata",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -172,19 +190,24 @@
      "id": "check",
      "intent": "check",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
-     "command": "cargo check --offline",
+     "command": "RUSTC_WRAPPER= cargo check --offline",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cargo/.global-cache",
+      ".cargo/.package-cache",
+      ".cargo/.package-cache-mutate"
+     ],
      "id": "check-env-override",
      "intent": "check",
-     "output": "    Checking demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\n",
+     "output": "    Checking demo v0.1.0 (<stage>/w/p2/p1/cwd)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\n",
      "recipe": "RUSTC_WRAPPER= (empty) in the environment outranks the config file",
      "secs": 0.31,
      "status": "ok",
@@ -192,15 +215,19 @@
      "verdict": "inert"
     },
     {
-     "command": "cargo metadata --format-version 1 --offline",
+     "command": "RUSTC_WRAPPER= cargo metadata --format-version 1 --offline",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cargo/.global-cache",
+      ".cargo/.package-cache"
+     ],
      "id": "metadata-env-override",
      "intent": "inspect",
      "output": "{\"packages\":[{\"name\":\"demo\",\"version\":\"0.1.0\",\"id\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\",\"license\":null,\"license_file\":null,\"description\":null,\"source\":null,\"dependencies\":[],\"targets\":[{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"demo\",\"src_path\":\"<stage>/w/p2/p1/cwd/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true}],\"features\":{},\"manifest_path\":\"<stage>/w/p2/p1/cwd/Cargo.toml\",\"metadata\":null,\"publish\":null,\"authors\":[],\"categories\":[],\"keywords\":[],\"readme\":null,\"repository\":null,\"homepage\":null,\"documentation\":null,\"edition\":\"2021\",\"links\":null,\"default_run\":null,\"rust_version\":null}],\"workspace_members\":[\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"],\"workspace_default_members\":[\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"],\"resolve\":{\"nodes\":[{\"id\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\",\"dependencies\":[],\"deps\":[],\"features\":[]}],\"root\":\"path+file://<stage>/w/p2/p1/cwd#demo@0.1.0\"},\"target_directory\":\"<stage>/w/p2/p1/cwd/target\",\"build_directory\":\"<stage>/w/p2/p1/cwd/target\",\"version\":1,\"workspace_root\":\"<stage>/w/p2/p1/cwd\",\"metadata\":null}\n",
      "recipe": "RUSTC_WRAPPER= (empty) in the environment outranks the config file",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -232,7 +259,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "cargo 1.97.0 (c980f4866 2026-06-30)\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -245,7 +272,7 @@
      "id": "metadata",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.26,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -258,7 +285,7 @@
      "id": "tree",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -271,7 +298,7 @@
      "id": "check",
      "intent": "check",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.27,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -303,7 +330,7 @@
      "id": "check",
      "intent": "check",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.26,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -316,7 +343,7 @@
      "id": "metadata",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.26,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -329,7 +356,7 @@
      "id": "tree",
      "intent": "inspect",
      "output": "error: `rustc -vV` didn't have a line for `host:`, got:\n\n",
-     "secs": 0.27,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -376,7 +403,7 @@
      "matched": true,
      "note": "rustup refuses a relative path",
      "output": "error: invalid path toolchain 'tc'\n",
-     "secs": 0.23,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -390,7 +417,7 @@
      "intent": "inspect",
      "matched": true,
      "output": "error: invalid path toolchain 'tc'\n",
-     "secs": 0.23,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -403,7 +430,7 @@
      "id": "rustup-show",
      "intent": "inspect",
      "output": "Default host: x86_64-unknown-linux-gnu\nrustup home:  /root/.rustup\n\ninstalled toolchains\n--------------------\nstable-x86_64-unknown-linux-gnu (default)\n\nactive toolchain\n----------------\nno active toolchain\n",
-     "secs": 0.23,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -448,13 +475,13 @@
      "id": "rustc-version",
      "intent": "inspect",
      "output": "",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
-     "command": "cargo --version",
+     "command": "RUSTUP_TOOLCHAIN=stable cargo --version",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -492,7 +519,7 @@
      "intent": "inspect",
      "matched": true,
      "note": "inert as far as the canary goes; the output shows the install attempt",
-     "output": "info: syncing channel updates for '1.60.0-x86_64-unknown-linux-gnu'\nerror: failed to download file error=Reqwest(reqwest::Error { kind: Request, url: \"https://static.rust-lang.org/dist/channel-rust-1.60.0.toml.sha256\", source: hyper_util::client::legacy::Error(Connect, \"unsuccessful tunnel\") })\nerror: could not download file from 'https://static.rust-lang.org/dist/channel-rust-1.60.0.toml.sha256' to '/root/.rustup/tmp/3n5__45zidmlxqrb_file': error downloading file: error sending request for url (https://static.rust-lang.org/dist/channel-rust-1.60.0.toml.sha256): client error (Connect): unsuccessful tunnel\n",
+     "output": "info: syncing channel updates for '1.60.0-x86_64-unknown-linux-gnu'\nerror: failed to download file error=Reqwest(reqwest::Error { kind: Request, url: \"https://static.rust-lang.org/dist/channel-rust-1.60.0.toml.sha256\", source: hyper_util::client::legacy::Error(Connect, \"unsuccessful tunnel\") })\nerror: could not download file from 'https://static.rust-lang.org/dist/channel-rust-1.60.0.toml.sha256' to '/root/.rustup/tmp/mbjwadl0ol7zv7zo_file': error downloading file: error sending request for url (https://static.rust-lang.org/dist/channel-rust-1.60.0.toml.sha256): client error (Connect): unsuccessful tunnel\n",
      "secs": 0.41,
      "status": "ok",
      "timed_out": false,
@@ -504,6 +531,7 @@
    "why": "rustup's proxies download and install the named toolchain before running anything. No project code runs, but `cargo --version` starts a download. (Measured; the toolchain-file page describes the file, not this consequence.)"
   }
  ],
+ "notes": "cargo and rustc are rustup proxies in ~/.cargo/bin. Runs use --offline where a command would otherwise contact the registry. rustup's scratch directories are left writable so that the toolchain-channel lab gets as far as trying to download.",
  "probes": [
   {
    "command": "cargo --version",

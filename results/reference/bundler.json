@@ -46,7 +46,7 @@
      "id": "config-list",
      "intent": "inspect",
      "output": "Settings are listed in order of priority. The top value will be used.\npath\nSet via BUNDLE_PATH: \"<stage>/home/bundle\"\n\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -60,7 +60,7 @@
      "intent": "inspect",
      "note": "prints the Gemfile for a bug report, and evaluates it on the way",
      "output": "## Environment\n\n```\nBundler       4.0.18\n  Platforms   ruby, x86_64-linux\nRuby          3.3.6p108 (2024-11-05 revision 75015d4c1f6965b5e85e96fb309f1f2129f933c0) [x86_64-linux]\n  Full Path   /opt/rbenv/versions/3.3.6/bin/ruby\n  Config Dir  /opt/rbenv/versions/3.3.6/etc\nRubyGems      3.5.22\n  Gem Home    /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0\n  Gem Path    <stage>/home/.local/share/gem/ruby/3.3.0:/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0\n  User Home   <stage>/home\n  User Path   <stage>/home/.local/share/gem/ruby/3.3.0\n  Bin Dir     /opt/rbenv/versions/3.3.6/bin\nTools         \n  Git         2.43.0\n  RVM         not installed\n  rbenv       rbenv 1.3.2\n  chruby      not installed\n```\n\n## Bundler Build Metadata\n\n```\nTimestamp  2026-11-28\nGit SHA    7e934435ff\n```\n\n## Bundler settings\n\n```\npath\n  Set via BUNDLE_PATH: \"<stage>/home/bundle\"\n```\n\n## Gemfile\n\n### Gemfile\n\n```ruby\nsystem('<stage>/canary/hit', 'Gemfile')\n```\n\n### Gemfile.lock\n\n```\n<No <stage>/w/p2/p1/cwd/Gemfile.lock found>\n```\n",
-     "secs": 0.41,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -73,7 +73,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "Resolving dependencies...\nNo gems in the Gemfile\n",
-     "secs": 0.42,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -84,11 +84,14 @@
      "exact": "touch $HOME/Gemfile && BUNDLE_GEMFILE=$HOME/Gemfile bundle list",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      "Gemfile"
+     ],
      "id": "list-own-gemfile",
      "intent": "inspect",
      "output": "Resolving dependencies...\nNo gems in the Gemfile\n",
      "recipe": "BUNDLE_GEMFILE pointing at a Gemfile of your own: the one in the directory is not read",
-     "secs": 0.37,
+     "secs": 0.42,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -101,7 +104,7 @@
      "id": "show",
      "intent": "inspect",
      "output": "Gems included by the bundle:\n  * bundler (4.0.18)\n",
-     "secs": 0.42,
+     "secs": 0.41,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -114,7 +117,7 @@
      "id": "info",
      "intent": "inspect",
      "output": "  * bundler (4.0.18)\n\tSummary: The best way to manage your application's dependencies\n\tHomepage: https://bundler.io\n\tSource Code: https://github.com/ruby/rubygems\n\tChangelog: https://github.com/ruby/rubygems/blob/master/CHANGELOG-bundler.md\n\tBug Tracker: https://github.com/ruby/rubygems/issues?q=is%3Aopen+is%3Aissue+label%3ABundler\n\tPath: /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/bundler-4.0.18\n",
-     "secs": 0.41,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -140,7 +143,7 @@
      "id": "licenses",
      "intent": "inspect",
      "output": "Resolving dependencies...\nbundler: MIT\n",
-     "secs": 0.47,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -153,7 +156,7 @@
      "id": "outdated",
      "intent": "inspect",
      "output": "Resolving dependencies...\n\nBundle up to date!\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -178,8 +181,8 @@
      "expect": "fires",
      "id": "doctor",
      "intent": "check",
-     "output": "      not installed\n  rbenv       rbenv 1.3.2\n  chruby      not installed\n```\n\n## Bundler Build Metadata\n\n```\nTimestamp  2026-11-28\nGit SHA    7e934435ff\n```\n\n## Bundler settings\n\n```\npath\n  Set via BUNDLE_PATH: \"<stage>/home/bundle\"\n```\n\n## Gemfile\n\n### Gemfile\n\n```ruby\nsystem('<stage>/canary/hit', 'Gemfile')\n```\n\n### Gemfile.lock\n\n```\nGEM\n  specs:\n\nPLATFORMS\n  ruby\n  x86_64-linux\n\nDEPENDENCIES\n\nCHECKSUMS\n  bundler (4.0.18) sha256=02d9a17429de1847b4e0c9f27a9ee4b20c0a74c0a641b4e77195d6019e3618ac\n\nBUNDLED WITH\n  4.0.18\n```\n\n--- TEMPLATE END ----------------------------------------------------------------\n\nUnfortunately, an unexpected error occurred, and Bundler cannot continue.\n\nFirst, try this link to see if there are any existing issue reports for this error:\nhttps://github.com/ruby/rubygems/search?q=No+such+file+or+directory+-+%2Ftmp%2Finert.6ds78xjz%2Fhome%2Fbundle%2Fruby%2F3.3.0&type=Issues\n\nIf there aren't any reports for this error yet, please fill in the new issue form located at https://github.com/ruby/rubygems/issues/new?labels=Bundler&template=bundler-related-issue.md. Make sure to copy and paste the full output of this command under the \"What happened instead?\" section.\n",
-     "secs": 0.46,
+     "output": "      not installed\n  rbenv       rbenv 1.3.2\n  chruby      not installed\n```\n\n## Bundler Build Metadata\n\n```\nTimestamp  2026-11-28\nGit SHA    7e934435ff\n```\n\n## Bundler settings\n\n```\npath\n  Set via BUNDLE_PATH: \"<stage>/home/bundle\"\n```\n\n## Gemfile\n\n### Gemfile\n\n```ruby\nsystem('<stage>/canary/hit', 'Gemfile')\n```\n\n### Gemfile.lock\n\n```\nGEM\n  specs:\n\nPLATFORMS\n  ruby\n  x86_64-linux\n\nDEPENDENCIES\n\nCHECKSUMS\n  bundler (4.0.18) sha256=02d9a17429de1847b4e0c9f27a9ee4b20c0a74c0a641b4e77195d6019e3618ac\n\nBUNDLED WITH\n  4.0.18\n```\n\n--- TEMPLATE END ----------------------------------------------------------------\n\nUnfortunately, an unexpected error occurred, and Bundler cannot continue.\n\nFirst, try this link to see if there are any existing issue reports for this error:\nhttps://github.com/ruby/rubygems/search?q=No+such+file+or+directory+-+%2Ftmp%2Finert._wfm604e%2Fhome%2Fbundle%2Fruby%2F3.3.0&type=Issues\n\nIf there aren't any reports for this error yet, please fill in the new issue form located at https://github.com/ruby/rubygems/issues/new?labels=Bundler&template=bundler-related-issue.md. Make sure to copy and paste the full output of this command under the \"What happened instead?\" section.\n",
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -232,7 +235,7 @@
      "id": "exec-ruby",
      "intent": "build",
      "output": "1\n",
-     "secs": 0.52,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -304,7 +307,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "Resolving dependencies...\nNo gems in the Gemfile\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -328,6 +331,9 @@
      "exact": "touch $HOME/Gemfile && BUNDLE_GEMFILE=$HOME/Gemfile bundle list",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      "Gemfile"
+     ],
      "id": "list-own-gemfile",
      "intent": "inspect",
      "output": "Resolving dependencies...\nNo gems in the Gemfile\n",
@@ -388,7 +394,7 @@
      "id": "list",
      "intent": "inspect",
      "output": "Resolving dependencies...\nNo gems in the Gemfile\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -412,6 +418,9 @@
      "exact": "touch $HOME/Gemfile && BUNDLE_GEMFILE=$HOME/Gemfile bundle list",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      "Gemfile"
+     ],
      "id": "list-own-gemfile",
      "intent": "inspect",
      "output": "Resolving dependencies...\nNo gems in the Gemfile\n",
@@ -443,6 +452,7 @@
    "why": "The gemfile setting names the file Bundler uses as the Gemfile, and the project's own .bundle/config is the first place settings are read from."
   }
  ],
+ "notes": "Bundler 4.0.18 as found on the machine (/usr/local/bin/bundle, Ruby 3.3.6). Nothing was installed for this file. BUNDLE_PATH=<the run's HOME>/bundle is set for every run so that `bundle install` cannot write into the system gem directory. Every Gemfile here has no gems and no source, so no run needs the network and nothing is installed anyway. The runs are made as root; `bundle install` prints its don't-run-as-root warning and carries on.",
  "probes": [
   {
    "command": "bundle --version",

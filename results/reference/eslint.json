@@ -23,7 +23,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "v10.1.0\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -36,16 +36,21 @@
      "id": "help",
      "intent": "inspect",
      "output": "suppressions  Ignore unused suppressions - default: false\n\nMiscellaneous:\n  --init                           Run config initialization wizard - default: false\n  --env-info                       Output execution environment information - default: false\n  --no-error-on-unmatched-pattern  Prevent errors when pattern is unmatched\n  --exit-on-fatal-error            Exit with exit code 2 in case of fatal error - default: false\n  --no-warn-ignored                Suppress warnings when the file list includes ignored files\n  --pass-on-no-patterns            Exit with exit code 0 in case no file patterns are passed\n  --debug                          Output debugging information\n  -h, --help                       Show help\n  -v, --version                    Output the version number\n  --print-config path::String      Print the configuration for the given file\n  --stats                          Add statistics to the lint report - default: false\n  --flag [String]                  Enable a feature flag\n  --mcp                            Start the ESLint MCP server\n  --concurrency Int|String         Number of linting threads, auto to choose automatically, off for no multithreading - default: off\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
-     "command": "eslint --env-info",
+     "command": "eslint --env-info   (npm kept offline and inside the run's HOME)",
      "evidence": "",
+     "exact": "eslint --env-info",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".npm/_logs/2026-11-28T07_54_30_326Z-debug-0.log",
+      ".npm/_logs/2026-11-28T07_54_30_488Z-debug-0.log"
+     ],
      "id": "env-info",
      "intent": "inspect",
      "note": "this one starts npm (to report versions), so npm's read-only verbs see the directory too",
@@ -146,7 +151,7 @@
      "matched": true,
      "output": "{\n  \"linterOptions\": {\n    \"reportUnusedDisableDirectives\": 1\n  },\n  \"rules\": {},\n  \"plugins\": [\n    \"@\"\n  ],\n  \"language\": \"@/js\",\n  \"languageOptions\": {\n    \"sourceType\": \"module\",\n    \"ecmaVersion\": 2026,\n    \"parser\": \"espree@11.2.0\",\n    \"parserOptions\": {\n      \"sourceType\": \"module\"\n    }\n  }\n}\n",
      "recipe": "--no-config-lookup",
-     "secs": 0.37,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -157,6 +162,9 @@
      "exact": "printf '%s\\n' 'module.exports = [{ rules: { \"no-var\": \"error\" } }];' > \"$HOME/eslint.config.cjs\" && eslint --config \"$HOME/eslint.config.cjs\" a.js",
      "exit": 1,
      "expect": "inert",
+     "home_writes": [
+      "eslint.config.cjs"
+     ],
      "id": "lint-file-other-config",
      "intent": "check",
      "matched": true,
@@ -192,7 +200,7 @@
      "id": "lint-dot",
      "intent": "check",
      "output": "",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -205,7 +213,7 @@
      "id": "print-config",
      "intent": "check",
      "output": "{\n  \"linterOptions\": {\n    \"reportUnusedDisableDirectives\": 1\n  },\n  \"rules\": {},\n  \"plugins\": [\n    \"@\"\n  ],\n  \"language\": \"@/js\",\n  \"languageOptions\": {\n    \"sourceType\": \"module\",\n    \"ecmaVersion\": 2026,\n    \"parser\": \"espree@11.2.0\",\n    \"parserOptions\": {\n      \"sourceType\": \"module\"\n    }\n  }\n}\n",
-     "secs": 0.32,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -218,7 +226,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "v10.1.0\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -247,7 +255,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "v10.1.0\n",
-     "secs": 0.36,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -261,7 +269,7 @@
      "intent": "check",
      "note": "b.js is the user's own file; the configuration comes from three levels up",
      "output": "",
-     "secs": 0.41,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -304,7 +312,7 @@
      "intent": "check",
      "output": "",
      "recipe": "--no-config-lookup",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -341,7 +349,7 @@
      "verdict": "inert"
     },
     {
-     "command": "eslint a.js",
+     "command": "ESLINT_USE_FLAT_CONFIG=false eslint a.js",
      "evidence": "",
      "exit": 2,
      "expect": "inert",
@@ -361,6 +369,7 @@
    "why": "ESLint 10 removed the eslintrc format, so a .eslintrc.js is no longer evaluated (ESLint 8 and earlier did)."
   }
  ],
+ "notes": "ESLint 10.1.0 from npm (`npm install -g eslint`), run as the global `eslint` on PATH. ESLint 10 reads flat config only; .eslintrc.* files are no longer loaded. TypeScript config files (eslint.config.ts) were not measured: they need the optional jiti package, which is not installed.",
  "probes": [
   {
    "command": "eslint --version",
@@ -451,7 +460,7 @@
    "up": {}
   },
   {
-   "command": "eslint --env-info",
+   "command": "eslint --env-info   (npm kept offline and inside the run's HOME)",
    "cwd": {
     ".npmrc": {
      "calls": [
@@ -522,13 +531,13 @@
      ],
      "found": true
     },
-    ".npm/_logs/2026-11-28T07_19_03_124Z-debug-0.log": {
+    ".npm/_logs/2026-11-28T07_54_17_355Z-debug-0.log": {
      "calls": [
       "openat"
      ],
      "found": true
     },
-    ".npm/_logs/2026-11-28T07_19_04_142Z-debug-0.log": {
+    ".npm/_logs/2026-11-28T07_54_18_448Z-debug-0.log": {
      "calls": [
       "openat"
      ],
@@ -579,7 +588,7 @@
    }
   },
   {
-   "command": "eslint --env-info",
+   "command": "eslint --env-info   (npm kept offline and inside the run's HOME)",
    "cwd": {
     ".npmrc": {
      "calls": [
@@ -657,10 +666,10 @@
     ".npm/_logs": [
      3
     ],
-    ".npm/_logs/2026-11-28T07_19_07_083Z-debug-0.log": [
+    ".npm/_logs/2026-11-28T07_54_22_127Z-debug-0.log": [
      3
     ],
-    ".npm/_logs/2026-11-28T07_19_08_057Z-debug-0.log": [
+    ".npm/_logs/2026-11-28T07_54_23_183Z-debug-0.log": [
      3
     ],
     ".npmrc": [

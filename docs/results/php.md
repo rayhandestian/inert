@@ -6,6 +6,10 @@ Documentation: <https://www.php.net/manual/en/features.commandline.php>
 
 Generated from `labs/php.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+PHP 8.3.6 (cli) from the Ubuntu 24.04 package, as found on the machine (/usr/bin/php). Nothing was installed for this file. Only the CLI SAPI is present: no php-cgi and no php-fpm, so the SAPIs that do read the working directory or .user.ini are not measured here.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `php --version`, `php --ini`, `php -i`, `php -m`, `php -r 'echo 1;'`, `echo '<?php echo 1;' \| php -l`.

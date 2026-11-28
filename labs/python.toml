@@ -350,6 +350,7 @@ expect = "inert"
 argv = ["python3"]
 pty = true
 stdin = "exit()\n"
+empty_home_only = true
 
 [[lab.run]]
 id = "control-c-import"

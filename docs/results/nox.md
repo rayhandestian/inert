@@ -6,6 +6,10 @@ Documentation: <https://nox.thea.codes/en/stable/>
 
 Generated from `labs/nox.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Installed with `uv tool install nox`. Not measured: a noxfile.py with inline script metadata makes nox build an environment and install its dependencies from the package index first, which needs the network.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `nox --version`, `nox --help`, `nox --list`, `nox --li<TAB>`.

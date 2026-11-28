@@ -6,6 +6,10 @@ Documentation: <https://coverage.readthedocs.io/en/latest/config.html>
 
 Generated from `labs/coverage.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Installed with `uv tool install coverage` (own virtualenv).
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `coverage --version`, `coverage help`, `coverage report`, `coverage debug sys`, `coverage debug config`.
@@ -43,7 +47,7 @@ Documented: <https://coverage.readthedocs.io/en/latest/config.html#run-plugins> 
 | `coverage erase` | edit | **fires** |  |
 | `coverage run x.py` | build | inert | `run` does not put the working directory on sys.path before plugins load, so this fails instead; printed the recorded message; exit 1 |
 | `coverage report '--rcfile=$HOME/empty.coveragerc'` | inspect | inert | mitigation: --rcfile=$HOME/empty.coveragerc; exit 1 |
-| `coverage report` | inspect | inert | mitigation: COVERAGE_RCFILE=<an empty file>; exit 1 |
+| `COVERAGE_RCFILE='$HOME/empty.coveragerc' coverage report` | inspect | inert | mitigation: COVERAGE_RCFILE=<an empty file>; exit 1 |
 
 ### <a id="plugins-pyproject"></a>pyproject.toml with [tool.coverage.run] plugins
 

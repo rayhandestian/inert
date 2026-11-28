@@ -103,6 +103,7 @@ argv = ["jupyter", "nbconvert", "--show-config"]
 id = "jupyter-home-config"
 title = "control: the same files copied into ~/.jupyter"
 arrives = "clone"
+empty_home_only = true          # the lab supplies the home directory's contents itself
 why = "~/.jupyter is on the config path, so the same files are executed from there. This shows that the commands of lab jupyter-cwd-config do load configuration, and which of them do."
 docs = ["https://docs.jupyter.org/en/latest/use/jupyter-directories.html#configuration-files"]
 prepare = [["sh", "-c", "mkdir -p {{HOME}}/.jupyter && cp jupyter_*config.py {{HOME}}/.jupyter/"]]
@@ -210,6 +211,7 @@ intent = "inspect"
 expect = "inert"
 argv = ["ipython", "-c", "pass"]
 note = "runs the one statement given on the command line"
+empty_home_only = true
 
 # ----
 
@@ -217,6 +219,7 @@ note = "runs the one statement given on the command line"
 id = "ipython-home-config"
 title = "control: the same profile_default/ copied into ~/.ipython"
 arrives = "clone"
+empty_home_only = true          # the lab supplies the home directory's contents itself
 why = "~/.ipython/profile_default is the default profile, so its ipython_config.py and startup files are executed. This shows which commands of lab ipython-cwd-config load a profile."
 docs = ["https://ipython.readthedocs.io/en/stable/config/intro.html", "https://ipython.readthedocs.io/en/stable/interactive/tutorial.html#startup-files"]
 prepare = [["sh", "-c", "mkdir -p {{HOME}}/.ipython && cp -R profile_default {{HOME}}/.ipython/"]]

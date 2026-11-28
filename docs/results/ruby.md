@@ -6,6 +6,10 @@ Documentation: <https://docs.ruby-lang.org/en/3.3/>
 
 Generated from `labs/ruby.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Ruby 3.3.6 as found on the machine (/usr/local/bin/ruby -> /opt/rbenv/versions/3.3.6), with the irb 1.13.1 and RubyGems 3.5.22 that ship with it. Nothing was installed for this file. The rbenv shims in /opt/rbenv/shims are not on PATH; one probe calls a shim by its full path. IRB runs under a pty set TERM=dumb (see the comment at the top of the file).
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `ruby --version`, `ruby -e "require 'json'"`, `irb --version`, `irb`, `gem list`, `gem env`, `/opt/rbenv/shims/ruby --version`.
@@ -51,12 +55,12 @@ Documented: <https://ruby.github.io/irb/Configurations_md.html#configuration-fil
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `irb` | inspect | **fires** | on a terminal; opening a Ruby prompt |
+| `TERM=dumb irb` | inspect | **fires** | on a terminal; opening a Ruby prompt |
 | `irb` | inspect | **fires** | no terminal, expression on stdin |
 | `irb --version` | inspect | inert |  |
 | `irb --help` | inspect | inert |  |
 | `ruby -e 'puts 1'` | inspect | inert | plain ruby does not read .irbrc |
-| `irb -f` | inspect | inert | mitigation: irb -f: no configuration file is looked for; on a terminal |
+| `TERM=dumb irb -f` | inspect | inert | mitigation: irb -f: no configuration file is looked for; on a terminal |
 
 ### <a id="irbrc-other-names"></a>irbrc, _irbrc and $irbrc, the other names IRB accepts in the working directory
 
@@ -68,7 +72,7 @@ Documented: <https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configu
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `irb` | inspect | **fires** | on a terminal |
+| `TERM=dumb irb` | inspect | **fires** | on a terminal |
 
 ### <a id="irbrc-with-home-rc"></a>an .irbrc in the working directory when you already have ~/.irbrc
 
@@ -80,7 +84,7 @@ Documented: <https://ruby.github.io/irb/Configurations_md.html#configuration-fil
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `irb` | inspect | **fires** | on a terminal |
+| `TERM=dumb irb` | inspect | **fires** | on a terminal |
 
 ### <a id="irbrc-parent"></a>an .irbrc in a parent of the working directory
 
@@ -92,8 +96,8 @@ Documented: <https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configu
 
 | command | intent | verdict |  |
 |---|---|---|---|
-| `irb` | inspect | inert | on a terminal; printed the recorded message |
-| `cd <dir> && irb` | inspect | **fires** | on a terminal; control: the same file fires when irb is started beside it |
+| `TERM=dumb irb` | inspect | inert | on a terminal; printed the recorded message |
+| `cd <dir> && irb (with TERM=dumb)` | inspect | **fires** | on a terminal; control: the same file fires when irb is started beside it |
 
 ### <a id="rubygems-plugin"></a>a rubygems_plugin.rb in the working directory
 

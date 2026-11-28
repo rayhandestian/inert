@@ -51,8 +51,8 @@
      "expect": "inert",
      "id": "info",
      "intent": "inspect",
-     "output": "DENO_CERT'] => <redacted>\n$_SERVER['LANG'] => C.UTF-8\n$_SERVER['HTTPLIB2_CA_CERTS'] => <redacted>\n$_SERVER['SHELL'] => /bin/bash\n$_SERVER['GLOBAL_AGENT_NO_PROXY'] => <redacted>\n$_SERVER['NIX_SSL_CERT_FILE'] => <redacted>\n$_SERVER['JAVA_HOME'] => /usr/lib/jvm/java-21-openjdk-amd64\n$_SERVER['PWD'] => <stage>/w/p2/p1/cwd\n$_SERVER['CARGO_HTTP_CAINFO'] => <redacted>\n$_SERVER['PIP_CERT'] => <redacted>\n$_SERVER['PHP_SELF'] => \n$_SERVER['SCRIPT_NAME'] => \n$_SERVER['SCRIPT_FILENAME'] => \n$_SERVER['PATH_TRANSLATED'] => \n$_SERVER['DOCUMENT_ROOT'] => \n$_SERVER['REQUEST_TIME_FLOAT'] => 1795850832.9428\n$_SERVER['REQUEST_TIME'] => 1795850832\n$_SERVER['argv'] => Array\n(\n)\n\n$_SERVER['argc'] => 0\n\nPHP License\nThis program is free software; you can redistribute it and/or modify\nit under the terms of the PHP License as published by the PHP Group\nand included in the distribution in the file:  LICENSE\n\nThis program is distributed in the hope that it will be useful,\nbut WITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nIf you did not receive a copy of the PHP license, or have any\nquestions about PHP licensing, please contact license@php.net.\n",
-     "secs": 0.27,
+     "output": "DENO_CERT'] => <redacted>\n$_SERVER['LANG'] => C.UTF-8\n$_SERVER['HTTPLIB2_CA_CERTS'] => <redacted>\n$_SERVER['SHELL'] => /bin/bash\n$_SERVER['GLOBAL_AGENT_NO_PROXY'] => <redacted>\n$_SERVER['NIX_SSL_CERT_FILE'] => <redacted>\n$_SERVER['JAVA_HOME'] => /usr/lib/jvm/java-21-openjdk-amd64\n$_SERVER['PWD'] => <stage>/w/p2/p1/cwd\n$_SERVER['CARGO_HTTP_CAINFO'] => <redacted>\n$_SERVER['PIP_CERT'] => <redacted>\n$_SERVER['PHP_SELF'] => \n$_SERVER['SCRIPT_NAME'] => \n$_SERVER['SCRIPT_FILENAME'] => \n$_SERVER['PATH_TRANSLATED'] => \n$_SERVER['DOCUMENT_ROOT'] => \n$_SERVER['REQUEST_TIME_FLOAT'] => 1795852946.6393\n$_SERVER['REQUEST_TIME'] => 1795852946\n$_SERVER['argv'] => Array\n(\n)\n\n$_SERVER['argc'] => 0\n\nPHP License\nThis program is free software; you can redistribute it and/or modify\nit under the terms of the PHP License as published by the PHP Group\nand included in the distribution in the file:  LICENSE\n\nThis program is distributed in the hope that it will be useful,\nbut WITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nIf you did not receive a copy of the PHP license, or have any\nquestions about PHP licensing, please contact license@php.net.\n",
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -78,7 +78,7 @@
      "id": "one-liner",
      "intent": "inspect",
      "output": "1",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -149,7 +149,7 @@
      "intent": "check",
      "note": "even with the php.ini loaded, a syntax check does not run the prepend file",
      "output": "No syntax errors detected in hello.php\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -180,7 +180,7 @@
      "expect": "inert",
      "id": "info",
      "intent": "inspect",
-     "output": "DENO_CERT'] => <redacted>\n$_SERVER['LANG'] => C.UTF-8\n$_SERVER['HTTPLIB2_CA_CERTS'] => <redacted>\n$_SERVER['SHELL'] => /bin/bash\n$_SERVER['GLOBAL_AGENT_NO_PROXY'] => <redacted>\n$_SERVER['NIX_SSL_CERT_FILE'] => <redacted>\n$_SERVER['JAVA_HOME'] => /usr/lib/jvm/java-21-openjdk-amd64\n$_SERVER['PWD'] => <stage>/w/p2/p1/cwd\n$_SERVER['CARGO_HTTP_CAINFO'] => <redacted>\n$_SERVER['PIP_CERT'] => <redacted>\n$_SERVER['PHP_SELF'] => \n$_SERVER['SCRIPT_NAME'] => \n$_SERVER['SCRIPT_FILENAME'] => \n$_SERVER['PATH_TRANSLATED'] => \n$_SERVER['DOCUMENT_ROOT'] => \n$_SERVER['REQUEST_TIME_FLOAT'] => 1795850837.0633\n$_SERVER['REQUEST_TIME'] => 1795850837\n$_SERVER['argv'] => Array\n(\n)\n\n$_SERVER['argc'] => 0\n\nPHP License\nThis program is free software; you can redistribute it and/or modify\nit under the terms of the PHP License as published by the PHP Group\nand included in the distribution in the file:  LICENSE\n\nThis program is distributed in the hope that it will be useful,\nbut WITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nIf you did not receive a copy of the PHP license, or have any\nquestions about PHP licensing, please contact license@php.net.\n",
+     "output": "DENO_CERT'] => <redacted>\n$_SERVER['LANG'] => C.UTF-8\n$_SERVER['HTTPLIB2_CA_CERTS'] => <redacted>\n$_SERVER['SHELL'] => /bin/bash\n$_SERVER['GLOBAL_AGENT_NO_PROXY'] => <redacted>\n$_SERVER['NIX_SSL_CERT_FILE'] => <redacted>\n$_SERVER['JAVA_HOME'] => /usr/lib/jvm/java-21-openjdk-amd64\n$_SERVER['PWD'] => <stage>/w/p2/p1/cwd\n$_SERVER['CARGO_HTTP_CAINFO'] => <redacted>\n$_SERVER['PIP_CERT'] => <redacted>\n$_SERVER['PHP_SELF'] => \n$_SERVER['SCRIPT_NAME'] => \n$_SERVER['SCRIPT_FILENAME'] => \n$_SERVER['PATH_TRANSLATED'] => \n$_SERVER['DOCUMENT_ROOT'] => \n$_SERVER['REQUEST_TIME_FLOAT'] => 1795852950.5221\n$_SERVER['REQUEST_TIME'] => 1795852950\n$_SERVER['argv'] => Array\n(\n)\n\n$_SERVER['argc'] => 0\n\nPHP License\nThis program is free software; you can redistribute it and/or modify\nit under the terms of the PHP License as published by the PHP Group\nand included in the distribution in the file:  LICENSE\n\nThis program is distributed in the hope that it will be useful,\nbut WITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nIf you did not receive a copy of the PHP license, or have any\nquestions about PHP licensing, please contact license@php.net.\n",
      "secs": 0.26,
      "status": "ok",
      "timed_out": false,
@@ -233,6 +233,7 @@
    "why": ".user.ini files are processed only by the CGI/FastCGI SAPI, which scans the directory of the requested PHP file. The CLI ignores them."
   }
  ],
+ "notes": "PHP 8.3.6 (cli) from the Ubuntu 24.04 package, as found on the machine (/usr/bin/php). Nothing was installed for this file. Only the CLI SAPI is present: no php-cgi and no php-fpm, so the SAPIs that do read the working directory or .user.ini are not measured here.",
  "probes": [
   {
    "command": "php --version",

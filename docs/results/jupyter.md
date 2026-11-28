@@ -6,6 +6,10 @@ Documentation: <https://docs.jupyter.org/en/latest/use/jupyter-directories.html>
 
 Generated from `labs/jupyter.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Installed with `uv tool install jupyter-core --with notebook --with nbconvert --with ipykernel` and `uv tool install ipython`. No server is started.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `jupyter --paths`, `jupyter kernelspec list`, `jupyter server --show-config`, `jupyter notebook --help`, `ipython -c pass`, `ipython profile list`.

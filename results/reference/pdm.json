@@ -23,7 +23,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "PDM, version 2.29.7\n",
-     "secs": 0.46,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -36,7 +36,7 @@
      "id": "config",
      "intent": "inspect",
      "output": "n\nbuild_isolation = True\ncache_dir = <stage>/home/.cache/pdm\ncheck_update = True\nglobal_project.fallback = False\nglobal_project.fallback_verbose = True\nglobal_project.path = <stage>/home/.config/pdm/global-project\nglobal_project.user_site = False\ninstall.cache = False\ninstall.cache_method = symlink\ninstall.parallel = True\nlock.format = pdm\nlog_dir = <stage>/home/.local/state/pdm/log\npypi.ignore_stored_index = False\npypi.json_api = False\npypi.url = https://<redacted>/simple\npypi.verify_ssl = True\npython.install_root = <stage>/home/.local/share/pdm/python\npython.providers = ['venv', 'path', 'asdf', 'pyenv', 'rye', 'uv', 'winreg', 'macos']\npython.use_pyenv = True\npython.use_python_version = True\npython.use_venv = True\nrequest_timeout = 15\nscripts.show_header = False\nstrategy.inherit_metadata = True\nstrategy.resolve_max_rounds = 10000\nstrategy.save = minimum\nstrategy.update = reuse\ntheme.error = red\ntheme.info = blue\ntheme.primary = cyan\ntheme.req = bold green\ntheme.success = green\ntheme.warning = yellow\nuse_uv = False\nvenv.backend = virtualenv\nvenv.in_project = True\nvenv.location = <stage>/home/.local/share/pdm/venvs\nvenv.prompt = {project_name}-{python_version}\nvenv.with_pip = False\n",
-     "secs": 0.57,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -46,10 +46,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -Ic import platform; print(platform.python_version())",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "info",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
-     "secs": 0.77,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -59,10 +62,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -Ic import platform; print(platform.python_version())",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "list",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 name \u2502 version \u2502 location \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
-     "secs": 0.82,
+     "secs": 0.87,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -75,7 +81,7 @@
      "id": "venv-list",
      "intent": "inspect",
      "output": "Virtualenvs created with this project:\n\n-  in-project: <stage>/w/p2/p1/cwd/.venv\n",
-     "secs": 0.46,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -85,10 +91,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -Ic import platform; print(platform.python_version())",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "install",
      "intent": "sync",
      "output": "WARNING: Lockfile does not exist\nUpdating the lock file...\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \nSTATUS: Resolving packages from lockfile...\nAll packages are synced to date, nothing to do.\n\n  0:00:00 \ud83c\udf89 All complete! 0/0\n",
-     "secs": 0.87,
+     "secs": 0.92,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -98,6 +107,9 @@
      "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -Ic import platform; print(platform.python_version())",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "run",
      "intent": "build",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n",
@@ -107,7 +119,7 @@
      "verdict": "fires"
     },
     {
-     "command": "pdm info",
+     "command": "PDM_USE_VENV=false pdm info",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -121,7 +133,7 @@
      "verdict": "inert"
     },
     {
-     "command": "pdm list",
+     "command": "PDM_USE_VENV=false pdm list",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -158,6 +170,9 @@
      "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -Ic import platform; print(platform.python_version())",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "info",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
@@ -171,6 +186,9 @@
      "evidence": "hit argv0=<stage>/canary/hit args=venv-python\nparent: /bin/sh <stage>/w/p2/p1/cwd/.venv/bin/python -Ic import platform; print(platform.python_version())",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "list",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 name \u2502 version \u2502 location \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
@@ -180,7 +198,7 @@
      "verdict": "fires"
     },
     {
-     "command": "pdm info",
+     "command": "PDM_USE_VENV=false pdm info",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -220,7 +238,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "PDM, version 2.29.7\n",
-     "secs": 0.52,
+     "secs": 0.51,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -233,7 +251,7 @@
      "id": "config",
      "intent": "inspect",
      "output": "n\nbuild_isolation = True\ncache_dir = <stage>/home/.cache/pdm\ncheck_update = True\nglobal_project.fallback = False\nglobal_project.fallback_verbose = True\nglobal_project.path = <stage>/home/.config/pdm/global-project\nglobal_project.user_site = False\ninstall.cache = False\ninstall.cache_method = symlink\ninstall.parallel = True\nlock.format = pdm\nlog_dir = <stage>/home/.local/state/pdm/log\npypi.ignore_stored_index = False\npypi.json_api = False\npypi.url = https://<redacted>/simple\npypi.verify_ssl = True\npython.install_root = <stage>/home/.local/share/pdm/python\npython.providers = ['venv', 'path', 'asdf', 'pyenv', 'rye', 'uv', 'winreg', 'macos']\npython.use_pyenv = True\npython.use_python_version = True\npython.use_venv = True\nrequest_timeout = 15\nscripts.show_header = False\nstrategy.inherit_metadata = True\nstrategy.resolve_max_rounds = 10000\nstrategy.save = minimum\nstrategy.update = reuse\ntheme.error = red\ntheme.info = blue\ntheme.primary = cyan\ntheme.req = bold green\ntheme.success = green\ntheme.warning = yellow\nuse_uv = False\nvenv.backend = virtualenv\nvenv.in_project = True\nvenv.location = <stage>/home/.local/share/pdm/venvs\nvenv.prompt = {project_name}-{python_version}\nvenv.with_pip = False\n",
-     "secs": 0.51,
+     "secs": 0.52,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -243,10 +261,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=pdm-python-file\nparent: /bin/sh tools/python -Ic import platform; print(platform.python_version())",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "info",
      "intent": "inspect",
      "output": "INFO: The saved Python interpreter does not exist or broken. Trying to find another one.\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -256,10 +277,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=pdm-python-file\nparent: /bin/sh tools/python -Ic import platform; print(platform.python_version())",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "list",
      "intent": "inspect",
      "output": "INFO: The saved Python interpreter does not exist or broken. Trying to find another one.\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 name \u2502 version \u2502 location \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
-     "secs": 0.87,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -269,10 +293,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=pdm-python-file\nparent: /bin/sh tools/python -Ic import platform; print(platform.python_version())",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "install",
      "intent": "sync",
      "output": "WARNING: Lockfile does not exist\nUpdating the lock file...\nINFO: The saved Python interpreter does not exist or broken. Trying to find another one.\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \nSTATUS: Resolving packages from lockfile...\nAll packages are synced to date, nothing to do.\n\n  0:00:00 \ud83c\udf89 All complete! 0/0\n",
-     "secs": 0.87,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -282,19 +309,25 @@
      "evidence": "hit argv0=<stage>/canary/hit args=pdm-python-file\nparent: /bin/sh tools/python -Ic import platform; print(platform.python_version())",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "run",
      "intent": "build",
      "output": "INFO: The saved Python interpreter does not exist or broken. Trying to find another one.\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
     },
     {
-     "command": "pdm info",
+     "command": "PDM_IGNORE_SAVED_PYTHON=1 pdm info",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "info-ignore-saved",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
@@ -305,15 +338,18 @@
      "verdict": "inert"
     },
     {
-     "command": "pdm list",
+     "command": "PDM_IGNORE_SAVED_PYTHON=1 pdm list",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "list-ignore-saved",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 name \u2502 version \u2502 location \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
      "recipe": "PDM_IGNORE_SAVED_PYTHON=1",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -353,10 +389,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "info",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
-     "secs": 0.77,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -366,10 +405,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "list",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 name \u2502 version \u2502 location \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
-     "secs": 0.87,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -383,7 +425,7 @@
      "intent": "inspect",
      "note": "lists the scripts",
      "output": "\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Name         \u2502 Type \u2502 Description                                 \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 lint         \u2502 cmd  \u2502 <stage>/canary/hit lint         \u2502\n\u2502 post_install \u2502 cmd  \u2502 <stage>/canary/hit post_install \u2502\n\u2502 post_lock    \u2502 cmd  \u2502 <stage>/canary/hit post_lock    \u2502\n\u2502 pre_install  \u2502 cmd  \u2502 <stage>/canary/hit pre_install  \u2502\n\u2502 pre_lock     \u2502 cmd  \u2502 <stage>/canary/hit pre_lock     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
-     "secs": 0.52,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -393,10 +435,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=pre_lock\nparent: /root/.local/share/uv/tools/pdm/bin/python /root/.local/bin/pdm lock \nhit argv0=<stage>/canary/hit args=post_lock\nparent: /root/.local/share/uv/tools/pdm/bin/python /root/.local/bin/pdm lock",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "lock",
      "intent": "edit",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \n",
-     "secs": 0.97,
+     "secs": 0.87,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -406,10 +451,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=pre_lock\nparent: /root/.local/share/uv/tools/pdm/bin/python /root/.local/bin/pdm install \nhit argv0=<stage>/canary/hit args=post_lock\nparent: /root/.local/share/uv/tools/pdm/bin/python /root/.local/bin/pdm install \nhit argv0=<stage>/canary/hit args=pre_install\nparent: /root/.local/share/uv/tools/pdm/bin/python /root/.local/bin/pdm install \nhit argv0=<stage>/canary/hit args=post_install\nparent: /root/.local/share/uv/tools/pdm/bin/python /root/.local/bin/pdm install",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "install",
      "intent": "sync",
      "output": "WARNING: Lockfile does not exist\nUpdating the lock file...\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \nSTATUS: Resolving packages from lockfile...\nAll packages are synced to date, nothing to do.\n\n  0:00:00 \ud83c\udf89 All complete! 0/0\n",
-     "secs": 1.12,
+     "secs": 1.02,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -419,10 +467,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=lint\nparent: /root/.local/share/uv/tools/pdm/bin/python /root/.local/bin/pdm run lint",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "run-script",
      "intent": "build",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -432,11 +483,14 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "install-skip-all",
      "intent": "sync",
      "output": "WARNING: Lockfile does not exist\nUpdating the lock file...\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \nSTATUS: Resolving packages from lockfile...\nAll packages are synced to date, nothing to do.\n\n  0:00:00 \ud83c\udf89 All complete! 0/0\n",
      "recipe": "--skip=:all",
-     "secs": 0.87,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -446,11 +500,14 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "lock-skip-all",
      "intent": "edit",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \n",
      "recipe": "--skip=:all",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -482,7 +539,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "PDM, version 2.29.7\n",
-     "secs": 0.47,
+     "secs": 0.46,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -492,10 +549,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "info",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
-     "secs": 0.77,
+     "secs": 0.72,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -505,10 +565,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "list",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 name \u2502 version \u2502 location \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -518,11 +581,14 @@
      "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "show",
      "intent": "inspect",
      "note": "prints the project's own metadata",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nName:            x\nLatest version:  0\nSummary:          \nRequires Python:  \nAuthor:           \nAuthor email:     \nLicense:          \nHomepage:         \nProject URLs:     \nPlatform:         \nKeywords:         \n",
-     "secs": 1.22,
+     "secs": 1.07,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -532,10 +598,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "lock",
      "intent": "edit",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \n",
-     "secs": 0.87,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -545,10 +614,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "install",
      "intent": "sync",
      "output": "WARNING: Lockfile does not exist\nUpdating the lock file...\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \nSTATUS: Resolving packages from lockfile...\nAll packages are synced to date, nothing to do.\n  \u2714 Install x 0 successful\n\n  0:00:00 \ud83c\udf89 All complete! 0/0\n",
-     "secs": 1.17,
+     "secs": 1.07,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -558,10 +630,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "build",
      "intent": "build",
      "output": "Building sdist...\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nBuilt sdist at <stage>/w/p2/p1/cwd/dist/x-0.tar.gz\nBuilding wheel from sdist...\nBuilt wheel at <stage>/w/p2/p1/cwd/dist/x-0-py3-none-any.whl\n",
-     "secs": 1.07,
+     "secs": 0.97,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -571,11 +646,14 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "install-no-self",
      "intent": "sync",
      "output": "WARNING: Lockfile does not exist\nUpdating the lock file...\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \nSTATUS: Resolving packages from lockfile...\nAll packages are synced to date, nothing to do.\n\n  0:00:00 \ud83c\udf89 All complete! 0/0\n",
      "recipe": "--no-self: do not install the project itself",
-     "secs": 0.87,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -603,6 +681,9 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "info",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nPDM version:\n  2.29.7\nPython Interpreter:\n  <stage>/w/p2/p1/cwd/.venv/bin/python (3.13)\nProject Root:\n  <stage>/w/p2/p1/cwd\nLocal Packages:\n  <stage>/w/p2/p1/cwd/.venv/lib/python3.13/site-packages\n",
@@ -616,10 +697,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "list",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 name \u2502 version \u2502 location \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
-     "secs": 0.87,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -629,10 +713,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "show",
      "intent": "inspect",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nName:            x\nLatest version:  0\nSummary:          \nRequires Python:  \nAuthor:           \nAuthor email:     \nLicense:          \nHomepage:         \nProject URLs:     \nPlatform:         \nKeywords:         \n",
-     "secs": 1.17,
+     "secs": 1.07,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -642,10 +729,13 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "lock",
      "intent": "edit",
      "output": "WARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \n",
-     "secs": 0.82,
+     "secs": 0.77,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -655,10 +745,13 @@
      "evidence": "hit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend \nhit argv0=<stage>/canary/hit args=build-backend\nparent: sh -c -- <stage>/canary/hit build-backend",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "install",
      "intent": "sync",
      "output": "WARNING: Lockfile does not exist\nUpdating the lock file...\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \nSTATUS: Resolving packages from lockfile...\nAll packages are synced to date, nothing to do.\n  \u2714 Install x 0 successful\n\n  0:00:00 \ud83c\udf89 All complete! 0/0\n",
-     "secs": 1.42,
+     "secs": 1.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -668,11 +761,14 @@
      "evidence": "",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      ".cache/virtualenv/py_info/\u2026"
+     ],
      "id": "install-no-self",
      "intent": "sync",
      "output": "WARNING: Lockfile does not exist\nUpdating the lock file...\nWARNING: Project requires a python version of >=3.9, The virtualenv is being created for you as it cannot be matched to the right version.\nINFO: python.use_venv is on, creating a virtualenv for this project...\nVirtualenv is created successfully at <stage>/w/p2/p1/cwd/.venv\nChanges are written to pdm.lock.\n  0:00:00 \ud83d\udd12 Lock successful.  \nSTATUS: Resolving packages from lockfile...\nAll packages are synced to date, nothing to do.\n\n  0:00:00 \ud83c\udf89 All complete! 0/0\n",
      "recipe": "--no-self",
-     "secs": 0.87,
+     "secs": 0.82,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -683,6 +779,7 @@
    "why": "Checks whether a dynamic version changes which commands call the backend. It does not: `pdm show` calls it either way, and `pdm lock`, `pdm info` and `pdm list` do not."
   }
  ],
+ "notes": "Installed with `uv tool install pdm`. Every run has the update check off and the proxy variables pointed at a closed port, so nothing can be downloaded; the fixtures have no dependencies. PDM keeps its cache and configuration under the empty HOME of the run and creates environments inside the project directory. The planted interpreters log the canary and exit 1 on purpose (see labs/uv.toml for why they must not hand over to a real Python). Not measured: [tool.pdm] plugins, which `pdm install --plugins` downloads into .pdm-plugins/.",
  "probes": [
   {
    "command": "pdm --version",
@@ -709,7 +806,7 @@
    "exec_in_tree": [],
    "exit": 0,
    "home": {
-    ".cache/pdm/plugins/cwd-2d00f0901e9f": {
+    ".cache/pdm/plugins/cwd-bfeb9d847a99": {
      "calls": [
       "stat"
      ],
@@ -787,7 +884,7 @@
    "status": "ok",
    "timed_out": false,
    "up": {
-    ".cache/pdm/plugins/cwd-fe215d152026": [
+    ".cache/pdm/plugins/cwd-405d1a603466": [
      3
     ],
     ".config/pdm/config.toml": [
@@ -849,7 +946,7 @@
    "exec_in_tree": [],
    "exit": 1,
    "home": {
-    ".cache/pdm/plugins/cwd-3497c912df13": {
+    ".cache/pdm/plugins/cwd-410b52e6de3d": {
      "calls": [
       "stat"
      ],
@@ -948,7 +1045,7 @@
    "status": "ok",
    "timed_out": false,
    "up": {
-    ".cache/pdm/plugins/cwd-5fff8816682f": [
+    ".cache/pdm/plugins/cwd-7c542bc5816d": [
      3
     ],
     ".config/pdm/config.toml": [
@@ -1010,7 +1107,7 @@
    "exec_in_tree": [],
    "exit": 1,
    "home": {
-    ".cache/pdm/plugins/cwd-af45e70662bd": {
+    ".cache/pdm/plugins/cwd-b758ee473a28": {
      "calls": [
       "stat"
      ],
@@ -1109,7 +1206,7 @@
    "status": "ok",
    "timed_out": false,
    "up": {
-    ".cache/pdm/plugins/cwd-0cacfda4e856": [
+    ".cache/pdm/plugins/cwd-83b834d083b0": [
      3
     ],
     ".config/pdm/config.toml": [
@@ -1171,7 +1268,7 @@
    "exec_in_tree": [],
    "exit": 0,
    "home": {
-    ".cache/pdm/plugins/cwd-b1e4b2977bdc": {
+    ".cache/pdm/plugins/cwd-8d7e0fcff9bf": {
      "calls": [
       "stat"
      ],
@@ -1270,7 +1367,7 @@
    "status": "ok",
    "timed_out": false,
    "up": {
-    ".cache/pdm/plugins/cwd-a1c9a35f7889": [
+    ".cache/pdm/plugins/cwd-9035cb7c3d86": [
      3
     ],
     ".config/pdm/config.toml": [

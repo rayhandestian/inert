@@ -6,6 +6,10 @@ Documentation: <https://mypy.readthedocs.io/en/stable/config_file.html>
 
 Generated from `labs/mypy.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Installed with `uv tool install mypy`.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `mypy --version`, `mypy --help`, `mypy .`, `mypy --cache-dir=/dev/null -c 'x = 1'`.

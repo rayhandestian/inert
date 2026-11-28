@@ -35,7 +35,7 @@
      "id": "eval-plain",
      "intent": "inspect",
      "output": "",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -48,7 +48,7 @@
      "id": "print-plain",
      "intent": "inspect",
      "output": "12.4.254.21-node.57\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -62,7 +62,7 @@
      "intent": "build",
      "note": "a one-liner is the user's own code, but the module it names comes from the directory",
      "output": "1.2.3\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -75,7 +75,7 @@
      "id": "print-require",
      "intent": "build",
      "output": "1.2.3\n",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -88,7 +88,7 @@
      "id": "eval-import",
      "intent": "build",
      "output": "1.2.3\n",
-     "secs": 0.26,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -102,7 +102,7 @@
      "intent": "build",
      "note": "a script piped on stdin resolves from the working directory too",
      "output": "1.2.3\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -113,12 +113,15 @@
      "exact": "printf '%s\\n' \"try { require('semver') } catch (e) { console.log(e.code) }\" > \"$HOME/tool.js\" && node \"$HOME/tool.js\"",
      "exit": 0,
      "expect": "inert",
+     "home_writes": [
+      "tool.js"
+     ],
      "id": "script-elsewhere",
      "intent": "build",
      "matched": true,
      "note": "a script file resolves from its own location, not from the working directory",
      "output": "MODULE_NOT_FOUND\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -152,7 +155,7 @@
      "note": "the usual way to read a version in scripts and CI: only JSON is parsed",
      "output": "1.0.0\n",
      "recipe": "spell out the extension: require('./package.json')",
-     "secs": 0.26,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -166,7 +169,7 @@
      "intent": "inspect",
      "note": "the same idiom without the extension",
      "output": "1.0.0\n",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -209,7 +212,7 @@
      "intent": "build",
      "note": "app.js is the user's own file; the module it asks for is found three levels up",
      "output": "",
-     "secs": 0.27,
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -222,7 +225,7 @@
      "id": "eval-require",
      "intent": "build",
      "output": "",
-     "secs": 0.26,
+     "secs": 0.27,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -249,6 +252,7 @@
    "why": "A bare require walks up from the script's directory to / and takes the first node_modules that has the name (think /tmp/node_modules on a shared machine)."
   }
  ],
+ "notes": "Node 22 as shipped on the measuring machine (/opt/node22/bin/node). Runs do not inherit NODE_OPTIONS or NODE_PATH.",
  "probes": [
   {
    "command": "node --version",

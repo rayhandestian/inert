@@ -6,6 +6,10 @@ Documentation: <https://starship.rs/config/#git-status>
 
 Generated from `labs/starship.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Static binary from github.com/starship/starship releases. No configuration file: these are the defaults.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `starship prompt`.

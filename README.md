@@ -11,7 +11,7 @@ a directory. The files point at a harmless marker script, the *canary*, which
 only writes a line to a log. The lab then delivers the directory the way it
 would really reach you (an actual `git clone`, an actual tar round trip), runs
 the real tool, and records whether the canary ran.
-49 tools, 196 labs, 1,171 measured runs.
+<!--n:NUMBERS_INTRO-->49 tools, 196 labs, 1,171 measured runs.<!--/n-->
 
 Nearly everything that fires here is behaviour the tool's own documentation
 describes. A few rows follow from a documented rule without being spelled out
@@ -55,12 +55,7 @@ lab.
 
 ## What the measurements say
 
-Of 601 measurements of a command meant for **looking** (version, help, status,
-list, a prompt, a Tab press), the canary ran in 251. In 189 of those the
-directory had arrived by plain `git clone`. Of 99 measurements of a command
-for **checking** (lint, type-check, test discovery), it ran in 74. 33 of the
-45 tools that have labs had at least one looking or checking command run the
-canary from a clone; 4 more tools were only traced.
+<!--n:NUMBERS_BODY-->Of 601 measurements of a command meant for **looking** (version, help, status, list, a prompt, a Tab press), the canary ran in 251. In 189 of those the directory had arrived by plain `git clone`. Of 99 measurements of a command for **checking** (lint, type-check, test discovery), it ran in 74. 33 of the 45 tools that have labs had at least one looking or checking command run the canary from a clone; 4 more tools were only traced.<!--/n-->
 
 **`--version` and `--help` are not always safe.** pnpm 10, Yarn, Maven, tox
 and flake8 ran project files for `--version`. pytest and pylint did for
@@ -69,8 +64,9 @@ and flake8 ran project files for `--version`. pytest and pylint did for
 **A dry run is not a promise.** `make -n`, `make -q`, `rake -n`,
 `gradle --dry-run`, `npm install --dry-run`, `npm ci --dry-run` and
 `pip install --dry-run .` all ran the canary. `bun install --dry-run` did not.
-(Dry runs are counted among the looking commands here; every command's label
-is in the tables if you would sort them differently.)
+(The Make, Rake and Gradle dry runs are counted among the looking commands;
+the install dry runs are counted as installing. Every command's label is in
+the tables if you would sort them differently.)
 
 **Listing can be running.** `rake -T`, `gradle tasks`, `nox --list` and
 `bundle list` list things by loading a file that is a program. `tox list`
@@ -100,8 +96,7 @@ and `types` through that path before the module starts. From 3.13, even
 counts how many names each of 26 commands looks for in the directory, per
 version; the names are in `results/reference/python-shadow-*.json`.
 
-**Tools look upward.** 33 of the 49 tools looked in every parent directory, without a gap, up to `/`
-for at least one of their files. A file in `/tmp`, in `~/Downloads`
+**Tools look upward.** <!--n:ROOT_TOOLS-->33 of the 49 tools looked in every parent directory, without a gap, up to `/` for at least one of their files.<!--/n--> A file in `/tmp`, in `~/Downloads`
 or in the parent of your checkout is in scope for those. The
 [probe table](docs/results/README.md#what-each-tool-looks-for-in-an-empty-directory)
 shows who looks for what, and how far.
@@ -124,7 +119,7 @@ shows who looks for what, and how far.
 
 **Mitigations are narrower than their names.** A mitigation here is a switch,
 an environment variable or a habit, tried against a plant that fires without
-it; it "held" if the canary did not run. 222 were tested; 186 held and 36 did not. `python -s`
+it; it "held" if the canary did not run. <!--n:NUMBERS_MITIGATIONS-->225 were tested; 187 held and 38 did not.<!--/n--> `python -s`
 and `python -E` do not remove the working directory from the path (`-I` and
 `-P` do, except for `timeit` and `pydoc`, which put it back).
 `--ignore-scripts` does not stop `.pnpmfile.cjs`, `yarn-path`, or the `git=`
@@ -133,7 +128,7 @@ key in a project `.npmrc`. `MAVEN_SKIP_RC` does not skip `.mvn/jvm.config`.
 plugin named in `addopts`. `git --no-optional-locks` stops a hook for
 `git status` but not for `git diff`. `uv run --no-project` still uses a
 `.venv` it finds. Both tables, with exit codes, are in the
-[results](docs/results/README.md#mitigations-that-held-186).
+[results](docs/results/README.md#mitigations-that-held).
 
 **Reading from a hostile `.git` was safe; standing in it was not.** A
 directory that brings its own `.git` (an archive, a copied folder) can make
@@ -145,9 +140,15 @@ fetch *from* it into a fresh repository, and work there.
 
 ## Use it
 
+**Run it in a container or a throwaway virtual machine.** The labs run real
+tools on files built to steer them. The only payload is the canary, but a
+steered tool can do damage of its own: two labs damaged the machine they were
+first run on ([what happened](docs/MAKING-OF.md#two-labs-damaged-the-machine-they-ran-on)).
+
 ```
-python3 -m inert audit labs/               # what fires on THIS machine
-python3 -m inert lab labs/git.toml -v      # one tool, with the evidence for each verdict
+python3 -m inert audit labs/               # the looking and checking commands, with your tool versions
+python3 -m inert audit labs/ --home real   # the same, with your own environment and configuration
+python3 -m inert lab labs/git.toml -v      # one tool, every run, with the evidence for each verdict
 python3 -m inert probe labs/cargo.toml     # what a tool looks for in an empty directory
 python3 -m pytest                          # the harness's own tests (needs pytest)
 ```
@@ -155,21 +156,28 @@ python3 -m pytest                          # the harness's own tests (needs pyte
 Needs Python 3.11 or later and Linux. Probes need `strace`. Tools that are not
 installed are skipped. Run it from this repository's directory.
 
-`audit` runs every lab with your real environment and home directory, lists
-the looking and checking commands that ran the canary, and lists every verdict
-that differs from the reference results. On the machine the reference results
-came from, the machine's own Git configuration and environment change 6 of
-the Git verdicts ([the output](results/reference/audit-git.txt)). One caveat:
-where a lab itself sets a variable to keep a tool inside the test directory
-(Maven, Gradle, Bundler, the npm cache and a few others), that tool still
-runs against the lab's setting, not yours.
+`audit` runs only the looking and checking commands, nothing that installs or
+builds. It gives each run an empty home directory and a minimal environment,
+lists the commands that ran the canary, and lists every verdict that differs
+from the reference results. That makes it a regression test for the tool
+versions you have.
 
-The labs run real tools on planted files. The only payload is the canary.
+With `--home real` it uses your own environment and home directory instead,
+to show what your configuration changes. In that mode a run is left out if its
+own command line writes to the home directory or to user-level configuration
+(`git config --global …`, for one), or if the tool was seen to write a
+personal file there by itself (a history file, `.viminfo`). The tools still
+write their usual caches there. On the machine the reference results came from, the
+machine's own Git configuration and environment change <!--n:AUDIT_COUNT-->5<!--/n--> of the Git
+verdicts ([the output](results/reference/audit-git.txt)). One caveat: where a
+lab itself sets a variable to keep a tool inside the test directory (Maven,
+Gradle, Bundler, the npm cache and a few others), that tool still runs
+against the lab's setting, not yours.
+
 When the harness runs as root on Linux (a container), every lab command runs
 with the file system read-only except the temp directory, `/dev/shm`, any
-cache a lab file lists as writable, and, under `audit`, your home directory.
-As an ordinary user there is no such sandbox. If that worries you, use a
-container.
+cache a lab file lists as writable, and, with `--home real`, your home
+directory. As an ordinary user there is no such sandbox.
 
 To add a tool or a case, write a lab: [docs/LABS.md](docs/LABS.md).
 
@@ -186,6 +194,7 @@ To add a tool or a case, write a lab: [docs/LABS.md](docs/LABS.md).
 | `labs/` | the experiments, one file per tool |
 | `results/reference/` | raw results from the measuring machine |
 | `studies/python_shadow.py` | the Python module census |
+| `tests/` | tests of the harness, and tests that hold these documents and the reference results to each other |
 
 ## Limits
 

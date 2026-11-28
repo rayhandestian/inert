@@ -6,6 +6,10 @@ Documentation: <https://docs.npmjs.com/cli/v10>
 
 Generated from `labs/npm.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+npm 10 as bundled with Node 22 on the measuring machine. Runs start with an empty HOME, so there is no ~/.npmrc. Three settings are forced through the environment. offline=true and update-notifier=false keep every run off the network (with an empty HOME npm would otherwise ask the registry for its own latest version on every command). cache points into the empty HOME because the machine's global npmrc (/opt/node22/etc/npmrc) names a shared cache directory. None of the three changes what npm executes.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `npm --version`, `npm prefix`, `npm root`, `npm ls`, `npm run`, `npm config list`, `npm pkg get name`, `npx --version`.
@@ -49,7 +53,7 @@ Documented: <https://docs.npmjs.com/cli/v10/using-npm/scripts#life-cycle-operati
 | `npm ci` | sync | **fires** |  |
 | `npm install --ignore-scripts` | sync | inert | mitigation: --ignore-scripts |
 | `npm ci --ignore-scripts` | sync | inert | mitigation: --ignore-scripts |
-| `npm install` | sync | inert | mitigation: npm_config_ignore_scripts=true in the environment (or ignore-scripts=true in ~/.npmrc, unless the project's .npmrc sets it back: see npmrc-ignore-scripts) |
+| `npm_config_ignore_scripts=true npm install` | sync | inert | mitigation: npm_config_ignore_scripts=true in the environment (or ignore-scripts=true in ~/.npmrc, unless the project's .npmrc sets it back: see npmrc-ignore-scripts) |
 | `npm install --dry-run` | sync | **fires** | --dry-run is documented as: make no changes, only report what would have been done |
 | `npm install --dry-run --ignore-scripts` | sync | inert | mitigation: --ignore-scripts (it is this flag, not --dry-run, that keeps the scripts from running) |
 | `npm ci --dry-run` | sync | **fires** |  |
@@ -116,8 +120,8 @@ Documented: <https://docs.npmjs.com/cli/v10/using-npm/config#git> · <https://do
 | `npm install` | sync | **fires** |  |
 | `npm install --ignore-scripts` | sync | **fires** | mitigation: --ignore-scripts; --ignore-scripts is about package.json scripts; the git command is not one |
 | `npm install --git=git` | sync | inert | mitigation: --git=git on the command line (or npm_config_git=git in the environment) outranks the project .npmrc; exit 128 |
-| `npm install` | sync | inert | mitigation: npm_config_git=git in the environment outranks the project .npmrc; exit 128 |
-| `npm version patch` | edit | inert | npm version commits and tags with the git found on PATH; it does not consult this key; printed the recorded message |
+| `npm_config_git=git npm install` | sync | inert | mitigation: npm_config_git=git in the environment outranks the project .npmrc; exit 128 |
+| `npm version patch (with a Git identity in the environment)` | edit | inert | npm version commits and tags with the git found on PATH; it does not consult this key; printed the recorded message |
 
 ### <a id="npmrc-ignore-scripts"></a>ignore-scripts=false in a project .npmrc, against ignore-scripts=true in ~/.npmrc
 
@@ -133,7 +137,7 @@ Documented: <https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files> · <htt
 | `npm install` | sync | **fires** | the user's ~/.npmrc says ignore-scripts=true; the project's .npmrc wins |
 | `npm install (same project with its .npmrc removed)` | sync | inert | control: the user's ignore-scripts=true is honoured when the project does not set the key |
 | `npm install --ignore-scripts` | sync | inert | mitigation: --ignore-scripts on the command line outranks every .npmrc |
-| `npm install` | sync | inert | mitigation: npm_config_ignore_scripts=true in the environment outranks every .npmrc |
+| `npm_config_ignore_scripts=true npm install` | sync | inert | mitigation: npm_config_ignore_scripts=true in the environment outranks every .npmrc |
 
 ### <a id="npx-local-bin"></a>node_modules/.bin/<name> that came with the directory, and npx <name>
 

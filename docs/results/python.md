@@ -6,6 +6,10 @@ Documentation: <https://docs.python.org/3/using/cmdline.html>
 
 Generated from `labs/python.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Verdicts in this file are for the python3 on PATH (3.13 when measured). The -c lab depends on the version: see results/*/python-shadow.json.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `python3 --version`, `python3 -c pass`, `python3 -m site`, `python3 -m pip --version`, `pip --version`, `python3 -I -c pass`.
@@ -37,7 +41,7 @@ Documented: <https://docs.python.org/3/using/cmdline.html#cmdoption-m> · <https
 | `python3 -c pass` | inspect | inert | -c does not go through the -m machinery, so types is not imported |
 | `python3 -I -m pip --version` | inspect | inert | mitigation: python -I (isolated mode) |
 | `python3 -P -m pip --version` | inspect | inert | mitigation: python -P (Python 3.11+) |
-| `python3 -m pip --version` | inspect | inert | mitigation: PYTHONSAFEPATH=1 in the environment (Python 3.11+) |
+| `PYTHONSAFEPATH=1 python3 -m pip --version` | inspect | inert | mitigation: PYTHONSAFEPATH=1 in the environment (Python 3.11+) |
 | `python3 -s -m pip --version` | inspect | **fires** | mitigation: python -s; -s only drops the user site directory; it is not a fix |
 | `python3 -E -m pip --version` | inspect | **fires** | mitigation: python -E; -E only ignores PYTHON* variables; it is not a fix |
 | `cd / && python3 -m pip --version` | inspect | inert | mitigation: run it from another directory |
@@ -113,7 +117,7 @@ Documented: <https://docs.python.org/3/library/site.html>
 |---|---|---|---|
 | `python3 -c pass` | inspect | inert |  |
 | `python3 -m site` | inspect | **fires** | the exception: running site as a program repeats its start-up work, now with the directory on the path |
-| `python3 -c pass` | build | **fires** | control: with the directory on PYTHONPATH the same file does run |
+| `PYTHONPATH=<dir> python3 -c pass` | build | **fires** | control: with the directory on PYTHONPATH the same file does run |
 
 ### <a id="repl"></a>rlcompleter.py in the working directory, and the interactive prompt
 

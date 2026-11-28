@@ -43,10 +43,27 @@ command, and checks whether the canary ran.
   locations). Variables that configure a tool's behaviour are dropped. This
   matters: the machine the reference results were measured on had `GIT_EDITOR`,
   `GIT_CONFIG_COUNT`, `PIP_CONFIG_FILE` and a dozen others set, and a
-  user-level Git config; together they change 6 of the Git verdicts
-  (`results/reference/audit-git.txt`). `--home real` (the default for
-  `inert audit`) uses your environment and home directory instead, except
-  where a lab file sets a variable itself.
+  user-level Git config; together they change <!--n:AUDIT_COUNT-->5<!--/n--> of the Git verdicts
+  (`results/reference/audit-git.txt`). `inert audit --home real` uses your
+  environment and home directory instead, except where a lab file sets a
+  variable itself.
+- **A real home directory is treated as someone's property.** A lab may write
+  to its run's `HOME`, because that is an empty directory made for the run.
+  With `--home real` the same command would overwrite a person's files or
+  change their global configuration. So in that mode only looking and
+  checking commands are run, and a run is left out if its command line, its
+  typed input or its lab's preparation names `$HOME`, `~`, a `--global` or
+  `--user` switch or a `config set`, or if the lab file marks it
+  `empty_home_only`. The rule goes by how the command is written, so it errs
+  on the side of leaving runs out. Results meant for publication cannot be
+  recorded in this mode at all.
+- **What a command left behind.** After each run with an empty `HOME`, the
+  files that appeared in it are recorded (`home_writes` in the results). This
+  is how tools that write a personal file on their own were found (a shell
+  history, `.viminfo`); those runs are marked `empty_home_only`. A test checks
+  the reference results: no run that a real-home audit would make left
+  anything in its `HOME` except the tool's own caches and bookkeeping
+  (`tests/test_reference.py` lists what counts as that).
   What isolation does not cover: system-wide configuration files
   (`/etc/gitconfig`, a global npmrc) still apply, and rustup's toolchain
   directory is the real one.
@@ -67,8 +84,9 @@ command, and checks whether the canary ran.
   for a lab runs with the file system read-only except the temp directory,
   `/dev/shm` and paths a lab file lists as writable. This protects the
   measuring machine. It can change what a tool prints when the tool wanted to
-  write somewhere else; the labs were checked for that and one needed a
-  writable path to behave as it does outside (rustup's download directory).
+  write somewhere else; the labs were checked for that. Two lab files list
+  writable paths: Cargo's, because rustup behaves differently without its
+  scratch and download directories, and Go's, for the build cache.
 - **Positive controls.** Every lab has at least one run that fires, or asserts
   a message the tool prints, or names a sibling lab in which the same plant
   fires. The harness rejects a lab file with none of these, so that an

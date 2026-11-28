@@ -6,6 +6,10 @@ Documentation: <https://direnv.net/man/direnv.1.html>
 
 Generated from `labs/direnv.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Ubuntu package. `direnv export bash` is what the shell hook runs before every prompt.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `direnv export bash`, `direnv status`.

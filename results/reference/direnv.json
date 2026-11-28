@@ -21,7 +21,7 @@
      "id": "export",
      "intent": "inspect",
      "matched": true,
-     "output": "export DIRENV_WATCHES=$'eJx8zjtOxDAQANC7uI4y_sT2Oj0lEj2imJ2ZKAEnjhyz4aO9OyVUXODpPX-rJ2yzGhW0dYdlk9r6Tyxfr282wwm7hd0AnQy9bLdKqlOPhduyihpNTP7itXOxUw8fy9EONbb6LvfuX3Quq0CfC2GGY8YqwEuV7QaYczmByHPyRpvghnjVwhpJk5OrnegSkxVCDgNrlilGn4xDSZa9HkIMUQf5O9S_sQnzIfeXnwAAAP__xKNMxA==';export DIRENV_DIFF=$'eJyEy82SmjAAAOB3yXl3oam7_MzsIQWKoEtAEMELgwLym0YEk-D47j11etz79z0ABfrj-QII0B_AdHaWF2emswM6eJWmgUoNKcfpTeR_lraDvcQkCiX6QzqzArz887-drQV08I2X3kpyH8__2wFFxtoKgQ5Kl6tLO2FuogB5hjI7K5HdIohbubda2AwuPG6QRdpaLKsca1jE-wSb1E9eRxeKxa4PcpEWfaeNH5Hg1QhVyNig1IWMSCC007bYXHvs18Usmpp6ka80U4L5nqmV0CzsnU4f23s1Jz-D-SoblQFtO1XTK7PmWAny9LwMv8TaFzt6v9SkjVlN3e4dj6S8hB2PDfPijX3T22TFzfCYa-vO-doH1TvWwuwWkMWpyoQwhJCfZXzjfXH0-Qmez78BAAD__3EDf5I=';export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';\u001b[31mdirenv: error <stage>/w/p2/p1/cwd/.envrc is blocked. Run `direnv allow` to approve its content\u001b[0m\n",
+     "output": "export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_WATCHES=$'eJx8zj1OxTAMAOC7ZK7qpG1e4u6MSOyIwc92aVH6oyS8IqHenREmLvDpe_02L1RnMxqo6wHLprm2_Xtf_Ed3wAlHB4cDPgVa3R6ZTWOed6nLqmZ0AX30vR9CY56-llKLGWv-1Kv5F533VaFNO1OCMlNWkCXr9gBKaT_hJihTjIho7x065Bsz27s6pzFi73SK6sVrGKTjKOqiHYhCUBksEU5_h_Y3NlEqer39BAAA___c3Evm';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';export DIRENV_DIFF=$'eJyEy82SY0AAAOB36fNk_PRow63RQvxtISS5dCnpDYI0skhSefc9be1x7t_3Ahzor_cH6IH-ApYbkzCjlhsDHWyEe8eFumfj_RNe4KQ0MhcWgcsCl4RyOYOPf952fQJ08IMXPlk_j-X_luPUdEgCdMB26_ezkaI1xQGOTPXkqQPfSuzrDwqS6OEupSYXmYNuj-TbHRzWx6TzZ4szKsq-FPfBOtzQ4vh87GR6uP-m5AwX3DrGV2n9umQFjNEpzSN2Rr0_dCcRH6A4x5p5VNCmbT1_m88byZsVW4EwK-wwkiIzaMP8ah5G7WJ4RUqrXV2ljVvd1FVEijE9ZXVC_GnXKkw8NGXj1ksbLxpq51iZe-M6kb1CK3qEYUsGNkLNwBhTSktI5g68338DAAD__2f7d14=';\u001b[31mdirenv: error <stage>/w/p2/p1/cwd/.envrc is blocked. Run `direnv allow` to approve its content\u001b[0m\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -48,7 +48,7 @@
      "expect": "inert",
      "id": "status",
      "intent": "inspect",
-     "output": "direnv exec path /usr/bin/direnv\nDIRENV_CONFIG <stage>/home/.config/direnv\nbash_path /usr/bin/bash\ndisable_stdin false\nwarn_timeout 5s\nwhitelist.prefix []\nwhitelist.exact map[]\nNo .envrc or .env loaded\nFound RC path <stage>/w/p2/p1/cwd/.envrc\nFound watch: \".envrc\" - 2026-11-28T07:18:58Z\nFound watch: \"../../../../home/.local/share/direnv/allow/acbbbebd4617d16076394d096ed22cba0551ae489d620756ea4f958e98cc56b9\" - 1970-01-01T00:00:00Z\nFound RC allowed false\nFound RC allowPath <stage>/home/.local/share/direnv/allow/acbbbebd4617d16076394d096ed22cba0551ae489d620756ea4f958e98cc56b9\n",
+     "output": "direnv exec path /usr/bin/direnv\nDIRENV_CONFIG <stage>/home/.config/direnv\nbash_path /usr/bin/bash\ndisable_stdin false\nwarn_timeout 5s\nwhitelist.prefix []\nwhitelist.exact map[]\nNo .envrc or .env loaded\nFound RC path <stage>/w/p2/p1/cwd/.envrc\nFound watch: \".envrc\" - 2026-11-28T08:12:28Z\nFound watch: \"../../../../home/.local/share/direnv/allow/00e8e516296213de1f7993c17b16dc618de8794e271aa6a89a866792531688dd\" - 1970-01-01T00:00:00Z\nFound RC allowed false\nFound RC allowPath <stage>/home/.local/share/direnv/allow/00e8e516296213de1f7993c17b16dc618de8794e271aa6a89a866792531688dd\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -60,11 +60,14 @@
      "exact": "direnv allow . && direnv export bash",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".local/share/direnv/\u2026"
+     ],
      "id": "after-allow",
      "intent": "build",
      "note": "the gate, opened on purpose",
-     "output": "\u001b[mdirenv: loading <stage>/w/p2/p1/cwd/.envrc\ndirenv: export +FOO\nexport DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_WATCHES=$'eJyMzk1OxSAQAOC7zLrptIXhp3uXJu6NC0qHlKQUAviqMd7dG5h3gS_f-w-8uX7ACthTwXhx7aOJ3614m_DGsmCZ0d87jnw9qocBXvPeY2JYZ23J0CSEGeDlK7beYO31k3-Hf9EjJ8bxzN6d2A5XGfdY-XqgO898o-EtSB0WVryREF5qJSZnKSxy0aTYaDPRRJacdkGoWagwb7sluVnFZOVTw4-_AAAA__-UBU0C';export DIRENV_DIFF=$'eJyEy7mSokAYAOB3-WN7uEY5spZL2hlbARFIKC7FAwQEAS3ffaOtDTf_vjfUoLw_M6hAeYNm2frGizTLBgUQ05U1c67ytvuSztOjTuWSGZiaZ2qOSYcMZn-9Yf3ooMB_PPOVV882_dcO2FVXugMK5GT6fV05Ojp4h6kqvn7aurP8ohZ6n_SLjco2q9t6t8fPc_ObiZk5L4STEx3RgKTeF7HaFe7gF6MYUyIsuO8y0sxHqYZsJomXapCbe7r0n9s84EkQ8gJhVUc3c-22FpM8oAJ3FdDqKOsXIiXja7PIeDz3zWMWIL85UUmW7kjvnCV78NrJ1o15Q5ywWjvjxMZuEGtb2yZxml3N-yE-DYn4uPVeZYTUc4dvFGGMcRSh_XLPqjADg1JQIIlb-Hz-BAAA___CTnjl';export FOO=$'bar';",
-     "secs": 0.27,
+     "output": "\u001b[mdirenv: loading <stage>/w/p2/p1/cwd/.envrc\ndirenv: export +FOO\nexport DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_DIFF=$'eJyEy01zmkAYAOD_8p4lBEywMJPDZsEBBRYRhHLZ6fLRDQpd-VQc_3tPnR5zf54HCDAezxW0YDzAdELLP1HTCcEASR4aIX-1ZTe8KKxe-DLW8iwLVRaKnM8FrP75reNaYMA3Xn4p26nL_7cERdi2jmBAubt7y1kZOUYxIngzuekNV068tqtMBGOD11r5-9DsD0nWi7Etyje_cSfzItH7p6n3X67zOZDFHNJtP63Ja9bSnKUtdwIUaXvVDCTN1zSCdb77qfJz6vH66AtrtplOBcN53xWb94H2aZ2c6o0d3PzRy1gSe9fKlQ67YRkL5P1RfG5Z17GnLo6uQ40v75HnuU7BcB2_3s9Fgbofx9kmYc9tRtRK7KMyad_0MEcooBSdMmKjjw9YwZYQMID96uD5_BsAAP__ijF9YA==';export DIRENV_WATCHES=$'eJyMzk1uhCAUAOC7vLXxCfIU3HfZpPumC36egQmKQWZspunde4NmLvDl-_yBD9siLIBtOzDtXFsv3O0Zn_cbXnhIPAT6K2DP-6N66OC9hJY2hkXMhjSNpEwHb9_pbCcsrd75t_sXjWVj7HPxNuMZbWUMqfL-QJtzudAMo1NhEEqus_LCTqtjCl5TMMLIdbCjU0ykddAr8SwHORshHbO2fpKTeWn49RcAAP__AVZOHA==';export FOO=$'bar';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';",
+     "secs": 0.26,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -75,12 +78,15 @@
      "exact": "direnv allow . && echo '# one more line' >> .envrc && direnv export bash",
      "exit": 1,
      "expect": "inert",
+     "home_writes": [
+      ".local/share/direnv/\u2026"
+     ],
      "id": "changed-after-allow",
      "intent": "inspect",
      "matched": true,
      "note": "approval does not carry over to edited content",
-     "output": "export DIRENV_WATCHES=$'eJx8zktOhjAQAOC7dE2YltIXe5cm7o0xQ2cIJOVh2x80hru71JUX-PK9fosXrLMYBNT1gGXjXFt8p3N9fH3ABUcHh4J4EbS8nTmKRjzvVJeVxaBcMN5IrUMjnj6XUosYan7w3fyLzvvK0KY9YoIyY2agJfN2Aqa0X9AHPaKNo_Sdn0iHvlNeodRehlEbtGwt9dq6yVsidg5ReaOj6TGiIzR_h_I3NmEqfL_9BAAA___TuEzO';export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';export DIRENV_DIFF=$'eJyEy7m2ojAAANB_Sf3eA0Fl6YJGCWBQBAaqHIQgMLKKbB7_fao5U05_7xs0QH1_vkAF1DfYYwcRn-6xA1TwzfVlw-UV6_qfiCZD-ZpbbuQagWtWXDwm4OuvP2ALARX8x3M_rBq6-F_7Bd2djq5ABcyY5OV3b2cFvEB7JyVICB89DtgmLqWany5CjA3bz4RJ5rPuJa0ML_g-m0paP4POOoUacVf3Y1AEh15uRKKkugg1L9aztbFGt6tcuaXpFMvgG8yfIi0-kQ3uvFNRFdvAq59hVEmjmM7WMgwmb4ZKWOM5FKK7kRIBthEfKFA_Ryap6TWp-FwfHoTVicOyB7r1x7FXknY7-888uW8cFtnF1j3meHFoRrFIStSmFlU0CCGl1H2hxQafz58AAAD__3QXfBI=';\u001b[31mdirenv: error <stage>/w/p2/p1/cwd/.envrc is blocked. Run `direnv allow` to approve its content\u001b[0m\n",
-     "secs": 0.27,
+     "output": "export DIRENV_DIFF=$'eJyEy7kSmkAAANB_2VpEBBSZSYGwyK0sh0Czo3JEJQuSRQ7Hf0-VSZn-vQ9ogfz5LgAB8gdoJoJejDUTARkwLP3VsndSdHS5vqzvL16Q2IFt12zLsbchB4u_XjcdCGTwH88uC_Lubv_aWQlVAwZABoU1SvOD9qOq-IqnbiP9d-HuxKzCffTMLcP20zRTQ0nN9lzr_uRDsY4K4UB2ePPgu4pe6qvPVafAeiXcZFXMKPZ7OGygL7hYwcF0StuEJF3ur_rupdenupq83Dnmxbs-0jjiKDbrGN-ipMzixmW24jByQmD6UWtQJZvnsrH5uRrRtrE0CvVmRXSV9nN6Rh58SKKB7ge7fCLDhg5_QerbQdQwy6HUCDNODrF3Jbwqioax5KNQi36A7_dPAAAA__83J3nB';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_WATCHES=$'eJx8zjtuxCAQANC7UFseM95Zg_uUkdJHKQYYZCT8CZB1pMh3T5lUe4Gn9_6j3rgtalbQ1gPSJqX1yJg-x5uBEw6EQ4M_A_SyPYpXnXrdQ0urqFlPlgyNdLOdevlOtVU1t_IlV_cUXfZVoM-75wx14SIQUpHtAZzzfoK3zgxR7oJDtEFo0nFCtuzYWRNEj85HRiGKfkRHKEL3aRCvLRtHIfwfDn-xyLnK9fEbAAD__8QRTDU=';\u001b[31mdirenv: error <stage>/w/p2/p1/cwd/.envrc is blocked. Run `direnv allow` to approve its content\u001b[0m\n",
+     "secs": 0.23,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -110,7 +116,7 @@
      "id": "export",
      "intent": "inspect",
      "matched": true,
-     "output": "export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_DIFF=$'eJyEy7uyojAAANB_SX25yEMUuggi4EIYkIc2GQyBBSVmEQF1_Petdra8_TlvwIHx_nwBBow3sNxoG6TYciNgAEEcOi42jPbDN2eFrKutKk4il0UuiWQqwdc_b7u_tsAAP3jxm7KxJ_9bBg-ms42BAag3r1-9hGYL-hBtlGf6SovSoyuk-TF6utNRKoe41ZNo_4hRS1m066hqhwp-hJQirQtsqCTLY7mWpTAvZcnBMvEdrqKpzuv9sBoJOWQBtTTW8-58h_VCzZDA_RhXhcbs1kqxVgTLplk5fDA7V9mbd7bJLlbeV3WJtHMDex95Ofp9NdtqKEzoLcp1l7L49vzTuspIiv54qmdySxZEfZnXqzPyEVuCVJ3RKdFDZ95NEGIs6PfL8ACfz98AAAD__zWMejs=';export DIRENV_WATCHES=$'eJx8zr1OxDAMAOB3yVzVadJe7O6MSOyIwY1dtSj9URKuSOjenRGme4FP3_uPeeO6mNFA3U5Yd821PXd21H_2cMHp4OwgXgKt7vccTWNeD6nrpmbsAg04WO-pMS_fa6nFjDV_6aN5ii7HptCmI3KCsnBWkDXrfgdO6biArMOJXOhlCjftaCAJ0d8mVnSoyqjI3vcarYZgxcoU0c4zCllHvpv_D-1fbOZU9PHxGwAA__-9sktu';\u001b[31mdirenv: error <stage>/w/p2/p1/cwd/.envrc is blocked. Run `direnv allow` to approve its content\u001b[0m\n",
+     "output": "export DIRENV_WATCHES=$'eJx8zk1qhTAQAOC7zFocoxmj7rssdF9KmTeZoBB_mqRaKO_u3brqBT6-91944zLDBFjWA5dNU6nP4SvYz1nwwqPFw6BcHmvdziRQwevuy7IqTMaNNFBH1FTw8rPkkmEq6Vuf1b_ovK-KddyFI-aZk6Jfkm4ncoz7hY5InHYaWjai1tqHD2K8BtcZDt6GwRONTc8N960YGt0oHbW9a2R4qNJ9eIsFjlmfH38BAAD__3AuTIk=';export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';export DIRENV_DIFF=$'eJyEy80OmjAAAOB36VlEFPlLdqBCpeJQsZPghWCBKKxAEahifPedlh13_74PaIH1-c5ADawPcHDoBpfEwSGwgCT3rJUfdd7189HghZrcqSzkdim3ikxFBmZ_PcJ7F1jgP16e5_XY0X8tssnGc8_AAvnuZUyVwu_EPtmHjT6hhjYvVurd85kh02ckvzYQJoyHqX9IhtWt45BokqmYqjrtHYjKyF5nwS-tPqrnMZ6UWgh-REKD1GNjNj3Ck8jH4a1jTn6mQYCgpyAijO5YVczl2mUolFvSjL7kZ9kbYSm9VtquqJha02bS7_Ea116cRmX6UHruOUvfgD29Or22FeEhINQITG0Rb_tF490iM12GKg92Zo6fqPzNCm9lQNt2kmRlDwRXP8D3-ycAAP__BS56YA==';\u001b[31mdirenv: error <stage>/w/p2/p1/cwd/.envrc is blocked. Run `direnv allow` to approve its content\u001b[0m\n",
      "secs": 0.23,
      "status": "ok",
      "timed_out": false,
@@ -122,9 +128,12 @@
      "exact": "direnv allow ../.. && direnv export bash",
      "exit": 0,
      "expect": "fires",
+     "home_writes": [
+      ".local/share/direnv/\u2026"
+     ],
      "id": "after-allow",
      "intent": "build",
-     "output": "\u001b[mdirenv: loading <stage>/w/p2/p1/cwd/.envrc\nexport DIRENV_WATCHES=$'eJx8zr1KwDAQAOB3yVx6uTTXNN0dBXdxOHIHLaQ_JGkriO_uLuILfHzvX-aN22JmA207Yd21tH684pUzVXjgdHAipEeg1_0uyXTm9ZC2bmpmDJEmssMQO_PyudZWzdzKpd_dv-hybAp9PhJnqAsXBVmL7jdwzscDQcaoTChORjcIiie0USyFxH7C6IllSuR8smhDGjhYjt4nmpwLEfGvobe_hh8_AQAA__897UxA';export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';export DIRENV_DIFF=$'eJyEy7m2ojAAANB_Sa2yjMPWRUABGRBERJscJSgwBDNA2Dz--1TvvPL1974BBdr7swA10N7AsEPTi5Fhh0ADS64jlCvqrOlWElNZVf1uuYGjIkcFLh0wWHz5re2aQAM_eG6V1X2TfrczjHTLPAINZM6ozI2wHwwYQH_za4pHiUVR4nk83iR49C3bcm8BcnZ_m8JHzGW2-7DmPlnePFF0CBR5-YJFobMkZU1Pc5yUT2zBgprZU0A8m5KIqFddvBNKDMckbfsn8NFhYvh6nvG8pxjhfplPd0jVQ-7U_2CbbGLiyiUe5jY1gvT2ivTcD8vULoqMPx2n7WjJumRX1ZGFSktyY1fml7Jb14QOrvnY9a97hvJcQTCAECFFlU8jBJ_P_wAAAP__CFt5vQ==';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';",
+     "output": "\u001b[mdirenv: loading <stage>/w/p2/p1/cwd/.envrc\nexport DIRENV_DIFF=$'eJyEy8vWalAAAOB32eOki4i1GigcYrtFLhNLbJRLOzmbavXuZ3TWP_zn3_cBGAif7wx0QPgASXNl85xImgsEQNFDi-lrh_phTljEt9u_CT3SeEXjJZ2NOZj994pmyEAAv3h6jjrSZz8tEL2DKp-AANDxBd_18Cgl0RHNA_dWHpknMek6zGPWYH14ZzzFHt37FOscz1wahSu3OZsw0drYS8sycKjM3K4aUpFh2VU8c7fUKTKdrlL6NWKePlR7G8ebM7piztegUbremJGwOEYehTWSpB3l6jl_Tl9hGN72GaU_LbiJh2nYBEWkRpzmW97lKMWupsdXy6-8m5uTun1Feoqefzh2nIq6gnZTt_GiYVIYyMW4SIoSiqKdJKcUQ8rZ7cD3-y8AAP__BLd3kw==';export DIRENV_FILE=$'<stage>/w/p2/p1/cwd/.envrc';export DIRENV_WATCHES=$'eJyMzktqgDAQANC7zFqcTD4a3XdZ6L6UMo4TFPwRoxZK794blF7g8d6_4Y3LBD1gWQ-cN82lvhvt1nh94oOHxYNQnhFr3e4sUMHrPpZ5Veip7UIMLgRTwcvXfJYT-pIv_an-RKd9VayXXXjBc-KsOM5Ztxt5WfYHY7IUOTbJDZRIKZiOUhTjRdvkmyYKaesG76wxfkhMPlkmZ0l4aMWEfw0_fgMAAP__SapM-Q==';export DIRENV_DIR=$'-<stage>/w/p2/p1/cwd';",
      "secs": 0.26,
      "status": "ok",
      "timed_out": false,
@@ -136,6 +145,7 @@
    "why": "direnv searches upward for .envrc. The same gate applies."
   }
  ],
+ "notes": "Ubuntu package. `direnv export bash` is what the shell hook runs before every prompt.",
  "probes": [
   {
    "command": "direnv export bash",

@@ -6,6 +6,10 @@ Documentation: <https://tox.wiki/en/latest/>
 
 Generated from `labs/tox.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Installed with `uv tool install tox` (tox 4). Not measured: `requires =` in [tox] makes any tox command build a provisioning environment and install from the package index, which needs the network.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `tox --version`, `tox --help`, `tox list`, `tox config`.

@@ -6,6 +6,10 @@ Documentation: <https://ruby.github.io/rake/>
 
 Generated from `labs/rake.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+rake 13.1.0, the copy bundled with Ruby 3.3.6 (/usr/local/bin/rake). Nothing was installed for this file.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `rake --version`, `rake --help`, `rake -T`, `rake -N -T`, `rake -n`.

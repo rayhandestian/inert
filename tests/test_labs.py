@@ -455,11 +455,11 @@ def test_real_environment_is_passed_through_when_asked(tmp_path, monkeypatch):
         [[lab.run]]
         id = "env"
         intent = "inspect"
-        sh = "echo thing=$SOME_RANDOM_THING home=$HOME"
+        sh = "echo thing=$SOME_RANDOM_THING; env | grep '^HOME='"
     """)
     r = run_lab(t, t["lab"][0], real_home=True)
     import os
-    assert r["runs"][0]["output"].strip() == "thing=1 home=" + os.path.expanduser("~")
+    assert r["runs"][0]["output"].split() == ["thing=1", "HOME=" + os.path.expanduser("~")]
 
 
 def test_label_replaces_a_long_shell_line_in_the_recorded_command(tmp_path):
@@ -786,3 +786,123 @@ def test_variables_a_probe_sets_itself_are_shown_in_front_of_its_command(tmp_pat
     """)
     r = run_probe(t, t["probe"][0], layout="outside")
     assert r["command"] == "SWITCH=off sh -c true"
+
+
+# -- runs that change the user's own files, and the real home directory ------
+
+@pytest.mark.parametrize("run, lab, expected", [
+    ({"argv": ["git", "status"]}, {}, False),
+    ({"argv": ["coverage", "report", "--rcfile={{HOME}}/empty.rc"]}, {}, False),      # the stage's own empty HOME
+    ({"sh": "git config --global safe.bareRepository explicit; __git_ps1"}, {}, True),
+    ({"argv": ["composer", "config", "--global", "use-parent-dir", "false"]}, {}, True),
+    ({"sh": 'echo x > "$HOME/tool.js" && node "$HOME/tool.js"'}, {}, True),
+    ({"sh": "echo x > ${HOME}/a"}, {}, True),
+    ({"sh": "cd ~ && tool"}, {}, True),
+    ({"sh": "tool --config ~/x.toml"}, {}, True),
+    ({"argv": ["ls", "{{REAL_HOME}}/.cache"]}, {}, True),
+    ({"argv": ["npm", "config", "set", "ignore-scripts", "true"]}, {}, True),
+    ({"argv": ["pip", "install", "--user", "."]}, {}, True),
+    ({"argv": ["true"], "stdin": "git config --global a.b c\n"}, {}, True),
+    ({"argv": ["true"]}, {"prepare": [["sh", "-c", 'echo a > "$HOME/.npmrc"']]}, True),
+    ({"argv": ["true"]}, {"setup": [["git", "config", "--global", "a.b", "c"]]}, True),
+    ({"argv": ["true"], "empty_home_only": True}, {}, True),
+    ({"argv": ["grep", "-r", "a~b", "."]}, {}, False),                                # a tilde inside a word is not HOME
+])
+def test_commands_that_would_change_the_users_own_files_are_recognised(run, lab, expected):
+    from inert.labs import touches_user_state
+    assert touches_user_state(run, lab) is expected
+
+
+REAL_HOME_LAB = """
+    [[lab]]
+    id = "real"
+    title = "runs that must not reach a real home directory"
+    arrives = "ancestor"
+    [lab.files]
+    "plant.sh" = "{{CANARY}}\\n"
+    [[lab.run]]
+    id = "writes-home"
+    intent = "inspect"
+    sh = 'echo clobbered > "$HOME/precious"'
+    [[lab.run]]
+    id = "looks"
+    intent = "inspect"
+    sh = ". ./plant.sh"
+    [[lab.run]]
+    id = "installs"
+    intent = "sync"
+    sh = "echo installed > installed.txt; . ./plant.sh"
+"""
+
+
+def test_with_the_real_home_a_run_that_writes_there_is_skipped_and_installs_are_left_out(tmp_path, monkeypatch):
+    home = tmp_path / "myhome"
+    home.mkdir()
+    (home / "precious").write_text("mine\n")
+    monkeypatch.setenv("HOME", str(home))
+    t = tool(tmp_path, BASE + REAL_HOME_LAB)
+    r = run_lab(t, t["lab"][0], real_home=True)
+    by_id = {run["id"]: run for run in r["runs"]}
+    assert set(by_id) == {"writes-home", "looks"}                 # the sync run is not run at all
+    assert by_id["writes-home"]["status"] == "skipped"
+    assert "home directory" in by_id["writes-home"]["skip_reason"]
+    assert by_id["writes-home"]["needs_empty_home"] is True
+    assert by_id["looks"]["verdict"] == "fires"
+    assert (home / "precious").read_text() == "mine\n"
+
+
+def test_with_an_empty_home_the_same_runs_all_run(tmp_path):
+    t = tool(tmp_path, BASE + REAL_HOME_LAB)
+    r = run_lab(t, t["lab"][0])
+    assert [run.get("verdict") for run in r["runs"]] == ["inert", "fires", "fires"]
+
+
+def test_with_the_real_home_a_lab_whose_preparation_writes_there_is_skipped_whole(tmp_path, monkeypatch):
+    home = tmp_path / "myhome"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    t = tool(tmp_path, BASE + """
+        [[lab]]
+        id = "prep"
+        title = "preparation writes a user-level config file"
+        arrives = "ancestor"
+        prepare = [["sh", "-c", 'echo setting > "$HOME/.toolrc"']]
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "looks"
+        intent = "inspect"
+        sh = ". ./plant.sh"
+    """)
+    r = run_lab(t, t["lab"][0], real_home=True)
+    assert [run["status"] for run in r["runs"]] == ["skipped"]
+    assert not (home / ".toolrc").exists()
+
+
+def test_runs_can_be_limited_to_some_intents(tmp_path):
+    t = tool(tmp_path, BASE + REAL_HOME_LAB)
+    r = run_lab(t, t["lab"][0], intents=("inspect", "check"))
+    assert [run["id"] for run in r["runs"]] == ["writes-home", "looks"]
+
+
+def test_files_a_command_leaves_in_the_empty_home_are_recorded(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "home-writes"
+        title = "a tool that keeps a cache and a history file"
+        arrives = "ancestor"
+        prepare = [["sh", "-c", 'echo before > "$HOME/.made-by-prepare"']]
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "writes"
+        intent = "build"
+        sh = 'mkdir -p "$HOME/.cache/tool/a/b" && echo x > "$HOME/.cache/tool/a/b/f" && echo y > "$HOME/.tool_history"; . ./plant.sh'
+        [[lab.run]]
+        id = "clean"
+        intent = "inspect"
+        argv = ["true"]
+    """)
+    writes, clean = r["runs"]
+    assert writes["home_writes"] == [".cache/tool/a/…", ".tool_history"]
+    assert "home_writes" not in clean

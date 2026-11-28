@@ -6,6 +6,10 @@ Documentation: <https://nodejs.org/api/modules.html>
 
 Generated from `labs/node.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Node 22 as shipped on the measuring machine (/opt/node22/bin/node). Runs do not inherit NODE_OPTIONS or NODE_PATH.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `node --version`, `node -e 0`, `node -p 1`, `node --help`, `node -e "try { require('left-pad') } catch (e) {}"`, `node --input-type=module -e "try { await import('left-pad') } catch (e) {}"`.

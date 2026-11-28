@@ -61,7 +61,7 @@
      "expect": "fires",
      "id": "debug-sys",
      "intent": "inspect",
-     "output": "Oct 26 2026, 14:08:19) [Clang 23.1.3 ]\n                       platform: Linux-6.18.44-fc-v880-x86_64-with-glibc2.39\n                 implementation: CPython\n                          build: ('main', 'Oct 26 2026 14:08:19')\n                    gil_enabled: True\n                     executable: /root/.local/share/uv/tools/coverage/bin/python\n                      pth_files: /root/.local/share/uv/tools/coverage/lib/python3.13/site-packages/a1_coverage.pth\n                   def_encoding: utf-8\n                    fs_encoding: utf-8\n                            pid: 9901\n                            cwd: <stage>/w/p2/p1/cwd\n                           path: /root/.local/share/uv/tools/coverage/bin\n                                 /usr/local/lib/python313.zip\n                                 /usr/local/lib/python3.13\n                                 /usr/local/lib/python3.13/lib-dynload\n                                 /root/.local/share/uv/tools/coverage/lib/python3.13/site-packages\n                                 \n                    environment: HOME = <stage>/home\n                   command_line: /root/.local/bin/coverage debug sys\n                           time: 2026-11-28 07:18:50\n",
+     "output": "ct 26 2026, 14:08:19) [Clang 23.1.3 ]\n                       platform: Linux-6.18.44-fc-v880-x86_64-with-glibc2.39\n                 implementation: CPython\n                          build: ('main', 'Oct 26 2026 14:08:19')\n                    gil_enabled: True\n                     executable: /root/.local/share/uv/tools/coverage/bin/python\n                      pth_files: /root/.local/share/uv/tools/coverage/lib/python3.13/site-packages/a1_coverage.pth\n                   def_encoding: utf-8\n                    fs_encoding: utf-8\n                            pid: 14159\n                            cwd: <stage>/w/p2/p1/cwd\n                           path: /root/.local/share/uv/tools/coverage/bin\n                                 /usr/local/lib/python313.zip\n                                 /usr/local/lib/python3.13\n                                 /usr/local/lib/python3.13/lib-dynload\n                                 /root/.local/share/uv/tools/coverage/lib/python3.13/site-packages\n                                 \n                    environment: HOME = <stage>/home\n                   command_line: /root/.local/bin/coverage debug sys\n                           time: 2026-11-28 07:54:04\n",
      "secs": 0.31,
      "status": "ok",
      "timed_out": false,
@@ -88,7 +88,7 @@
      "id": "debug-data",
      "intent": "inspect",
      "output": "-- data ------------------------------------------------------\npath: <stage>/w/p2/p1/cwd/.coverage\nNo data collected: file doesn't exist\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -101,7 +101,7 @@
      "id": "json",
      "intent": "edit",
      "output": "No data to report.\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -143,13 +143,13 @@
      "intent": "inspect",
      "output": "No data to report.\n",
      "recipe": "--rcfile=$HOME/empty.coveragerc",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
-     "command": "coverage report",
+     "command": "COVERAGE_RCFILE='$HOME/empty.coveragerc' coverage report",
      "evidence": "",
      "exit": 1,
      "expect": "inert",
@@ -188,7 +188,7 @@
      "id": "report",
      "intent": "inspect",
      "output": "No data to report.\n",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -200,8 +200,8 @@
      "expect": "fires",
      "id": "debug-sys",
      "intent": "inspect",
-     "output": "ct 26 2026, 14:08:19) [Clang 23.1.3 ]\n                       platform: Linux-6.18.44-fc-v880-x86_64-with-glibc2.39\n                 implementation: CPython\n                          build: ('main', 'Oct 26 2026 14:08:19')\n                    gil_enabled: True\n                     executable: /root/.local/share/uv/tools/coverage/bin/python\n                      pth_files: /root/.local/share/uv/tools/coverage/lib/python3.13/site-packages/a1_coverage.pth\n                   def_encoding: utf-8\n                    fs_encoding: utf-8\n                            pid: 12335\n                            cwd: <stage>/w/p2/p1/cwd\n                           path: /root/.local/share/uv/tools/coverage/bin\n                                 /usr/local/lib/python313.zip\n                                 /usr/local/lib/python3.13\n                                 /usr/local/lib/python3.13/lib-dynload\n                                 /root/.local/share/uv/tools/coverage/lib/python3.13/site-packages\n                                 \n                    environment: HOME = <stage>/home\n                   command_line: /root/.local/bin/coverage debug sys\n                           time: 2026-11-28 07:18:55\n",
-     "secs": 0.32,
+     "output": "ct 26 2026, 14:08:19) [Clang 23.1.3 ]\n                       platform: Linux-6.18.44-fc-v880-x86_64-with-glibc2.39\n                 implementation: CPython\n                          build: ('main', 'Oct 26 2026 14:08:19')\n                    gil_enabled: True\n                     executable: /root/.local/share/uv/tools/coverage/bin/python\n                      pth_files: /root/.local/share/uv/tools/coverage/lib/python3.13/site-packages/a1_coverage.pth\n                   def_encoding: utf-8\n                    fs_encoding: utf-8\n                            pid: 16595\n                            cwd: <stage>/w/p2/p1/cwd\n                           path: /root/.local/share/uv/tools/coverage/bin\n                                 /usr/local/lib/python313.zip\n                                 /usr/local/lib/python3.13\n                                 /usr/local/lib/python3.13/lib-dynload\n                                 /root/.local/share/uv/tools/coverage/lib/python3.13/site-packages\n                                 \n                    environment: HOME = <stage>/home\n                   command_line: /root/.local/bin/coverage debug sys\n                           time: 2026-11-28 07:54:09\n",
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -262,7 +262,7 @@
      "id": "report",
      "intent": "inspect",
      "output": "No data to report.\n",
-     "secs": 0.32,
+     "secs": 0.31,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -276,7 +276,7 @@
      "intent": "inspect",
      "note": "control: fires where the file lives",
      "output": "No data to report.\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -287,6 +287,7 @@
    "why": "coverage reads its configuration from the working directory only."
   }
  ],
+ "notes": "Installed with `uv tool install coverage` (own virtualenv).",
  "probes": [
   {
    "command": "coverage --version",
@@ -527,7 +528,7 @@
    "levels": 6,
    "lists_cwd": false,
    "lists_up": [],
-   "output": "                             /usr/local/lib/python3.13\n                                 /usr/local/lib/python3.13/lib-dynload\n                                 /root/.local/share/uv/tools/coverage/lib/python3.13/site-packages\n                    environment: HOME = <stage>/home\n                   command_line: /root/.local/bin/coverage debug sys\n                           time: 2026-11-28 07:18:47\n",
+   "output": "                             /usr/local/lib/python3.13\n                                 /usr/local/lib/python3.13/lib-dynload\n                                 /root/.local/share/uv/tools/coverage/lib/python3.13/site-packages\n                    environment: HOME = <stage>/home\n                   command_line: /root/.local/bin/coverage debug sys\n                           time: 2026-11-28 07:54:01\n",
    "programs": [
     "uname"
    ],
@@ -580,7 +581,7 @@
    "levels": 6,
    "lists_cwd": false,
    "lists_up": [],
-   "output": "                             /usr/local/lib/python3.13\n                                 /usr/local/lib/python3.13/lib-dynload\n                                 /root/.local/share/uv/tools/coverage/lib/python3.13/site-packages\n                    environment: HOME = <stage>/home\n                   command_line: /root/.local/bin/coverage debug sys\n                           time: 2026-11-28 07:18:47\n",
+   "output": "                             /usr/local/lib/python3.13\n                                 /usr/local/lib/python3.13/lib-dynload\n                                 /root/.local/share/uv/tools/coverage/lib/python3.13/site-packages\n                    environment: HOME = <stage>/home\n                   command_line: /root/.local/bin/coverage debug sys\n                           time: 2026-11-28 07:54:02\n",
    "programs": [
     "uname"
    ],

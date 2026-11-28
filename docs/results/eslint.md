@@ -6,15 +6,19 @@ Documentation: <https://eslint.org/docs/latest/use/configure/configuration-files
 
 Generated from `labs/eslint.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+ESLint 10.1.0 from npm (`npm install -g eslint`), run as the global `eslint` on PATH. ESLint 10 reads flat config only; .eslintrc.* files are no longer loaded. TypeScript config files (eslint.config.ts) were not measured: they need the optional jiti package, which is not installed.
+
 ## What it looks for in an empty directory
 
-Traced with `strace`: `eslint --version`, `eslint --help`, `eslint --env-info`, `eslint .`, `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js`.
+Traced with `strace`: `eslint --version`, `eslint --help`, `eslint --env-info (npm kept offline and inside the run's HOME)`, `eslint .`, `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js`.
 
 | name | also searched in | by |
 |---|---|---|
 | `.eslintcache` | this directory only | `eslint .`, `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js` |
 | `.eslintignore` | this directory only | `eslint .`, `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js` |
-| `.npmrc` | the home directory as well (not the directories between) | `eslint --env-info` |
+| `.npmrc` | the home directory as well (not the directories between) | `eslint --env-info (npm kept offline and inside the run's HOME)` |
 | `a.js` | this directory only | `eslint a.js (after writing a one-line a.js)` |
 | `eslint.config.cjs` | every parent, up to `/` | `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js` |
 | `eslint.config.cts` | every parent, up to `/` | `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js` |
@@ -22,12 +26,12 @@ Traced with `strace`: `eslint --version`, `eslint --help`, `eslint --env-info`, 
 | `eslint.config.mjs` | every parent, up to `/` | `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js` |
 | `eslint.config.mts` | every parent, up to `/` | `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js` |
 | `eslint.config.ts` | every parent, up to `/` | `eslint a.js (after writing a one-line a.js)`, `eslint --print-config a.js` |
-| `node_modules` | every parent, up to `/` | `eslint --env-info` |
-| `node_modules/.package-lock.json` | this directory only | `eslint --env-info` |
-| `npm-shrinkwrap.json` | this directory only | `eslint --env-info` |
-| `package-lock.json` | this directory only | `eslint --env-info` |
-| `package.json` | every parent, up to `/` | `eslint --env-info` |
-| `yarn.lock` | this directory only | `eslint --env-info` |
+| `node_modules` | every parent, up to `/` | `eslint --env-info (npm kept offline and inside the run's HOME)` |
+| `node_modules/.package-lock.json` | this directory only | `eslint --env-info (npm kept offline and inside the run's HOME)` |
+| `npm-shrinkwrap.json` | this directory only | `eslint --env-info (npm kept offline and inside the run's HOME)` |
+| `package-lock.json` | this directory only | `eslint --env-info (npm kept offline and inside the run's HOME)` |
+| `package.json` | every parent, up to `/` | `eslint --env-info (npm kept offline and inside the run's HOME)` |
+| `yarn.lock` | this directory only | `eslint --env-info (npm kept offline and inside the run's HOME)` |
 
 Lists the directory (so may react to names not shown above): `eslint .`.
 
@@ -45,7 +49,7 @@ Documented: <https://eslint.org/docs/latest/use/configure/configuration-files> Â
 |---|---|---|---|
 | `eslint --version` | inspect | inert |  |
 | `eslint --help` | inspect | inert |  |
-| `eslint --env-info` | inspect | inert | this one starts npm (to report versions), so npm's read-only verbs see the directory too |
+| `eslint --env-info (npm kept offline and inside the run's HOME)` | inspect | inert | this one starts npm (to report versions), so npm's read-only verbs see the directory too |
 | `eslint .` | check | **fires** |  |
 | `eslint a.js` | check | **fires** |  |
 | `eslint --stdin` | check | **fires** | what editor integrations do with an unsaved buffer |
@@ -96,4 +100,4 @@ Documented: <https://eslint.org/docs/latest/use/configure/migration-guide>
 | command | intent | verdict |  |
 |---|---|---|---|
 | `eslint a.js` | check | inert | printed the recorded message; exit 2 |
-| `eslint a.js` | check | inert | the ESLint 9 switch back to eslintrc no longer has any effect; printed the recorded message; exit 2 |
+| `ESLINT_USE_FLAT_CONFIG=false eslint a.js` | check | inert | the ESLint 9 switch back to eslintrc no longer has any effect; printed the recorded message; exit 2 |

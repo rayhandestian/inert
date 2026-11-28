@@ -82,3 +82,34 @@ def test_run_records_the_tool_notes_with_the_results(tmp_path, capsys):
     capsys.readouterr()
     saved = json.loads((out / "sh.json").read_text())
     assert saved["notes"] == "Installed as /bin/sh. Runs keep HOME empty."
+
+
+def test_audit_runs_only_looking_and_checking_commands_and_defaults_to_an_empty_home(tmp_path, capsys):
+    main(["audit", write(tmp_path)])
+    out = capsys.readouterr().out
+    assert "3 looking and checking runs measured with an empty HOME" in out      # the build run is not run
+
+
+def test_audit_with_the_real_home_leaves_out_runs_that_would_write_there(tmp_path, capsys, monkeypatch):
+    home = tmp_path / "myhome"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    p = tmp_path / "sh.toml"
+    p.write_text(textwrap.dedent(LAB) + textwrap.dedent("""
+        [[lab.run]]
+        id = "writes-home"
+        intent = "inspect"
+        sh = 'echo x > "$HOME/written"'
+        expect = "inert"
+    """))
+    main(["audit", str(p), "--home", "real"])
+    out = capsys.readouterr().out
+    assert "3 looking and checking runs measured with your environment and HOME" in out
+    assert "1 run left out" in out and "home directory" in out
+    assert not (home / "written").exists()
+
+
+def test_results_for_publication_cannot_be_recorded_with_a_real_home(tmp_path):
+    import pytest
+    with pytest.raises(SystemExit):
+        main(["run", write(tmp_path), "--out", str(tmp_path / "res"), "--home", "real"])

@@ -6,21 +6,25 @@ Documentation: <https://maven.apache.org/configure.html>
 
 Generated from `labs/maven.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Apache Maven 3.9.11 in /opt/maven with OpenJDK 21, as found on the machine. Nothing was installed for this file. MAVEN_OPTS=-Duser.home=<the run's HOME> is set for every run: a JVM takes user.home from the password database, not from $HOME, so without it Maven would read and write the real ~/.m2 of the account doing the measuring. With it ~/.m2 is empty and no plugin can be resolved: the labs stay with what Maven core does on its own (`--version`, `--help`, `validate` on a POM with packaging pom), and the one plugin goal that is run (`mvn -o help:effective-pom`) is expected to fail after the JVM and Maven core have started. No run uses the network.
+
 ## What it looks for in an empty directory
 
-Traced with `strace`: `mvn --version`, `mvn --help`, `mvn -o validate`, `mvn --version`.
+Traced with `strace`: `mvn --version`, `mvn --help`, `mvn -o validate`, `MAVEN_SKIP_RC=1 mvn --version`.
 
 | name | also searched in | by |
 |---|---|---|
-| `.hotspot_compiler` | this directory only | `mvn --version`, `mvn --help`, `mvn -o validate` |
-| `.hotspotrc` | this directory only | `mvn --version`, `mvn --help`, `mvn -o validate` |
-| `.mvn` | every parent, up to `/` | `mvn --version`, `mvn --help`, `mvn -o validate` |
+| `.hotspot_compiler` | this directory only | `mvn --version`, `mvn --help`, `mvn -o validate`, `MAVEN_SKIP_RC=1 mvn --version` |
+| `.hotspotrc` | this directory only | `mvn --version`, `mvn --help`, `mvn -o validate`, `MAVEN_SKIP_RC=1 mvn --version` |
+| `.mvn` | every parent, up to `/` | `mvn --version`, `mvn --help`, `mvn -o validate`, `MAVEN_SKIP_RC=1 mvn --version` |
 | `.mvn/extensions.xml` | this directory only | `mvn -o validate` |
-| `.mvn/jvm.config` | this directory only | `mvn --version`, `mvn --help`, `mvn -o validate` |
-| `.mvn/maven.config` | this directory only | `mvn --version`, `mvn --help`, `mvn -o validate` |
+| `.mvn/jvm.config` | this directory only | `mvn --version`, `mvn --help`, `mvn -o validate`, `MAVEN_SKIP_RC=1 mvn --version` |
+| `.mvn/maven.config` | this directory only | `mvn --version`, `mvn --help`, `mvn -o validate`, `MAVEN_SKIP_RC=1 mvn --version` |
 | `pom.xml` | this directory only | `mvn -o validate` |
 
-Lists parent directories too: `mvn --version`, `mvn --help`, `mvn -o validate`, `mvn --version`.
+Lists parent directories too: `mvn --version`, `mvn --help`, `mvn -o validate`, `MAVEN_SKIP_RC=1 mvn --version`.
 
 ## Labs
 

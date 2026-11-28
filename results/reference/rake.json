@@ -21,7 +21,7 @@
      "id": "version",
      "intent": "inspect",
      "output": "rake, version 13.1.0\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -34,7 +34,7 @@
      "id": "help",
      "intent": "inspect",
      "output": "y the tasks and dependencies, then exit.\n    -p, --execute-print CODE         Execute some Ruby code, print the result, then exit.\n    -q, --quiet                      Do not log messages to standard output.\n    -r, --require MODULE             Require MODULE before executing rakefile.\n    -R, --rakelibdir RAKELIBDIR,     Auto-import any .rake files in RAKELIBDIR. (default is 'rakelib')\n        --rakelib\n    -s, --silent                     Like --quiet, but also suppresses the 'in directory' announcement.\n    -t, --trace=[OUT]                Turn on invoke/execute tracing, enable full backtrace. OUT can be stderr (default) or stdout.\n    -T, --tasks [PATTERN]            Display the tasks (matching optional PATTERN) with descriptions, then exit. -AT combination displays all the tasks, including those without descriptions.\n    -v, --verbose                    Log message to standard output.\n    -V, --version                    Display the program version.\n    -W, --where [PATTERN]            Describe the tasks (matching optional PATTERN), then exit.\n    -X, --no-deprecation-warnings    Disable the deprecation warnings.\n    -h, -H, --help                   Display this help message.\n",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -60,7 +60,7 @@
      "id": "tasks-all",
      "intent": "inspect",
      "output": "rake default  # \nrake hello    # Say hello\n",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -73,7 +73,7 @@
      "id": "prereqs",
      "intent": "inspect",
      "output": "rake default\n    hello\nrake hello\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -86,7 +86,7 @@
      "id": "describe",
      "intent": "inspect",
      "output": "rake hello\n    Say hello\n\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -99,7 +99,7 @@
      "id": "where",
      "intent": "inspect",
      "output": "rake default                        <stage>/w/p2/p1/cwd/Rakefile:8:in `<top (required)>'\nrake hello                          <stage>/w/p2/p1/cwd/Rakefile:4:in `<top (required)>'\n",
-     "secs": 0.31,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -113,7 +113,7 @@
      "intent": "inspect",
      "note": "the dry run skips the task bodies, not the Rakefile",
      "output": "** Invoke default (first_time)\n** Invoke hello (first_time)\n** Execute (dry run) hello\n** Execute (dry run) default\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -127,7 +127,7 @@
      "intent": "inspect",
      "note": "-e and -p run your code and exit before the Rakefile is looked for",
      "output": "2\n",
-     "secs": 0.31,
+     "secs": 0.32,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -140,7 +140,7 @@
      "id": "default-task",
      "intent": "build",
      "output": "",
-     "secs": 0.32,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -227,7 +227,7 @@
      "id": "tasks",
      "intent": "inspect",
      "output": "(in <stage>/w/p2/p1/cwd)\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -240,7 +240,7 @@
      "id": "dry-run",
      "intent": "inspect",
      "output": "(in <stage>/w/p2/p1/cwd)\nrake aborted!\nDon't know how to build task 'default' (See the list of available tasks with `rake --tasks`)\n\n(See full trace by running task with --trace)\n",
-     "secs": 0.31,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -266,6 +266,7 @@
    "why": "If there is no Rakefile in the current directory, Rake searches the parent directories, changes into the one where it finds a match, and loads it."
   }
  ],
+ "notes": "rake 13.1.0, the copy bundled with Ruby 3.3.6 (/usr/local/bin/rake). Nothing was installed for this file.",
  "probes": [
   {
    "command": "rake --version",

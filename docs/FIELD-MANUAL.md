@@ -10,8 +10,9 @@ it, for the command named. Where two switches are recommended together they
 were tested together, unless the text says otherwise. "No switch was found"
 means none turned up in the tool's documentation, not that none exists.
 Versions are in the [results](results/README.md); a mitigation that held on
-one version may not hold on another, and `inert audit` will tell you about
-yours.
+one version may not hold on another. `inert audit` re-tests the ones for
+looking and checking commands with your versions, and `inert lab` re-runs
+everything for one tool.
 
 ## The idea
 

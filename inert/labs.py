@@ -34,11 +34,12 @@ INTENTS = ("inspect", "check", "sync", "edit", "build")
 EXPECT = ("fires", "inert")
 
 _TOOL_KEYS = {"id", "name", "version", "requires", "docs", "env", "notes", "writable"}
-_PROBE_KEYS = {"id", "argv", "sh", "shell", "note", "label", "env", "stdin", "timeout", "requires"}
+_PROBE_KEYS = {"id", "argv", "sh", "shell", "note", "label", "env", "stdin", "timeout", "requires",
+               "empty_home_only"}
 _LAB_KEYS = {"id", "title", "arrives", "docs", "why", "setup", "prepare", "files", "cwd", "env", "run",
-             "requires", "notes", "paired_with"}
+             "requires", "notes", "paired_with", "empty_home_only"}
 _RUN_KEYS = {"id", "argv", "sh", "shell", "label", "intent", "expect", "note", "recipe", "match", "env",
-             "stdin", "pty", "timeout", "linger", "requires"}
+             "stdin", "pty", "timeout", "linger", "requires", "empty_home_only"}
 _FILE_KEYS = {"content", "append", "symlink", "mode"}
 _ID = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 
@@ -203,6 +204,38 @@ def shown(spec: dict) -> str:
     if "sh" in spec:
         return "%s   (with %s)" % (_exact(spec), " ".join(sets))
     return " ".join(sets + [_exact(spec)])
+
+
+# A lab may write to its run's HOME: that HOME is an empty directory made for
+# the run. With ``--home real`` it is the user's own, and the same command
+# would overwrite their files or change their global configuration. Such
+# commands are recognised by what they are written with, and are never run
+# against a real home directory.
+_USER_STATE = re.compile(
+    r"\$HOME\b|\$\{HOME\}"            # the HOME variable in a shell line
+    r"|(?<![\w/.~])~(?=[/\s\"')]|$)"   # a tilde the shell would expand
+    r"|\{\{REAL_HOME\}\}"
+    r"|(?<!\S)--global\b|(?<!\S)--user\b"
+    r"|\bconfig\s+set\b")
+LOOKING = ("inspect", "check")
+NEEDS_EMPTY_HOME = ("writes to the home directory or to user-level configuration, or needs a home "
+                    "directory prepared by its lab, so it is only run with an empty HOME")
+
+
+def _texts(spec: dict):
+    if "sh" in spec:
+        yield spec["sh"]
+    if "argv" in spec:
+        yield " ".join(spec["argv"])
+    if "stdin" in spec:
+        yield spec["stdin"]
+    for step in spec.get("setup", []) + spec.get("prepare", []):
+        yield " ".join(step)
+
+
+def touches_user_state(*specs: dict) -> bool:
+    """True if a run or probe (or the lab around it) must never see a real home directory."""
+    return any(s.get("empty_home_only") or any(_USER_STATE.search(text) for text in _texts(s)) for s in specs)
 
 
 def _command(spec: dict, stage: Stage, cwd: str, fixture: str) -> list:
@@ -473,6 +506,28 @@ def _boxer(tool: dict, stage: Stage, real_home: bool = False):
     return (lambda cmd: sandbox.wrap(cmd, writable)), True
 
 
+def _files_under(top: str) -> set:
+    found = set()
+    for base, dirs, files in os.walk(top):
+        rel = os.path.relpath(base, top)
+        for name in files:
+            found.add(os.path.normpath(os.path.join(rel, name)))
+        for name in dirs:
+            if os.path.islink(os.path.join(base, name)):
+                found.add(os.path.normpath(os.path.join(rel, name)))
+    return found
+
+
+def _summarise_paths(paths: set, depth: int = 3, limit: int = 12) -> list:
+    """New files in the run's HOME, cut to ``depth`` components so a cache reads as one line."""
+    short = set()
+    for p in paths:
+        parts = p.split(os.sep)
+        short.add("/".join(parts[:depth] + ["…"]) if len(parts) > depth else "/".join(parts))
+    short = sorted(short)
+    return short[:limit] + (["… and %d more" % (len(short) - limit)] if len(short) > limit else [])
+
+
 def tool_version(doc: dict) -> str:
     tool = doc["tool"]
     try:
@@ -485,13 +540,23 @@ def tool_version(doc: dict) -> str:
 
 
 def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = None,
-            keep: bool = False) -> dict:
-    """Run every command of one lab, each in a freshly built fixture."""
+            keep: bool = False, intents: tuple | None = None) -> dict:
+    """Run every command of one lab, each in a freshly built fixture.
+
+    ``intents`` limits the runs to those intents. With ``real_home`` the limit
+    is always looking and checking: nothing that installs, builds or edits is
+    run against a person's own home directory, and neither is any run that
+    would write there itself (see ``touches_user_state``).
+    """
     tool = doc["tool"]
+    if real_home:
+        intents = tuple(i for i in (intents or LOOKING) if i in LOOKING)
     result = {"id": lab["id"], "title": lab["title"], "arrives": lab["arrives"],
               "delivery": DELIVERY[lab["arrives"]], "plants": sorted(lab.get("files", {})), "runs": []}
     for run in lab["run"]:
         if only and run["id"] != only:
+            continue
+        if intents is not None and run["intent"] not in intents:
             continue
         rr = {"id": run["id"], "intent": run["intent"], "expect": run.get("expect"),
               "command": shown(run)}
@@ -505,6 +570,10 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
         miss = _missing(tool, lab, run)
         if miss:
             rr.update(status="skipped", skip_reason="%s not found on PATH" % miss)
+            result["runs"].append(rr)
+            continue
+        if real_home and touches_user_state(run, lab):
+            rr.update(status="skipped", skip_reason=NEEDS_EMPTY_HOME, needs_empty_home=True)
             result["runs"].append(rr)
             continue
 
@@ -552,6 +621,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
             env = _merged_env(stage, cwd, real_home, tool, lab, run)
             cmd = box(_command(run, stage, cwd, fixture))
             timeout = run.get("timeout", 120)
+            home_before = None if real_home else _files_under(stage.home)
             t0 = time.time()
             typed = stage.expand(run["stdin"], cwd, fixture) if "stdin" in run else None
             if run.get("pty"):
@@ -582,6 +652,10 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
                       status="new" if expect is None else ("ok" if expect == verdict else "CHANGED"),
                       evidence=stage.scrub(stage.evidence()),
                       output=stage.scrub(out)[-OUTPUT_TAIL:])
+            if home_before is not None:
+                left = _summarise_paths(_files_under(stage.home) - home_before)
+                if left:
+                    rr["home_writes"] = left
             if "match" in run:
                 rr["matched"] = re.search(run["match"], out) is not None
                 if not rr["matched"] and rr["status"] == "ok":
@@ -601,6 +675,9 @@ def run_probe(doc: dict, probe: dict, layout: str = "outside", real_home: bool =
     if layout not in LAYOUTS:
         raise LabError("layout must be one of %s" % ", ".join(LAYOUTS))
     res = {"id": probe["id"], "layout": layout, "command": shown(probe)}
+    if real_home and touches_user_state(probe):
+        res.update(status="skipped", skip_reason=NEEDS_EMPTY_HOME, needs_empty_home=True)
+        return res
     miss = _missing(tool, probe) or (None if shutil.which("strace") else "strace")
     if miss:
         res.update(status="skipped", skip_reason="%s not found on PATH" % miss)

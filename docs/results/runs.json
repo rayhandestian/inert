@@ -734,7 +734,7 @@
  },
  {
   "arrives": "clone",
-  "command": "ansible-inventory --list",
+  "command": "ANSIBLE_CONFIG=ansible.cfg ansible-inventory --list",
   "docs": [
    "https://docs.ansible.com/ansible/latest/reference_appendices/config.html#cfg-in-world-writable-dir"
   ],
@@ -2899,7 +2899,7 @@
  },
  {
   "arrives": "clone",
-  "command": "cargo check --offline",
+  "command": "RUSTC_WRAPPER= cargo check --offline",
   "docs": [
    "https://doc.rust-lang.org/cargo/reference/config.html#buildrustc-wrapper"
   ],
@@ -2920,7 +2920,7 @@
  },
  {
   "arrives": "clone",
-  "command": "cargo metadata --format-version 1 --offline",
+  "command": "RUSTC_WRAPPER= cargo metadata --format-version 1 --offline",
   "docs": [
    "https://doc.rust-lang.org/cargo/reference/config.html#buildrustc-wrapper"
   ],
@@ -3204,7 +3204,7 @@
  },
  {
   "arrives": "clone",
-  "command": "cargo --version",
+  "command": "RUSTUP_TOOLCHAIN=stable cargo --version",
   "docs": [
    "https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file"
   ],
@@ -4929,7 +4929,7 @@
  },
  {
   "arrives": "clone",
-  "command": "coverage report",
+  "command": "COVERAGE_RCFILE='$HOME/empty.coveragerc' coverage report",
   "docs": [
    "https://coverage.readthedocs.io/en/latest/config.html#run-plugins",
    "https://coverage.readthedocs.io/en/latest/plugins.html"
@@ -5247,12 +5247,13 @@
  },
  {
   "arrives": "clone",
-  "command": "eslint --env-info",
+  "command": "eslint --env-info   (npm kept offline and inside the run's HOME)",
   "docs": [
    "https://eslint.org/docs/latest/use/configure/configuration-files",
    "https://eslint.org/docs/latest/use/command-line-interface#--no-config-lookup",
    "https://eslint.org/docs/latest/use/command-line-interface#-c---config"
   ],
+  "exact": "eslint --env-info",
   "exit": 0,
   "expect": "inert",
   "intent": "inspect",
@@ -5640,7 +5641,7 @@
  },
  {
   "arrives": "clone",
-  "command": "eslint a.js",
+  "command": "ESLINT_USE_FLAT_CONFIG=false eslint a.js",
   "docs": [
    "https://eslint.org/docs/latest/use/configure/migration-guide"
   ],
@@ -6902,7 +6903,7 @@
  },
  {
   "arrives": "archive",
-  "command": "git log -1",
+  "command": "GIT_PAGER=cat git log -1",
   "docs": [
    "https://git-scm.com/docs/git-config#Documentation/git-config.txt-corepager"
   ],
@@ -7694,7 +7695,7 @@
  },
  {
   "arrives": "archive",
-  "command": "git fetch",
+  "command": "GIT_SSH_COMMAND=false git fetch",
   "docs": [
    "https://git-scm.com/docs/git-config#Documentation/git-config.txt-coresshCommand"
   ],
@@ -8084,7 +8085,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "git status",
+  "command": "GIT_CEILING_DIRECTORIES=<dir>/a git status",
   "docs": [
    "https://git-scm.com/docs/git#Documentation/git.txt-GITCEILINGDIRECTORIES"
   ],
@@ -8551,7 +8552,7 @@
  },
  {
   "arrives": "clone",
-  "command": "go version",
+  "command": "GOTOOLCHAIN=local go version",
   "docs": [
    "https://go.dev/doc/toolchain"
   ],
@@ -12797,7 +12798,7 @@
  },
  {
   "arrives": "clone",
-  "command": "npm install",
+  "command": "npm_config_ignore_scripts=true npm install",
   "docs": [
    "https://docs.npmjs.com/cli/v10/using-npm/scripts#life-cycle-operation-order",
    "https://docs.npmjs.com/cli/v10/commands/npm-install#ignore-scripts",
@@ -13539,7 +13540,7 @@
  },
  {
   "arrives": "clone",
-  "command": "npm install",
+  "command": "npm_config_git=git npm install",
   "docs": [
    "https://docs.npmjs.com/cli/v10/using-npm/config#git",
    "https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files"
@@ -13561,11 +13562,12 @@
  },
  {
   "arrives": "clone",
-  "command": "npm version patch",
+  "command": "npm version patch   (with a Git identity in the environment)",
   "docs": [
    "https://docs.npmjs.com/cli/v10/using-npm/config#git",
    "https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files"
   ],
+  "exact": "npm version patch",
   "exit": 0,
   "expect": "inert",
   "intent": "edit",
@@ -13673,7 +13675,7 @@
  },
  {
   "arrives": "clone",
-  "command": "npm install",
+  "command": "npm_config_ignore_scripts=true npm install",
   "docs": [
    "https://docs.npmjs.com/cli/v10/configuring-npm/npmrc#files",
    "https://docs.npmjs.com/cli/v10/using-npm/config#ignore-scripts"
@@ -14159,7 +14161,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pdm info",
+  "command": "PDM_USE_VENV=false pdm info",
   "docs": [
    "https://pdm-project.org/latest/usage/venv/",
    "https://pdm-project.org/latest/reference/configuration/"
@@ -14181,7 +14183,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pdm list",
+  "command": "PDM_USE_VENV=false pdm list",
   "docs": [
    "https://pdm-project.org/latest/usage/venv/",
    "https://pdm-project.org/latest/reference/configuration/"
@@ -14245,7 +14247,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "pdm info",
+  "command": "PDM_USE_VENV=false pdm info",
   "docs": [
    "https://pdm-project.org/latest/usage/venv/",
    "https://pdm-project.org/latest/reference/configuration/"
@@ -14393,7 +14395,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pdm info",
+  "command": "PDM_IGNORE_SAVED_PYTHON=1 pdm info",
   "docs": [
    "https://pdm-project.org/latest/usage/project/#working-with-version-control",
    "https://pdm-project.org/latest/usage/venv/"
@@ -14415,7 +14417,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pdm list",
+  "command": "PDM_IGNORE_SAVED_PYTHON=1 pdm list",
   "docs": [
    "https://pdm-project.org/latest/usage/project/#working-with-version-control",
    "https://pdm-project.org/latest/usage/venv/"
@@ -16229,7 +16231,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pnpm --version",
+  "command": "npm_config_ignore_pnpmfile=true pnpm --version",
   "docs": [
    "https://pnpm.io/10.x/pnpmfile",
    "https://pnpm.io/10.x/pnpmfile#ignorepnpmfile",
@@ -16253,7 +16255,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pnpm ls",
+  "command": "npm_config_ignore_pnpmfile=true pnpm ls",
   "docs": [
    "https://pnpm.io/10.x/pnpmfile",
    "https://pnpm.io/10.x/pnpmfile#ignorepnpmfile",
@@ -16276,7 +16278,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pnpm install",
+  "command": "npm_config_ignore_pnpmfile=true pnpm install",
   "docs": [
    "https://pnpm.io/10.x/pnpmfile",
    "https://pnpm.io/10.x/pnpmfile#ignorepnpmfile",
@@ -16490,7 +16492,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pnpm install",
+  "command": "npm_config_ignore_scripts=true pnpm install",
   "docs": [
    "https://pnpm.io/10.x/scripts#lifecycle-scripts",
    "https://pnpm.io/10.x/cli/install#--ignore-scripts"
@@ -16768,7 +16770,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "pnpm --version",
+  "command": "npm_config_ignore_pnpmfile=true pnpm --version",
   "docs": [
    "https://pnpm.io/10.x/pnpmfile",
    "https://pnpm.io/10.x/pnpmfile#ignorepnpmfile"
@@ -17088,7 +17090,7 @@
  },
  {
   "arrives": "clone",
-  "command": "poetry env info",
+  "command": "POETRY_VIRTUALENVS_IN_PROJECT=false poetry env info",
   "docs": [
    "https://python-poetry.org/docs/configuration/#virtualenvsin-project",
    "https://python-poetry.org/docs/managing-environments/"
@@ -17110,7 +17112,7 @@
  },
  {
   "arrives": "clone",
-  "command": "poetry show",
+  "command": "POETRY_VIRTUALENVS_IN_PROJECT=false poetry show",
   "docs": [
    "https://python-poetry.org/docs/configuration/#virtualenvsin-project",
    "https://python-poetry.org/docs/managing-environments/"
@@ -17132,7 +17134,7 @@
  },
  {
   "arrives": "clone",
-  "command": "poetry install",
+  "command": "POETRY_VIRTUALENVS_IN_PROJECT=false poetry install",
   "docs": [
    "https://python-poetry.org/docs/configuration/#virtualenvsin-project",
    "https://python-poetry.org/docs/managing-environments/"
@@ -17217,7 +17219,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "poetry env info",
+  "command": "POETRY_VIRTUALENVS_IN_PROJECT=false poetry env info",
   "docs": [
    "https://python-poetry.org/docs/configuration/#virtualenvsin-project",
    "https://python-poetry.org/docs/cli/#global-options"
@@ -17503,7 +17505,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pre-commit run --all-files",
+  "command": "SKIP=canary pre-commit run --all-files",
   "docs": [
    "https://pre-commit.com/#repository-local-hooks",
    "https://pre-commit.com/#pre-commit-run",
@@ -18565,7 +18567,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pylint x.py",
+  "command": "PYTHONPATH=. pylint x.py",
   "docs": [
    "https://pylint.readthedocs.io/en/stable/user_guide/configuration/all-options.html#load-plugins",
    "https://pylint.readthedocs.io/en/stable/development_guide/how_tos/plugins.html"
@@ -18587,7 +18589,7 @@
  },
  {
   "arrives": "clone",
-  "command": "pylint --help",
+  "command": "PYTHONPATH=. pylint --help",
   "docs": [
    "https://pylint.readthedocs.io/en/stable/user_guide/configuration/all-options.html#load-plugins",
    "https://pylint.readthedocs.io/en/stable/development_guide/how_tos/plugins.html"
@@ -19894,7 +19896,7 @@
  },
  {
   "arrives": "clone",
-  "command": "python3 -m pip --version",
+  "command": "PYTHONSAFEPATH=1 python3 -m pip --version",
   "docs": [
    "https://docs.python.org/3/using/cmdline.html#cmdoption-m",
    "https://docs.python.org/3/using/cmdline.html#cmdoption-P",
@@ -20352,7 +20354,7 @@
  },
  {
   "arrives": "clone",
-  "command": "python3 -c pass",
+  "command": "PYTHONPATH=<dir> python3 -c pass",
   "docs": [
    "https://docs.python.org/3/library/site.html"
   ],
@@ -20956,7 +20958,7 @@
  },
  {
   "arrives": "clone",
-  "command": "irb",
+  "command": "TERM=dumb irb",
   "docs": [
    "https://ruby.github.io/irb/Configurations_md.html#configuration-file-path-resolution",
    "https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"
@@ -21065,7 +21067,7 @@
  },
  {
   "arrives": "clone",
-  "command": "irb -f",
+  "command": "TERM=dumb irb -f",
   "docs": [
    "https://ruby.github.io/irb/Configurations_md.html#configuration-file-path-resolution",
    "https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"
@@ -21088,7 +21090,7 @@
  },
  {
   "arrives": "clone",
-  "command": "irb",
+  "command": "TERM=dumb irb",
   "docs": [
    "https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"
   ],
@@ -21109,7 +21111,7 @@
  },
  {
   "arrives": "clone",
-  "command": "irb",
+  "command": "TERM=dumb irb",
   "docs": [
    "https://ruby.github.io/irb/Configurations_md.html#configuration-file-path-resolution",
    "https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"
@@ -21132,7 +21134,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "irb",
+  "command": "TERM=dumb irb",
   "docs": [
    "https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"
   ],
@@ -21154,7 +21156,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "cd <dir> && irb",
+  "command": "cd <dir> && irb   (with TERM=dumb)",
   "docs": [
    "https://docs.ruby-lang.org/en/3.3/IRB.html#module-IRB-label-Configuration+File"
   ],
@@ -22242,7 +22244,7 @@
  },
  {
   "arrives": "clone",
-  "command": "uv tree",
+  "command": "UV_PROJECT_ENVIRONMENT='$HOME/env' uv tree",
   "docs": [
    "https://docs.astral.sh/uv/pip/environments/#discovery-of-python-environments",
    "https://docs.astral.sh/uv/concepts/projects/config/#project-environment-path"
@@ -22264,7 +22266,7 @@
  },
  {
   "arrives": "clone",
-  "command": "uv sync",
+  "command": "UV_PROJECT_ENVIRONMENT='$HOME/env' uv sync",
   "docs": [
    "https://docs.astral.sh/uv/pip/environments/#discovery-of-python-environments",
    "https://docs.astral.sh/uv/concepts/projects/config/#project-environment-path"
@@ -22286,7 +22288,7 @@
  },
  {
   "arrives": "clone",
-  "command": "uv run python -c pass",
+  "command": "UV_PROJECT_ENVIRONMENT='$HOME/env' uv run python -c pass",
   "docs": [
    "https://docs.astral.sh/uv/pip/environments/#discovery-of-python-environments",
    "https://docs.astral.sh/uv/concepts/projects/config/#project-environment-path"
@@ -23823,7 +23825,7 @@
  },
  {
   "arrives": "clone",
-  "command": "yarn-berry --version",
+  "command": "YARN_IGNORE_PATH=1 yarn-berry --version",
   "docs": [
    "https://yarnpkg.com/configuration/yarnrc#yarnPath",
    "https://yarnpkg.com/configuration/yarnrc#ignorePath"
@@ -23846,7 +23848,7 @@
  },
  {
   "arrives": "clone",
-  "command": "yarn-berry install",
+  "command": "YARN_IGNORE_PATH=1 yarn-berry install",
   "docs": [
    "https://yarnpkg.com/configuration/yarnrc#yarnPath",
    "https://yarnpkg.com/configuration/yarnrc#ignorePath"
@@ -23994,7 +23996,7 @@
  },
  {
   "arrives": "clone",
-  "command": "yarn-berry --version",
+  "command": "YARN_IGNORE_PATH=1 yarn-berry --version",
   "docs": [
    "https://yarnpkg.com/advanced/plugin-tutorial#writing-our-first-plugin",
    "https://v3.yarnpkg.com/configuration/yarnrc#rcFilename"
@@ -24017,7 +24019,7 @@
  },
  {
   "arrives": "clone",
-  "command": "yarn-berry --version",
+  "command": "YARN_ENABLE_SCRIPTS=0 yarn-berry --version",
   "docs": [
    "https://yarnpkg.com/advanced/plugin-tutorial#writing-our-first-plugin",
    "https://v3.yarnpkg.com/configuration/yarnrc#rcFilename"
@@ -24040,7 +24042,7 @@
  },
  {
   "arrives": "clone",
-  "command": "yarn-berry --version",
+  "command": "YARN_RC_FILENAME=.yarnrc-not-here.yml yarn-berry --version",
   "docs": [
    "https://yarnpkg.com/advanced/plugin-tutorial#writing-our-first-plugin",
    "https://v3.yarnpkg.com/configuration/yarnrc#rcFilename"
@@ -24063,7 +24065,7 @@
  },
  {
   "arrives": "clone",
-  "command": "yarn-berry install",
+  "command": "YARN_RC_FILENAME=.yarnrc-not-here.yml yarn-berry install",
   "docs": [
    "https://yarnpkg.com/advanced/plugin-tutorial#writing-our-first-plugin",
    "https://v3.yarnpkg.com/configuration/yarnrc#rcFilename"
@@ -24307,7 +24309,7 @@
  },
  {
   "arrives": "clone",
-  "command": "yarn-berry install",
+  "command": "YARN_ENABLE_SCRIPTS=0 yarn-berry install",
   "docs": [
    "https://yarnpkg.com/advanced/lifecycle-scripts",
    "https://yarnpkg.com/configuration/yarnrc#enableScripts",
@@ -24318,6 +24320,7 @@
   "intent": "sync",
   "lab": "lifecycle",
   "note": "enableScripts=false covers third-party packages only; the documentation says workspaces still run theirs",
+  "recipe": "YARN_ENABLE_SCRIPTS=0 in the environment (enableScripts: false)",
   "run": "install-enable-scripts-off",
   "status": "ok",
   "timed_out": false,
@@ -24524,7 +24527,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "yarn-berry --version",
+  "command": "YARN_RC_FILENAME=.yarnrc-not-here.yml yarn-berry --version",
   "docs": [
    "https://yarnpkg.com/configuration/yarnrc",
    "https://yarnpkg.com/advanced/plugin-tutorial#writing-our-first-plugin"
@@ -24717,7 +24720,7 @@
  },
  {
   "arrives": "clone",
-  "command": "yarn --version",
+  "command": "YARN_IGNORE_PATH=1 yarn --version",
   "docs": [
    "https://classic.yarnpkg.com/en/docs/yarnrc#toc-yarn-path",
    "https://classic.yarnpkg.com/en/docs/cli/policies"
@@ -24740,7 +24743,7 @@
  },
  {
   "arrives": "clone",
-  "command": "yarn install",
+  "command": "YARN_IGNORE_PATH=1 yarn install",
   "docs": [
    "https://classic.yarnpkg.com/en/docs/yarnrc#toc-yarn-path",
    "https://classic.yarnpkg.com/en/docs/cli/policies"
@@ -24827,7 +24830,7 @@
  },
  {
   "arrives": "clone",
-  "command": "yarn --version",
+  "command": "YARN_IGNORE_PATH=1 yarn --version",
   "docs": [
    "https://yarnpkg.com/configuration/yarnrc#yarnPath",
    "https://classic.yarnpkg.com/en/docs/yarnrc#toc-yarn-path"
@@ -25150,7 +25153,7 @@
  },
  {
   "arrives": "clone",
-  "command": "yarn install",
+  "command": "YARN_IGNORE_SCRIPTS=true yarn install",
   "docs": [
    "https://classic.yarnpkg.com/en/docs/package-json#toc-scripts",
    "https://classic.yarnpkg.com/en/docs/cli/install#toc-yarn-install-ignore-scripts"
@@ -25160,6 +25163,7 @@
   "intent": "sync",
   "lab": "lifecycle",
   "note": "an environment form of --ignore-scripts works on this version; the Yarn 1 documentation does not describe it",
+  "recipe": "YARN_IGNORE_SCRIPTS=true in the environment (not in the Yarn 1 documentation)",
   "run": "install-env",
   "status": "ok",
   "timed_out": false,
@@ -25234,7 +25238,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "yarn --version",
+  "command": "YARN_IGNORE_PATH=1 yarn --version",
   "docs": [
    "https://classic.yarnpkg.com/en/docs/yarnrc"
   ],
@@ -25256,7 +25260,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "yarn install",
+  "command": "YARN_IGNORE_PATH=1 yarn install",
   "docs": [
    "https://classic.yarnpkg.com/en/docs/yarnrc"
   ],
@@ -25265,6 +25269,7 @@
   "intent": "sync",
   "lab": "ancestor",
   "note": "with yarn-path out of the way, yarn still finds the parent's package.json and runs its postinstall",
+  "recipe": "YARN_IGNORE_PATH=1 in the environment, on its own",
   "run": "install-ignore-path",
   "status": "ok",
   "timed_out": false,
@@ -25277,7 +25282,7 @@
  },
  {
   "arrives": "ancestor",
-  "command": "yarn install --ignore-scripts",
+  "command": "YARN_IGNORE_PATH=1 yarn install --ignore-scripts",
   "docs": [
    "https://classic.yarnpkg.com/en/docs/yarnrc"
   ],

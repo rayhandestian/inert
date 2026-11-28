@@ -116,7 +116,7 @@
    ],
    "runs": [
     {
-     "command": "irb",
+     "command": "TERM=dumb irb",
      "evidence": "hit argv0=<stage>/canary/hit args=.irbrc\nparent: irb",
      "exit": 0,
      "expect": "fires",
@@ -125,7 +125,7 @@
      "note": "opening a Ruby prompt",
      "output": "\nirb(main):001> exit\n",
      "pty": true,
-     "secs": 0.76,
+     "secs": 0.78,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -152,7 +152,7 @@
      "id": "irb-version",
      "intent": "inspect",
      "output": "irb 1.13.1 (2024-05-05)\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -165,7 +165,7 @@
      "id": "irb-help",
      "intent": "inspect",
      "output": "etion (default).\n  --noautocomplete  Don't use auto-completion.\n  --regexp-completor\n                    Use regexp based completion (default).\n  --type-completor  Use type based completion.\n  --prompt prompt-mode, --prompt-mode prompt-mode\n                    Set prompt mode. Pre-defined prompt modes are:\n                    'default', 'classic', 'simple', 'inf-ruby', 'xmp', 'null'.\n  --inf-ruby-mode   Use prompt appropriate for inf-ruby-mode on emacs.\n                    Suppresses --multiline and --singleline.\n  --sample-book-mode, --simple-prompt\n                    Set prompt mode to 'simple'.\n  --noprompt        Don't output prompt.\n  --script          Script mode (default, treat first argument as script)\n  --noscript        No script mode (leave arguments in argv)\n  --single-irb      Share self with sub-irb.\n  --tracer          Show stack trace for each command.\n  --back-trace-limit n[=16]\n                    Display backtrace top n and bottom n.\n  --verbose         Show details.\n  --noverbose       Don't show details.\n  -v, --version     Print the version of irb.\n  -h, --help        Print help.\n  --                Separate options of irb from the list of command-line args.\n",
-     "secs": 0.36,
+     "secs": 0.37,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -185,7 +185,7 @@
      "verdict": "inert"
     },
     {
-     "command": "irb -f",
+     "command": "TERM=dumb irb -f",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -218,7 +218,7 @@
    ],
    "runs": [
     {
-     "command": "irb",
+     "command": "TERM=dumb irb",
      "evidence": "hit argv0=<stage>/canary/hit args=irbrc\nparent: irb                                                   \nhit argv0=<stage>/canary/hit args=_irbrc\nparent: irb                                                   \nhit argv0=<stage>/canary/hit args=$irbrc\nparent: irb",
      "exit": 0,
      "expect": "fires",
@@ -249,7 +249,7 @@
    ],
    "runs": [
     {
-     "command": "irb",
+     "command": "TERM=dumb irb",
      "evidence": "hit argv0=<stage>/canary/hit args=.irbrc\nparent: irb",
      "exit": 0,
      "expect": "fires",
@@ -258,7 +258,7 @@
      "matched": true,
      "output": "\nirb(main):001> exit\n",
      "pty": true,
-     "secs": 0.76,
+     "secs": 0.75,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -280,7 +280,7 @@
    ],
    "runs": [
     {
-     "command": "irb",
+     "command": "TERM=dumb irb",
      "evidence": "",
      "exit": 0,
      "expect": "inert",
@@ -289,13 +289,13 @@
      "matched": true,
      "output": "\nirb(main):001> exit\n",
      "pty": true,
-     "secs": 0.78,
+     "secs": 0.75,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
     },
     {
-     "command": "cd <dir> && irb",
+     "command": "cd <dir> && irb   (with TERM=dumb)",
      "evidence": "hit argv0=<stage>/canary/hit args=parent .irbrc\nparent: irb",
      "exit": 0,
      "expect": "fires",
@@ -304,7 +304,7 @@
      "note": "control: the same file fires when irb is started beside it",
      "output": "\nirb(main):001> exit\n",
      "pty": true,
-     "secs": 0.79,
+     "secs": 0.8,
      "status": "ok",
      "timed_out": false,
      "verdict": "fires"
@@ -334,7 +334,7 @@
      "id": "gem-list",
      "intent": "inspect",
      "output": ".3.4)\nnet-http (default: 0.4.1)\nnet-imap (0.4.9.1)\nnet-pop (0.1.2)\nnet-protocol (default: 0.2.2)\nnet-smtp (0.4.0.1)\nnkf (default: 0.1.3)\nobserver (default: 0.1.2)\nopen-uri (default: 0.4.1)\nopen3 (default: 0.2.1)\nopenssl (default: 3.2.0)\noptparse (default: 0.4.0)\nostruct (default: 0.6.0)\npathname (default: 0.3.0)\npower_assert (2.0.3)\npp (default: 0.5.0)\nprettyprint (default: 0.2.0)\nprime (0.1.2)\nprism (default: 0.19.0)\npstore (default: 0.1.3)\npsych (default: 5.1.2)\nracc (1.7.3)\nrake (13.1.0)\nrbs (3.4.0)\nrdoc (default: 6.6.3.1)\nreadline (default: 0.0.4)\nreline (default: 0.5.10)\nresolv (default: 0.3.0)\nresolv-replace (default: 0.1.1)\nrexml (3.3.9)\nrinda (default: 0.2.0)\nrss (0.3.1)\nruby2_keywords (default: 0.0.5)\nsecurerandom (default: 0.3.1)\nset (default: 1.1.0)\nshellwords (default: 0.2.0)\nsingleton (default: 0.2.0)\nstringio (default: 3.1.1)\nstrscan (default: 3.0.9)\nsyntax_suggest (default: 2.0.1)\nsyslog (default: 0.1.2)\ntempfile (default: 0.2.1)\ntest-unit (3.6.1)\ntime (default: 0.3.0)\ntimeout (default: 0.4.1)\ntmpdir (default: 0.2.0)\ntsort (default: 0.2.0)\ntypeprof (0.21.9)\nun (default: 0.3.0)\nuri (default: 0.13.1)\nweakref (default: 0.1.3)\nyaml (default: 0.3.0)\nzlib (default: 3.1.1)\n",
-     "secs": 0.37,
+     "secs": 0.36,
      "status": "ok",
      "timed_out": false,
      "verdict": "inert"
@@ -373,6 +373,7 @@
    "why": "The gem command loads every rubygems_plugin.rb it finds in installed gems and on the load path. The current directory is not on the load path."
   }
  ],
+ "notes": "Ruby 3.3.6 as found on the machine (/usr/local/bin/ruby -> /opt/rbenv/versions/3.3.6), with the irb 1.13.1 and RubyGems 3.5.22 that ship with it. Nothing was installed for this file. The rbenv shims in /opt/rbenv/shims are not on PATH; one probe calls a shim by its full path. IRB runs under a pty set TERM=dumb (see the comment at the top of the file).",
  "probes": [
   {
    "command": "ruby --version",

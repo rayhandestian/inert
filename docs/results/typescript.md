@@ -6,6 +6,10 @@ Documentation: <https://www.typescriptlang.org/tsconfig/>
 
 Generated from `labs/typescript.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+`tsc` on PATH of the measuring machine is TypeScript 7.0.2, the native implementation (npm package typescript@7, a small launcher plus a platform binary). The JavaScript implementation, TypeScript 6.0.2, is also installed at /opt/node22/bin/tsc and is measured by the runs that name that path; they are skipped where it does not exist. `tsserver` on PATH is the JavaScript language server from typescript@6.0.3 (`npm install -g typescript`). tsserver is started with --disableAutomaticTypingAcquisition so that it cannot go looking for @types packages on the network. That flag and --allowLocalPluginLoads are tsserver start-up options that exist in its source; the TypeScript wiki pages on tsserver and on plugins do not list them.
+
 ## What it looks for in an empty directory
 
 Traced with `strace`: `tsc --version`, `tsc --help`, `tsc`, `tsc --showConfig`, `tsc --noEmit -p .`, `tsc -b`.

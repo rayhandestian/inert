@@ -1,6 +1,7 @@
 {
  "docs": "https://docs.astral.sh/ruff/configuration/",
  "labs": [],
+ "notes": "ruff 0.16 as found on the machine (uv tool install ruff). No labs: the documentation describes no configuration key that runs code.",
  "probes": [
   {
    "command": "ruff --version",

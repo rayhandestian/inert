@@ -6,6 +6,10 @@ Documentation: <https://github.com/scop/bash-completion>
 
 Generated from `labs/bash-completion.toml` by `python3 -m inert report`. Do not edit by hand.
 
+## How it was set up
+
+Ubuntu package bash-completion plus the completion script that ships with Git. Loaded with: source /usr/share/bash-completion/bash_completion. Every run has HISTFILE set to the empty string, so the interactive shell writes no history file.
+
 ## Labs
 
 ### <a id="make-tab"></a>a Makefile with a $(shell …) assignment, and Tab after `make `

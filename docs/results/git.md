@@ -62,7 +62,7 @@ Documented: <https://git-scm.com/docs/git-config#Documentation/git-config.txt-co
 | `git config --list` | inspect | **fires** | on a terminal |
 | `git status` | inspect | inert | on a terminal |
 | `git --no-pager log -1` | inspect | inert | mitigation: --no-pager; on a terminal |
-| `git log -1` | inspect | inert | mitigation: GIT_PAGER=cat in the environment outranks core.pager; on a terminal |
+| `GIT_PAGER=cat git log -1` | inspect | inert | mitigation: GIT_PAGER=cat in the environment outranks core.pager; on a terminal |
 
 ### <a id="hooks"></a>hook scripts in a .git/hooks that came with the directory
 
@@ -189,7 +189,7 @@ Documented: <https://git-scm.com/docs/git-config#Documentation/git-config.txt-co
 | `git remote show origin` | sync | **fires** | looks read-only, but asks the remote |
 | `git ls-remote` | sync | **fires** |  |
 | `git fetch` | sync | **fires** |  |
-| `git fetch` | sync | inert | mitigation: GIT_SSH_COMMAND in the environment outranks core.sshCommand; exit 128 |
+| `GIT_SSH_COMMAND=false git fetch` | sync | inert | mitigation: GIT_SSH_COMMAND in the environment outranks core.sshCommand; exit 128 |
 
 ### <a id="ext-remote"></a>an ext:: remote URL, with protocol.ext.allow switched on in the same config
 
@@ -296,7 +296,7 @@ Documented: <https://git-scm.com/docs/git#Documentation/git.txt-GITCEILINGDIRECT
 | command | intent | verdict |  |
 |---|---|---|---|
 | `git status` | inspect | **fires** |  |
-| `git status` | inspect | inert | mitigation: GIT_CEILING_DIRECTORIES stops the upward search; exit 128 |
+| `GIT_CEILING_DIRECTORIES=<dir>/a git status` | inspect | inert | mitigation: GIT_CEILING_DIRECTORIES stops the upward search; exit 128 |
 | `git status (the parent directory and its .git belong to another user)` | inspect | inert | Git refuses a repository owned by someone else (safe.directory). Needs root to set up.; printed the recorded message; exit 128 |
 
 ### <a id="clone-from-hostile"></a>cloning or fetching FROM a directory that carries every trick above

@@ -178,3 +178,35 @@ def test_a_tool_page_without_notes_has_no_empty_section(tmp_path):
     out = tmp_path / "out"
     write_report(str(make_results(tmp_path)), str(out))
     assert "How it was set up" not in (out / "git.md").read_text()
+
+
+def test_marked_spans_in_a_document_are_filled_and_everything_else_is_left_alone():
+    from inert.report import fill_numbers
+    text = "Intro.\n<!--n:A-->old words<!--/n--> in a\nparagraph, and <!--n:B-->5<!--/n--> more.\n"
+    assert fill_numbers(text, {"A": "new words", "B": "7"}) == (
+        "Intro.\n<!--n:A-->new words<!--/n--> in a\nparagraph, and <!--n:B-->7<!--/n--> more.\n")
+
+
+def test_a_marked_span_with_no_value_is_an_error_not_a_silent_gap():
+    import pytest
+    from inert.report import fill_numbers
+    with pytest.raises(KeyError):
+        fill_numbers("<!--n:MISSING-->x<!--/n-->", {"A": "1"})
+
+
+def test_document_numbers_include_the_recorded_audit_when_there_is_one(tmp_path):
+    from inert.report import document_numbers
+    d = make_results(tmp_path)
+    assert "AUDIT_COUNT" not in document_numbers(str(d))
+    (d / "audit-git.txt").write_text("x\nWhere this machine differs from the reference verdicts (4):\n  a\n")
+    values = document_numbers(str(d))
+    assert values["AUDIT_COUNT"] == "4"
+    assert values["NUMBERS_INTRO"].startswith("1 tools, 2 labs")
+
+
+def test_the_mitigation_tables_have_anchors_that_do_not_change_with_the_counts(tmp_path):
+    out = tmp_path / "out"
+    write_report(str(make_results(tmp_path)), str(out))
+    summary = (out / "README.md").read_text()
+    assert '<a id="mitigations-that-held"></a>' in summary
+    assert '<a id="mitigations-that-did-not-hold"></a>' in summary
