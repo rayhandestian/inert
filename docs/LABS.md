@@ -125,5 +125,7 @@ alarm in the README.
    a short allowlist of environment variables (`inert/stage.py`). If the tool
    needs more, set it in `env`.
 6. **Stable.** Run the file twice. A verdict that flips is a bug in the lab.
-7. `bless` records what was measured. It does not make it right. Read the
+7. A run that exists only to show the plant is live gets a `note` that starts
+   with `control`. Such runs are left out of the summary tables.
+8. `bless` records what was measured. It does not make it right. Read the
    verdicts before blessing.

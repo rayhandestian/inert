@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import os
 import re
+import shlex
 import shutil
 import signal
 import stat
@@ -404,7 +405,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
     for run in lab["run"]:
         if only and run["id"] != only:
             continue
-        exact = run.get("sh") or " ".join(run["argv"])
+        exact = run.get("sh") or shlex.join(run["argv"])
         rr = {"id": run["id"], "intent": run["intent"], "expect": run.get("expect"),
               "command": run.get("label", exact)}
         if "label" in run:
@@ -499,7 +500,7 @@ def run_probe(doc: dict, probe: dict, layout: str = "outside", real_home: bool =
     if layout not in LAYOUTS:
         raise LabError("layout must be one of %s" % ", ".join(LAYOUTS))
     res = {"id": probe["id"], "layout": layout,
-           "command": probe.get("label") or probe.get("sh") or " ".join(probe["argv"])}
+           "command": probe.get("label") or probe.get("sh") or shlex.join(probe["argv"])}
     miss = _missing(tool, probe) or (None if shutil.which("strace") else "strace")
     if miss:
         res.update(status="skipped", skip_reason="%s not found on PATH" % miss)
