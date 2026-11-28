@@ -280,9 +280,13 @@ def have_strace() -> bool:
 
 
 def run_traced(argv: list, cwd: str, env: dict, trace_file: str, timeout: float = 60,
-               stdin: Optional[bytes] = None) -> dict:
-    """Run ``argv`` under strace. Returns exit status, output and parsed events."""
-    cmd = ["strace", "-f", "-qq", "-y", "-s", "4096", "-e", STRACE_FILTER, "-o", trace_file, "--"] + list(argv)
+               stdin: Optional[bytes] = None, wrap=lambda cmd: cmd) -> dict:
+    """Run ``argv`` under strace. Returns exit status, output and parsed events.
+
+    ``wrap`` may put the whole strace invocation inside a sandbox; strace then
+    starts inside it, so the trace holds only the command's own lookups.
+    """
+    cmd = wrap(["strace", "-f", "-qq", "-y", "-s", "4096", "-e", STRACE_FILTER, "-o", trace_file, "--"] + list(argv))
     timed_out = False
     try:
         proc = subprocess.run(cmd, cwd=cwd, env=env, input=stdin if stdin is not None else b"",

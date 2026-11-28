@@ -31,6 +31,7 @@ version = ["git", "--version"]   # first line of output is recorded
 docs = "https://..."             # optional
 requires = ["git"]               # optional; default is version[0]
 env = { K = "V" }                # optional, added to every run
+writable = ["{{REAL_HOME}}/.cache/x"]   # optional: paths outside scratch space the runs may write to
 notes = "how the tool was installed, anything a reader must know"
 
 [[probe]]                        # traced in an EMPTY directory (needs strace)
@@ -106,6 +107,18 @@ Be strict about `inspect`. The headline table of the project is "inspect
 commands that fired", so a build command mislabelled as inspect is a false
 alarm in the README.
 
+## The sandbox
+
+When `unshare -m` works (Linux, root: a container), every command the harness
+starts for a lab runs with the whole file system read-only except the temp
+directory, `/dev/shm`, and the paths listed in `[tool] writable`. A run that
+tries to install into the system, or to rewrite a file outside its stage, gets
+"Read-only file system" instead of damaging the machine. Keep `writable` for
+caches that are safe to share (a compiler cache) and nothing else.
+
+Without the sandbox (a normal user account, macOS) nothing stops a run from
+writing wherever that user can. Write labs as if it were never there.
+
 ## Rules
 
 1. **Documented mechanisms only.** Every lab cites the tool's own
@@ -119,13 +132,17 @@ alarm in the README.
    may simply be a broken fixture.
 3. **Investigate every inert.** Run with `-v` and `--keep`. Did the tool read
    the planted file at all? Did it fail earlier for an unrelated reason?
-4. **No network.** Runs must work offline. Install the tool beforehand and say
+4. **Nothing outside the stage.** A run must not install into, upgrade or
+   remove from system or user-global locations, and must never be handed
+   `/dev/null` as a config or output path (as root, tools that rewrite the
+   file replace the device node). Use paths under `{{HOME}}`.
+5. **No network.** Runs must work offline. Install the tool beforehand and say
    how in `[tool] notes`.
-5. **No assumptions about the measuring machine.** Runs get an empty HOME and
+6. **No assumptions about the measuring machine.** Runs get an empty HOME and
    a short allowlist of environment variables (`inert/stage.py`). If the tool
    needs more, set it in `env`.
-6. **Stable.** Run the file twice. A verdict that flips is a bug in the lab.
-7. A run that exists only to show the plant is live gets a `note` that starts
+7. **Stable.** Run the file twice. A verdict that flips is a bug in the lab.
+8. A run that exists only to show the plant is live gets a `note` that starts
    with `control`. Such runs are left out of the summary tables.
-8. `bless` records what was measured. It does not make it right. Read the
+9. `bless` records what was measured. It does not make it right. Read the
    verdicts before blessing.

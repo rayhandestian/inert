@@ -25,6 +25,7 @@ try:
 except ModuleNotFoundError:  # Python < 3.11
     tomllib = None
 
+from . import sandbox
 from .stage import LAYOUTS, Stage
 from .trace import run_traced, summarize
 
@@ -32,7 +33,7 @@ ARRIVES = ("clone", "archive", "ancestor")
 INTENTS = ("inspect", "check", "sync", "edit", "build")
 EXPECT = ("fires", "inert")
 
-_TOOL_KEYS = {"id", "name", "version", "requires", "docs", "env", "notes"}
+_TOOL_KEYS = {"id", "name", "version", "requires", "docs", "env", "notes", "writable"}
 _PROBE_KEYS = {"id", "argv", "sh", "shell", "note", "label", "env", "stdin", "timeout", "requires"}
 _LAB_KEYS = {"id", "title", "arrives", "docs", "why", "setup", "prepare", "files", "cwd", "env", "run",
              "requires", "notes"}
@@ -346,7 +347,7 @@ def _planted_paths(src: str) -> list:
     return sorted(out)
 
 
-def _deliver(arrives: str, src: str, dest: str, env: dict) -> str | None:
+def _deliver(arrives: str, src: str, dest: str, env: dict, box=lambda cmd: cmd) -> str | None:
     """Move the built fixture from ``src`` to ``dest`` the way a victim would receive it.
 
     Returns an error string if the fixture cannot arrive that way.
@@ -354,7 +355,7 @@ def _deliver(arrives: str, src: str, dest: str, env: dict) -> str | None:
     henv = dict(env, GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0")
 
     def sh(cmd, cwd):
-        return _run_plain(cmd, cwd, henv, None, 300)
+        return _run_plain(box(cmd), cwd, henv, None, 300)
 
     if arrives == "archive":
         tarball = src + ".tar"
@@ -383,6 +384,18 @@ def _deliver(arrives: str, src: str, dest: str, env: dict) -> str | None:
     if lost:
         return "does not survive a git clone: %s" % ", ".join(lost)
     return None
+
+
+def _boxer(tool: dict, stage: Stage):
+    """Return (wrap, sandboxed): a function that puts a command in the sandbox, if there is one."""
+    if not sandbox.active():
+        return (lambda cmd: cmd), False
+    writable = []
+    for w in tool.get("writable", []):
+        path = stage.expand(w)
+        os.makedirs(path, exist_ok=True)
+        writable.append(path)
+    return (lambda cmd: sandbox.wrap(cmd, writable)), True
 
 
 def tool_version(doc: dict) -> str:
@@ -425,6 +438,8 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
         try:
             fixture = stage.cwd
             cwd = os.path.normpath(os.path.join(fixture, lab.get("cwd", ".")))
+            box, boxed = _boxer(tool, stage)
+            result["sandbox"] = boxed
             in_place = lab["arrives"] == "ancestor"
             build = fixture if in_place else os.path.join(stage.root, "src")
             os.makedirs(build, exist_ok=True)
@@ -432,7 +447,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
             problem = ""
             for step in lab.get("setup", []):
                 cmd = [stage.expand(a, cwd, fixture) for a in step]
-                code, out, to = _run_plain(cmd, build, setup_env, None, 300)
+                code, out, to = _run_plain(box(cmd), build, setup_env, None, 300)
                 if code != 0:
                     problem = "setup step %r failed (exit %s): %s" % (step, code, out[-400:])
                     break
@@ -441,7 +456,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
                 if stage.fired():
                     problem = "canary fired during setup"
             if not problem and not in_place:
-                problem = _deliver(lab["arrives"], build, fixture, setup_env) or ""
+                problem = _deliver(lab["arrives"], build, fixture, setup_env, box) or ""
                 if not problem and stage.fired():
                     problem = "canary fired during delivery (%s)" % DELIVERY[lab["arrives"]]
             if not problem:
@@ -449,7 +464,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
                 prep_env = _merged_env(stage, fixture, real_home, tool, lab)
                 for step in lab.get("prepare", []):
                     cmd = [stage.expand(a, cwd, fixture) for a in step]
-                    code, out, to = _run_plain(cmd, fixture, prep_env, None, 300)
+                    code, out, to = _run_plain(box(cmd), fixture, prep_env, None, 300)
                     if code != 0:
                         problem = "prepare step %r failed (exit %s): %s" % (step, code, out[-400:])
                         break
@@ -461,7 +476,7 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
                 continue
 
             env = _merged_env(stage, cwd, real_home, tool, lab, run)
-            cmd = _command(run, stage, cwd, fixture)
+            cmd = box(_command(run, stage, cwd, fixture))
             timeout = run.get("timeout", 120)
             t0 = time.time()
             if run.get("pty"):
@@ -471,6 +486,10 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
                                                   run.get("linger", LINGER))
             secs = round(time.time() - t0, 2)
             time.sleep(0.05)   # a detached child may still be writing the log
+            if code == 97 and "inert-sandbox:" in out:
+                rr.update(status="error", error="sandbox could not be set up: " + out.strip()[-200:])
+                result["runs"].append(rr)
+                continue
             if not _is_char_device("/dev/null"):
                 _restore_devnull()
                 rr.update(status="error", error="the command replaced or removed /dev/null (restored). "
@@ -511,8 +530,10 @@ def run_probe(doc: dict, probe: dict, layout: str = "outside", real_home: bool =
         cmd = _command(probe, stage, stage.cwd, stage.cwd)
         trace_file = os.path.join(stage.root, "canary", "trace.txt")
         stdin = probe.get("stdin")
+        box, boxed = _boxer(tool, stage)
+        res["sandbox"] = boxed
         r = run_traced(cmd, stage.cwd, env, trace_file, timeout=probe.get("timeout", 120),
-                       stdin=stdin.encode() if stdin else None)
+                       stdin=stdin.encode() if stdin else None, wrap=box)
         s = summarize(r["events"], cwd=stage.cwd, stage_root=stage.root, home=stage.home)
         execs = []
         for e in r["events"]:

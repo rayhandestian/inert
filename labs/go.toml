@@ -7,7 +7,8 @@ name = "Go"
 version = ["go", "version"]
 docs = "https://go.dev/ref/mod"
 env = { GOCACHE = "{{REAL_HOME}}/.cache/go-build", GOFLAGS = "-mod=mod" }
-notes = "GOCACHE points at the machine's existing build cache so that runs do not recompile the standard library each time. That does not affect verdicts."
+writable = ["{{REAL_HOME}}/.cache/go-build"]
+notes = "GOCACHE points at the machine's existing build cache so that runs do not recompile the standard library each time; it is the one path outside scratch space that these runs may write to. That does not affect verdicts."
 
 [[probe]]
 id = "version"

@@ -9,7 +9,7 @@ import platform
 import sys
 import time
 
-from . import __version__
+from . import __version__, sandbox
 from .labs import LabError, load_tool, run_lab, run_probe, tool_version
 from .stage import LAYOUTS
 
@@ -141,7 +141,8 @@ def cmd_lab(a):
 def host_info():
     info = {"when": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "system": platform.system(),
             "release": platform.release(), "machine": platform.machine(),
-            "python": platform.python_version(), "inert": __version__, "uid_is_root": os.geteuid() == 0}
+            "python": platform.python_version(), "inert": __version__, "uid_is_root": os.geteuid() == 0,
+            "sandbox": sandbox.active()}
     try:
         with open("/etc/os-release") as fh:
             for line in fh:
@@ -232,6 +233,9 @@ def cmd_report(a):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="inert", description="Measure which commands a directory can make run code.")
     ap.add_argument("--version", action="version", version=__version__)
+    ap.add_argument("--sandbox", choices=("auto", "on", "off"), default="auto",
+                    help="run every lab command with the file system read-only outside scratch space "
+                         "(needs Linux and root; auto = use it when it works)")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("check", help="validate lab files without running anything")
@@ -279,6 +283,15 @@ def main(argv=None):
     s.set_defaults(fn=cmd_report)
 
     a = ap.parse_args(argv)
+    sandbox.mode = a.sandbox
+    if a.cmd in ("probe", "lab", "bless", "run", "audit"):
+        try:
+            boxed = sandbox.active()
+        except RuntimeError as e:
+            print("inert: %s" % e, file=sys.stderr)
+            return 2
+        if not boxed and os.geteuid() == 0 and a.sandbox != "off":
+            print("inert: no sandbox available; lab commands run as root with full write access", file=sys.stderr)
     try:
         return a.fn(a)
     except LabError as e:
