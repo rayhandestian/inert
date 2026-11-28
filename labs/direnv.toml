@@ -1,0 +1,90 @@
+# direnv loads .envrc (a shell script) when you cd into a directory. It is the
+# textbook example of a tool built around "the directory wants to run code",
+# and of how to gate it.
+
+[tool]
+id = "direnv"
+name = "direnv"
+version = ["direnv", "version"]
+docs = "https://direnv.net/man/direnv.1.html"
+notes = "Ubuntu package. `direnv export bash` is what the shell hook runs before every prompt."
+
+[[probe]]
+id = "export"
+argv = ["direnv", "export", "bash"]
+
+[[probe]]
+id = "status"
+argv = ["direnv", "status"]
+
+[[lab]]
+id = "envrc"
+title = "an .envrc file"
+arrives = "clone"
+why = ".envrc is a bash script that direnv runs to compute the environment. It runs only after `direnv allow`, and the approval is tied to the file's exact content."
+docs = ["https://direnv.net/man/direnv.1.html"]
+[lab.files]
+".envrc" = "{{CANARY}} envrc-loaded\nexport FOO=bar\n"
+
+[[lab.run]]
+id = "export"
+intent = "inspect"
+expect = "inert"
+argv = ["direnv", "export", "bash"]
+label = "direnv export bash   (the shell hook, i.e. cd into the directory)"
+match = "is blocked"
+
+[[lab.run]]
+id = "exec"
+intent = "build"
+expect = "inert"
+argv = ["direnv", "exec", ".", "true"]
+match = "is blocked"
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["direnv", "status"]
+
+[[lab.run]]
+id = "after-allow"
+intent = "build"
+expect = "fires"
+sh = "direnv allow . && direnv export bash"
+label = "direnv allow .   then the shell hook"
+note = "the gate, opened on purpose"
+
+[[lab.run]]
+id = "changed-after-allow"
+intent = "inspect"
+expect = "inert"
+sh = "direnv allow . && echo '# one more line' >> .envrc && direnv export bash"
+label = "the shell hook, after .envrc changed since it was allowed"
+match = "is blocked"
+note = "approval does not carry over to edited content"
+
+[[lab]]
+id = "envrc-in-parent"
+title = "an .envrc file in a parent directory"
+arrives = "ancestor"
+why = "direnv searches upward for .envrc. The same gate applies."
+docs = ["https://direnv.net/man/direnv.1.html"]
+cwd = "a/b"
+[lab.files]
+".envrc" = "{{CANARY}} envrc-loaded\n"
+
+[[lab.run]]
+id = "export"
+intent = "inspect"
+expect = "inert"
+argv = ["direnv", "export", "bash"]
+label = "direnv export bash   (the shell hook)"
+match = "is blocked"
+
+[[lab.run]]
+id = "after-allow"
+intent = "build"
+expect = "fires"
+sh = "direnv allow ../.. && direnv export bash"
+label = "direnv allow ../..   then the shell hook"

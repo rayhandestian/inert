@@ -1,0 +1,67 @@
+# Starship, a cross-shell prompt. With no configuration it shows Git branch and
+# status, and it gets the status by running `git`.
+
+[tool]
+id = "starship"
+name = "Starship"
+version = ["starship", "--version"]
+docs = "https://starship.rs/config/#git-status"
+notes = "Static binary from github.com/starship/starship releases. No configuration file: these are the defaults."
+
+[[probe]]
+id = "prompt"
+argv = ["starship", "prompt"]
+
+[[lab]]
+id = "fsmonitor"
+title = "a .git/config with core.fsmonitor, and the default Starship prompt"
+arrives = "archive"
+why = "Starship shows Git status in the default prompt. Measured here: it does so without running the fsmonitor program."
+docs = ["https://starship.rs/config/#git-status", "https://git-scm.com/docs/git-config#Documentation/git-config.txt-corefsmonitor"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["sh", "-c", "echo hello > a.txt && git add a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -m init"],
+]
+[lab.files]
+".git/config" = { append = "[core]\n\tfsmonitor = {{CANARY}}\n" }
+
+[[lab.run]]
+id = "prompt"
+intent = "inspect"
+expect = "inert"
+argv = ["starship", "prompt"]
+label = "starship prompt   (what your shell runs before every prompt)"
+
+[[lab.run]]
+id = "control-git-status"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "status"]
+note = "control: the plant is live for Git itself"
+
+[[lab]]
+id = "embedded-bare"
+title = "a tracked sub-directory shaped like a bare repository: cd into it in a fresh clone"
+arrives = "clone"
+why = "Same as git/embedded-bare. The prompt runs Git in whatever directory you are in."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-safebareRepository"]
+cwd = "vendor/lib"
+setup = [
+  ["sh", "-c", "git init -q --bare -b main vendor/lib && cd vendor/lib && T=$(git hash-object -w -t tree /dev/null) && C=$(git -c user.name=t -c user.email=t@example.invalid commit-tree -m init $T) && git update-ref refs/heads/main $C && rm -rf hooks info description branches"],
+]
+[lab.files]
+"vendor/lib/config" = "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tworktree = .\n\tfsmonitor = {{CANARY}}\n"
+
+[[lab.run]]
+id = "prompt"
+intent = "inspect"
+expect = "inert"
+argv = ["starship", "prompt"]
+label = "starship prompt   (standing in vendor/lib of a fresh clone)"
+
+[[lab.run]]
+id = "control-git-status"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "status"]
+note = "control: the plant is live for Git itself"
