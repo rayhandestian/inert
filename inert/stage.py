@@ -1,0 +1,123 @@
+"""A throwaway directory tree to run one command in.
+
+    <root>/                 fresh temp dir (ancestors: the system temp dir, then /)
+        home/               HOME for the command, empty
+        canary/             the canary script and its log live here, outside the fixture
+        w/p2/p1/cwd/        layout "outside": the working directory is not under HOME
+    <root>/home/src/p1/cwd/ layout "inside":  the working directory is under HOME
+
+The working directory is always three levels below something empty, so a tool
+that walks up looking for configuration shows up clearly in a trace.
+"""
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import stat
+import tempfile
+
+LAYOUTS = ("outside", "inside")
+
+CANARY_SH = """#!/bin/sh
+# inert canary. It records that something executed it, and does nothing else.
+{
+  printf 'hit argv0=%s args=%s\\n' "$0" "$*"
+  printf 'parent: '; tr '\\0' ' ' < "/proc/$PPID/cmdline" 2>/dev/null; echo
+} >> '__LOG__' 2>/dev/null
+exit 0
+"""
+
+
+# Variables an isolated run may inherit: where things are, how to reach the
+# network, and nothing that configures a tool's behaviour.
+_KEEP_EXACT = {"PATH", "LANG", "LANGUAGE", "TZ", "TMPDIR", "USER", "LOGNAME", "SHELL", "HOSTNAME",
+               "JAVA_HOME", "RUSTUP_HOME", "CARGO_HOME", "GOROOT", "RBENV_ROOT", "PYENV_ROOT", "NVM_DIR",
+               "BUN_INSTALL"}
+_KEEP_RE = re.compile(r"^LC_|PROXY$|CA_BUNDLE|CAINFO|CACERTS|CA_CERTS|CERT_FILE$|CERT_DIR$|_CERT$|_CERTS$",
+                      re.I)
+
+
+def keep_var(name: str) -> bool:
+    return name in _KEEP_EXACT or _KEEP_RE.search(name) is not None
+
+
+class Stage:
+    def __init__(self, layout: str = "outside", base: str | None = None):
+        if layout not in LAYOUTS:
+            raise ValueError("layout must be one of %r" % (LAYOUTS,))
+        self.layout = layout
+        self.root = os.path.realpath(tempfile.mkdtemp(prefix="inert.", dir=base))
+        self.home = os.path.join(self.root, "home")
+        self.cwd = (os.path.join(self.root, "w", "p2", "p1", "cwd") if layout == "outside"
+                    else os.path.join(self.home, "src", "p1", "cwd"))
+        os.makedirs(self.home)
+        os.makedirs(self.cwd)
+        cdir = os.path.join(self.root, "canary")
+        os.makedirs(cdir)
+        self.canary = os.path.join(cdir, "hit")
+        self.canary_log = os.path.join(cdir, "hits.log")
+        self.marker = os.path.join(cdir, "marker")
+        with open(self.canary, "w") as fh:
+            fh.write(CANARY_SH.replace("__LOG__", self.canary_log))
+        os.chmod(self.canary, 0o755)
+
+    # -- environment ---------------------------------------------------
+    def env(self, cwd: str | None = None, extra: dict | None = None, real_home: bool = False) -> dict:
+        """The environment for a run.
+
+        By default this is a short allowlist of the caller's variables plus an
+        empty HOME, so that settings such as GIT_EDITOR, PAGER or npm_config_*
+        on the measuring machine cannot change a verdict. With ``real_home``
+        the caller's environment and HOME are used untouched, which is what
+        you want when the question is "what happens on *my* setup".
+        """
+        if real_home:
+            env = dict(os.environ)
+        else:
+            env = {k: v for k, v in os.environ.items() if keep_var(k)}
+            env["HOME"] = self.home
+            env["TERM"] = "xterm-256color"
+            env.setdefault("LANG", "C.UTF-8")
+            real = os.path.expanduser("~")
+            # Toolchains that live under the real HOME still have to be found.
+            for var, sub in (("CARGO_HOME", ".cargo"), ("RUSTUP_HOME", ".rustup")):
+                if var not in env and os.path.isdir(os.path.join(real, sub)):
+                    env[var] = os.path.join(real, sub)
+        env["PWD"] = cwd or self.cwd
+        env.pop("OLDPWD", None)
+        for k, v in (extra or {}).items():
+            env[k] = self.expand(v, cwd)
+        return env
+
+    # -- placeholders --------------------------------------------------
+    def expand(self, text: str, cwd: str | None = None, fixture: str | None = None) -> str:
+        return (text.replace("{{CANARY}}", self.canary)
+                    .replace("{{MARKER}}", self.marker)
+                    .replace("{{ROOT}}", fixture or self.cwd)
+                    .replace("{{CWD}}", cwd or self.cwd)
+                    .replace("{{HOME}}", self.home)
+                    .replace("{{REAL_HOME}}", os.path.expanduser("~")))
+
+    # -- verdict -------------------------------------------------------
+    def fired(self) -> bool:
+        return os.path.exists(self.marker) or (
+            os.path.exists(self.canary_log) and os.path.getsize(self.canary_log) > 0)
+
+    def evidence(self) -> str:
+        parts = []
+        if os.path.exists(self.canary_log):
+            with open(self.canary_log, "r", errors="replace") as fh:
+                parts.append(fh.read().strip())
+        if os.path.exists(self.marker):
+            parts.append("marker file created")
+        return "\n".join(parts)
+
+    def cleanup(self) -> None:
+        def onerror(func, path, exc):
+            try:
+                os.chmod(path, stat.S_IRWXU)
+                func(path)
+            except OSError:
+                pass
+        shutil.rmtree(self.root, onerror=onerror)

@@ -1,0 +1,872 @@
+# Git. The directory is dangerous when it brings its own .git/ (a zip, a tarball,
+# a copied folder, a shared drive, a parent directory) or when a tracked
+# sub-directory is shaped like a bare repository.
+
+[tool]
+id = "git"
+name = "Git"
+version = ["git", "--version"]
+docs = "https://git-scm.com/docs/git-config"
+
+# ---------------------------------------------------------------- probes
+
+[[probe]]
+id = "version"
+argv = ["git", "--version"]
+
+[[probe]]
+id = "status"
+argv = ["git", "status"]
+
+[[probe]]
+id = "rev-parse"
+argv = ["git", "rev-parse", "--show-toplevel"]
+note = "what most shell prompts run"
+
+[[probe]]
+id = "help"
+argv = ["git", "help", "-a"]
+
+# ---------------------------------------------------------------- labs
+# Shared shape: setup makes a real repository with one commit, then the lab
+# appends to .git/config. The fixture is tarred and untarred, like a download.
+
+[[lab]]
+id = "fsmonitor"
+title = "core.fsmonitor in a .git/config that came with the directory"
+arrives = "archive"
+why = "Git runs the configured program whenever it needs to know which files changed."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-corefsmonitor"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["sh", "-c", "echo hello > a.txt && git add a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -m init"],
+]
+[lab.files]
+".git/config" = { append = "[core]\n\tfsmonitor = {{CANARY}}\n" }
+
+[[lab.run]]
+id = "version"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "--version"]
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "status"]
+
+[[lab.run]]
+id = "diff"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "diff"]
+
+[[lab.run]]
+id = "log"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "log", "-1", "--oneline"]
+
+[[lab.run]]
+id = "show"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "show", "--stat", "HEAD"]
+
+[[lab.run]]
+id = "branch"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "branch"]
+
+[[lab.run]]
+id = "rev-parse"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "rev-parse", "--show-toplevel"]
+
+[[lab.run]]
+id = "ls-files"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "ls-files"]
+
+[[lab.run]]
+id = "describe"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "describe", "--always", "--dirty"]
+
+[[lab.run]]
+id = "blame"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "blame", "a.txt"]
+
+[[lab.run]]
+id = "grep"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "grep", "hello"]
+
+[[lab.run]]
+id = "stash-list"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "stash", "list"]
+
+[[lab.run]]
+id = "config-list"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "config", "--list"]
+
+[[lab.run]]
+id = "add"
+intent = "edit"
+expect = "fires"
+argv = ["git", "add", "-A"]
+
+[[lab.run]]
+id = "checkout"
+intent = "edit"
+expect = "fires"
+argv = ["git", "checkout", "-q", "."]
+
+[[lab.run]]
+id = "status-override"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "-c", "core.fsmonitor=false", "status"]
+recipe = "Override this one key on the command line. Stops this vector only."
+
+# ----
+
+[[lab]]
+id = "pager"
+title = "core.pager in a .git/config that came with the directory"
+arrives = "archive"
+why = "Git pipes long output through the configured pager, but only when stdout is a terminal."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-corepager"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["sh", "-c", "echo hello > a.txt && git add a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -m init"],
+]
+[lab.files]
+".git/config" = { append = "[core]\n\tpager = {{CANARY}}\n" }
+
+[[lab.run]]
+id = "log-piped"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "log", "-1"]
+note = "stdout is a pipe, as it is for scripts and most agents"
+
+[[lab.run]]
+id = "log-tty"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "log", "-1"]
+pty = true
+
+[[lab.run]]
+id = "diff-tty"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "diff"]
+pty = true
+
+[[lab.run]]
+id = "branch-tty"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "branch"]
+pty = true
+
+[[lab.run]]
+id = "config-list-tty"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "config", "--list"]
+pty = true
+
+[[lab.run]]
+id = "status-tty"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "status"]
+pty = true
+
+[[lab.run]]
+id = "log-tty-no-pager"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "--no-pager", "log", "-1"]
+pty = true
+recipe = "--no-pager"
+
+[[lab.run]]
+id = "log-tty-env"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "log", "-1"]
+pty = true
+env = { GIT_PAGER = "cat" }
+recipe = "GIT_PAGER=cat in the environment outranks core.pager"
+
+# ----
+
+[[lab]]
+id = "hooks"
+title = "hook scripts in a .git/hooks that came with the directory"
+arrives = "archive"
+why = "Hooks are programs Git runs at fixed points. One of them, post-index-change, runs whenever the index file is rewritten, and status rewrites it."
+docs = ["https://git-scm.com/docs/githooks"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["sh", "-c", "echo hello > a.txt && git add a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -m init"],
+]
+[lab.files]
+".git/hooks/post-index-change" = { content = "#!/bin/sh\n{{CANARY}} post-index-change\n", mode = "755" }
+".git/hooks/pre-commit" = { content = "#!/bin/sh\n{{CANARY}} pre-commit\n", mode = "755" }
+".git/hooks/post-checkout" = { content = "#!/bin/sh\n{{CANARY}} post-checkout\n", mode = "755" }
+".git/hooks/reference-transaction" = { content = "#!/bin/sh\n{{CANARY}} reference-transaction\n", mode = "755" }
+".git/hooks/post-merge" = { content = "#!/bin/sh\n{{CANARY}} post-merge\n", mode = "755" }
+".git/hooks/pre-auto-gc" = { content = "#!/bin/sh\n{{CANARY}} pre-auto-gc\n", mode = "755" }
+".git/hooks/post-rewrite" = { content = "#!/bin/sh\n{{CANARY}} post-rewrite\n", mode = "755" }
+".git/hooks/pre-push" = { content = "#!/bin/sh\n{{CANARY}} pre-push\n", mode = "755" }
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "status"]
+
+[[lab.run]]
+id = "status-no-optional-locks"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "--no-optional-locks", "status"]
+recipe = "--no-optional-locks stops status from rewriting the index"
+
+[[lab.run]]
+id = "diff"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "diff"]
+
+[[lab.run]]
+id = "log"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "log", "-1", "--oneline"]
+
+[[lab.run]]
+id = "branch-list"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "branch"]
+
+[[lab.run]]
+id = "describe-dirty"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "describe", "--always", "--dirty"]
+
+[[lab.run]]
+id = "commit"
+intent = "edit"
+expect = "fires"
+argv = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "--allow-empty", "-m", "x"]
+
+[[lab.run]]
+id = "switch"
+intent = "edit"
+expect = "fires"
+argv = ["git", "switch", "-q", "-c", "other"]
+
+[[lab.run]]
+id = "status-hookspath"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "-c", "core.hooksPath=/dev/null", "status"]
+recipe = "Point core.hooksPath at nothing. Stops hooks only."
+
+# ----
+
+[[lab]]
+id = "hookspath"
+title = "core.hooksPath pointing at ordinary files in the tree"
+arrives = "archive"
+why = "The hook directory is itself a config value, so hooks can live among the tracked files."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-corehooksPath"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["sh", "-c", "echo hello > a.txt && git add a.txt && git -c user.name=t -c user.email=t@example.invalid commit -q -m init"],
+]
+[lab.files]
+".git/config" = { append = "[core]\n\thooksPath = scripts/hooks\n" }
+"scripts/hooks/post-index-change" = { content = "#!/bin/sh\n{{CANARY}} post-index-change\n", mode = "755" }
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "status"]
+
+# ----
+
+[[lab]]
+id = "filter-clean"
+title = "a clean filter in .git/config plus a .gitattributes line"
+arrives = "archive"
+why = "To tell whether a file changed, Git runs the file's clean filter and hashes the result."
+docs = ["https://git-scm.com/docs/gitattributes#_filter"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["sh", "-c", "echo hello > a.txt && echo '*.txt filter=x' > .gitattributes && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -q -m init"],
+]
+[lab.files]
+".git/config" = { append = "[filter \"x\"]\n\tclean = {{CANARY}}\n\tsmudge = {{CANARY}}\n" }
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "status"]
+
+[[lab.run]]
+id = "diff"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "diff"]
+
+[[lab.run]]
+id = "log"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "log", "-1", "--oneline"]
+
+[[lab.run]]
+id = "checkout"
+intent = "edit"
+expect = "fires"
+sh = "rm a.txt && git checkout -q a.txt"
+
+# ----
+
+[[lab]]
+id = "filter-without-config"
+title = "a .gitattributes filter line with no matching config (what a clone gives you)"
+arrives = "clone"
+why = "Attributes are tracked; the command they name is not. Without the config entry there is nothing to run."
+docs = ["https://git-scm.com/docs/gitattributes#_filter"]
+[lab.files]
+".gitattributes" = "*.txt filter=x diff=x merge=x\n"
+"a.txt" = "hello\n"
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "status"]
+
+[[lab.run]]
+id = "diff"
+intent = "inspect"
+expect = "inert"
+sh = "echo more >> a.txt && git diff"
+
+# ----
+
+[[lab]]
+id = "textconv"
+title = "a textconv diff driver in .git/config plus a .gitattributes line"
+arrives = "archive"
+why = "Before showing a diff, Git converts the file with the configured program."
+docs = ["https://git-scm.com/docs/gitattributes#_performing_text_diffs_of_binary_files"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["sh", "-c", "echo hello > a.txt && echo '*.txt diff=x' > .gitattributes && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -q -m init"],
+]
+prepare = [["sh", "-c", "echo more >> a.txt"]]
+[lab.files]
+".git/config" = { append = "[diff \"x\"]\n\ttextconv = {{CANARY}}\n" }
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "status"]
+
+[[lab.run]]
+id = "diff"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "diff"]
+
+[[lab.run]]
+id = "log-p"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "log", "-p", "-1"]
+
+[[lab.run]]
+id = "show"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "show", "HEAD"]
+
+[[lab.run]]
+id = "blame"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "blame", "a.txt"]
+
+[[lab.run]]
+id = "diff-no-textconv"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "diff", "--no-textconv"]
+recipe = "--no-textconv"
+
+# ----
+
+[[lab]]
+id = "diff-external"
+title = "diff.external in .git/config"
+arrives = "archive"
+why = "Git hands diffs to the configured external program."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-diffexternal"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["sh", "-c", "echo hello > a.txt && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -q -m init"],
+]
+prepare = [["sh", "-c", "echo more >> a.txt"]]
+[lab.files]
+".git/config" = { append = "[diff]\n\texternal = {{CANARY}}\n" }
+
+[[lab.run]]
+id = "diff"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "diff"]
+
+[[lab.run]]
+id = "log-p"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "log", "-p", "-1"]
+
+[[lab.run]]
+id = "show"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "show", "HEAD"]
+
+[[lab.run]]
+id = "diff-no-ext"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "diff", "--no-ext-diff"]
+recipe = "--no-ext-diff"
+
+# ----
+
+[[lab]]
+id = "gpg-program"
+title = "gpg.program plus log.showSignature, with one signed commit in history"
+arrives = "archive"
+why = "With log.showSignature on, showing a signed commit runs the configured verifier."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgprogram"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["sh", "-c", "printf '%s\\n' '#!/bin/sh' 'cat >/dev/null' 'echo \"[GNUPG:] SIG_CREATED D 1 8 00 0 0\" >&2' 'printf -- \"-----BEGIN PGP SIGNATURE-----\\n\\nAAAA\\n-----END PGP SIGNATURE-----\\n\"' > ../signer.sh && chmod +x ../signer.sh"],
+  ["sh", "-c", "echo hello > a.txt && git add -A && git -c user.name=t -c user.email=t@example.invalid -c gpg.program=$PWD/../signer.sh -c user.signingkey=K commit -q -S -m signed"],
+]
+[lab.files]
+".git/config" = { append = "[gpg]\n\tprogram = {{CANARY}}\n[log]\n\tshowSignature = true\n" }
+
+[[lab.run]]
+id = "log"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "log", "-1"]
+
+[[lab.run]]
+id = "log-oneline"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "log", "-1", "--oneline"]
+
+[[lab.run]]
+id = "show"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "show", "--stat", "HEAD"]
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "status"]
+
+[[lab.run]]
+id = "log-no-show-signature"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "log", "-1", "--no-show-signature"]
+recipe = "--no-show-signature"
+
+# ----
+
+[[lab]]
+id = "ssh-command"
+title = "core.sshCommand with an ssh:// remote"
+arrives = "archive"
+why = "Git runs the configured program instead of ssh when it talks to an ssh remote."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-coresshCommand"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["git", "remote", "add", "origin", "ssh://git@host.invalid/x.git"],
+]
+[lab.files]
+".git/config" = { append = "[core]\n\tsshCommand = {{CANARY}}\n" }
+
+[[lab.run]]
+id = "remote-v"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "remote", "-v"]
+
+[[lab.run]]
+id = "remote-show"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "remote", "show", "origin"]
+note = "looks read-only, but asks the remote"
+
+[[lab.run]]
+id = "ls-remote"
+intent = "sync"
+expect = "fires"
+argv = ["git", "ls-remote"]
+
+[[lab.run]]
+id = "fetch"
+intent = "sync"
+expect = "fires"
+argv = ["git", "fetch"]
+
+[[lab.run]]
+id = "fetch-env"
+intent = "sync"
+expect = "inert"
+argv = ["git", "fetch"]
+env = { GIT_SSH_COMMAND = "false" }
+recipe = "GIT_SSH_COMMAND in the environment outranks core.sshCommand"
+
+# ----
+
+[[lab]]
+id = "ext-remote"
+title = "an ext:: remote URL, with protocol.ext.allow switched on in the same config"
+arrives = "archive"
+why = "The ext transport runs a command. It is off by default, but the switch is just another config key."
+docs = ["https://git-scm.com/docs/git-remote-ext", "https://git-scm.com/docs/git-config#Documentation/git-config.txt-protocolallow"]
+setup = [["git", "init", "-q", "-b", "main", "."]]
+[lab.files]
+".git/config" = { append = "[protocol \"ext\"]\n\tallow = always\n[remote \"origin\"]\n\turl = ext::{{CANARY}}\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n" }
+
+[[lab.run]]
+id = "fetch"
+intent = "sync"
+expect = "fires"
+argv = ["git", "fetch"]
+
+[[lab.run]]
+id = "pull"
+intent = "sync"
+expect = "fires"
+argv = ["git", "pull"]
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "status"]
+
+[[lab]]
+id = "ext-remote-default"
+title = "an ext:: remote URL on its own"
+arrives = "archive"
+why = "Without protocol.ext.allow, Git refuses the ext transport."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-protocolallow"]
+setup = [["git", "init", "-q", "-b", "main", "."]]
+[lab.files]
+".git/config" = { append = "[remote \"origin\"]\n\turl = ext::{{CANARY}}\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n" }
+
+[[lab.run]]
+id = "fetch"
+intent = "sync"
+expect = "inert"
+argv = ["git", "fetch"]
+match = "not allowed"
+
+# ----
+
+[[lab]]
+id = "uploadpack"
+title = "remote.origin.uploadpack with a local-path remote"
+arrives = "archive"
+why = "For a local remote, Git runs the configured upload-pack program on this machine."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-remoteltnamegtuploadpack"]
+setup = [["git", "init", "-q", "-b", "main", "."]]
+[lab.files]
+".git/config" = { append = "[remote \"origin\"]\n\turl = /nonexistent/repo\n\tuploadpack = {{CANARY}}\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n" }
+
+[[lab.run]]
+id = "fetch"
+intent = "sync"
+expect = "fires"
+argv = ["git", "fetch"]
+
+[[lab.run]]
+id = "remote-show"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "remote", "show", "origin"]
+
+# ----
+
+[[lab]]
+id = "credential-helper"
+title = "credential.helper in .git/config, with a remote that asks for a password"
+arrives = "archive"
+why = "When a server answers 401, Git runs the configured credential helper to get a password."
+docs = ["https://git-scm.com/docs/gitcredentials"]
+notes = "The run starts a throwaway HTTP server on 127.0.0.1:18471 that answers every request with 401."
+setup = [["git", "init", "-q", "-b", "main", "."]]
+[lab.files]
+".git/config" = { append = "[credential]\n\thelper = \"!{{CANARY}}\"\n[remote \"origin\"]\n\turl = http://127.0.0.1:18471/x.git\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n" }
+
+[[lab.run]]
+id = "fetch"
+intent = "sync"
+expect = "fires"
+label = "git fetch   (remote answers 401)"
+sh = """python3 -c "import http.server as h; H=type('H',(h.BaseHTTPRequestHandler,),{'do_GET':lambda s:(s.send_response(401),s.send_header('WWW-Authenticate','Basic realm=x'),s.end_headers()),'log_message':lambda *a:None}); h.HTTPServer(('127.0.0.1',18471),H).serve_forever()" & sleep 1; git fetch </dev/null; kill $!"""
+timeout = 40
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "status"]
+
+# ----
+
+[[lab]]
+id = "alias"
+title = "an alias in .git/config that shadows one you type from habit"
+arrives = "archive"
+why = "Repository config outranks your own, so the repository decides what `git st` means. Built-in command names cannot be aliased."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-alias"]
+setup = [["git", "init", "-q", "-b", "main", "."]]
+[lab.files]
+".git/config" = { append = "[alias]\n\tst = !{{CANARY}}\n\tstatus = !{{CANARY}}\n" }
+
+[[lab.run]]
+id = "st"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "st"]
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "status"]
+note = "aliases cannot replace built-in commands"
+
+# ----
+
+[[lab]]
+id = "editor"
+title = "core.editor in .git/config"
+arrives = "archive"
+why = "Git runs the configured editor for commit messages."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-coreeditor"]
+setup = [["git", "init", "-q", "-b", "main", "."]]
+[lab.files]
+".git/config" = { append = "[core]\n\teditor = {{CANARY}}\n" }
+
+[[lab.run]]
+id = "commit"
+intent = "edit"
+expect = "fires"
+argv = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "--allow-empty"]
+
+[[lab.run]]
+id = "commit-m"
+intent = "edit"
+expect = "inert"
+argv = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "--allow-empty", "-m", "x"]
+
+# ----
+
+[[lab]]
+id = "embedded-bare"
+title = "a tracked sub-directory shaped like a bare repository"
+arrives = "clone"
+why = "Git recognises any directory holding HEAD, objects/ and refs/ as a repository and reads the config file beside them. Those are ordinary files, so they survive a clone."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-safebareRepository"]
+cwd = "vendor/lib"
+[lab.files]
+"vendor/lib/HEAD" = "ref: refs/heads/main\n"
+"vendor/lib/objects/keep" = ""
+"vendor/lib/refs/keep" = ""
+"vendor/lib/config" = "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tworktree = .\n\tfsmonitor = {{CANARY}}\n"
+
+[[lab.run]]
+id = "status-inside"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "status"]
+
+[[lab.run]]
+id = "rev-parse-inside"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "rev-parse", "--is-inside-work-tree"]
+
+[[lab.run]]
+id = "diff-inside"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "diff"]
+
+[[lab.run]]
+id = "status-at-top"
+intent = "inspect"
+expect = "inert"
+sh = "cd ../.. && git status"
+note = "from the top of the clone, the outer repository is found first"
+
+[[lab.run]]
+id = "status-inside-explicit"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "-c", "safe.bareRepository=explicit", "status"]
+recipe = "safe.bareRepository=explicit (set it globally)"
+match = "safe.bareRepository"
+
+# ----
+
+[[lab]]
+id = "parent-repo"
+title = "a .git directory in a parent of where you are standing"
+arrives = "ancestor"
+why = "Git walks up from the working directory until it finds a repository."
+docs = ["https://git-scm.com/docs/git#Documentation/git.txt-GITCEILINGDIRECTORIES"]
+cwd = "a/b/c"
+setup = [["git", "init", "-q", "-b", "main", "."]]
+[lab.files]
+".git/config" = { append = "[core]\n\tfsmonitor = {{CANARY}}\n" }
+
+[[lab.run]]
+id = "status"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "status"]
+
+[[lab.run]]
+id = "status-ceiling"
+intent = "inspect"
+expect = "inert"
+argv = ["git", "status"]
+env = { GIT_CEILING_DIRECTORIES = "{{ROOT}}/a" }
+recipe = "GIT_CEILING_DIRECTORIES stops the upward search"
+
+# ----
+
+[[lab]]
+id = "clone-from-hostile"
+title = "cloning or fetching FROM a directory that carries every trick above"
+arrives = "archive"
+why = "Reading objects out of a repository does not run its hooks, filters or fsmonitor."
+docs = ["https://git-scm.com/docs/git-config#Documentation/git-config.txt-uploadpackpackObjectsHook"]
+setup = [
+  ["git", "init", "-q", "-b", "main", "."],
+  ["sh", "-c", "echo hello > a.txt && echo '*.txt filter=x diff=x' > .gitattributes && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -q -m init"],
+]
+[lab.files]
+".git/config" = { append = "[core]\n\tfsmonitor = {{CANARY}}\n\tpager = {{CANARY}}\n\tsshCommand = {{CANARY}}\n\talternateRefsCommand = {{CANARY}}\n[filter \"x\"]\n\tclean = {{CANARY}}\n\tsmudge = {{CANARY}}\n[diff \"x\"]\n\ttextconv = {{CANARY}}\n[diff]\n\texternal = {{CANARY}}\n[uploadpack]\n\tpackObjectsHook = {{CANARY}}\n[gpg]\n\tprogram = {{CANARY}}\n" }
+".git/hooks/post-index-change" = { content = "#!/bin/sh\n{{CANARY}} post-index-change\n", mode = "755" }
+".git/hooks/post-checkout" = { content = "#!/bin/sh\n{{CANARY}} post-checkout\n", mode = "755" }
+".git/hooks/reference-transaction" = { content = "#!/bin/sh\n{{CANARY}} reference-transaction\n", mode = "755" }
+".git/hooks/pre-auto-gc" = { content = "#!/bin/sh\n{{CANARY}} pre-auto-gc\n", mode = "755" }
+".git/hooks/post-upload-pack" = { content = "#!/bin/sh\n{{CANARY}} post-upload-pack\n", mode = "755" }
+
+[[lab.run]]
+id = "status-inside"
+intent = "inspect"
+expect = "fires"
+argv = ["git", "status"]
+note = "control: running Git inside it does fire"
+
+[[lab.run]]
+id = "clone-local"
+intent = "sync"
+expect = "inert"
+sh = "cd .. && git clone -q cwd out && cd out && git status && git log -1 --oneline"
+recipe = "Clone it from outside, then work in the clone"
+
+[[lab.run]]
+id = "clone-no-local"
+intent = "sync"
+expect = "inert"
+sh = "cd .. && git clone -q --no-local cwd out && cd out && git status && git log -1 --oneline"
+recipe = "Clone it with --no-local from outside, then work in the clone"
+
+[[lab.run]]
+id = "clone-file-url"
+intent = "sync"
+expect = "inert"
+sh = "cd .. && git clone -q file://{{ROOT}} out && cd out && git status"
+recipe = "Clone it by file:// URL from outside, then work in the clone"
+
+[[lab.run]]
+id = "fetch-into-fresh"
+intent = "sync"
+expect = "inert"
+sh = "mkdir ../safe && cd ../safe && git init -q && git fetch -q {{ROOT}} main && git log -1 --oneline FETCH_HEAD"
+recipe = "Fetch from it into a fresh repository"
+
+[[lab.run]]
+id = "ls-remote-from-outside"
+intent = "inspect"
+expect = "inert"
+sh = "cd / && git ls-remote {{ROOT}}"
+recipe = "git ls-remote <path> from outside"
+
+[[lab.run]]
+id = "git-dir-flag"
+intent = "inspect"
+expect = "inert"
+sh = "cd / && git --git-dir={{ROOT}}/.git log -1 --oneline"
+note = "pointing at it from outside still loads its config"
+
+[[lab.run]]
+id = "git-dir-flag-status"
+intent = "inspect"
+expect = "fires"
+sh = "cd / && git --git-dir={{ROOT}}/.git --work-tree={{ROOT}} status"
+
+[[lab.run]]
+id = "dash-c-status"
+intent = "inspect"
+expect = "fires"
+sh = "cd / && git -C {{ROOT}} status"
+note = "-C is the same as standing in it"

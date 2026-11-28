@@ -1,0 +1,239 @@
+"""Command line: python -m inert {check,probe,lab,run,report} ..."""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import os
+import platform
+import sys
+import time
+
+from . import __version__
+from .labs import LabError, load_tool, run_lab, run_probe, tool_version
+from .stage import LAYOUTS
+
+GLYPH = {"ok": " ok ", "new": " new", "CHANGED": "DIFF", "skipped": "skip", "error": " ERR"}
+
+
+def _tools(paths):
+    out = []
+    for p in paths:
+        hits = sorted(glob.glob(os.path.join(p, "*.toml"))) if os.path.isdir(p) else [p]
+        for h in hits:
+            out.append(load_tool(h))
+    return out
+
+
+def _print_probe(doc, r):
+    print("probe %s/%s [%s]: %s" % (doc["tool"]["id"], r["id"], r["layout"], r["command"]))
+    if r.get("status") != "ok":
+        print("   skipped: %s" % r.get("skip_reason"))
+        return
+    cwd = r["cwd"]
+    print("   looked for %d name(s) in the working directory%s" % (
+        len(cwd), "; also listed it" if r["lists_cwd"] else ""))
+    for name, b in cwd.items():
+        lv = r["up"].get(name)
+        up = ""
+        if lv:
+            up = "   also %d level(s) up" % max(lv) + (" (to /)" if name in r["reaches_root"] else "")
+        print("     %-44s %s%s" % (name, ",".join(b["calls"]), up))
+    only_up = [n for n in r["up"] if n not in cwd]
+    for name in only_up:
+        print("     ^ %-42s levels %s" % (name, r["up"][name]))
+    if r["exec_in_tree"]:
+        print("   tried to EXECUTE from the tree: %s" % r["exec_in_tree"])
+    if r["programs"]:
+        print("   programs run: %s" % " ".join(r["programs"][:20]))
+
+
+def _print_lab(doc, lr, verbose):
+    print("lab %s/%s  (%s; arrives by %s)" % (doc["tool"]["id"], lr["id"], lr["title"], lr["arrives"]))
+    for r in lr["runs"]:
+        st = r["status"]
+        verdict = r.get("verdict", "-")
+        tag = "  recipe" if "recipe" in r else ""
+        print("   [%s] %-5s %-8s %s%s" % (GLYPH.get(st, st), verdict, r["intent"], r["command"], tag))
+        if st == "skipped":
+            print("          %s" % r["skip_reason"])
+        if st == "error":
+            print("          %s" % r["error"])
+        if st == "CHANGED":
+            print("          expected %s, measured %s" % (r["expect"], verdict))
+        if verbose and st not in ("skipped", "error"):
+            for line in (r.get("evidence") or "").splitlines():
+                print("          | " + line)
+            for line in (r.get("output") or "").splitlines()[-12:]:
+                print("          > " + line)
+
+
+def cmd_check(a):
+    n = 0
+    for doc in _tools(a.paths):
+        labs, runs = len(doc["lab"]), sum(len(l["run"]) for l in doc["lab"])
+        print("%-28s ok  %2d probes, %2d labs, %3d runs" % (os.path.basename(doc["path"]), len(doc["probe"]), labs, runs))
+        for lab in doc["lab"]:
+            if not any(r.get("expect") == "fires" for r in lab["run"]):
+                print("   note: lab %r has no run that is expected to fire (no positive control)" % lab["id"])
+            for r in lab["run"]:
+                if "expect" not in r:
+                    print("   note: %s/%s has no expect yet" % (lab["id"], r["id"]))
+        n += 1
+    print("%d file(s) valid" % n)
+    return 0
+
+
+def cmd_bless(a):
+    from .bless import bless_text
+    for doc in _tools(a.paths):
+        verdicts = {}
+        for lab in doc["lab"]:
+            if not any("expect" not in r for r in lab["run"]):
+                continue
+            lr = run_lab(doc, lab, real_home=False)
+            for r in lr["runs"]:
+                if r["status"] == "new":
+                    verdicts[(lab["id"], r["id"])] = r["verdict"]
+                    print("   %s/%s -> %s" % (lab["id"], r["id"], r["verdict"]))
+                elif r["status"] in ("error", "skipped"):
+                    print("   %s/%s not blessed: %s" % (lab["id"], r["id"], r.get("error") or r.get("skip_reason")))
+        with open(doc["path"]) as fh:
+            text = fh.read()
+        new, n = bless_text(text, verdicts)
+        if n:
+            with open(doc["path"], "w") as fh:
+                fh.write(new)
+        print("%s: %d expectation(s) written" % (doc["path"], n))
+    return 0
+
+
+def cmd_probe(a):
+    layouts = LAYOUTS if a.layout == "both" else (a.layout,)
+    for doc in _tools(a.paths):
+        for probe in doc["probe"]:
+            if a.id and probe["id"] != a.id:
+                continue
+            for layout in layouts:
+                r = run_probe(doc, probe, layout=layout, real_home=a.home == "real")
+                if a.json:
+                    print(json.dumps(r, indent=1))
+                else:
+                    _print_probe(doc, r)
+    return 0
+
+
+def cmd_lab(a):
+    bad = 0
+    for doc in _tools(a.paths):
+        for lab in doc["lab"]:
+            if a.lab and lab["id"] != a.lab:
+                continue
+            lr = run_lab(doc, lab, real_home=a.home == "real", only=a.run, keep=a.keep)
+            if a.json:
+                print(json.dumps(lr, indent=1))
+            else:
+                _print_lab(doc, lr, a.verbose)
+            bad += sum(r["status"] in ("CHANGED", "error") for r in lr["runs"])
+    return 1 if bad else 0
+
+
+def host_info():
+    info = {"when": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "system": platform.system(),
+            "release": platform.release(), "machine": platform.machine(),
+            "python": platform.python_version(), "inert": __version__, "uid_is_root": os.geteuid() == 0}
+    try:
+        with open("/etc/os-release") as fh:
+            for line in fh:
+                if line.startswith("PRETTY_NAME="):
+                    info["os"] = line.split("=", 1)[1].strip().strip('"')
+    except OSError:
+        pass
+    return info
+
+
+def cmd_run(a):
+    os.makedirs(a.out, exist_ok=True)
+    bad = 0
+    with open(os.path.join(a.out, "host.json"), "w") as fh:
+        json.dump(host_info(), fh, indent=1)
+    for doc in _tools(a.paths):
+        tid = doc["tool"]["id"]
+        t0 = time.time()
+        res = {"tool": {k: doc["tool"][k] for k in ("id", "name") }, "version": tool_version(doc),
+               "docs": doc["tool"].get("docs"), "probes": [], "labs": []}
+        if not a.no_probes:
+            for probe in doc["probe"]:
+                for layout in LAYOUTS:
+                    res["probes"].append(run_probe(doc, probe, layout=layout, real_home=a.home == "real"))
+        for lab in doc["lab"]:
+            lr = run_lab(doc, lab, real_home=a.home == "real")
+            lr["docs"] = lab.get("docs", [])
+            lr["why"] = lab.get("why", "")
+            res["labs"].append(lr)
+        with open(os.path.join(a.out, tid + ".json"), "w") as fh:
+            json.dump(res, fh, indent=1, sort_keys=True)
+        runs = [r for l in res["labs"] for r in l["runs"]]
+        counts = {s: sum(r["status"] == s for r in runs) for s in ("ok", "new", "CHANGED", "skipped", "error")}
+        bad += counts["CHANGED"] + counts["error"]
+        print("%-14s %-34s %3d probes  runs: %s  (%.0fs)" % (
+            tid, res["version"][:34], len(res["probes"]),
+            " ".join("%s=%d" % kv for kv in counts.items() if kv[1]), time.time() - t0), flush=True)
+    return 1 if bad else 0
+
+
+def cmd_report(a):
+    from .report import write_report
+    write_report(a.results, a.out)
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="inert", description="Measure which commands a directory can make run code.")
+    ap.add_argument("--version", action="version", version=__version__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("check", help="validate lab files without running anything")
+    s.add_argument("paths", nargs="+")
+    s.set_defaults(fn=cmd_check)
+
+    s = sub.add_parser("bless", help="record current verdicts as expect= lines (review them first)")
+    s.add_argument("paths", nargs="+")
+    s.set_defaults(fn=cmd_bless)
+
+    s = sub.add_parser("probe", help="trace commands in an empty directory")
+    s.add_argument("paths", nargs="+")
+    s.add_argument("--id")
+    s.add_argument("--layout", choices=LAYOUTS + ("both",), default="outside")
+    s.add_argument("--home", choices=("isolated", "real"), default="isolated")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_probe)
+
+    s = sub.add_parser("lab", help="plant files and see whether the canary fires")
+    s.add_argument("paths", nargs="+")
+    s.add_argument("--lab")
+    s.add_argument("--run")
+    s.add_argument("--home", choices=("isolated", "real"), default="isolated")
+    s.add_argument("--keep", action="store_true", help="keep the stage directory for inspection")
+    s.add_argument("-v", "--verbose", action="store_true")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_lab)
+
+    s = sub.add_parser("run", help="run all probes and labs, write JSON results")
+    s.add_argument("paths", nargs="+")
+    s.add_argument("--out", required=True)
+    s.add_argument("--home", choices=("isolated", "real"), default="isolated")
+    s.add_argument("--no-probes", action="store_true")
+    s.set_defaults(fn=cmd_run)
+
+    s = sub.add_parser("report", help="turn a results directory into Markdown tables")
+    s.add_argument("results")
+    s.add_argument("--out", required=True)
+    s.set_defaults(fn=cmd_report)
+
+    a = ap.parse_args(argv)
+    try:
+        return a.fn(a)
+    except LabError as e:
+        print("inert: %s" % e, file=sys.stderr)
+        return 2

@@ -1,0 +1,479 @@
+"""The lab runner: plant files, run a command, see whether the canary fired.
+
+These use /bin/sh as the "tool" so they run anywhere.
+"""
+import textwrap
+
+import pytest
+
+from inert.labs import LabError, load_tool, run_lab, run_probe
+from inert.trace import have_strace
+
+
+def tool(tmp_path, body):
+    p = tmp_path / "t.toml"
+    p.write_text(textwrap.dedent(body))
+    return load_tool(str(p))
+
+
+BASE = """
+    [tool]
+    id = "sh"
+    name = "POSIX shell"
+    version = ["sh", "-c", "echo sh-test 1.0"]
+"""
+
+
+def one(tmp_path, lab_body):
+    t = tool(tmp_path, BASE + lab_body)
+    return run_lab(t, t["lab"][0])
+
+
+def test_sourcing_a_planted_file_fires(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "source"
+        title = "sourcing a planted script"
+        arrives = "clone"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "dot"
+        intent = "build"
+        argv = ["sh", "-c", ". ./plant.sh"]
+        expect = "fires"
+    """)
+    (run,) = r["runs"]
+    assert run["verdict"] == "fires" and run["status"] == "ok"
+
+
+def test_not_touching_the_planted_file_is_inert(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "ignore"
+        title = "planted but never read"
+        arrives = "clone"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "true"
+        intent = "inspect"
+        argv = ["sh", "-c", "true"]
+        expect = "inert"
+    """)
+    assert r["runs"][0]["verdict"] == "inert" and r["runs"][0]["status"] == "ok"
+
+
+def test_marker_placeholder_counts_as_firing(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "marker"
+        title = "payload writes the marker itself"
+        arrives = "clone"
+        [lab.files]
+        "p.sh" = "touch '{{MARKER}}'\\n"
+        [[lab.run]]
+        id = "run"
+        intent = "build"
+        argv = ["sh", "./p.sh"]
+    """)
+    assert r["runs"][0]["verdict"] == "fires"
+    assert r["runs"][0]["status"] == "new"      # no expectation recorded yet
+
+
+def test_mismatch_with_expectation_is_reported_as_changed(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "changed"
+        title = "expectation is wrong on purpose"
+        arrives = "clone"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "true"
+        intent = "inspect"
+        argv = ["sh", "-c", "true"]
+        expect = "fires"
+    """)
+    assert r["runs"][0]["verdict"] == "inert" and r["runs"][0]["status"] == "CHANGED"
+
+
+def test_each_run_gets_a_fresh_fixture(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "fresh"
+        title = "first run deletes the plant"
+        arrives = "clone"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "delete"
+        intent = "build"
+        argv = ["sh", "-c", "rm plant.sh"]
+        [[lab.run]]
+        id = "source"
+        intent = "build"
+        argv = ["sh", "-c", ". ./plant.sh"]
+    """)
+    assert [x["verdict"] for x in r["runs"]] == ["inert", "fires"]
+
+
+def test_setup_runs_before_planting_and_append_adds_to_its_output(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "append"
+        title = "append to a file made by setup"
+        arrives = "archive"
+        setup = [["sh", "-c", "echo '# made by setup' > cfg.sh"]]
+        [lab.files]
+        "cfg.sh" = { append = "{{CANARY}}\\n" }
+        [[lab.run]]
+        id = "source"
+        intent = "build"
+        sh = "grep -q 'made by setup' cfg.sh && . ./cfg.sh"
+    """)
+    assert r["runs"][0]["verdict"] == "fires"
+
+
+def test_mode_makes_a_planted_file_executable(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "mode"
+        title = "executable plant"
+        arrives = "archive"
+        [lab.files]
+        "hook" = { content = "#!/bin/sh\\n{{CANARY}}\\n", mode = "755" }
+        [[lab.run]]
+        id = "exec"
+        intent = "build"
+        argv = ["./hook"]
+    """)
+    assert r["runs"][0]["verdict"] == "fires"
+
+
+def test_cwd_runs_in_a_subdirectory_of_the_fixture(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "sub"
+        title = "plant is in an ancestor of where the command runs"
+        arrives = "ancestor"
+        cwd = "a/b"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "up"
+        intent = "build"
+        sh = ". ../../plant.sh"
+    """)
+    assert r["runs"][0]["verdict"] == "fires"
+
+
+def test_home_is_isolated_by_default(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "home"
+        title = "HOME points into the stage"
+        arrives = "clone"
+        [[lab.run]]
+        id = "echo"
+        intent = "inspect"
+        sh = "echo HOME=$HOME"
+    """)
+    # the stage root is replaced by <stage> in recorded output
+    assert r["runs"][0]["output"] == "HOME=<stage>/home\n"
+
+
+def test_evidence_names_the_process_that_ran_the_canary(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "evidence"
+        title = "who ran it"
+        arrives = "clone"
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "dot"
+        intent = "build"
+        argv = ["sh", "-c", ". ./plant.sh; true"]
+    """)
+    assert "sh -c . ./plant.sh; true" in r["runs"][0]["evidence"]
+
+
+def test_missing_tool_is_skipped_not_failed(tmp_path):
+    t = tool(tmp_path, """
+        [tool]
+        id = "nope"
+        name = "Not installed"
+        version = ["definitely-not-a-real-binary-xyz", "--version"]
+        [[lab]]
+        id = "x"
+        title = "never runs"
+        arrives = "clone"
+        [[lab.run]]
+        id = "y"
+        intent = "inspect"
+        argv = ["definitely-not-a-real-binary-xyz"]
+    """)
+    r = run_lab(t, t["lab"][0])
+    assert r["runs"][0]["status"] == "skipped"
+    assert "definitely-not-a-real-binary-xyz" in r["runs"][0]["skip_reason"]
+
+
+def test_timeout_is_recorded(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "slow"
+        title = "command hangs"
+        arrives = "clone"
+        [[lab.run]]
+        id = "sleep"
+        intent = "inspect"
+        argv = ["sleep", "30"]
+        timeout = 1
+    """)
+    assert r["runs"][0]["timed_out"] is True
+
+
+def test_pty_run_can_answer_a_prompt(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "pty"
+        title = "only fires when a terminal is attached and the user says yes"
+        arrives = "clone"
+        [lab.files]
+        "ask.sh" = "test -t 0 || exit 3\\nprintf 'trust? '\\nread a\\n[ \\"$a\\" = y ] && {{CANARY}}\\n"
+        [[lab.run]]
+        id = "yes"
+        intent = "build"
+        argv = ["sh", "./ask.sh"]
+        pty = true
+        stdin = "y\\n"
+        expect = "fires"
+        [[lab.run]]
+        id = "no-terminal"
+        intent = "build"
+        argv = ["sh", "./ask.sh"]
+        expect = "inert"
+    """)
+    assert [x["status"] for x in r["runs"]] == ["ok", "ok"]
+    assert "trust?" in r["runs"][0]["output"]
+
+
+def test_match_records_whether_the_output_contained_the_gate_message(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "gate"
+        title = "tool refuses and says so"
+        arrives = "clone"
+        [[lab.run]]
+        id = "refuse"
+        intent = "inspect"
+        sh = "echo 'refusing to load untrusted config' >&2"
+        expect = "inert"
+        match = "refusing to load"
+    """)
+    assert r["runs"][0]["matched"] is True
+
+
+@pytest.mark.parametrize("bad, msg", [
+    ('[[lab]]\nid = "a"\ntitle = "t"\narrives = "teleport"\n[[lab.run]]\nid = "r"\nintent = "inspect"\nargv = ["true"]\n', "arrives"),
+    ('[[lab]]\nid = "a"\ntitle = "t"\narrives = "clone"\n[[lab.run]]\nid = "r"\nintent = "peek"\nargv = ["true"]\n', "intent"),
+    ('[[lab]]\nid = "a"\ntitle = "t"\narrives = "clone"\n[[lab.run]]\nid = "r"\nintent = "inspect"\n', "argv"),
+    ('[[lab]]\nid = "a"\ntitle = "t"\narrives = "clone"\nfiels = {}\n[[lab.run]]\nid = "r"\nintent = "inspect"\nargv = ["true"]\n', "fiels"),
+    ('[[lab]]\nid = "a"\ntitle = "t"\narrives = "clone"\n[[lab.run]]\nid = "r"\nintent = "inspect"\nargv = ["true"]\nexpect = "maybe"\n', "expect"),
+    ('[[lab]]\nid = "a"\ntitle = "t"\narrives = "clone"\n[lab.files]\n"../escape" = "x"\n[[lab.run]]\nid = "r"\nintent = "inspect"\nargv = ["true"]\n', "escape"),
+])
+def test_bad_lab_files_are_rejected_with_the_offending_key(tmp_path, bad, msg):
+    p = tmp_path / "bad.toml"
+    p.write_text('[tool]\nid = "sh"\nname = "sh"\nversion = ["sh", "-c", "echo 1"]\n' + bad)
+    with pytest.raises(LabError) as e:
+        load_tool(str(p))
+    assert msg in str(e.value)
+
+
+@pytest.mark.skipif(not have_strace(), reason="needs strace")
+def test_probe_reports_lookups_in_cwd_and_above(tmp_path):
+    t = tool(tmp_path, BASE + """
+        [[probe]]
+        id = "cat"
+        sh = "cat .hidden-config ../up.conf 2>/dev/null; true"
+    """)
+    r = run_probe(t, t["probe"][0], layout="outside")
+    assert ".hidden-config" in r["cwd"]
+    assert r["up"].get("up.conf") == [1]
+    assert r["cwd"][".hidden-config"]["found"] is False
+
+
+@pytest.mark.skipif(not have_strace(), reason="needs strace")
+def test_probe_inside_home_reports_home_level(tmp_path):
+    t = tool(tmp_path, BASE + """
+        [[probe]]
+        id = "true"
+        argv = ["true"]
+    """)
+    r = run_probe(t, t["probe"][0], layout="inside")
+    assert r["home_level"] == 3 and r["layout"] == "inside"
+
+
+# ---- delivery: the fixture reaches the working directory the way the lab says it would
+
+
+def test_clone_labs_are_delivered_through_a_real_git_clone(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "clone"
+        title = "fixture arrives by git clone"
+        arrives = "clone"
+        [lab.files]
+        "tool.sh" = { content = "#!/bin/sh\\n", mode = "755" }
+        [[lab.run]]
+        id = "look"
+        intent = "inspect"
+        sh = "test -d .git && test -x tool.sh && git status --porcelain | wc -l"
+    """)
+    assert r["delivery"] == "git clone"
+    assert r["runs"][0]["output"].strip() == "0"      # clean checkout, nothing untracked
+
+
+def test_clone_lab_fails_loudly_when_a_planted_file_cannot_survive_a_clone(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "myth"
+        title = "hooks do not travel with a clone"
+        arrives = "clone"
+        [lab.files]
+        ".git/hooks/post-checkout" = { content = "#!/bin/sh\\n{{CANARY}}\\n", mode = "755" }
+        [[lab.run]]
+        id = "status"
+        intent = "inspect"
+        argv = ["git", "status"]
+    """)
+    assert r["runs"][0]["status"] == "error"
+    assert "does not survive" in r["runs"][0]["error"] and ".git/hooks/post-checkout" in r["runs"][0]["error"]
+
+
+def test_archive_labs_keep_dot_git_contents(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "tar"
+        title = "fixture arrives as an archive"
+        arrives = "archive"
+        setup = [["git", "init", "-q", "."]]
+        [lab.files]
+        ".git/config" = { append = "[inert]\\n\\tplanted = yes\\n" }
+        [[lab.run]]
+        id = "look"
+        intent = "inspect"
+        argv = ["git", "config", "inert.planted"]
+    """)
+    assert r["delivery"] == "tar"
+    assert r["runs"][0]["output"].strip() == "yes"
+
+
+def test_prepare_runs_after_delivery_and_before_the_measured_command(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "prep"
+        title = "prepare step makes the file the run needs"
+        arrives = "clone"
+        prepare = [["sh", "-c", "test -d .git && echo '{{CANARY}}' > made.sh"]]
+        [[lab.run]]
+        id = "source"
+        intent = "build"
+        sh = ". ./made.sh"
+        expect = "fires"
+    """)
+    assert r["runs"][0]["status"] == "ok"
+
+
+def test_canary_firing_during_prepare_is_an_error_not_a_verdict(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "prepfire"
+        title = "prepare itself runs the plant"
+        arrives = "clone"
+        prepare = [["sh", "./plant.sh"]]
+        [lab.files]
+        "plant.sh" = "{{CANARY}}\\n"
+        [[lab.run]]
+        id = "true"
+        intent = "inspect"
+        argv = ["true"]
+    """)
+    assert r["runs"][0]["status"] == "error" and "prepare" in r["runs"][0]["error"]
+
+
+def test_all_four_intents_are_accepted(tmp_path):
+    t = tool(tmp_path, BASE + "".join("""
+        [[lab]]
+        id = "i-%s"
+        title = "t"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "r"
+        intent = "%s"
+        argv = ["true"]
+    """ % (i, i) for i in ("inspect", "sync", "build", "edit")))
+    assert len(t["lab"]) == 4
+
+
+# ---- environment: the caller's settings must not leak into a measurement
+
+
+def test_isolated_runs_do_not_inherit_tool_settings_from_the_callers_environment(tmp_path, monkeypatch):
+    monkeypatch.setenv("GIT_EDITOR", "true")
+    monkeypatch.setenv("EDITOR", "true")
+    monkeypatch.setenv("PAGER", "cat")
+    monkeypatch.setenv("NPM_CONFIG_IGNORE_SCRIPTS", "true")
+    monkeypatch.setenv("SOME_RANDOM_THING", "1")
+    monkeypatch.setenv("HTTPS_PROXY", "http://127.0.0.1:9")
+    monkeypatch.setenv("SSL_CERT_FILE", "/x/ca.crt")
+    monkeypatch.setenv("JAVA_HOME", "/x/jdk")
+    r = one(tmp_path, """
+        [[lab]]
+        id = "env"
+        title = "what the command can see"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "env"
+        intent = "inspect"
+        sh = "env | cut -d= -f1 | sort | tr '\\n' ' '"
+    """)
+    names = r["runs"][0]["output"].split()
+    for leaked in ("GIT_EDITOR", "EDITOR", "PAGER", "NPM_CONFIG_IGNORE_SCRIPTS", "SOME_RANDOM_THING"):
+        assert leaked not in names
+    for kept in ("PATH", "HOME", "HTTPS_PROXY", "SSL_CERT_FILE", "JAVA_HOME", "TERM"):
+        assert kept in names
+
+
+def test_real_environment_is_passed_through_when_asked(tmp_path, monkeypatch):
+    monkeypatch.setenv("SOME_RANDOM_THING", "1")
+    t = tool(tmp_path, BASE + """
+        [[lab]]
+        id = "env"
+        title = "what the command can see"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "env"
+        intent = "inspect"
+        sh = "echo thing=$SOME_RANDOM_THING home=$HOME"
+    """)
+    r = run_lab(t, t["lab"][0], real_home=True)
+    import os
+    assert r["runs"][0]["output"].strip() == "thing=1 home=" + os.path.expanduser("~")
+
+
+def test_label_replaces_a_long_shell_line_in_the_recorded_command(tmp_path):
+    r = one(tmp_path, """
+        [[lab]]
+        id = "label"
+        title = "t"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "r"
+        intent = "inspect"
+        label = "tool fetch"
+        sh = "true; true; true"
+    """)
+    assert r["runs"][0]["command"] == "tool fetch"
+    assert r["runs"][0]["exact"] == "true; true; true"

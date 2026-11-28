@@ -1,0 +1,441 @@
+"""Load lab files and run them.
+
+A lab file (TOML, one per tool) holds two kinds of experiment:
+
+``[[probe]]``  run a command in an *empty* directory under strace and record
+               every path it looked for there and in the directories above.
+``[[lab]]``    plant files, run commands, and see whether the canary fired.
+
+See docs/LABS.md for the format.
+"""
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+import time
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python < 3.11
+    tomllib = None
+
+from .stage import LAYOUTS, Stage
+from .trace import run_traced, summarize
+
+ARRIVES = ("clone", "archive", "ancestor")
+INTENTS = ("inspect", "sync", "edit", "build")
+EXPECT = ("fires", "inert")
+
+_TOOL_KEYS = {"id", "name", "version", "requires", "docs", "env", "notes"}
+_PROBE_KEYS = {"id", "argv", "sh", "shell", "note", "label", "env", "stdin", "timeout", "requires"}
+_LAB_KEYS = {"id", "title", "arrives", "docs", "why", "setup", "prepare", "files", "cwd", "env", "run",
+             "requires", "notes"}
+_RUN_KEYS = {"id", "argv", "sh", "shell", "label", "intent", "expect", "note", "recipe", "match", "env",
+             "stdin", "pty", "timeout", "requires"}
+_FILE_KEYS = {"content", "append", "symlink", "mode"}
+_ID = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+
+OUTPUT_TAIL = 1200
+
+
+class LabError(Exception):
+    pass
+
+
+def _check_keys(where: str, table: dict, allowed: set, required: tuple = ()) -> None:
+    for k in table:
+        if k not in allowed:
+            raise LabError("%s: unknown key %r (allowed: %s)" % (where, k, ", ".join(sorted(allowed))))
+    for k in required:
+        if k not in table:
+            raise LabError("%s: missing required key %r" % (where, k))
+
+
+def _check_id(where: str, table: dict, seen: set) -> None:
+    i = table.get("id")
+    if not isinstance(i, str) or not _ID.match(i):
+        raise LabError("%s: id must match %s, got %r" % (where, _ID.pattern, i))
+    if i in seen:
+        raise LabError("%s: duplicate id %r" % (where, i))
+    seen.add(i)
+
+
+def _check_cmd(where: str, t: dict) -> None:
+    if ("argv" in t) == ("sh" in t):
+        raise LabError("%s: give exactly one of argv (a list) or sh (a shell line)" % where)
+    if "argv" in t and not (isinstance(t["argv"], list) and t["argv"] and all(isinstance(a, str) for a in t["argv"])):
+        raise LabError("%s: argv must be a non-empty list of strings" % where)
+    if t.get("shell", "sh") not in ("sh", "bash", "zsh"):
+        raise LabError("%s: shell must be sh, bash or zsh" % where)
+
+
+def _check_rel(where: str, rel: str) -> None:
+    norm = os.path.normpath(rel)
+    if os.path.isabs(rel) or norm == ".." or norm.startswith("../"):
+        raise LabError("%s: path %r would escape the fixture" % (where, rel))
+
+
+def load_tool(path: str) -> dict:
+    if tomllib is None:
+        raise LabError("lab files need Python 3.11+ (tomllib)")
+    with open(path, "rb") as fh:
+        try:
+            doc = tomllib.load(fh)
+        except tomllib.TOMLDecodeError as e:
+            raise LabError("%s: %s" % (path, e))
+    for k in doc:
+        if k not in ("tool", "probe", "lab"):
+            raise LabError("%s: unknown top-level table %r" % (path, k))
+    tool = doc.get("tool")
+    if not isinstance(tool, dict):
+        raise LabError("%s: missing [tool]" % path)
+    _check_keys("%s [tool]" % path, tool, _TOOL_KEYS, ("id", "name", "version"))
+    _check_id("%s [tool]" % path, tool, set())
+
+    seen: set = set()
+    for p in doc.get("probe", []):
+        w = "%s probe %r" % (path, p.get("id"))
+        _check_keys(w, p, _PROBE_KEYS, ("id",))
+        _check_id(w, p, seen)
+        _check_cmd(w, p)
+
+    seen = set()
+    for lab in doc.get("lab", []):
+        w = "%s lab %r" % (path, lab.get("id"))
+        _check_keys(w, lab, _LAB_KEYS, ("id", "title", "arrives", "run"))
+        _check_id(w, lab, seen)
+        if lab["arrives"] not in ARRIVES:
+            raise LabError("%s: arrives must be one of %s" % (w, ", ".join(ARRIVES)))
+        if "cwd" in lab:
+            _check_rel(w + " cwd", lab["cwd"])
+        for rel, spec in lab.get("files", {}).items():
+            _check_rel(w + " files", rel)
+            if isinstance(spec, dict):
+                _check_keys("%s file %r" % (w, rel), spec, _FILE_KEYS)
+                if sum(k in spec for k in ("content", "append", "symlink")) != 1:
+                    raise LabError("%s file %r: give exactly one of content, append, symlink" % (w, rel))
+            elif not isinstance(spec, str):
+                raise LabError("%s file %r: must be a string or a table" % (w, rel))
+        rseen: set = set()
+        for run in lab["run"]:
+            rw = "%s run %r" % (w, run.get("id"))
+            _check_keys(rw, run, _RUN_KEYS, ("id", "intent"))
+            _check_id(rw, run, rseen)
+            _check_cmd(rw, run)
+            if run["intent"] not in INTENTS:
+                raise LabError("%s: intent must be one of %s" % (rw, ", ".join(INTENTS)))
+            if "expect" in run and run["expect"] not in EXPECT:
+                raise LabError("%s: expect must be one of %s" % (rw, ", ".join(EXPECT)))
+            if "match" in run:
+                try:
+                    re.compile(run["match"])
+                except re.error as e:
+                    raise LabError("%s: match is not a valid regex: %s" % (rw, e))
+    doc.setdefault("probe", [])
+    doc.setdefault("lab", [])
+    doc["path"] = path
+    return doc
+
+
+# ---------------------------------------------------------------- running
+
+def _command(spec: dict, stage: Stage, cwd: str, fixture: str) -> list:
+    if "argv" in spec:
+        return [stage.expand(a, cwd, fixture) for a in spec["argv"]]
+    return [spec.get("shell", "sh"), "-c", stage.expand(spec["sh"], cwd, fixture)]
+
+
+def _missing(tool: dict, *specs: dict) -> str | None:
+    """Name of the first required executable that is not on PATH, if any."""
+    need = list(tool.get("requires") or [tool["version"][0]])
+    specs = tuple(s for s in specs if s is not tool)
+    for s in specs:
+        need += s.get("requires", [])
+        if "argv" in s and not s["argv"][0].startswith(("./", "/", "{{")):
+            need.append(s["argv"][0])
+        elif "sh" in s:
+            need.append(s.get("shell", "sh"))
+    for n in need:
+        if shutil.which(n) is None:
+            return n
+    return None
+
+
+def _merged_env(stage: Stage, cwd: str, real_home: bool, *tables: dict) -> dict:
+    extra: dict = {}
+    for t in tables:
+        extra.update(t.get("env", {}))
+    return stage.env(cwd=cwd, extra=extra, real_home=real_home)
+
+
+def _run_plain(cmd, cwd, env, stdin, timeout):
+    try:
+        p = subprocess.run(cmd, cwd=cwd, env=env, input=(stdin or "").encode(),
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout,
+                           start_new_session=True)
+        return p.returncode, p.stdout.decode("utf-8", "replace"), False
+    except subprocess.TimeoutExpired as t:
+        return None, (t.stdout or b"").decode("utf-8", "replace"), True
+    except FileNotFoundError as e:
+        return 127, str(e), False
+
+
+def _run_pty(cmd, cwd, env, stdin, timeout):
+    """Run with a pseudo-terminal on stdin/stdout/stderr, typing ``stdin`` into it."""
+    import pty
+    import select
+    master, slave = pty.openpty()
+    try:
+        proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdin=slave, stdout=slave, stderr=slave,
+                                start_new_session=True, close_fds=True)
+    except FileNotFoundError as e:
+        os.close(master)
+        os.close(slave)
+        return 127, str(e), False
+    os.close(slave)
+    out = b""
+    pending = (stdin or "").encode()
+    deadline = time.time() + timeout
+    sent_at = time.time() + 0.4          # let the program print its prompt first
+    timed_out = False
+    while True:
+        if time.time() > deadline:
+            timed_out = True
+            try:
+                os.killpg(proc.pid, 9)
+            except OSError:
+                pass
+            break
+        r, _, _ = select.select([master], [], [], 0.1)
+        if r:
+            try:
+                chunk = os.read(master, 65536)
+            except OSError:
+                chunk = b""
+            if not chunk:
+                break
+            out += chunk
+        elif proc.poll() is not None:
+            break
+        if pending and time.time() >= sent_at:
+            line, _, pending = pending.partition(b"\n")
+            try:
+                os.write(master, line + b"\n")
+            except OSError:
+                pending = b""
+            sent_at = time.time() + 0.3
+    try:
+        proc.wait(timeout=2)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait()
+    os.close(master)
+    return proc.returncode, out.decode("utf-8", "replace").replace("\r\n", "\n"), timed_out
+
+
+def _plant(stage: Stage, build: str, cwd: str, files: dict, fixture: str | None = None) -> None:
+    """Write the lab's files under ``build``; placeholders point at the final ``fixture``."""
+    fixture = fixture or build
+    for rel, spec in files.items():
+        dest = os.path.join(build, rel)
+        os.makedirs(os.path.dirname(dest) or build, exist_ok=True)
+        if isinstance(spec, str):
+            spec = {"content": spec}
+        if "symlink" in spec:
+            if os.path.lexists(dest):
+                os.remove(dest)
+            os.symlink(stage.expand(spec["symlink"], cwd, fixture), dest)
+            continue
+        text = stage.expand(spec.get("content", spec.get("append", "")), cwd, fixture)
+        with open(dest, "a" if "append" in spec else "w", encoding="utf-8", newline="") as fh:
+            fh.write(text)
+        if "mode" in spec:
+            os.chmod(dest, int(str(spec["mode"]), 8))
+
+
+_GIT = ["git", "-c", "user.name=inert", "-c", "user.email=inert@example.invalid", "-c", "commit.gpgsign=false",
+        "-c", "core.hooksPath=/dev/null", "-c", "init.defaultBranch=main", "-c", "core.autocrlf=false",
+        "-c", "advice.detachedHead=false"]
+DELIVERY = {"clone": "git clone", "archive": "tar", "ancestor": "in place"}
+
+
+def _planted_paths(src: str) -> list:
+    out = []
+    for base, dirs, files in os.walk(src):
+        for f in files:
+            out.append(os.path.relpath(os.path.join(base, f), src))
+    return sorted(out)
+
+
+def _deliver(arrives: str, src: str, dest: str, env: dict) -> str | None:
+    """Move the built fixture from ``src`` to ``dest`` the way a victim would receive it.
+
+    Returns an error string if the fixture cannot arrive that way.
+    """
+    henv = dict(env, GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0")
+
+    def sh(cmd, cwd):
+        return _run_plain(cmd, cwd, henv, None, 300)
+
+    if arrives == "archive":
+        tarball = src + ".tar"
+        for cmd, cwd in ((["tar", "-cf", tarball, "."], src), (["tar", "-xf", tarball], dest)):
+            code, out, _ = sh(cmd, cwd)
+            if code != 0:
+                return "tar failed: %s" % out[-300:]
+        return None
+
+    # clone: commit everything, clone it, and check every planted file made it across.
+    if os.path.lexists(os.path.join(src, ".git")) and not os.path.isdir(os.path.join(src, ".git", "objects")):
+        planted = [p for p in _planted_paths(src) if p == ".git" or p.startswith(".git/")]
+        return "does not survive a git clone: %s (git never transfers .git/ contents)" % ", ".join(planted)
+    wanted = [p for p in _planted_paths(src) if not p.startswith(".git/")]
+    if os.path.isdir(os.path.join(src, ".git")):
+        return "a lab that arrives by clone must not create .git in setup"
+    for cmd in (_GIT + ["init", "-q", "."], _GIT + ["add", "-A", "-f", "."],
+                _GIT + ["commit", "-q", "--allow-empty", "-m", "fixture"]):
+        code, out, _ = sh(cmd, src)
+        if code != 0:
+            return "%s failed: %s" % (" ".join(cmd[-3:]), out[-300:])
+    code, out, _ = sh(_GIT + ["clone", "-q", src, dest], os.path.dirname(dest))
+    if code != 0:
+        return "git clone failed: %s" % out[-300:]
+    lost = [p for p in wanted if not os.path.lexists(os.path.join(dest, p))]
+    if lost:
+        return "does not survive a git clone: %s" % ", ".join(lost)
+    return None
+
+
+def tool_version(doc: dict) -> str:
+    tool = doc["tool"]
+    try:
+        p = subprocess.run(tool["version"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           stdin=subprocess.DEVNULL, timeout=60, cwd="/")
+        lines = [l for l in p.stdout.decode("utf-8", "replace").splitlines() if l.strip()]
+        return lines[0].strip() if lines else ""
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = None,
+            keep: bool = False) -> dict:
+    """Run every command of one lab, each in a freshly built fixture."""
+    tool = doc["tool"]
+    result = {"id": lab["id"], "title": lab["title"], "arrives": lab["arrives"],
+              "delivery": DELIVERY[lab["arrives"]], "runs": []}
+    for run in lab["run"]:
+        if only and run["id"] != only:
+            continue
+        exact = run.get("sh") or " ".join(run["argv"])
+        rr = {"id": run["id"], "intent": run["intent"], "expect": run.get("expect"),
+              "command": run.get("label", exact)}
+        if "label" in run:
+            rr["exact"] = exact
+        for k in ("note", "pty"):
+            if k in run:
+                rr[k] = run[k]
+        if "recipe" in run:
+            rr["recipe"] = run["recipe"]
+        miss = _missing(tool, lab, run)
+        if miss:
+            rr.update(status="skipped", skip_reason="%s not found on PATH" % miss)
+            result["runs"].append(rr)
+            continue
+
+        stage = Stage("outside")
+        try:
+            fixture = stage.cwd
+            cwd = os.path.normpath(os.path.join(fixture, lab.get("cwd", ".")))
+            in_place = lab["arrives"] == "ancestor"
+            build = fixture if in_place else os.path.join(stage.root, "src")
+            os.makedirs(build, exist_ok=True)
+            setup_env = _merged_env(stage, build, real_home, tool, lab)
+            problem = ""
+            for step in lab.get("setup", []):
+                cmd = [stage.expand(a, cwd, fixture) for a in step]
+                code, out, to = _run_plain(cmd, build, setup_env, None, 300)
+                if code != 0:
+                    problem = "setup step %r failed (exit %s): %s" % (step, code, out[-400:])
+                    break
+            if not problem:
+                _plant(stage, build, cwd, lab.get("files", {}), fixture)
+                if stage.fired():
+                    problem = "canary fired during setup"
+            if not problem and not in_place:
+                problem = _deliver(lab["arrives"], build, fixture, setup_env) or ""
+                if not problem and stage.fired():
+                    problem = "canary fired during delivery (%s)" % DELIVERY[lab["arrives"]]
+            if not problem:
+                os.makedirs(cwd, exist_ok=True)
+                prep_env = _merged_env(stage, fixture, real_home, tool, lab)
+                for step in lab.get("prepare", []):
+                    cmd = [stage.expand(a, cwd, fixture) for a in step]
+                    code, out, to = _run_plain(cmd, fixture, prep_env, None, 300)
+                    if code != 0:
+                        problem = "prepare step %r failed (exit %s): %s" % (step, code, out[-400:])
+                        break
+                if not problem and stage.fired():
+                    problem = "canary fired during prepare: " + stage.evidence().replace(stage.root, "<stage>")
+            if problem:
+                rr.update(status="error", error=problem.replace(stage.root, "<stage>"))
+                result["runs"].append(rr)
+                continue
+
+            env = _merged_env(stage, cwd, real_home, tool, lab, run)
+            cmd = _command(run, stage, cwd, fixture)
+            timeout = run.get("timeout", 120)
+            t0 = time.time()
+            runner = _run_pty if run.get("pty") else _run_plain
+            code, out, timed_out = runner(cmd, cwd, env, run.get("stdin"), timeout)
+            secs = round(time.time() - t0, 2)
+            time.sleep(0.05)   # a detached child may still be writing the log
+            verdict = "fires" if stage.fired() else "inert"
+            expect = run.get("expect")
+            rr.update(verdict=verdict, exit=code, secs=secs, timed_out=timed_out,
+                      status="new" if expect is None else ("ok" if expect == verdict else "CHANGED"),
+                      evidence=stage.evidence().replace(stage.root, "<stage>"),
+                      output=out[-OUTPUT_TAIL:].replace(stage.root, "<stage>"))
+            if "match" in run:
+                rr["matched"] = re.search(run["match"], out) is not None
+            if keep:
+                rr["kept"] = stage.root
+            result["runs"].append(rr)
+        finally:
+            if not keep:
+                stage.cleanup()
+    return result
+
+
+def run_probe(doc: dict, probe: dict, layout: str = "outside", real_home: bool = False) -> dict:
+    """Trace one command in an empty directory and summarise what it looked for."""
+    tool = doc["tool"]
+    if layout not in LAYOUTS:
+        raise LabError("layout must be one of %s" % ", ".join(LAYOUTS))
+    res = {"id": probe["id"], "layout": layout,
+           "command": probe.get("label") or probe.get("sh") or " ".join(probe["argv"])}
+    miss = _missing(tool, probe) or (None if shutil.which("strace") else "strace")
+    if miss:
+        res.update(status="skipped", skip_reason="%s not found on PATH" % miss)
+        return res
+    stage = Stage(layout)
+    try:
+        env = _merged_env(stage, stage.cwd, real_home, tool, probe)
+        cmd = _command(probe, stage, stage.cwd, stage.cwd)
+        trace_file = os.path.join(stage.root, "canary", "trace.txt")
+        stdin = probe.get("stdin")
+        r = run_traced(cmd, stage.cwd, env, trace_file, timeout=probe.get("timeout", 120),
+                       stdin=stdin.encode() if stdin else None)
+        s = summarize(r["events"], cwd=stage.cwd, stage_root=stage.root, home=stage.home)
+        execs = []
+        for e in r["events"]:
+            if e.syscall in ("execve", "execveat") and e.ok:
+                name = os.path.basename(e.path)
+                if name not in execs:
+                    execs.append(name)
+        res.update(status="ok", exit=r["exit"], timed_out=r["timed_out"], programs=execs[1:],  # [0] is strace's target
+                   output=(r["stdout"] + r["stderr"])[-400:].replace(stage.root, "<stage>"), **s)
+    finally:
+        stage.cleanup()
+    return res
