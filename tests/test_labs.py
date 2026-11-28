@@ -403,7 +403,7 @@ def test_canary_firing_during_prepare_is_an_error_not_a_verdict(tmp_path):
     assert r["runs"][0]["status"] == "error" and "prepare" in r["runs"][0]["error"]
 
 
-def test_all_four_intents_are_accepted(tmp_path):
+def test_all_intents_are_accepted(tmp_path):
     t = tool(tmp_path, BASE + "".join("""
         [[lab]]
         id = "i-%s"
@@ -413,8 +413,8 @@ def test_all_four_intents_are_accepted(tmp_path):
         id = "r"
         intent = "%s"
         argv = ["true"]
-    """ % (i, i) for i in ("inspect", "sync", "build", "edit")))
-    assert len(t["lab"]) == 4
+    """ % (i, i) for i in ("inspect", "check", "sync", "build", "edit")))
+    assert len(t["lab"]) == 5
 
 
 # ---- environment: the caller's settings must not leak into a measurement
@@ -477,3 +477,22 @@ def test_label_replaces_a_long_shell_line_in_the_recorded_command(tmp_path):
     """)
     assert r["runs"][0]["command"] == "tool fetch"
     assert r["runs"][0]["exact"] == "true; true; true"
+
+
+def test_background_processes_left_by_a_run_are_killed(tmp_path):
+    import subprocess
+    r = one(tmp_path, """
+        [[lab]]
+        id = "straggler"
+        title = "command leaves a child running"
+        arrives = "ancestor"
+        [[lab.run]]
+        id = "bg"
+        intent = "inspect"
+        sh = "sleep 31337.25 & echo started"
+        timeout = 15
+    """)
+    assert r["runs"][0]["timed_out"] is False
+    assert "started" in r["runs"][0]["output"]
+    left = subprocess.run(["pgrep", "-f", "sleep 31337.25"], stdout=subprocess.PIPE).stdout.strip()
+    assert left == b""

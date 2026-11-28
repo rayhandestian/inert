@@ -13,7 +13,9 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import signal
 import subprocess
+import threading
 import time
 
 try:
@@ -25,7 +27,7 @@ from .stage import LAYOUTS, Stage
 from .trace import run_traced, summarize
 
 ARRIVES = ("clone", "archive", "ancestor")
-INTENTS = ("inspect", "sync", "edit", "build")
+INTENTS = ("inspect", "check", "sync", "edit", "build")
 EXPECT = ("fires", "inert")
 
 _TOOL_KEYS = {"id", "name", "version", "requires", "docs", "env", "notes"}
@@ -33,7 +35,7 @@ _PROBE_KEYS = {"id", "argv", "sh", "shell", "note", "label", "env", "stdin", "ti
 _LAB_KEYS = {"id", "title", "arrives", "docs", "why", "setup", "prepare", "files", "cwd", "env", "run",
              "requires", "notes"}
 _RUN_KEYS = {"id", "argv", "sh", "shell", "label", "intent", "expect", "note", "recipe", "match", "env",
-             "stdin", "pty", "timeout", "requires"}
+             "stdin", "pty", "timeout", "linger", "requires"}
 _FILE_KEYS = {"content", "append", "symlink", "mode"}
 _ID = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 
@@ -170,16 +172,58 @@ def _merged_env(stage: Stage, cwd: str, real_home: bool, *tables: dict) -> dict:
     return stage.env(cwd=cwd, extra=extra, real_home=real_home)
 
 
-def _run_plain(cmd, cwd, env, stdin, timeout):
+def _reap(pid: int) -> None:
+    """Kill whatever the command left running in its process group."""
     try:
-        p = subprocess.run(cmd, cwd=cwd, env=env, input=(stdin or "").encode(),
-                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout,
-                           start_new_session=True)
-        return p.returncode, p.stdout.decode("utf-8", "replace"), False
-    except subprocess.TimeoutExpired as t:
-        return None, (t.stdout or b"").decode("utf-8", "replace"), True
-    except FileNotFoundError as e:
+        os.killpg(pid, signal.SIGKILL)
+    except (OSError, ProcessLookupError):
+        pass
+
+
+LINGER = 0.2   # seconds to wait after the command exits before killing what it left behind
+
+
+def _run_plain(cmd, cwd, env, stdin, timeout, linger=0.0):
+    """Run with pipes. Returns (exit code or None, combined output, timed_out).
+
+    The command's exit ends the run even if a child it left behind still holds
+    the output pipe open; such children get ``linger`` seconds and are killed.
+    """
+    try:
+        proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, start_new_session=True)
+    except (FileNotFoundError, PermissionError) as e:
         return 127, str(e), False
+    chunks = []
+
+    def pump():
+        try:
+            for chunk in iter(lambda: proc.stdout.read1(65536), b""):
+                chunks.append(chunk)
+        except (OSError, ValueError):
+            pass
+
+    reader = threading.Thread(target=pump, daemon=True)
+    reader.start()
+    try:
+        if stdin:
+            proc.stdin.write(stdin.encode())
+        proc.stdin.close()
+    except OSError:
+        pass
+    timed_out = False
+    try:
+        proc.wait(timeout=timeout)
+        time.sleep(linger)
+    except subprocess.TimeoutExpired:
+        timed_out = True
+    _reap(proc.pid)
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        pass
+    reader.join(timeout=3)
+    return (None if timed_out else proc.returncode), b"".join(chunks).decode("utf-8", "replace"), timed_out
 
 
 def _run_pty(cmd, cwd, env, stdin, timeout):
@@ -231,6 +275,7 @@ def _run_pty(cmd, cwd, env, stdin, timeout):
     except subprocess.TimeoutExpired:
         proc.kill()
         proc.wait()
+    _reap(proc.pid)
     os.close(master)
     return proc.returncode, out.decode("utf-8", "replace").replace("\r\n", "\n"), timed_out
 
@@ -387,8 +432,11 @@ def run_lab(doc: dict, lab: dict, real_home: bool = False, only: str | None = No
             cmd = _command(run, stage, cwd, fixture)
             timeout = run.get("timeout", 120)
             t0 = time.time()
-            runner = _run_pty if run.get("pty") else _run_plain
-            code, out, timed_out = runner(cmd, cwd, env, run.get("stdin"), timeout)
+            if run.get("pty"):
+                code, out, timed_out = _run_pty(cmd, cwd, env, run.get("stdin"), timeout)
+            else:
+                code, out, timed_out = _run_plain(cmd, cwd, env, run.get("stdin"), timeout,
+                                                  run.get("linger", LINGER))
             secs = round(time.time() - t0, 2)
             time.sleep(0.05)   # a detached child may still be writing the log
             verdict = "fires" if stage.fired() else "inert"
